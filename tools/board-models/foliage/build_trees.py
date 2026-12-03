@@ -149,11 +149,13 @@ PALMS = {
                          dry=(1.16, .90, .62), natural=True, cutout='palm-frond',
                          bark_role='bark-palm', bark_texture='palm-bark', bark_maps=('albedo', 'normal', 'orm'),
                          bark=(.97, .95, .89), leaves=(.879, .915, .826), winter=False),
-    # The jungle's understory: a fern clump, fronds arching from a stub of rhizome.
+    # The jungle's understory: a fern clump, fronds arching from a stub of rhizome. Its middle level keeps the near
+    # crown at the near cards' width (`kept_crown`: level overrides), so it covers what the near level does.
     'foliage-jungle': dict(seed=69, height=18, budgets=(480, 240, 96), crown=.03, curve=(0, 0), trunk=.35, top=.3,
                            fronds=22, reach=.62, elevations=(80, 12), sag=(.15, .85), fold=18, width=.65, dead=2,
                            dry=(.95, .8, .55), cutout='fern', bark_role='bark', bark_maps=('albedo', 'normal', 'orm'),
-                           bark=(.4, .35, .3), leaves=(.791, .916, .678), winter=False),
+                           bark=(.4, .35, .3), leaves=(.791, .916, .678), winter=False,
+                           kept_crown={1: dict(width=1)}),
 }
 PALM_LEVELS = (dict(fronds=1, segments=3, fold=True, dead=1, sides=8, rings=10, width=1),
                dict(fronds=.55, segments=2, fold=False, dead=.5, sides=6, rings=4, width=1.15),
@@ -1041,7 +1043,7 @@ class Tree:
         centre = add(end, [0, 0, -reach * .35])
         tint = spec['leaves']
         count = max(5, round(spec['fronds'] * level['fronds'] * thinning))
-        available = spec['fronds'] if natural else count
+        available = spec['fronds'] if natural or level.get('kept') else count
         selected = {round(k * (available - 1) / (count - 1)) for k in range(count)}
         phase = rng.uniform(0, math.tau)
         for k in range(available):
@@ -1182,15 +1184,20 @@ class Tree:
 
 
 def grow(kind, spec, index, thinning):
-    # Saguaros and mature palms share one seed: the same arms and fronds at every distance.
+    # Saguaros and mature palms share one seed: the same arms and fronds at every distance; so do a plant's levels
+    # that keep its near crown.
+    kept = spec.get('kept_crown', {}).get(index)
     tree = Tree(kind, spec, random.Random(spec['seed'] * 101
-                                        + (0 if kind == 'cactus' or spec.get('natural') else index)))
+                                        + (0 if kind == 'cactus' or spec.get('natural') or kept else index)))
     if spec.get('source'):
         tree.authored(index, thinning)
     elif kind == 'conifer':
         tree.conifer(CONIFER_LEVELS[index], thinning)
     elif kind == 'palm':
         level = PALM_LEVELS[index]
+        if kept:
+            # The near crown, thinned to the level's share of its fronds.
+            level = dict(level, kept=True, **kept)
         if spec.get('natural') and index:
             # The far level's frond count is fitted to the middle level's cover and colour at its switch.
             level = dict(level, fronds=.8 if index == 1 else .75, width=1.15 if index == 1 else 1.35)
