@@ -355,7 +355,7 @@ mipmaps do not darken edges. The groups:
 | Folder | Decals | Source |
 |---|---|---|
 | `emblems/` | `red-cross`, `capellan-confederation`, `draconis-combine`, `federated-suns`, `free-worlds-league`, `lyran-commonwealth`, `terran-hegemony`, `magistracy-of-canopus`, `outworlds-alliance`, `rim-worlds-republic`, `taurian-concordat`, `star-league`, `comstar` | the seven pieces of the Saxarba 7-hex set stitched at their hex offsets: 144 x 144 px, 1 image px per model px, identical to the unused `-Medium` images |
-| `car-park/` | `straight-4`, `-8`, `-12`; `parallel-3`, `-6`; `diagonal-3`, `-6`, `-9` | painted: 6.4 image px per model px; full-size car bays |
+| `car-park/` | `straight-4`, `-8`, `-12`; `parallel-3`, `-6`; `diagonal-3`, `-6`, `-9` | white bay lines, 6.4 image px per model px, on the decal's `fill` (the road's asphalt); full-size car bays |
 | `damage/` | `rubble-light-path`, `cleared-rubble-gravel` | copies of `images/hexes/saxarba/rubble_light_path.png` and `cleared_rubble_gravel.png` (84 x 72) |
 | `runway/` | `centreline` (6 x 64), `threshold` (64 x 28), `number-36`, `-06`, `-12`, `-18`, `-24`, `-30`, each also with `l`, `c`, `r` (56 x 72) | redrawn from the legacy runway geometry at 8 image px per model px; designations in Noto Sans Regular (`data/fonts`, OFL); white paint at 95 % |
 | `landing-pads/` | `vtol-`, `medic-`, `aero-`, `aero-lit-` each `concrete` and `asphalt` (72 x 72); `dropship-`, `dropship-ring-` each `concrete` and `asphalt` (144 x 144); `heli-pad` (60 x 60) | one-hex pads cut 1:1 from the -01 sprites; DropShip pads stitched from their 7 pieces as the emblems; the heli pad redrawn flat |
@@ -376,7 +376,7 @@ converted board's kept tokens; the conversion matches the Classic tileset's
   "format": "megamek-board-decals", "version": 1,
   "decals": {
     "decal/emblems/red-cross": {"size": [144, 144]},
-    "decal/car-park/straight-4": {"size": [28.125, 11.5625],
+    "decal/car-park/straight-4": {"fill": "roads/asphalt", "size": [28.125, 11.5625],
       "slots": [{"position": [-10.3125, -0.09375], "heading": 0}, ...]}
   },
   "legacy": {
@@ -393,6 +393,10 @@ converted board's kept tokens; the conversion matches the Classic tileset's
 
 - `size`: the decal's footprint at scale 1, model px (the board's hex is 83.125 x 72), centred on
   the object's position. Image px differ per group; only `size` sets the footprint.
+- `fill` (car parks only): a road material (`roads/asphalt`) that lies under the decal's whole
+  footprint. The renderer draws it as the road draws that material (the same maps, the same world
+  scale and phase), so the bays' asphalt is the carriageway's beside them; the image is only the
+  paint on it, and its clear texels show the fill. Ground cover is cleared under the whole footprint.
 - `slots` (car parks only): parking places in the decal's frame, model px from its
   centre, +y toward the back of the bays (the bay centres); `heading` is the car's rotation in
   degrees (CCW, 0 = the car's front to +y, as object rotations). The slots fit
@@ -423,7 +427,8 @@ bays; parallel: 12.25 x 6.25 px; diagonal: 60 deg to the row, 6.875 px wide and 
 long along the car), open on its bottom (road) edge: the dividers reach that edge,
 and the back line and the two end dividers lie on the other three edges, so no
 asphalt shows beyond them and two rows laid back to back touch line to line.
-Unmarked asphalt with white bay lines, no aisle, no road markings, fully opaque.
+The image is the white bay lines alone; the asphalt under them is the decal's `fill`
+(`roads/asphalt`). No aisle, no road markings.
 Two sides are the same decal twice, the second turned 180 deg, one on each side
 of the road. In `scenery/layouts.json` each legacy key `fluff/cars_*` (1-8, 2b,
 3b) has one decal row per side of its lane that has cars, beside the lane's road:

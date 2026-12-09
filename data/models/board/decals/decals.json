@@ -81,6 +81,7 @@
       ]
     },
     "decal/car-park/straight-4": {
+      "fill": "roads/asphalt",
       "size": [
         28.125,
         11.5625
@@ -117,6 +118,7 @@
       ]
     },
     "decal/car-park/straight-8": {
+      "fill": "roads/asphalt",
       "size": [
         55.625,
         11.5625
@@ -181,6 +183,7 @@
       ]
     },
     "decal/car-park/straight-12": {
+      "fill": "roads/asphalt",
       "size": [
         83.125,
         11.5625
@@ -273,6 +276,7 @@
       ]
     },
     "decal/car-park/parallel-3": {
+      "fill": "roads/asphalt",
       "size": [
         37.34375,
         6.5625
@@ -302,6 +306,7 @@
       ]
     },
     "decal/car-park/parallel-6": {
+      "fill": "roads/asphalt",
       "size": [
         74.0625,
         6.5625
@@ -352,6 +357,7 @@
       ]
     },
     "decal/car-park/diagonal-3": {
+      "fill": "roads/asphalt",
       "size": [
         31.09375,
         12.03125
@@ -381,6 +387,7 @@
       ]
     },
     "decal/car-park/diagonal-6": {
+      "fill": "roads/asphalt",
       "size": [
         55.0,
         12.03125
@@ -431,6 +438,7 @@
       ]
     },
     "decal/car-park/diagonal-9": {
+      "fill": "roads/asphalt",
       "size": [
         78.75,
         12.03125
