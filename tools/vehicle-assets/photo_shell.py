@@ -199,9 +199,10 @@ class Shell:
 
     # -- Shared parts --------------------------------------------------------------------------------
 
-    def wheel(self, x, y, radius, wide, outward, material, sides, back=True, lowest=False):
+    def wheel(self, x, y, radius, wide, outward, material, sides, back=True, lowest=False, tread=True):
         """A wheel on an axle along x: its picture on the outer face, tread round it, a dark inner face. With `lowest`,
-        a corner stands at its foot, so that a coarse ring still reaches the ground and the wheel's full height."""
+        a corner stands at its foot, so that a coarse ring still reaches the ground and the wheel's full height.
+        Without `tread`, its faces alone."""
         start = -TAU/4 if lowest else 0
 
         def ring(px):
@@ -218,7 +219,7 @@ class Shell:
             else:
                 self.face(material, inner, uvs)
         turns = max(2, round(TAU*radius/(wide*1.6)))
-        for k in range(sides):
+        for k in range(sides if tread else 0):
             j = (k+1) % sides
             quad = [outer[k], inner[k], inner[j], outer[j]] if outward > 0 else [outer[j], inner[j], inner[k], outer[k]]
             t0, t1 = turns*k/sides, turns*(k+1)/sides

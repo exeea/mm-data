@@ -380,24 +380,32 @@ def parking_barrier(lod):
 
 def car(name, length, **options):
     """A road car's builder, its bonnet to -y: a body lofted through the outlines its sheet gives (car_body.py), every
-    face showing the view it faces most; its pale paint takes the Paint slot."""
+    face showing the view it faces most; its pale paint takes the Paint slot. The far level (under 24 pixels) keeps the
+    outline's corners alone: no rounded nose and tail, flat sides, the roof in one piece, the wheels' faces."""
     body = Car(name, HERE/name/'sheet.png', length, **options)
 
     def build(lod):
         shell = Shell(body.sheet, paint=CAR_PAINT)
+        far = lod == 2
         stations = body.stations
+        if far:
+            stations = [(y, [outline[k] for k in (0, 2, 4)]) for y, outline in (stations[s] for s in (0, 2, 3, 4, 5, 7))]
         for (y0, a), (y1, b) in zip(stations, stations[1:]):
             away = (0, (y0+y1)/2, 1.2)
-            for band in range(5):
+            for band in range(len(a)-1):
                 for sx in (1, -1):
                     shell.project(None, [(sx*a[band][0], y0, a[band][1]), (sx*a[band+1][0], y0, a[band+1][1]),
                                          (sx*b[band+1][0], y1, b[band+1][1]), (sx*b[band][0], y1, b[band][1])], away)
+            if far:
+                shell.project(None, [(a[-1][0], y0, a[-1][1]), (-a[-1][0], y0, a[-1][1]),
+                                     (-b[-1][0], y1, b[-1][1]), (b[-1][0], y1, b[-1][1])], away)
         for (y_end, outline), view in ((stations[0], 'front'), (stations[-1], 'rear')):
-            ring = [(x, y_end, z_) for x, z_ in outline]+[(-x, y_end, z_) for x, z_ in outline[-2::-1]]
+            ring = [(x, y_end, z_) for x, z_ in outline]+[(-x, y_end, z_) for x, z_ in outline[-1 if far else -2::-1]]
             shell.project(view, ring, (0, 0, 1.2))
         for sx in (1, -1):
             for y, radius in body.wheels:
-                shell.wheel(sx*(body.half-.3), y, radius, .6, sx, CAR_WHEEL, (10, 6)[lod], back=lod == 0)
+                shell.wheel(sx*(body.half-.3), y, radius, .6, sx, CAR_WHEEL, (10, 6, 4)[lod], back=lod == 0, lowest=far,
+                            tread=not far)
         return shell
     return body.sheet, build
 
@@ -414,7 +422,7 @@ VEHICLES = {'straddle-carrier': (STRADDLE, straddle_carrier, 'scenery/seaport/ya
             'parking-barrier': (BARRIER, parking_barrier, 'scenery/vehicles', 2, 80, {}, None),
             'parking-shelter': (SHELTER, shelter(True), 'scenery/vehicles', 2, 200, {}, None),
             'parking-shelter-no-floor': (SHELTER, shelter(False), 'scenery/vehicles', 2, 200, {}, None),
-            **{name: (*car(name, length), 'scenery/vehicles', 2, 500, {'paint': .9}, PAINT_SLOT)
+            **{name: (*car(name, length), 'scenery/vehicles', 3, 500, {'paint': .9}, PAINT_SLOT)
                for name, length in CARS.items() if (HERE/name/'sheet.png').is_file()}}
 
 
