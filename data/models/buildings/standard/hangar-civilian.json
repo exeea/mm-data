@@ -1,33 +1,158 @@
 {
   "style": "bays",
   "pieces": "hangar-civilian-pieces.glb",
-  "shared": {"bay": 24.0},
+  "shared": {
+    "bay": 24.0,
+    "roof": "flat",
+    "vaulted": "vault",
+    "lone": [[-20.78125, -34.25], [20.78125, -34.25], [20.78125, 34.25], [-20.78125, 34.25]],
+    "bandEnd": 1.75,
+    "varyBays": true,
+    "floors": {"material": "structures/common/cast-concrete", "repeat": 12.0, "inset": 1.0, "heights": [0.05]},
+    "fittings": [
+      {"ridge-vent": [[0, 0, 0]]},
+      {"skylight": [[0, -6, 0], [0, 6, 0]]},
+      {"stovepipe": [[-8, 6, 0]], "skylight": [[3, -5, 0]]},
+      {"ridge-vent": [[0, 8, 0]], "stovepipe": [[7, -8, 0]]},
+      {}
+    ],
+    "hull": true
+  },
   "roofs": {
-    "flat": {
-      "material": "structures/buildings/debug-roof",
+    "vault": {
+      "material": "structures/common/corrugated",
       "repeat": 12.0,
       "inset": 0.0,
-      "heights": [1.0],
-      "aviationLights": true,
-      "runs": [{"bays": ["roof0-bay0", "roof0-bay1", "roof0-bay2", "roof0-bay3", "roof0-bay4", "roof0-bay5"]}]
+      "heights": [0.3],
+      "aviationLights": false,
+      "vault": {
+        "shape": "gable",
+        "rise": 6.0,
+        "segments": [6, 3],
+        "gable": {"material": "structures/common/timber-planks#paint", "repeat": 9.0, "tint": "#f0ebe0"},
+        "trim": {"material": "structures/common/timber-planks", "repeat": 9.0, "tint": "#9e9485"},
+        "verge": 0.9,
+        "ribPitch": 24.0,
+        "ribWidth": 1.0,
+        "ribHeight": 0.0,
+        "tint": "#b2ada6"
+      },
+      "runs": [
+        {
+          "bays": ["eave", "eave-pipe", "eave"],
+          "planar": {"structures/common/timber-planks": 9.0, "structures/common/corrugated": 12.0}
+        }
+      ]
+    },
+    "flat": {
+      "material": "structures/common/roofing-felt",
+      "repeat": 24.0,
+      "inset": 0.0,
+      "heights": [0.3],
+      "aviationLights": false,
+      "runs": [
+        {
+          "bays": ["eave", "eave-pipe", "eave"],
+          "planar": {"structures/common/timber-planks": 9.0, "structures/common/corrugated": 12.0}
+        }
+      ]
     }
   },
   "variants": [
     {
-      "name": "default",
-      "roof": "flat",
-      "lone": [[-20.78125, -34.25], [20.78125, -34.25], [20.78125, 34.25], [-20.78125, 34.25]],
-      "bandEnd": 1.75,
-      "varyBays": true,
-      "floors": {"material": "structures/buildings/debug-floor", "repeat": 12.0, "inset": 0.6, "heights": [0.05]},
-      "sidewalk": {"material": "structures/buildings/debug-floor", "repeat": 12.0, "width": 4.0, "kerb": 0.3},
+      "name": "barn",
+      "largeDoor": {
+        "leaf": {"material": "structures/common/timber-planks", "repeat": 9.0, "tint": "#94806b"},
+        "frame": {"material": "structures/common/timber-planks", "repeat": 9.0, "tint": "#9e9485"},
+        "jamb": 1.2,
+        "header": 1.6,
+        "out": 0.6,
+        "depth": 2.0,
+        "recess": 0.5,
+        "lintel": 0.8,
+        "panel": 4.5,
+        "section": 8.0,
+        "seam": {"material": "structures/common/timber-planks", "repeat": 9.0, "tint": "#665c52"},
+        "threshold": {"material": "structures/common/cast-concrete", "repeat": 12.0, "tint": "#b2b2ab"},
+        "apron": 3.0
+      },
       "base": [
-        {"bays": ["base0-bay0", "base0-bay1", "base0-bay2", "base0-bay3", "base0-bay4", "base0-bay5"]},
-        {"bays": ["base1-bay0", "base1-bay1", "base1-bay2", "base1-bay3", "base1-bay4", "base1-bay5"]}
+        {
+          "bays": ["barn-base-plain", "barn-base-lean", "barn-base-plain", "barn-base-window"],
+          "planar": {"structures/common/timber-planks": 9.0, "structures/common/corrugated": 12.0},
+          "entrance": "barn-base-door"
+        },
+        {
+          "bays": ["barn-base-window", "barn-base-plain", "barn-base-patched", "barn-base-lean"],
+          "planar": {"structures/common/timber-planks": 9.0, "structures/common/corrugated": 12.0},
+          "entrance": "barn-base-door"
+        }
       ],
       "floor": [
-        {"bays": ["floor0-bay0", "floor0-bay1", "floor0-bay2", "floor0-bay3", "floor0-bay4", "floor0-bay5"]},
-        {"bays": ["floor1-bay0", "floor1-bay1", "floor1-bay2", "floor1-bay3", "floor1-bay4", "floor1-bay5"]}
+        {
+          "bays": ["barn-plain", "barn-window", "barn-patched", "barn-plain"],
+          "planar": {"structures/common/timber-planks": 9.0, "structures/common/corrugated": 12.0}
+        },
+        {
+          "bays": ["barn-window", "barn-plain", "barn-plain", "barn-patched"],
+          "planar": {"structures/common/timber-planks": 9.0, "structures/common/corrugated": 12.0}
+        }
+      ]
+    },
+    {
+      "name": "tin-shed",
+      "largeDoor": {
+        "leaf": {"material": "structures/common/corrugated", "repeat": 12.0, "tint": "#8f9994"},
+        "frame": {"material": "structures/common/timber-planks", "repeat": 9.0, "tint": "#9e9485"},
+        "jamb": 1.0,
+        "header": 1.4,
+        "out": 0.5,
+        "depth": 2.0,
+        "recess": 0.5,
+        "lintel": 0.8,
+        "panel": 4.5,
+        "section": 6.0,
+        "seam": {"material": "structures/common/timber-planks", "repeat": 9.0, "tint": "#665c52"},
+        "threshold": {"material": "structures/common/cast-concrete", "repeat": 12.0, "tint": "#b2b2ab"},
+        "apron": 3.0
+      },
+      "base": [
+        {
+          "bays": ["tin-base-plain", "tin-base-patched", "tin-base-plain"],
+          "planar": {
+            "structures/common/corrugated": 12.0,
+            "structures/common/corrugated-painted": 12.0,
+            "structures/common/timber-planks": 9.0
+          },
+          "entrance": "tin-base-door"
+        },
+        {
+          "bays": ["tin-base-patched", "tin-base-plain", "tin-base-plain"],
+          "planar": {
+            "structures/common/corrugated": 12.0,
+            "structures/common/corrugated-painted": 12.0,
+            "structures/common/timber-planks": 9.0
+          },
+          "entrance": "tin-base-door"
+        }
+      ],
+      "floor": [
+        {
+          "bays": ["tin-light", "tin-plain", "tin-patched", "tin-plain"],
+          "planar": {
+            "structures/common/corrugated": 12.0,
+            "structures/common/corrugated-painted": 12.0,
+            "structures/common/timber-planks": 9.0
+          }
+        },
+        {
+          "bays": ["tin-plain", "tin-light", "tin-plain", "tin-patched"],
+          "planar": {
+            "structures/common/corrugated": 12.0,
+            "structures/common/corrugated-painted": 12.0,
+            "structures/common/timber-planks": 9.0
+          }
+        }
       ]
     }
   ]

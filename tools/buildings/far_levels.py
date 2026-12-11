@@ -17,8 +17,8 @@ one does. A far face shows what the near piece shows through it: its atlas regio
 camera's view (BAKE_ELEVATION), head on, so a slab's top and a recessed window read where they do near, its albedo dimmed
 by the sky the piece hides (daylight); it has no glow where a pane stands. The atlas (sources of
 tools/materials/structures/buildings/<kit>-far) holds the albedo, its building paint (the near level's #paint surfaces,
-which a building's tint colours) as a mask, the night glow of what lights without a pane, roughness and metallic, and
-normals. The kit's JSON says `hull` (BayKit.Spec#hull). Far levels past it repeat it: the GLB has two levels.
+which a building's tint colours) as a mask, the night glow of what lights without a pane, ambient occlusion, roughness and
+metallic, and normals. The kit's JSON says `hull` (BayKit.Spec#hull). Far levels past it repeat it: the GLB has two levels.
 """
 import json
 import math
@@ -69,6 +69,10 @@ EDGE_TOP = 1.5  # How far under a roof edge's top its far profile's top reaches 
 FITTING_BOX = .6  # A fitting filling this much of its box, from above and the front, is a box; any other a loft of
 FITTING_BANDS = 2  # at most this many frusta.
 PLANE_SHARE = .05  # A piece's plane: the outermost depth at least this share of its front lies at or in front of.
+# Kits whose frame stands proud over much of a facade (an exoskeleton's columns, beams and braces): their share, so the far
+# face lies on the wall the frame stands on and the columns are lofts of their own (lofts), standing out and casting
+# their shadows as the near ones do.
+PLANE_SHARES = {'hangar-castle-brian': .5}
 LEDGE = .5  # A storey standing out less than this leaves no ledge: the storeys on it stand on its face.
 BATTER = 1.0  # A storey whose face leans out this much over its height is battered: its far face slopes.
 BACKED = 3.0  # A face standing further out of its wall line than this has the same face on the wall line behind it.
@@ -91,7 +95,8 @@ SHARPEN = (1.5, .75)  # The atlas albedo's unsharp mask (atlas): its amount, and
 TONE = {'civic': .972, 'utopia': .951, 'frontier': .910, 'imperial': .866, 'heritage': .890, 'hangar-light': .911,
         'hangar-medium': .923, 'hangar-heavy': .941, 'hangar-hard': .974, 'fortress-light': .916, 'building-light': .876,
         'building-medium': .960, 'building-heavy': .948, 'building-hard': .945, 'building-civilian': .978,
-        'building-castle-brian': .875}
+        'building-castle-brian': .875,
+        'hangar-civilian': .888, 'hangar-castle-brian': .978}
 # Roof pieces a kit's far level keeps at their near meshes, where the far faces lose what the roof reads from (the
 # user's choice, 2026-11-16, from work/far-kits' sheets): 'fittings' the roof fittings (units, tanks, masts), 'roof' also
 # every roof edge piece (planting, railings, eaves, dormers).
@@ -227,10 +232,10 @@ def front(piece, length):
     return np.where(index >= 0, depth, np.inf), z0
 
 
-def outermost(piece, length):
-    """A piece's own plane: the outermost depth PLANE_SHARE of its front reaches."""
+def outermost(piece, length, share=PLANE_SHARE):
+    """A piece's own plane: the outermost depth `share` of its front reaches."""
     depth, _ = front(piece, length)
-    return float(np.quantile(depth[np.isfinite(depth)], PLANE_SHARE))
+    return float(np.quantile(depth[np.isfinite(depth)], share))
 
 
 def rows(piece, length, share):
@@ -262,20 +267,20 @@ def dense(near, pieces, grid, share):
     return result
 
 
-def storey_line(near, pieces):
+def storey_line(near, pieces, share=PLANE_SHARE):
     """A storey's face, its y at its bottom and at its top: on the median of its pieces' own outermost planes (a porch or
     a canopy in one bay leaves it where the other bays stand); sloped where the rows of its pieces lean out BATTER or more
-    over the storey, as a battered plinth does, out to the PLANE_SHARE of them."""
-    plane = float(np.median([outermost(near[name], length) for name, length in pieces.items()]))
+    over the storey, as a battered plinth does, out to the `share` of them."""
+    plane = float(np.median([outermost(near[name], length, share) for name, length in pieces.items()]))
     grid = np.arange(0, LEVEL, .25)
-    depth = dense(near, pieces, grid, PLANE_SHARE)
+    depth = dense(near, pieces, grid, share)
     valid = np.isfinite(depth)
     if valid.sum() > len(grid)/2:
         z = grid[valid]+.125
         slope, at = np.polyfit(z, depth[valid], 1)
         residual = depth[valid]-(at+slope*z)
         if abs(slope)*LEVEL >= BATTER and np.quantile(np.abs(residual), .9) <= .5:
-            shift = float(np.quantile(residual, PLANE_SHARE))
+            shift = float(np.quantile(residual, share))
             return at+shift, at+slope*LEVEL+shift
     return plane, plane
 
@@ -363,13 +368,13 @@ def edge_chain(near, pieces, foot=None):
     return chain
 
 
-def planes(near, walls, roofs, seams, corners, spec):
+def planes(near, walls, roofs, seams, corners, spec, share=PLANE_SHARE):
     """Each wall piece's face (y at its storey's bottom and top: storey_line), storeys that share a piece on one face (the
     outermost of theirs at each end), a storey on the one under it where it stands back from it by less than LEDGE; how
     far in each wall piece's top closes a step to the storey on it (no further than its own face where none); and each
     roof edge piece's profile (edge_chain): a roof's, and those of roofs sharing a piece, one profile of their bays (a
     corner piece's turret is a loft of its own) out to the storeys under them, a seam its own."""
-    lines = {key: storey_line(near, pieces) for key, pieces in walls.items()}
+    lines = {key: storey_line(near, pieces, share) for key, pieces in walls.items()}
     uppers = {'base': ('floor', 'top'), 'floor': ('top',), 'top': ()}
 
     def united():
@@ -517,6 +522,12 @@ class Finishes:
                     image = np.asarray(Image.open(spec[role+'_map']).convert('RGBA'), dtype=np.float64)/255
                     factor *= float(image[..., spec[role+'_channel']].mean())
                 orm[role] = factor
+            # Its ambient occlusion map's mean (1 without one): in the shade, where the light is ambient, the near
+            # material is that much darker.
+            orm['occlusion'] = 1.0
+            if spec['ao_map'] is not None:
+                image = np.asarray(Image.open(spec['ao_map']).convert('RGBA'), dtype=np.float64)/255
+                orm['occlusion'] = float(image[..., spec['ao_channel']].mean())
             glow = fine = np.zeros((1, 1, 3))
             flags = key.split('#')[1:]
             for flag in flags:
@@ -577,13 +588,13 @@ def facing(triangles, ray):
     return {key: value[keep] for key, value in triangles.items()}
 
 
-def bake(view, triangles, finishes, planar):
+def bake(view, triangles, finishes, planar, occluders=None):
     """A region's maps: albedo (linear) and the painted share of its light (the paint mask, as the game's mip levels read
     it: GpuColorTexture#paintLevels), glow (linear), roughness and metallic, and the normal in the face's frame (along u,
     up its image, out), SAMPLES x SAMPLES rays a texel; planar: the materials textured along the wall's line. Rays that
-    meet nothing take the nearest texel's."""
+    meet nothing take the nearest texel's. occluders: what hides its sky (daylight), the triangles if None."""
     width, height = view.width, view.height
-    occluders = triangles
+    occluders = triangles if occluders is None else occluders
     triangles = facing(triangles, view.ray)
     xy, depth = view.project(triangles['pos'])
     index, _, bary = raster(xy, depth, (0, 0), width*SAMPLES, height*SAMPLES, DENSITY*SAMPLES)
@@ -593,6 +604,7 @@ def bake(view, triangles, finishes, planar):
     glow = np.zeros(index.shape+(3,))
     rough = np.zeros(index.shape)
     metal = np.zeros(index.shape)
+    occlusion = np.ones(index.shape)
     tangent = np.zeros(index.shape+(3,))
     tangent[..., 2] = 1
     if hit.any():
@@ -620,11 +632,12 @@ def bake(view, triangles, finishes, planar):
             glow[sub[:, 0], sub[:, 1]] = finishes.sample(key, sample_uv, m['glow'])
             rough[sub[:, 0], sub[:, 1]] = m['orm']['roughness']
             metal[sub[:, 0], sub[:, 1]] = m['orm']['metallic']
+            occlusion[sub[:, 0], sub[:, 1]] = m['orm']['occlusion']
         # As much darker as its own sky the near piece hides (its sun shadows, on average).
         albedo[hit] = rgb*(1-DIRECT*(1-daylight(pos+smooth*.05, smooth, occluders)))[:, None]
     if (~hit).any():
         filled = nearest(hit)
-        for array in (albedo, paint, glow, rough, metal, tangent):
+        for array in (albedo, paint, glow, rough, metal, occlusion, tangent):
             array[~hit] = array[filled[0][~hit], filled[1][~hit]]
 
     def average(array):
@@ -636,7 +649,7 @@ def bake(view, triangles, finishes, planar):
     whole = average(light)
     paint = np.where(whole > 1e-6, average(light*paint)/np.maximum(whole, 1e-6), average(paint))
     return {'albedo': average(albedo), 'paint': paint, 'glow': average(glow), 'rough': average(rough),
-            'metal': average(metal), 'normal': normal}
+            'metal': average(metal), 'occlusion': average(occlusion), 'normal': normal}
 
 
 def nearest(mask):
@@ -726,12 +739,12 @@ def pack(regions):
 
 def atlas(regions, gain=1.0, glow=(1.0, None)):
     """The atlas maps: albedo RGBA (paint in A; its colour times gain), glow RGB (times glow's share; in its colour, the
-    luminance kept, where it names one), ORM RGB (occlusion 1, roughness,
+    luminance kept, where it names one), ORM RGB (occlusion, roughness,
     metallic); every texel outside a region takes its nearest region texel's values, so mip levels keep the regions'
     colours."""
     covered = np.zeros((ATLAS, ATLAS), dtype=bool)
     out = {'albedo': np.zeros((ATLAS, ATLAS, 3)), 'paint': np.zeros((ATLAS, ATLAS)), 'glow': np.zeros((ATLAS, ATLAS, 3)),
-           'rough': np.ones((ATLAS, ATLAS)), 'metal': np.zeros((ATLAS, ATLAS)), 'normal': np.dstack([np.zeros((ATLAS, ATLAS, 2)), np.ones((ATLAS, ATLAS))])}
+           'rough': np.ones((ATLAS, ATLAS)), 'metal': np.zeros((ATLAS, ATLAS)), 'occlusion': np.ones((ATLAS, ATLAS)), 'normal': np.dstack([np.zeros((ATLAS, ATLAS, 2)), np.ones((ATLAS, ATLAS))])}
     for region in regions:
         for key, array in out.items():
             array[region.y:region.y+region.height, region.x:region.x+region.width] = region.maps[key]
@@ -746,7 +759,7 @@ def atlas(regions, gain=1.0, glow=(1.0, None)):
     amount, radius = SHARPEN
     shown = np.clip(shown+amount*(shown-ndimage.gaussian_filter(shown, sigma=(radius*DENSITY, radius*DENSITY, 0))), 0, 1)
     albedo = np.dstack([shown, out['paint']])
-    orm = np.dstack([np.ones((ATLAS, ATLAS)), out['rough'], out['metal']])
+    orm = np.dstack([out['occlusion'], out['rough'], out['metal']])
     share, colour = glow
     lit = out['glow']*share
     if colour is not None:
@@ -776,15 +789,15 @@ def far_kit(kit, folder='standard'):
     solid = {name: {key: value[~np.isin(piece['mat'], list(cutouts))] for key, value in piece.items()}
              if np.isin(piece['mat'], list(cutouts)).any() and not np.isin(piece['mat'], list(cutouts)).all() else piece
              for name, piece in near.items()}
-    wall, ledge, chain = planes(solid, walls, roofs, seams, corners, spec)
+    wall, ledge, chain = planes(solid, walls, roofs, seams, corners, spec, PLANE_SHARES.get(kit, PLANE_SHARE))
     stretch = stretches(spec)
     regions, faces = [], {}
 
-    def baked(name, view, triangles):
-        return bake(view, triangles, finishes, planar.get(name.split(' ')[0], {}))
+    def baked(name, view, triangles, occluders=None):
+        return bake(view, triangles, finishes, planar.get(name.split(' ')[0], {}), occluders)
 
-    def region(name, view, triangles):
-        made = Region(name, baked(name, view, triangles))
+    def region(name, view, triangles, occluders=None):
+        made = Region(name, baked(name, view, triangles, occluders))
         regions.append(made)
         return made
 
@@ -795,7 +808,7 @@ def far_kit(kit, folder='standard'):
         if (top.maps['albedo'] @ LUMINANCE).mean() >= .25*np.median(face.maps['albedo'] @ LUMINANCE):
             return
         columns = np.linspace(0, face.width-1, top.width).round().astype(int)
-        for key in ('albedo', 'paint', 'rough', 'metal'):
+        for key in ('albedo', 'paint', 'rough', 'metal', 'occlusion'):
             median = np.median(face.maps[key], axis=0)[columns]
             top.maps[key] = np.broadcast_to(median, top.maps[key].shape).copy()
         top.maps['glow'] = np.zeros_like(top.maps['glow'])
@@ -811,14 +824,14 @@ def far_kit(kit, folder='standard'):
     def down(origin, u, w, width, height):
         return View(origin, u, w, (0, 0, -1), width, height)
 
-    def strip(name, length, a, b, triangles):
+    def strip(name, length, a, b, triangles, occluders=None):
         """A face along the piece's whole length from (y, z) a to b, seen head on."""
         a, b = np.asarray(a, dtype=np.float64), np.asarray(b, dtype=np.float64)
         rise = np.linalg.norm(b-a)
         w = np.array([0, *(b-a)])/rise
         origin = (0, a[0], a[1])
         width, height = round(length*DENSITY), max(1, round(rise*DENSITY))
-        made = region(name, seen(origin, (1, 0, 0), w, width, height), triangles)
+        made = region(name, seen(origin, (1, 0, 0), w, width, height), triangles, occluders)
         return ([(0, *a), (length, *a), (length, *b), (0, *b)], tuple(np.cross((1, 0, 0), w)), made, None)
 
     def lofted(name, piece, shapes):
@@ -861,14 +874,27 @@ def far_kit(kit, folder='standard'):
 
     def loft(name, length, outside):
         """A piece's lofts (lofts), shaped and baked as the kit lays it: a rounded corner's piece stretched along its facet
-        (stretches), then brought back to its own length."""
+        (stretches), then brought back to its own length. A part whose own near triangles (those wholly within its
+        stretch of wall, standing out of the face) are no more than its frusta keeps them, as a sparse fitting does: an
+        exoskeleton's columns stay as near, casting their shadows on the face."""
         s = stretch.get(name, 1.0)
-        made = lofted(name, stretched(marks.get(name, near[name]), s), lofts(stretched(solid[name], s), length*s, outside))
+        piece = stretched(solid[name], s)
+        shapes, own = [], []
+        for x0, x1 in lofts(piece, length*s, outside):
+            shape = frusta(piece, outside, x0, x1)
+            nrm = near[name]['nrm'].mean(axis=1)
+            # Those the camera can see: none facing into the wall or straight down.
+            inside = within(near[name], x0/s, x1/s, outside) & (nrm[:, 1] < .2) & (nrm[:, 2] > -.5)
+            if inside.sum() <= cost(shape):
+                own.append({key: value[inside] for key, value in near[name].items()})
+            else:
+                shapes.append(shape)
+        made = lofted(name, stretched(marks.get(name, near[name]), s), shapes)
         back = []
         for corners, normal, region_, local in made:
             normal = np.array([normal[0]*s, normal[1], normal[2]])
             back.append(([(x/s, y, z) for x, y, z in corners], tuple(normal/np.linalg.norm(normal)), region_, local))
-        return back
+        return back+own
 
     def mark(piece):
         """The piece as its far faces are baked: nothing of it glows in the atlas, its lit panes glow as geometry; an
@@ -916,7 +942,15 @@ def far_kit(kit, folder='standard'):
                                                          surroundings(solid[name])['pos'], grow)
         piece = marks[name] = mark(near[name])
         around = surroundings(piece)
-        made = [strip(name, length, (y0, 0), (y1, LEVEL), around)]
+        outside = lambda p, y0=y0, y1=y1: y0+(y1-y0)*p[:, 2]/LEVEL-p[:, 1]
+        # What stands out as lofts or kept near triangles (loft) casts its own shadows far: the face's daylight (bake)
+        # leaves it out, or the face would be darkened for them twice in the sun and wrongly in the shade.
+        s = stretch.get(name, 1.0)
+        own = np.zeros(len(piece['pos']), dtype=bool)
+        for x0, x1 in lofts(stretched(solid[name], s), length*s, outside):
+            own |= within(piece, x0/s, x1/s, outside)
+        open_ = surroundings({key: value[~own] for key, value in piece.items()}) if own.any() else None
+        made = [strip(name, length, (y0, 0), (y1, LEVEL), around, open_)]
         if min(y0, y1) < -BACKED:
             # Far out of its wall line its face no longer meets the next hex's at a corner they turn round: the same face
             # on the wall line behind it closes what shows between them.
@@ -928,7 +962,7 @@ def far_kit(kit, folder='standard'):
                                              max(1, round((inner-y1)*DENSITY))), piece)
             hollow(top, made[0][2])
             made.append(([(0, y1, LEVEL), (length, y1, LEVEL), (length, inner, LEVEL), (0, inner, LEVEL)], (0, 0, 1), top, None))
-        made += loft(name, length, lambda p, y0=y0, y1=y1: y0+(y1-y0)*p[:, 2]/LEVEL-p[:, 1])
+        made += loft(name, length, outside)
         faces[name] = made+([lit[name]] if lit[name] is not None else [])
     # Under a roof's edge, the storey it stands on (the first piece of its first variant's top storey): what a step out to
     # that storey's face shows.
@@ -1000,7 +1034,7 @@ def far_kit(kit, folder='standard'):
             # A fitting a box would not fit (a water tank, a mast on a hut, a tree): a loft, or its near mesh where that
             # is no more triangles.
             shape = frusta(piece, lambda p: np.ones(len(p)), -np.inf, np.inf, FITTING_BANDS)
-            if len(piece['pos']) <= sum(2*len(band) for band in shape[0])+(6 if shape[1] is not None else 0):
+            if len(piece['pos']) <= cost(shape):
                 faces[name] = piece
             else:
                 faces[name] = lofted(name, piece, [shape])
@@ -1227,9 +1261,9 @@ def beyond(profile):
 
 
 def lofts(piece, length, outside):
-    """The far shapes (frusta) of what stands PROTRUDE or more out of a piece's far face (outside: how far points stand
-    out of it) seen from its front, each connected part of it TALL or more high that fills LOFT_FILL or more of its
-    bounds there: a turret or a spire. A dormer, a porch or a canopy is drawn on the face."""
+    """Where along the wall (x0, x1) what stands PROTRUDE or more out of a piece's far face (outside: how far points stand
+    out of it) seen from its front makes a loft: each connected part of it TALL or more high that fills LOFT_FILL or more
+    of its bounds there: a turret, a spire, an exoskeleton's column. A dormer, a porch or a canopy is drawn on the face."""
     from scipy import ndimage
     depth, z0 = front(piece, length)
     rows_, columns = np.nonzero(np.isfinite(depth))
@@ -1242,8 +1276,19 @@ def lofts(piece, length, outside):
         r, c = np.nonzero(labels == k)
         high, wide = np.ptp(r)+1, np.ptp(c)+1
         if high/4 >= TALL and len(r)/(high*wide) >= LOFT_FILL:
-            result.append(frusta(piece, outside, c.min()/4, (c.max()+1)/4))
+            result.append((c.min()/4, (c.max()+1)/4))
     return result
+
+
+def within(piece, x0, x1, outside):
+    """A piece's triangles wholly within x0..x1 along the wall that stand out of its far face (outside)."""
+    pos = piece['pos']
+    return ((pos[..., 0] >= x0-.05) & (pos[..., 0] <= x1+.05)).all(axis=1) & (outside(pos.reshape(-1, 3)).reshape(-1, 3) > .05).any(axis=1)
+
+
+def cost(shape):
+    """A loft's triangles (frusta)."""
+    return sum(2*len(band) for band in shape[0])+(6 if shape[1] is not None else 0)
 
 
 def frusta(piece, outside, x0, x1, most=LOFT_BANDS):

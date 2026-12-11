@@ -1,4 +1,5 @@
-"""The four hangars as connected building kits: their pieces GLBs and kit JSONs.
+"""The four hangars as connected building kits: their pieces GLBs and kit JSONs. (The civilian and Castle Brian hangars:
+hangar_civilian_castle_brian.py.)
 
 Run: blender -b --factory-startup --python hangar_kits.py -- [light|medium|heavy|hard ...]
 Writes data/models/buildings/standard/hangar-<weight>-pieces.glb and hangar-<weight>.json, for the game's bays

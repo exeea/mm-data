@@ -244,7 +244,6 @@
       },
       "sections": [
         "standard",
-        "fortresses",
         "hangars",
         "gun-emplacements",
         "walls",
@@ -1218,42 +1217,6 @@
           "label": "Castle Brian",
           "terrain": "building:4;bldg_weight:5;bldg_class:0;bldg_cf:180;bldg_elev:1;bldg_basement_type:1",
           "section": "buildings/standard"
-        },
-        {
-          "id": "fortress-civilian",
-          "label": "Civilian",
-          "terrain": "building:1;bldg_weight:0;bldg_class:2;bldg_cf:10;bldg_elev:1;bldg_basement_type:1",
-          "section": "buildings/fortresses"
-        },
-        {
-          "id": "fortress-light",
-          "label": "Light",
-          "terrain": "building:1;bldg_class:2;bldg_cf:15;bldg_elev:1;bldg_basement_type:1",
-          "section": "buildings/fortresses"
-        },
-        {
-          "id": "fortress-medium",
-          "label": "Medium",
-          "terrain": "building:2;bldg_class:2;bldg_cf:40;bldg_elev:1;bldg_basement_type:1",
-          "section": "buildings/fortresses"
-        },
-        {
-          "id": "fortress-heavy",
-          "label": "Heavy",
-          "terrain": "building:3;bldg_class:2;bldg_cf:90;bldg_elev:1;bldg_basement_type:1",
-          "section": "buildings/fortresses"
-        },
-        {
-          "id": "fortress-hardened",
-          "label": "Hardened",
-          "terrain": "building:4;bldg_class:2;bldg_cf:120;bldg_elev:1;bldg_basement_type:1",
-          "section": "buildings/fortresses"
-        },
-        {
-          "id": "fortress-castle-brian",
-          "label": "Castle Brian",
-          "terrain": "building:4;bldg_weight:5;bldg_class:2;bldg_cf:180;bldg_elev:1;bldg_basement_type:1",
-          "section": "buildings/fortresses"
         },
         {
           "id": "hangar-civilian",

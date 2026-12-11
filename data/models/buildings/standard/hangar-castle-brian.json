@@ -1,33 +1,123 @@
 {
   "style": "bays",
   "pieces": "hangar-castle-brian-pieces.glb",
-  "shared": {"bay": 24.0},
+  "shared": {
+    "planar": {"structures/common/ferrocrete": 18.0},
+    "bay": 24.0,
+    "roof": "flat",
+    "vaulted": "vault",
+    "lone": [[-20.78125, -34.25], [20.78125, -34.25], [20.78125, 34.25], [-20.78125, 34.25]],
+    "bandEnd": 1.75,
+    "varyBays": true,
+    "fittings": [
+      {"vent-cowl": [[-7, 8, 0]], "hatch": [[8, -7, 0]]},
+      {"plant": [[0, 2, 0]]},
+      {"vent-cowl": [[6, 6, 90], [-8, -7, 0]]},
+      {"hatch": [[0, 0, 0]]},
+      {"plant": [[-4, -5, 90]], "vent-cowl": [[9, 9, 0]]},
+      {}
+    ],
+    "hull": true
+  },
   "roofs": {
-    "flat": {
-      "material": "structures/buildings/debug-roof",
-      "repeat": 12.0,
+    "vault": {
+      "material": "structures/common/ferrocrete",
+      "repeat": 18.0,
       "inset": 0.0,
-      "heights": [1.0],
+      "heights": [0.3],
       "aviationLights": true,
-      "runs": [{"bays": ["roof0-bay0", "roof0-bay1", "roof0-bay2", "roof0-bay3", "roof0-bay4", "roof0-bay5"]}]
+      "vault": {
+        "shape": "arch",
+        "rise": 9.0,
+        "segments": [6, 6],
+        "gable": {"material": "structures/common/ferrocrete#paint", "repeat": 18.0, "tint": "#f7f5ed"},
+        "trim": {"material": "structures/common/satin-steel", "repeat": 12.0, "tint": "#707885"},
+        "verge": 0.9,
+        "ribPitch": 24.0,
+        "ribWidth": 2.2,
+        "ribHeight": 0.9,
+        "tint": "#d1cfc7"
+      },
+      "runs": [{"bays": ["eave", "eave-lamps", "eave"]}]
+    },
+    "flat": {
+      "material": "structures/buildings/fortress-roof",
+      "repeat": 24.0,
+      "inset": 0.0,
+      "heights": [0.3],
+      "aviationLights": true,
+      "runs": [{"bays": ["parapet", "parapet-lamps", "parapet"]}]
     }
   },
   "variants": [
     {
-      "name": "default",
-      "roof": "flat",
-      "lone": [[-20.78125, -34.25], [20.78125, -34.25], [20.78125, 34.25], [-20.78125, 34.25]],
-      "bandEnd": 1.75,
-      "varyBays": true,
-      "floors": {"material": "structures/buildings/debug-floor", "repeat": 12.0, "inset": 0.6, "heights": [0.05]},
-      "sidewalk": {"material": "structures/buildings/debug-floor", "repeat": 12.0, "width": 4.0, "kerb": 0.3},
+      "name": "casemate",
+      "floors": {"material": "structures/common/cast-concrete", "repeat": 12.0, "inset": 2.0, "heights": [0.05]},
+      "largeDoor": {
+        "leaf": {"material": "structures/buildings/fortress-steel", "repeat": 18.0, "tint": "#ffffff"},
+        "frame": {"material": "structures/common/ferrocrete", "repeat": 18.0, "tint": "#f7f5ed"},
+        "jamb": 2.6,
+        "header": 3.0,
+        "out": 3.0,
+        "depth": 4.2,
+        "recess": 1.0,
+        "lintel": 0.8,
+        "panel": 6.0,
+        "section": 10.0,
+        "seam": {"material": "structures/common/safety-yellow", "repeat": 6.0, "tint": "#bfb28c"},
+        "stripe": {"material": "structures/common/hazard-stripes", "repeat": 6.0, "tint": "#ffffff"},
+        "stripeHeight": 2.0,
+        "threshold": {"material": "structures/common/cast-concrete", "repeat": 12.0, "tint": "#b2b2ab"},
+        "apron": 6.0
+      },
       "base": [
-        {"bays": ["base0-bay0", "base0-bay1", "base0-bay2", "base0-bay3", "base0-bay4", "base0-bay5"]},
-        {"bays": ["base1-bay0", "base1-bay1", "base1-bay2", "base1-bay3", "base1-bay4", "base1-bay5"]}
+        {
+          "bays": ["casemate-base-plain", "casemate-base-marked", "casemate-base-intake", "casemate-base-lamp"],
+          "entrance": "casemate-base-door"
+        },
+        {
+          "bays": ["casemate-base-lamp", "casemate-base-plain", "casemate-base-marked", "casemate-base-intake"],
+          "entrance": "casemate-base-door"
+        }
       ],
       "floor": [
-        {"bays": ["floor0-bay0", "floor0-bay1", "floor0-bay2", "floor0-bay3", "floor0-bay4", "floor0-bay5"]},
-        {"bays": ["floor1-bay0", "floor1-bay1", "floor1-bay2", "floor1-bay3", "floor1-bay4", "floor1-bay5"]}
+        {"bays": ["casemate-louvre", "casemate-plain", "casemate-slit", "casemate-lamp"]},
+        {"bays": ["casemate-plain", "casemate-slit", "casemate-plain", "casemate-louvre"]}
+      ]
+    },
+    {
+      "name": "exoskeleton",
+      "floors": {"material": "structures/common/cast-concrete", "repeat": 12.0, "inset": 3.0, "heights": [0.05]},
+      "largeDoor": {
+        "leaf": {"material": "structures/common/sectional-door", "repeat": 12.0, "tint": "#858c94"},
+        "frame": {"material": "structures/common/satin-steel", "repeat": 12.0, "tint": "#707885"},
+        "jamb": 2.4,
+        "header": 2.6,
+        "out": 2.2,
+        "depth": 4.0,
+        "recess": 0.8,
+        "lintel": 0.8,
+        "panel": 3.0,
+        "section": 12.0,
+        "seam": {"material": "structures/common/satin-steel", "repeat": 12.0, "tint": "#4f545e"},
+        "stripe": {"material": "structures/common/hazard-stripes", "repeat": 6.0, "tint": "#ffffff"},
+        "stripeHeight": 2.0,
+        "threshold": {"material": "structures/common/cast-concrete", "repeat": 12.0, "tint": "#b2b2ab"},
+        "apron": 5.0
+      },
+      "base": [
+        {
+          "bays": ["exo-base-plain", "exo-base-brace-up", "exo-base-plain", "exo-base-brace-down"],
+          "entrance": "exo-base-vault"
+        },
+        {
+          "bays": ["exo-base-brace-down", "exo-base-plain", "exo-base-brace-up", "exo-base-plain"],
+          "entrance": "exo-base-vault"
+        }
+      ],
+      "floor": [
+        {"bays": ["exo-band", "exo-brace-up", "exo-plain", "exo-brace-down"]},
+        {"bays": ["exo-brace-down", "exo-band", "exo-brace-up", "exo-plain"]}
       ]
     }
   ]

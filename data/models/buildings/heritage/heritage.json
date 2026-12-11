@@ -355,7 +355,6 @@
     },
     {
       "name": "armoury",
-      "class": "fortress",
       "roof": "battlement",
       "cornerRadius": 15.0,
       "fittings": [
