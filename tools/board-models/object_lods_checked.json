@@ -1,0 +1,442 @@
+{
+ "civic/bus-shelter": {
+  "2": 0
+ },
+ "civic/kiosk": {
+  "3": 0.5
+ },
+ "civic/planter": {
+  "3": 0
+ },
+ "colony/airlock": {
+  "2": 0.5,
+  "3": 0.5,
+  "own": "kept"
+ },
+ "colony/light-mast": {
+  "own": "kept"
+ },
+ "colony/radiator": {
+  "own": "kept"
+ },
+ "colony/vehicle-gate": {
+  "own": "kept"
+ },
+ "colony/vent-unit": {
+  "2": 0.5,
+  "own": "kept"
+ },
+ "colony/wall-tanks": {
+  "1": 0.5,
+  "3": 0.5,
+  "redo": 1
+ },
+ "construction/concrete-pipe": {
+  "3": 0.5,
+  "own": "kept"
+ },
+ "construction/crawler-crane": {
+  "own": "kept"
+ },
+ "farm/cow-grazing": {
+  "3": 0.5
+ },
+ "farm/hen": {
+  "2": 0,
+  "3": 0.5
+ },
+ "frontier/beacon-mast": {
+  "1": 0.5,
+  "redo": 1
+ },
+ "frontier/generator": {
+  "redo": 1
+ },
+ "frontier/solar-array": {
+  "1": 0.5,
+  "redo": 1
+ },
+ "frontier/supply-crates": {
+  "2": 0.5,
+  "3": 0,
+  "own": "kept"
+ },
+ "geysers/magma": {
+  "2": 0,
+  "own": "kept"
+ },
+ "geysers/magma-b": {
+  "2": 0.5,
+  "own": "kept"
+ },
+ "geysers/water-erupting": {
+  "own": "kept"
+ },
+ "geysers/water-erupting-b": {
+  "2": 0.5,
+  "own": "kept"
+ },
+ "heritage/bandstand": {
+  "redo": 1
+ },
+ "heritage/gateway": {
+  "redo": 1
+ },
+ "heritage/park-bench": {
+  "2": 0.5,
+  "3": 0
+ },
+ "heritage/street-lamp": {
+  "2": 0.5
+ },
+ "imperial/rock-garden": {
+  "2": 0.5
+ },
+ "imperial/tea-pavilion": {
+  "2": 0.5
+ },
+ "maglev/cab": {
+  "2": 0.5,
+  "own": "kept"
+ },
+ "maglev/colony-cab": {
+  "1": 0.5,
+  "2": 0.5,
+  "redo": 1
+ },
+ "maglev/colony-tanker": {
+  "2": 0.5
+ },
+ "maglev/platform": {
+  "2": 0.5
+ },
+ "maglev/wagon": {
+  "2": 0.5
+ },
+ "military/cargo-crate": {
+  "2": 0.5,
+  "redo": 2
+ },
+ "military/mobile-jets": {
+  "redo": 1
+ },
+ "military/orbital-gun": {
+  "redo": 1
+ },
+ "parks/bench": {
+  "redo": 1
+ },
+ "parks/formal-garden-hex": {
+  "redo": 1
+ },
+ "parks/formal-garden-round": {
+  "redo": 1
+ },
+ "parks/formal-garden-star": {
+  "redo": 1
+ },
+ "parks/garden-bed": {
+  "2": 0.5,
+  "own": "kept"
+ },
+ "parks/grandstand": {
+  "2": 0
+ },
+ "parks/picnic-table": {
+  "redo": 1
+ },
+ "parks/pillar": {
+  "3": 0.5
+ },
+ "parks/plaza": {
+  "2": 0
+ },
+ "parks/plaza-flowers": {
+  "redo": 1
+ },
+ "parks/plaza-flowers-pillars": {
+  "redo": 1
+ },
+ "parks/pond-1": {
+  "2": 0.5
+ },
+ "parks/pond-2": {
+  "2": 0
+ },
+ "parks/pond-4": {
+  "2": 0
+ },
+ "pools/freeform": {
+  "2": 0.5
+ },
+ "pools/rectangular": {
+  "2": 0,
+  "own": "kept"
+ },
+ "pools/rectangular-no-deck": {
+  "1": 0.5,
+  "redo": 1
+ },
+ "pools/sport-1-deck": {
+  "2": 0.5
+ },
+ "pools/sport-1-main": {
+  "2": 0
+ },
+ "pools/sport-1-wading": {
+  "2": 0.5
+ },
+ "pools/sport-2": {
+  "2": 0.5
+ },
+ "pools/sport-4": {
+  "2": 0
+ },
+ "pools/sport-5": {
+  "2": 0.5
+ },
+ "rail/crossing-signal": {
+  "own": "kept"
+ },
+ "road/direction-sign-a": {
+  "1": 0.5,
+  "redo": 1
+ },
+ "road/direction-sign-a-hr": {
+  "redo": 1
+ },
+ "road/direction-sign-a-r": {
+  "redo": 1
+ },
+ "road/direction-sign-a-r-hr": {
+  "1": 0.5,
+  "redo": 1
+ },
+ "road/direction-sign-hl": {
+  "redo": 1
+ },
+ "road/direction-sign-hl-a": {
+  "redo": 1
+ },
+ "road/direction-sign-hl-a-hr": {
+  "redo": 1
+ },
+ "road/direction-sign-hl-a-r": {
+  "redo": 1
+ },
+ "road/direction-sign-hl-a-r-hr": {
+  "redo": 1
+ },
+ "road/direction-sign-hl-hr": {
+  "1": 0.5,
+  "redo": 1
+ },
+ "road/direction-sign-hl-l": {
+  "redo": 1
+ },
+ "road/direction-sign-hl-l-a": {
+  "redo": 1
+ },
+ "road/direction-sign-hl-l-a-hr": {
+  "redo": 1
+ },
+ "road/direction-sign-hl-l-a-r": {
+  "redo": 1
+ },
+ "road/direction-sign-hl-l-a-r-hr": {
+  "redo": 1
+ },
+ "road/direction-sign-hl-l-hr": {
+  "redo": 1
+ },
+ "road/direction-sign-hl-l-r": {
+  "redo": 1
+ },
+ "road/direction-sign-hl-l-r-hr": {
+  "redo": 1
+ },
+ "road/direction-sign-hl-r": {
+  "redo": 1
+ },
+ "road/direction-sign-hl-r-hr": {
+  "redo": 1
+ },
+ "road/direction-sign-hr": {
+  "redo": 1
+ },
+ "road/direction-sign-l": {
+  "redo": 1
+ },
+ "road/direction-sign-l-a": {
+  "redo": 1
+ },
+ "road/direction-sign-l-a-hr": {
+  "1": 0.5,
+  "redo": 1
+ },
+ "road/direction-sign-l-a-r": {
+  "1": 0.5,
+  "redo": 1
+ },
+ "road/direction-sign-l-a-r-hr": {
+  "redo": 1
+ },
+ "road/direction-sign-l-hr": {
+  "redo": 1
+ },
+ "road/direction-sign-l-r": {
+  "redo": 1
+ },
+ "road/direction-sign-l-r-hr": {
+  "redo": 1
+ },
+ "road/direction-sign-r": {
+  "redo": 1
+ },
+ "road/direction-sign-r-hr": {
+  "redo": 1
+ },
+ "road/give-way-sign": {
+  "redo": 1
+ },
+ "road/keep-right-sign": {
+  "redo": 1
+ },
+ "road/no-entry-sign": {
+  "redo": 1
+ },
+ "road/no-left-turn-sign": {
+  "redo": 1
+ },
+ "road/no-right-turn-sign": {
+  "redo": 1
+ },
+ "road/one-way-sign": {
+  "redo": 1
+ },
+ "road/stop-sign": {
+  "2": 0.5,
+  "redo": 1
+ },
+ "road/traffic-signal": {
+  "redo": 1
+ },
+ "roofs/bevel": {
+  "1": 0.5,
+  "2": 0.5
+ },
+ "roofs/capsule-tanks": {
+  "own": "kept"
+ },
+ "roofs/chimney-stack": {
+  "2": 0.5,
+  "own": "kept"
+ },
+ "roofs/generator-slit": {
+  "own": "kept"
+ },
+ "roofs/glass-dome": {
+  "1": 0.5,
+  "2": 0.5
+ },
+ "roofs/glass-roof-wide": {
+  "1": 0.5,
+  "2": 0.5
+ },
+ "roofs/grille": {
+  "2": 0.5
+ },
+ "roofs/landing-light": {
+  "redo": 1
+ },
+ "roofs/light-well": {
+  "2": 0,
+  "3": 0,
+  "own": "kept"
+ },
+ "roofs/radar-dish": {
+  "1": 0.5,
+  "redo": 1
+ },
+ "roofs/radar-station": {
+  "redo": 1
+ },
+ "roofs/sawtooth-skylight": {
+  "2": 0,
+  "own": "kept"
+ },
+ "roofs/skylight": {
+  "1": 0.5,
+  "2": 0
+ },
+ "rubble/hardened": {
+  "own": "kept"
+ },
+ "rubble/hardened-path": {
+  "own": "kept"
+ },
+ "rubble/heavy": {
+  "2": 0.5,
+  "redo": 2
+ },
+ "rubble/heavy-path": {
+  "own": "kept"
+ },
+ "rubble/light": {
+  "own": "kept"
+ },
+ "rubble/light-path": {
+  "own": "kept"
+ },
+ "rubble/medium": {
+  "own": "kept"
+ },
+ "rubble/medium-path": {
+  "own": "kept"
+ },
+ "rubble/wall": {
+  "own": "kept"
+ },
+ "rubble/wall-path": {
+  "own": "kept"
+ },
+ "seaport/yard/container": {
+  "2": 0.5,
+  "redo": 1
+ },
+ "seaport/yard/container-stack-2": {
+  "2": 0.5,
+  "redo": 1
+ },
+ "seaport/yard/container-stack-3": {
+  "1": 0.5,
+  "redo": 1
+ },
+ "seaport/yard/crane-boom": {
+  "1": 0.5
+ },
+ "seaport/yard/straddle-carrier": {
+  "redo": 2
+ },
+ "seaport/yard/yard-truck": {
+  "redo": 1
+ },
+ "utopia/flower-bed": {
+  "2": 0.5
+ },
+ "utopia/garden-pavilion": {
+  "2": 0.5
+ },
+ "vehicles/car": {
+  "3": 0
+ },
+ "vehicles/car-hatchback": {
+  "3": 0.5
+ },
+ "vehicles/car-minivan": {
+  "3": 0
+ },
+ "vehicles/parking-shelter-no-floor": {
+  "2": 0
+ }
+}
