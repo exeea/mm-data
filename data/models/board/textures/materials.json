@@ -16,12 +16,6 @@
       "pixels": 1024,
       "metres": 10.8
     },
-    "structures/industrial/paint": {
-      "pixels": 1024
-    },
-    "structures/industrial/steel": {
-      "pixels": 1024
-    },
     "terrain/ice/ice-sheet": {
       "pixels": 1024
     },
@@ -330,6 +324,13 @@
     "structures/imperial/standing-seam",
     "structures/imperial/stone-cladding",
     "structures/industrial/fan",
+    "structures/industrial/plant-pipes",
+    "structures/industrial/plant-process",
+    "structures/industrial/plant-reactor",
+    "structures/industrial/plant-shafts",
+    "structures/industrial/plant-smelter",
+    "structures/industrial/plant-tower",
+    "structures/industrial/plant-works",
     "structures/lunar/biodome-garden",
     "structures/lunar/colony-panel",
     "structures/lunar/dome-frame",
