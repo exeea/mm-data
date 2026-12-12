@@ -1,19 +1,8 @@
-"""Builds scenery/military/sandbags.glb: a fortified hex's emplacement where its ground is paved (TO:AUE p.153), built of
-sandbags on the pavement, which cannot be dug.
+"""Paved fortification, at the board's figure scale.
 
-Run: blender -b --factory-startup --python tools/board-models/military/build_sandbags.py [-- <out.glb>]; it writes
-data/models/board/scenery/military/sandbags.glb by default.
-The strongpoint (build_fortification.py) above ground: sandbag walls 1.83 m high and 1.5 m thick at the base, six
-courses of bags at the board's figure scale, battered on both faces, round the hex, open at the +X corner and on the
-side behind, at 150 degrees, the hide; a firing notch (a top bag left out) at each of its five fire positions; and round
-the centre a vehicle revetment of the same walls, wide enough for a tank at any heading, open toward the entrance and
-the hide, curving bag by bag. Near (level 0) a wall is one shell of whole bags, each a photographed bag of its course
-(COURSES, sandbag_atlas.py) projected onto it: the bags whose outline shows modelled as pillows (the top course, the
-ends, a notch's), the rest flat under the material's strong relief; bags turn round its corners, and at its ends one bag
-sags over the shorter course below it before the courses above rake back; about 12,000 triangles. Further out (levels 1
-and 2) it is a battered prism under a crowned top that dips at its top course's joints, its ends sloped alike, the
-photographs on its faces. Stands as the strongpoint's: `stand-N` behind the notches for the formation slots nearest
-them, `vehicle-0` and `vehicle-1` in the revetment, `hide-0`.
+blender -b --factory-startup --python tools/board-models/military/build_sandbags.py [-- <out.glb>]
+Run sandbag_atlas.py separately to rebake the cloth. The same courses locate exposed
+sacks, openings and raked ends in the close mesh and the two distant silhouettes.
 """
 import math
 import sys
@@ -22,6 +11,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sandbag_atlas as atlas  # noqa: E402
 import earthworks as ew  # noqa: E402
 from glb_geometry import write_glb  # noqa: E402
 
@@ -30,34 +20,20 @@ OUT = ARGS[0] if ARGS else ew.MM / 'data/models/board/scenery/military/sandbags.
 M = ew.M
 HEIGHT = 1.83  # six courses
 BASE, TOP = 1.5, 1.15  # the walls' thickness at the ground and at the top
-SPAN = 4.172  # the texture's repeat along a wall (sandbag_atlas.py)
-# The photographed wall's courses, bottom first (sandbag_atlas.py): each one's bottom and top (metres) and its joints
-# along a repeat (fractions of it).
-COURSES = [(0.0, 0.319, (0.0458, 0.2804, 0.5284, 0.7813)), (0.319, 0.614, (0.1643, 0.4136, 0.6567, 0.9133)),
-           (0.614, 0.923, (0.0415, 0.2944, 0.5418, 0.7947)), (0.923, 1.221, (0.1521, 0.405, 0.6549, 0.9035)),
-           (1.221, 1.529, (0.0403, 0.2822, 0.5308, 0.8002)), (1.529, 1.83, (0.1503, 0.4044, 0.6567, 0.9151))]
-JOINTS = COURSES[-1][2]  # the top course's
-PITCH = SPAN / 4  # a bag's length along the wall, laid
-RAKE = 1.5 * PITCH  # how far in from a wall's end its top course begins
-FACE_V, TOP_V = 1152 / 2048, 768 / 2048  # the atlas's face rows, then its top's
+PITCH = 4.172 / 4
+COURSES = (0, .319, .614, .923, 1.221, 1.529, HEIGHT)
+LAST = len(COURSES) - 2
+TURN = 1.1  # keep the inner face of the bend clear of its centre of curvature
 RING = 10.5  # the perimeter wall's apothem
 GAP = 5.0  # its ends either side of the entrance, off the +X axis
 REVETMENT = 7.3  # the vehicle revetment's radius: its inner face clears a tank's corners (6.5 m)
-NOTCH, NOTCH_DEPTH = .52, .3  # a firing notch's half length along the wall (a top bag left out), and its depth
-EDGE = .14  # how far the top's edges round down from its crown: the top course's bags, pillowed
-DIP, SHOULDER = .08, .12  # how much lower the top is at its bags' joints, and how far from a joint its bag rounds over
-WOBBLE, SLUMP = .035, .05  # each top bag's give across the wall, and how much lower it may sit
-PILLOW, CROWN = .13, .1  # how far a bag's front stands out of the grooves round it, and a top bag's crown over them
-END = .1  # how far a bag's tied end bulges out where its course stops
-TURN = .5  # the radius a bag turns round a corner of the wall on
-ALONG = (0, .15, .5, .85, 1)  # where a bag's pillow is sampled from joint to joint (its normal map rounds it between)
-UP = (0, .5, 1)  # and from groove to groove up its course
-ACROSS = (0, .5, 1)  # and across a top bag, from the wall's edge to its middle
 PARK = 2.6
 HIDE, HIDE_AT = 150, 12.5
 SLOTS = [143, 37, 270, 215, 325, 90]
-SANDBAG = {'id': 'fortified-sandbag', 'textures': [{'type': 'DIFFUSE',
-                                                     'filename': '../../textures/scenery/fortified-sandbag_albedo.png'}]}
+SANDBAG = {'id': atlas.NAME, 'textures': [
+    {'type': role, 'filename': f'../../textures/scenery/{atlas.NAME}_{suffix}.png'}
+    for role, suffix in (('DIFFUSE', 'albedo'), ('NORMAL', 'normal'), ('METALLIC_ROUGHNESS', 'orm'), ('AMBIENT', 'orm'))
+]}
 ATTRIBUTES = ['POSITION', 'NORMAL', 'COLOR', 'TEXCOORD0']
 
 
@@ -65,12 +41,6 @@ def toward(a, b, y):
     """The point on a to b whose |y| is {@code y}."""
     t = (abs(a[1]) - y) / (abs(a[1]) - abs(b[1]))
     return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
-
-
-def joints_along(length, joints=JOINTS):
-    """A course's joints (the top's by default) from a wall's start to {@code length} along it, where its texture
-    starts."""
-    return [(k + j) * SPAN for k in range(int(length / SPAN) + 1) for j in joints if (k + j) * SPAN < length]
 
 
 def arc(start, end, radius):
@@ -103,56 +73,34 @@ for line in PERIMETER:
         POSITIONS.append((middle, out))
 
 
+def unit(v):
+    return v / np.linalg.norm(v, axis=-1, keepdims=True)
+
+
 class Mesh:
     def __init__(self):
         self.vertices, self.indices = [], []
 
-    def grid(self, points, uvs, outward, shade=(1, 1, 1, 1)):
-        """A smooth patch through a grid of (x, y, z) metre points (rows x columns x 3) with their uvs, wound to face
-        {@code outward} (a direction from the patch's middle)."""
-        rows, cols = points.shape[:2]
-        du = np.gradient(points, axis=0)
-        dv = np.gradient(points, axis=1)
-        normals = np.cross(du, dv)
-        if (normals.reshape(-1, 3).sum(0) @ outward) < 0:
-            normals = -normals
-            flip = True
-        else:
-            flip = False
-        normals /= np.maximum(np.linalg.norm(normals, axis=-1, keepdims=True), 1e-9)
+    def add(self, points, normals, colours, uv):
         base = len(self.vertices) // 12
-        for point, normal, uv in zip(points.reshape(-1, 3), normals.reshape(-1, 3), uvs.reshape(-1, 2)):
-            self.vertices.extend([*(point * M), *normal, *shade, *uv])
+        data = np.concatenate((points * M, normals, colours, np.ones_like(points[..., :1]), uv), -1)
+        self.vertices.extend(data.ravel().tolist())
+        return base
+
+    def grid(self, points, normals, colours, uv, reverse=False):
+        base = self.add(points, normals, colours, uv)
+        rows, cols = points.shape[:2]
         for i in range(rows - 1):
             for j in range(cols - 1):
-                a, b, c, d = (base + i * cols + j, base + (i + 1) * cols + j, base + (i + 1) * cols + j + 1,
-                              base + i * cols + j + 1)
-                self.indices.extend([a, c, b, a, d, c] if flip else [a, b, c, a, c, d])
+                a = base + i * cols + j
+                b, c, d = a + cols, a + cols + 1, a + 1
+                self.indices.extend([a, c, b, a, d, c] if reverse else [a, b, c, a, c, d])
 
-    def face(self, corners, uvs, normals=None, shade=(1, 1, 1, 1)):
-        """A convex face through (x, y, z) metre corners, counter-clockwise seen from outside: flat shaded, or smooth
-        with {@code normals} at its corners."""
-        p = [np.array(c, float) for c in corners]
-        n = np.cross(p[1] - p[0], p[-1] - p[0])
-        n /= np.linalg.norm(n)
-        base = len(self.vertices) // 12
-        for corner, normal, uv in zip(p, normals or [n] * len(p), uvs):
-            self.vertices.extend([*(corner * M), *normal, *shade, *uv])
-        for i in range(1, len(p) - 1):
-            self.indices.extend([base, base + i, base + i + 1])
-
-
-def pillow(across, slopes, sides):
-    """Normals for half the wall's top: tilted along the wall by the top's slope at each corner, so each top bag rounds
-    down into its joints, and level across the wall on its crown (side 0), rounding over at its edge (side -1 the outer,
-    +1 the inner) as the top course's bags do. {@code across} is each corner's unit vector to the wall's left."""
-    normals = []
-    for left, slope, side in zip(across, slopes, sides):
-        along = np.array([left[1], -left[0], 0.0])
-        up = np.array([0, 0, 1.0]) - along * slope
-        bent = up / np.linalg.norm(up) + np.array([*left, 0.0]) * side * 1.2
-        normals.append(bent / np.linalg.norm(bent))
-    return normals
+    def fan(self, points, normals, colours, uv, reverse, close=True):
+        base = self.add(points, normals, colours, uv)
+        for i in range(1, len(points) - 1 + close):
+            j = 1 if i == len(points) - 1 else i + 1
+            self.indices.extend([base, base + j, base + i] if reverse else [base, base + i, base + j])
 
 
 def offsets(points):
@@ -176,116 +124,9 @@ def offsets(points):
     return points, normals, lengths
 
 
-def along_line(points, lengths, point):
-    """The arc length of the point on a polyline nearest {@code point}."""
-    return min(((float(np.linalg.norm(np.array(point) - (points[i] + (points[i + 1] - points[i]) * t))),
-                 lengths[i] + t * (lengths[i + 1] - lengths[i]))
-                for i in range(len(points) - 1) for t in np.linspace(0, 1, 41)))[1]
-
-
-def point_at(points, normals, lengths, s):
-    """A polyline's point and mitred left normal at arc length {@code s}."""
-    i = min(int(np.searchsorted(lengths, s, side='right')) - 1, len(points) - 2)
-    t = (s - lengths[i]) / (lengths[i + 1] - lengths[i])
-    return points[i] + (points[i + 1] - points[i]) * t, normals[i] * (1 - t) + normals[i + 1] * t
-
-
 def half(z):
     """The wall's half thickness at height z: its faces' batter."""
     return BASE / 2 - (BASE - TOP) / 2 * z / HEIGHT
-
-
-def rounded(t, power=.45):
-    """A pillow's rise across its width t (0..1 between two grooves): full over its middle, rounding off to nothing at
-    its edges, as a filled bag's boxy section does."""
-    return np.sin(np.pi * np.clip(t, 0, 1)) ** power
-
-
-def raked(s, total):
-    """The top of a wall's end, s along a wall {@code total} long, as its bags lie (bags()): the sagging third
-    course's end, a course down, at its end, rising to the full height where the top course begins."""
-    return COURSES[1][1] + (HEIGHT - COURSES[1][1]) * min(1.0, min(s, total - s) / RAKE)
-
-
-def top_height(s, joints, notches):
-    """The wall's top along its length: each bag of its top course a rounded hump between two of {@code joints},
-    dipping into them, lowered through a firing notch."""
-    i = min(max(int(np.searchsorted(joints, s, side='right')) - 1, 0), len(joints) - 2)
-    t = min(max((s - joints[i]) / (joints[i + 1] - joints[i]), 0.0), 1.0)
-    z = HEIGHT - DIP * (1 - math.sin(math.pi * t) ** .5)
-    for centre in notches:
-        d = abs(s - centre)
-        if d < NOTCH + .3:
-            z -= NOTCH_DEPTH * ew.smooth((NOTCH + .3 - d) / .3)
-    return z
-
-
-def wall(mesh, line, seed, notches_at=(), detailed=True):
-    """A sandbag wall along {@code line}: battered faces and a crowned top; where detailed, the top dips at its joints
-    and each of its bags gives a little across the wall and sits a little lower, from {@code seed}. Capped at its ends.
-    {@code notches_at} are points along it, each the middle of a firing notch."""
-    points, normals, lengths = offsets(line)
-    total = lengths[-1]
-    rng = np.random.default_rng(seed)
-    # The top course's joints, one repeat past either end so every bag has two.
-    joints = np.array([(j - 1) * SPAN for j in JOINTS] + joints_along(total + SPAN))
-    middles = (joints[:-1] + joints[1:]) / 2
-    shifts, slumps = rng.uniform(-WOBBLE, WOBBLE, len(middles)), rng.uniform(0, SLUMP, len(middles))
-
-    def give(s, values):
-        """A top bag's value at its middle, blended across its joints."""
-        return float(np.interp(s, middles, values))
-
-    # Samples along the wall: at the top course's joints, its bags' shoulders either side of them and their middles
-    # where detailed, else only at the bends.
-    bags = np.concatenate([joints, joints[:-1] + SHOULDER, middles, joints[1:] - SHOULDER])
-    rake = {x for x in (RAKE, total - RAKE) if 0 < x < total}
-    samples = sorted(set(lengths) | rake | (set(bags[(bags > 0) & (bags < total)]) if detailed else set()))
-    # An arc's corners are its joints: one sample each.
-    samples = [x for i, x in enumerate(samples) if i == 0 or x - samples[i - 1] > 1e-6]
-    notches = [along_line(points, lengths, point) for point in notches_at]
-
-    def at(s):
-        return point_at(points, normals, lengths, s)
-
-    def face_v(corner):
-        """A face's v at a corner: the face rows run down from the wall's full height."""
-        return (1 - corner[2] / HEIGHT) * FACE_V
-
-    def top(s):
-        return min(raked(s, total), top_height(s, joints, notches) - give(s, slumps) if detailed else HEIGHT)
-
-    def slope(s, ahead):
-        """The top's slope just ahead of or behind {@code s}: a joint's dip is a crease between its bags."""
-        step = SHOULDER / 3 * (1 if ahead else -1)
-        return (top(s + step) - top(s)) / step
-
-    rows = []
-    for s in samples:
-        centre, left = at(s)
-        across = left / np.linalg.norm(left)
-        z = top(s)
-        if detailed:
-            centre = centre + across * give(s, shifts)
-        # Across the wall: the outer foot, the outer edge of the top, its crown, the inner edge, the inner foot.
-        rows.append((s, across, [(*(centre - left * BASE / 2), 0), (*(centre - left * TOP / 2), z - EDGE),
-                                 (*centre, z), (*(centre + left * TOP / 2), z - EDGE), (*(centre + left * BASE / 2), 0)]))
-    out_v, crown_v, in_v = FACE_V + TOP_V * .96, FACE_V + TOP_V / 2, FACE_V + TOP_V * .04
-    for (s0, n0, a), (s1, n1, b) in zip(rows, rows[1:]):
-        u0, u1 = s0 / SPAN, s1 / SPAN
-        # The outer face (right of the line), the top's halves either side of its crown, the inner face.
-        mesh.face([a[0], b[0], b[1], a[1]], [(u0, FACE_V), (u1, FACE_V), (u1, face_v(b[1])), (u0, face_v(a[1]))])
-        slopes = [slope(s0, True), slope(s1, False), slope(s1, False), slope(s0, True)]
-        mesh.face([a[1], b[1], b[2], a[2]], [(u0, out_v), (u1, out_v), (u1, crown_v), (u0, crown_v)],
-                  pillow([n0, n1, n1, n0], slopes, [-1, -1, 0, 0]))
-        mesh.face([a[2], b[2], b[3], a[3]], [(u0, crown_v), (u1, crown_v), (u1, in_v), (u0, in_v)],
-                  pillow([n0, n1, n1, n0], slopes, [0, 0, 1, 1]))
-        mesh.face([b[4], a[4], a[3], b[3]], [(u1, FACE_V), (u0, FACE_V), (u0, face_v(a[3])), (u1, face_v(b[3]))])
-    # The ends: the start faces back along the wall, the end forward; the bags' ends from the face's rows.
-    width = BASE / SPAN
-    for (s, _, ring), start in ((rows[0], True), (rows[-1], False)):
-        uvs = [(u, face_v(corner)) for u, corner in zip((0, width * .18, width * .5, width * .82, width), ring)]
-        mesh.face(ring if start else ring[::-1], uvs if start else uvs[::-1])
 
 
 def rounded_corners(line):
@@ -308,252 +149,271 @@ def rounded_corners(line):
     return out, middles
 
 
-def bags(mesh, line, seed, notches_at=()):
-    """A wall near: one shell of pillows, its courses (COURSES) of whole straight bags, each a photographed bag of its
-    course standing out of the grooves between them on both faces and rounding over into a pillowed top where nothing
-    lies on it. Only what shows is modelled: a face sinks to its grooves between courses and to a seam at each joint,
-    nothing lies behind it. Only the bags whose outline shows are modelled so (the top course, a course's end bags,
-    those a notch uncovers); the rest are their faces' plane, the material's relief maps all their shape. Each straight
-    run of the wall holds whole bags; the bottom course's joints fall on the wall's corners, every other course's half a
-    bag on, so the bag across a corner turns round it. At the wall's ends the third course's end bag sags over the
-    shorter second onto the bottom one, and above it each course stops half a bag short of the one below, raking
-    back. A firing notch is a top bag left out. The face photograph is projected onto the faces and
-    the ends' ties, the top's onto the tops."""
-    line, corners = rounded_corners(line)
-    points, normals, lengths = offsets(line)
+class Wall:
+    """One centre line, course layout and set of openings for all three levels."""
+
+    def __init__(self, line, perimeter):
+        rounded, corners = rounded_corners(line)
+        points, left, lengths = offsets(rounded)
+        self.points, self.left, self.lengths = np.array(points), np.array(left), np.array(lengths)
+        self.corners = corners
+        runs = [0.] + [lengths[i] for i in corners] + [lengths[-1]]
+        joints = [0.]
+        holes = []
+        for start, end in zip(runs, runs[1:]):
+            count = round((end - start) / PITCH)
+            if perimeter:
+                holes.append(len(joints) - 1 + count // 2)
+            joints.extend(np.linspace(start, end, count + 1)[1:])
+        self.joints = np.array(joints)
+        staggered = (self.joints[:-1] + self.joints[1:]) / 2
+        self.notches = [(staggered[i - 1], staggered[i]) for i in holes]
+        self.courses = []
+        for c in range(LAST + 1):
+            ends = self.joints if c % 2 == 0 else staggered
+            if c >= 4:
+                ends = ends[1:-1]
+            self.courses.append([(a, b) for a, b in zip(ends, ends[1:])
+                                 if c != LAST or (a, b) not in self.notches])
+
+    def frame(self, s):
+        i = np.clip(np.searchsorted(self.lengths, s) - 1, 0, len(self.points) - 2)
+        t = ((s - self.lengths[i]) / (self.lengths[i + 1] - self.lengths[i]))[..., None]
+        return tuple(v[i] + (v[i + 1] - v[i]) * t for v in (self.points, self.left))
+
+
+# Cross section from the outside underside, around the crown to the inside underside.
+# Last column is the distance on the cloth from its crown. A buried face stops under
+# the next course. Exposed surfaces turn all the way around and have a folded end.
+EXPOSED = np.array([
+    (.42, -.99, 309), (.745, -.97, 270), (1., -.1, 184), (.93, .49, 140),
+    (.67, .88, 91), (0., 1., 0), (-.67, .88, -91), (-.93, .49, -140),
+    (-1.06, .085, -165), (-.88, -.72, -239), (-.78, -.97, -266)])
+BURIED = np.array([(.765, -.99, 269), (.985, -.47, 213), (.665, .98, 94)])
+
+
+def sack(mesh, wall, rng, c, a, b, side, start, finish, exposed):
+    """A loaded sack with a heavy belly, flatter upper surface and pinched shoulders."""
+    q, z, cloth_v = (EXPOSED if exposed else BURIED).T
+    # Neighbours meet just behind the pinched shoulders. Give exposed tips their own shorter turn.
+    t = np.array([-.047, .023, .118, .46, .875, .974, 1.047] if exposed else [-.045, .09, .90, 1.045])
+    if start:
+        t[:2] = [-.01, .035]
+    if finish:
+        t[-2:] = [.965, 1.01]
+    jitter = .09 if exposed else .025
+    t[len(t) // 2] += rng.uniform(-jitter, jitter)
+    draped = c == 2 and (start or finish)
+    if draped:
+        t = np.array([-.01, .04, .18, .30, .40, .51, .68, .85, .98, 1.047])
+        if finish:
+            t = 1 - t[::-1]
+    s = a + (b - a) * t
+    centre, left = wall.frame(s)
+    z0, z1 = COURSES[c:c + 2]
+    width = half((z0 + z1) / 2)
+    # The spread at a loaded seam is a little wider than the joint. Keep the overlap
+    # when the row above leans in or the bag turns on an outside corner.
+    if exposed:
+        taper = np.interp(np.minimum(t, 1 - t), [-.047, .025, .14], [.74, .89, 1.])
+    else:
+        taper = np.array([.885, 1., 1., .885])
+    taper = taper[:, None]
+    phase = rng.uniform(0, 2 * math.pi)
+    u = t[:, None]
+    wave = np.sin(phase + 4.8 * u)
+    roll = rng.uniform(-.021, .021)
+    bulk = rng.uniform(.955, 1.06)
+    radius = (width * .5 + .022) * taper * bulk
+    lateral = width * .5 - .013 + .016 * wave + q * radius * (1 - .048 * z)
+    lateral += .008 * np.sin(phase + 10 * u + z * 2.2)
+    # Pinch one end of the tied cloth and flatten its upper edge into a fold.
+    gather = (1 - taper) * np.sin(9 * q + phase + 2 * z)
+    lateral += .026 * gather
+    fullness = .38 + .62 * taper
+    height = (z0 + z1) / 2 + (.5 * (z1 - z0) + .025) * z * fullness
+    height += .044 * gather + roll * q + .012 * wave + .011 * np.cos(6 * u + 3.1 * q - phase)
+    if c == 0:
+        height = np.maximum(0, height)
+    if draped:
+        # The underside is pressed against the step while the upper surface slopes
+        # more gently. The fill spreads into the unsupported part of the fold.
+        reach = (s - a if start else b - s)[:, None]
+        d = np.clip((.58 - reach) / (.36 + .20 * z), 0, 1)
+        height -= (COURSES[2] - COURSES[1]) * d * d * (3 - 2 * d)
+    # Slight skew in the lay, and a gathered corner either side of the folded end.
+    along = unit(left)[:, ::-1] * [1, -1]
+    skew = rng.uniform(-.03, .03) * q + rng.uniform(-.012, .012) * z
+    skew = skew + .033 * (1 - taper) * np.sin(4 * q + phase)
+    xy = centre[:, None] + side * left[:, None] * lateral[..., None] + along[:, None] * skew[..., None]
+    points = np.concatenate((xy, height[..., None]), -1)
+    normals = -side * unit(np.cross(np.gradient(points, t, axis=0), np.gradient(points, axis=1)))
+    if not exposed:
+        # Keep the broad side of the sack facing out. The shoulder rolls up
+        # to the next course and the hem turns into the contact shadow.
+        normals[:, :, 2] = [-1.12, .015, .91]
+        normals = unit(normals)
+    # Natural dye variation and contact darkening at the footing, joints and compressed lower edge.
+    dye = rng.uniform(.86, 1.) * np.array([rng.uniform(.972, 1.), rng.uniform(.982, 1.), rng.uniform(.93, 1.)])
+    shade = (.72 + .28 * np.clip(height / .38, 0, 1)) * fullness
+    shade *= 1 - (.27 if exposed else .16) * np.maximum(-z, 0) ** 2
+    if c < LAST:
+        # Under another course the upper shoulder gets very little sky. Fade
+        # this occlusion over the exposed steps and openings, including their ends.
+        covered = np.zeros_like(s)
+        for lo, hi in wall.courses[c + 1]:
+            covered = np.maximum(covered, np.clip(.5 + np.minimum(s - lo, hi - s) / .25, 0, 1))
+        shade *= 1 - (.40 if exposed else .13) * covered[:, None] * np.maximum(z, 0) ** 3
+    shade *= 1 - .20 * np.maximum(-q, 0) ** 3
+    colours = shade[..., None] * dye
+    x, y = atlas.origin(rng.integers(8))
+    uv = np.empty_like(xy)
+    uv[..., 0] = x + atlas.LEFT + (atlas.RIGHT - atlas.LEFT) * ((u - t[0]) / (t[-1] - t[0]))
+    uv[..., 1] = y + atlas.CROWN + cloth_v
+    if not exposed:
+        # Two curved ribs and a tucked edge at each joint. In column order:
+        #  1  4  7  9
+        #     3  6
+        #  0  2  5  8
+        keep = np.ones_like(height, dtype=bool)
+        keep[[0, -1], 1] = False
+        base = mesh.add(points[keep], normals[keep], colours[keep], uv[keep] / atlas.SIZE)
+        faces = np.array([(3, 4, 1), (3, 1, 0), (3, 0, 2), (3, 2, 5), (3, 5, 6),
+                          (6, 5, 8), (6, 8, 9), (6, 9, 7), (6, 7, 4), (6, 4, 3)])
+        mesh.indices.extend((base + (faces[:, ::-1] if side > 0 else faces)).ravel().tolist())
+        return
+    # Keep the smooth normals of the full wrap. Only sample the visible rings
+    # for export. The fold over a step needs extra rings to follow the sag.
+    cross = [1, 2, 3, 4, 5, 6, 8] if c >= LAST - 1 else [1, 2, 4, 5, 6, 8]
+    if start or finish:
+        cross.append(10)
+    rows = [0, 2, 4, 6]
+    if draped:
+        rows = [0, 2, 3, 4, 6, 9] if start else [0, 3, 5, 6, 7, 9]
+    ix = np.ix_(rows, cross)
+    points, normals, colours, uv = points[ix], normals[ix], colours[ix], uv[ix]
+    q, z = q[cross], z[cross]
+    for at, sign, stop in ((0, -1, start), (-1, 1, finish)):
+        if not stop:
+            continue
+        direction = np.array([*along[at], 0]) * sign
+        normals[at] = unit(normals[at] + direction * .75)
+        tip = points[at].mean(0) + direction * .044
+        end_uv = np.column_stack((atlas.END_X + x + atlas.END_W * q, atlas.END_Y + y - atlas.END_H * z))
+        mesh.fan(np.vstack((tip, points[at])), np.vstack((direction, normals[at])),
+                 np.vstack((dye * .88, colours[at])),
+                 np.vstack(([atlas.END_X + x, atlas.END_Y + y], end_uv)) / atlas.SIZE, side != sign)
+    mesh.grid(points, normals, colours, uv / atlas.SIZE, side > 0)
+
+
+def bags(mesh, wall, seed):
     rng = np.random.default_rng(seed + 50)
-    notches = [along_line(points, lengths, point) for point in notches_at]
-    top = len(COURSES) - 1
-    # The bottom course's joints (and every other course's): whole bags in each run between the corners; the others'
-    # halfway between.
-    runs = [0.0] + [lengths[i] for i in corners] + [lengths[-1]]
-    full = [0.0]
-    for l0, l1 in zip(runs, runs[1:]):
-        count = max(1, round((l1 - l0) / PITCH))
-        full += [l0 + (l1 - l0) * (k + 1) / count for k in range(count)]
-    full = np.array(full)
-    # Each course's bags: (from, to, which of its course's photographed bags, fullness). At the wall's ends the lowest
-    # three run out alike, the middle one half a bag short, so the third's end bag sags over it; above, each course
-    # stops half a bag short of the one below, the ends raking back.
-    courses = []
-    for c in range(len(COURSES)):
-        joints = full if c % 2 == 0 else (full[:-1] + full[1:]) / 2
-        spans = list(zip(joints, joints[1:]))
-        short = max(0, (c - 2) // 2)
-        spans = spans[short:len(spans) - short]
-        first = rng.integers(4)
-        laid = [(a, b, 0, (first + k) % 4, rng.uniform(.85, 1.1)) for k, (a, b) in enumerate(spans)]
-        if c == top:
-            laid = [bag for bag in laid if not any(abs((bag[0] + bag[1]) / 2 - n) < NOTCH for n in notches)]
-        courses.append(laid)
-
-    def missing(c, a, b):
-        """The parts of a..b where course c has no bag (all of it past the bottom or the top)."""
-        parts = [(a, b)]
-        for a1, b1, *_ in courses[c] if 0 <= c <= top else ():
-            parts = [piece for p0, p1 in parts for piece in ((p0, min(p1, a1)), (max(p0, b1), p1))
-                     if piece[1] - piece[0] > 1e-3]
-        return parts
-
-    def open_above(c, s):
-        """Whether nothing lies on course c at s (a bag above ending exactly there counts as nothing)."""
-        return c == top or not any(a + 1e-4 < s < b - 1e-4 for a, b, *_ in courses[c + 1])
-
-    def sag(c, a, b, S):
-        """How far a bag sags where it overhangs the course below, at S: from that course's end, where it still lies
-        flat, to its own, resting on the course under that."""
-        drop = np.zeros(len(S))
-        for e0, e1 in missing(c - 1, a, b) if c > 0 else ():
-            d = np.clip((e1 - S) / (e1 - e0) if e0 <= a + 1e-6 else (S - e0) / (e1 - e0), 0, 1)
-            drop = np.maximum(drop, (COURSES[c - 1][1] - COURSES[c - 1][0]) * d * d * (3 - 2 * d))
-        return drop
-
-    def samples(c, a, b, within=None):
-        """Where a bag's surface is sampled along the wall, within a part of it: its pillow's, the line's turns and,
-        where it sags over an end, its bend."""
-        e0, e1 = within or (a, b)
-        bend = {x for g0, g1 in (missing(c - 1, a, b) if c > 0 else ()) for x in np.linspace(g0, g1, 5)}
-        along = {a + (b - a) * f for f in ALONG} | set(lengths) | {e0, e1} | bend
-        along = sorted(x for x in along if e0 - 1e-6 <= x <= e1 + 1e-6)
-        return np.array([x for i, x in enumerate(along) if i == 0 or x - along[i - 1] > 1e-4])
-
-    def frame(c, k, a, b, S):
-        """Points and mitred left normals along the wall's line at S."""
-        centres, lefts = zip(*(point_at(points, normals, lengths, x) for x in S))
-        return np.array(centres), np.array(lefts)
-
-    def fullness(S, a, b, amount):
-        """A bag's pillow along it: rounding into its seams at its ends, where its neighbours meet it alike."""
-        t = rounded((S - a) / (b - a), .3)
-        return (.3 + .7 * t) * (1 + (amount - 1) * t)
-
-    def face_points(c, k, S, a, b, amount, side):
-        """Up a bag's face from the groove below: back into the groove above, or, where nothing lies on it, rounding
-        over toward its top."""
-        z0, z1 = COURSES[c][:2]
-        t = np.array(UP)
-        full_ = fullness(S, a, b, amount)[:, None]
-        open_ = np.array([open_above(c, x) for x in S], float)[:, None]
-        over = np.clip((t - .5) / .5, 0, 1) ** 2
-        rise = (1 - open_) * rounded(t) + open_ * np.where(t <= .5, rounded(t), 1 - .55 * over)
-        out = half(z0 + (z1 - z0) * t)[None, :] - PILLOW + PILLOW * rise * full_
-        Z = z0 + (z1 - z0) * t[None, :] + open_ * CROWN * .35 * full_ * over
-        centres, lefts = frame(c, k, a, b, S)
-        xy = centres[:, None, :] + side * lefts[:, None, :] * out[..., None]
-        return np.concatenate([xy, Z[..., None]], -1)
-
-    def top_points(c, k, S, a, b, amount):
-        """Across a bag's top from the outer edge to the inner: two rows' pillows meeting in the middle, their edges
-        where its faces round over."""
-        z1 = COURSES[c][1]
-        x = np.concatenate([-1 + np.array(ACROSS), 1 - np.array(ACROSS[::-1][1:])])
-        full_ = fullness(S, a, b, amount)[:, None]
-        edge = half(z1) - PILLOW + .45 * PILLOW * full_
-        Z = z1 + CROWN * full_ * rounded(.969 * np.abs(x))[None, :]
-        centres, lefts = frame(c, k, a, b, S)
-        xy = centres[:, None, :] + lefts[:, None, :] * (edge * x[None, :])[..., None]
-        return np.concatenate([xy, Z[..., None]], -1), x
-
-    def photo_u(S, a, b, joints, which):
-        """Along a bag, its photographed bag's u: from that bag's joint to the next."""
-        u0 = joints[which]
-        u1 = joints[(which + 1) % 4] + (1 if which == 3 else 0)
-        return u0 + (S - a) / (b - a) * (u1 - u0)
-
-    def stops(laid, i):
-        """Whether course's bag i ends its run at its start, and at its end."""
-        a, b = laid[i][:2]
-        return i == 0 or laid[i - 1][1] < a - 1e-6, i == len(laid) - 1 or laid[i + 1][0] > b + 1e-6
-
-    def shaped(c, i):
-        """Whether a bag is modelled, its outline showing: the top course's, those ending a run and those with nothing
-        on part of them."""
-        if not 0 <= i < len(courses[c]):
-            return True
-        a, b = courses[c][i][:2]
-        return (c == top or any(stops(courses[c], i)) or bool(missing(c + 1, a, b))
-                or (c > 0 and bool(missing(c - 1, a, b))))
-
-    def flat_bag(c, i, a, b, k, which):
-        """A bag that is no more than its faces' plane, its photograph's relief maps all its shape; a ledge closes its
-        top where the modelled bag above stands back from that plane, and a strip its end where a modelled bag goes
-        on."""
-        z0, z1, joints = COURSES[c]
-        S = np.array(sorted({a, b} | {x for x in lengths if a < x < b}))
-        Z = np.array([z0, z1])
-        u = photo_u(S, a, b, joints, which)
-        centres, lefts = frame(c, k, a, b, S)
-        middle = frame(c, k, a, b, np.array([(a + b) / 2]))[1][0]
-        for side in (-1, 1):
-            xy = centres[:, None, :] + side * lefts[:, None, :] * half(Z)[None, :, None]
-            P = np.concatenate([xy, np.broadcast_to(Z, (len(S), 2))[..., None]], -1)
-            uv = np.stack([np.broadcast_to(u[:, None], P.shape[:2]),
-                           np.broadcast_to((1 - Z / HEIGHT) * FACE_V, P.shape[:2])], -1)
-            mesh.grid(P, uv, np.array([*(side * middle), 0]))
-            for e0, e1 in covered_by_shaped(c + 1, a, b):
-                T = np.array(sorted({e0, e1} | {x for x in lengths if e0 < x < e1}))
-                tc, tl = frame(c, k, a, b, T)
-                ledge = np.stack([tc + side * tl * (half(z1) - PILLOW), tc + side * tl * half(z1)], 1)
-                P = np.concatenate([ledge, np.full((len(T), 2, 1), z1)], -1)
-                # The top photograph's bag edges on it, as the course's tops show there.
-                x = side * np.array([1 - PILLOW / half(z1), 1.0])
-                v = np.broadcast_to(FACE_V + TOP_V * (.5 - .46 * x), P.shape[:2])
-                uv = np.stack([np.broadcast_to(photo_u(T, a, b, COURSES[top][2], which)[:, None], P.shape[:2]), v], -1)
-                mesh.grid(P, uv, np.array([0, 0, 1.0]))
-            for neighbour, s_end, along in ((i - 1, a, -1), (i + 1, b, 1)):
-                if not (0 <= neighbour < len(courses[c]) and shaped(c, neighbour)):
-                    continue
-                na, nb, nk, _, namount = courses[c][neighbour]
-                if abs((nb if along < 0 else na) - s_end) > 1e-6:
-                    continue
-                # From this plane back to the modelled bag's seam, up the course: the joint between them.
-                end = np.array([s_end])
-                seam = face_points(c, nk, end, na, nb, namount, side)[0]
-                ec, el = frame(c, k, a, b, end)
-                plane = np.concatenate([ec[0] + side * el[0] * half(seam[:, 2])[:, None], seam[:, 2:]], -1)
-                P = np.stack([plane, seam], 1)
-                uv = np.stack([np.full(P.shape[:2], photo_u(end, a, b, joints, which)[0]),
-                               np.clip(1 - P[..., 2] / HEIGHT, 0, 1) * FACE_V], -1)
-                direction = np.array([el[0][1], -el[0][0], 0.0]) * along
-                mesh.grid(P, uv, direction)
-
-    def covered_by_shaped(c, a, b):
-        """The parts of a..b that course c's modelled bags lie over."""
-        return [(max(a, a1), min(b, b1)) for j, (a1, b1, *_) in enumerate(courses[c] if c <= top else ())
-                if min(b, b1) - max(a, a1) > 1e-3 and shaped(c, j)]
-
-    for c, laid in enumerate(courses):
-        z0, z1, joints = COURSES[c]
-        for i, (a, b, k, which, amount) in enumerate(laid):
-            if not shaped(c, i):
-                flat_bag(c, i, a, b, k, which)
-                continue
-            S = samples(c, a, b)
-            middle = frame(c, k, a, b, np.array([(a + b) / 2]))[1][0]
-            u = photo_u(S, a, b, joints, which)
-            # The photograph's own course on the face, however its top rounds over: up the course's rows.
-            v = (1 - (z0 + (z1 - z0) * np.array(UP)) / HEIGHT) * FACE_V
-            for side in (-1, 1):
-                P = face_points(c, k, S, a, b, amount, side)
-                uv = np.stack([np.broadcast_to(u[:, None], P.shape[:2]), np.broadcast_to(v, P.shape[:2])], -1)
-                P[..., 2] -= sag(c, a, b, S)[:, None]
-                mesh.grid(P, uv, np.array([*(side * middle), 0]))
-            # Its top where nothing lies on it, and its flat underside where it overhangs the course below.
-            for e0, e1 in missing(c + 1, a, b):
-                T = samples(c, a, b, (e0, e1))
-                P, x = top_points(c, k, T, a, b, amount)
-                v = np.broadcast_to(FACE_V + TOP_V * (.5 - .46 * x), P.shape[:2])
-                tu = photo_u(T, a, b, COURSES[top][2], which)
-                P[..., 2] -= sag(c, a, b, T)[:, None]
-                mesh.grid(P, np.stack([np.broadcast_to(tu[:, None], P.shape[:2]), v], -1), np.array([0, 0, 1.0]))
-            for e0, e1 in (missing(c - 1, a, b) if c > 0 else ()):
-                T = samples(c, a, b, (e0, e1))
-                P = np.stack([face_points(c, k, T, a, b, amount, side)[:, 0] for side in (-1, 1)], 1)
-                uv = np.stack([np.broadcast_to(photo_u(T, a, b, joints, which)[:, None], P.shape[:2]),
-                               np.full(P.shape[:2], (1 - z0 / HEIGHT) * FACE_V)], -1)
-                P[..., 2] -= sag(c, a, b, T)[:, None]
-                mesh.grid(P, uv, np.array([0, 0, -1.0]))
-            # Its rounded end where the course stops (the wall's ends and a notch's sides) or a flat bag goes on.
-            start, finish = stops(laid, i)
-            start = start or not shaped(c, i - 1)
-            finish = finish or not shaped(c, i + 1)
-            for ends, s_end, outward, tie in ((start, a, -1, joints[which]), (finish, b, 1, joints[(which + 1) % 4])):
-                if ends:
-                    end = np.array([s_end])
-                    bag_end(mesh, face_points(c, k, end, a, b, amount, -1)[0],
-                            face_points(c, k, end, a, b, amount, 1)[0],
-                            top_points(c, k, end, a, b, amount)[0][0] if open_above(c, s_end) else None,
-                            frame(c, k, a, b, end)[1][0], outward, tie, sag(c, a, b, end)[0])
+    for c, course in enumerate(wall.courses):
+        # Adjacent bags share a joint. The two lanes are laid independently.
+        offsets = rng.uniform(-.082, .082, (2, len(course) + 1))
+        for i, (a, b) in enumerate(course):
+            start = i == 0 or course[i - 1][1] != a
+            finish = i == len(course) - 1 or course[i + 1][0] != b
+            exposed = start or finish or c == LAST or (c == LAST - 1 and any(
+                a < right and b > left for left, right in wall.notches))
+            for side, shift in zip((-1, 1), offsets):
+                # The shoulder underneath a draped sack projects a little into the fold.
+                overlap = .085 if c == 1 else 0.
+                left = a - overlap if start else a + shift[i]
+                right = b + overlap if finish else b + shift[i + 1]
+                sack(mesh, wall, rng, c, left, right, side, start, finish, exposed)
 
 
-def bag_end(mesh, outer, inner, crown, left, outward, tie, drop):
-    """The ends of a course's two bags (one each side of the wall's middle) where it stops: from its outer face's
-    profile to its inner's, each bag's end bulging out along the wall, up to its top's profile where nothing lies on it.
-    The face photograph's ties at {@code tie} (u) on them, squeezed across the wall; all lowered by {@code drop} where
-    the bags sag over the course below."""
-    direction = np.array([left[1], -left[0], 0.0]) * outward
-    x = np.concatenate([-1 + np.array(ACROSS), 1 - np.array(ACROSS[::-1][1:])])
-    t = np.array(UP)
-    rows = outer[:, None, :] + (inner - outer)[:, None, :] * ((x + 1) / 2)[None, :, None]
-    rows = rows + direction * (END * rounded(t)[:, None] * rounded(np.abs(x))[None, :])[..., None]
-    if crown is not None:
-        rows = np.concatenate([rows, crown[None]], 0)
-    uv = np.stack([np.broadcast_to(tie + .05 * x, rows.shape[:2]),
-                   np.clip(1 - rows[..., 2] / HEIGHT, 0, 1) * FACE_V], -1)
-    rows[..., 2] -= drop
-    mesh.grid(rows, uv, direction)
-
-
-def level(kind):
-    """The emplacement at one level: its walls as bags (near), detailed prisms or simple ones."""
-    mesh = Mesh()
-    lines = [(line, [p for p, _ in POSITIONS]) for line in PERIMETER] + [(line, ()) for line in REVETMENTS]
-    for seed, (line, notches) in enumerate(lines):
-        if kind == 'bags':
-            bags(mesh, line, seed, notches)
+def shell(mesh, wall, lod):
+    """One tapered shell. A sack is about three pixels long at LOD1, one at LOD2."""
+    full = wall.courses[LAST]
+    lo, hi = full[0][0], full[-1][1]
+    # Keep the breaks in the parapet at both distances. Between them only bends
+    # and the ends of the rake need vertices. The longer arc can span a few bags.
+    # The close mesh reuses the shell just inside the stack to stop daylight
+    # through the small gaps where four rounded shoulders meet.
+    core = lod == 0
+    inset = .27 if core else 0.
+    feet = {inset, wall.lengths[-1] - inset}
+    if core:
+        # A long chord can break through the curved stack on its inside.
+        feet.update(wall.lengths[1:-1])
+    elif wall.corners:
+        for i in wall.corners:
+            feet.add(wall.lengths[i])
+            if lod == 1:
+                feet.update((wall.lengths[i - 3], wall.lengths[i + 3]))
+    else:
+        # Even chords keep the last span of an arc as short as the others.
+        count = math.ceil((len(wall.lengths) - 1) / (2 if lod == 1 else 4))
+        feet.update(np.linspace(0, wall.lengths[-1], count + 1)[1:-1])
+    samples = {lo, hi}
+    for a, b in wall.notches:
+        feet.add((a + b) / 2)
+        if lod == 1:
+            samples.update((a - .12, a + .08, b - .08, b + .12))
         else:
-            wall(mesh, line, seed, notches, kind == 'detailed')
-    print('LEVEL', kind, len(mesh.indices) // 3, 'TRIS')
+            samples.update((a - .27, b + .27))
+    samples |= feet
+    s = np.array(sorted(samples))
+    centre, left = wall.frame(s)
+    h = np.interp(s, [0, lo, hi, s[-1]], [.65, HEIGHT, HEIGHT, .65])
+    for a, b in wall.notches:
+        h[(s >= a) & (s <= b)] = COURSES[LAST]
+    if core:
+        h -= .35
+    edge = h - (.115 if lod == 1 else .055)
+    base = BASE / 2 - .026 - inset
+    radius = half(h) - inset
+    # Only the top needs extra vertices at openings. A straight stretch between
+    # bends can fan out to all those vertices from the same two feet.
+    bends = np.searchsorted(s, sorted(feet))
+    for side in (-1, 1):
+        bottom = np.column_stack((centre + side * left * base, np.zeros_like(h)))
+        upper = np.column_stack((centre + side * left * radius[:, None], edge))
+        normal = unit(np.column_stack((left * side, np.full_like(h, .12))))
+        for i, j in zip(bends, bends[1:]):
+            run = [i, j, *range(j, i - 1, -1)]
+            points = np.vstack((bottom[[i, j]], upper[i:j + 1][::-1]))
+            # Fan from the foot under the notch to keep the triangles inside its lip.
+            if any(a < s[j] < b for a, b in wall.notches):
+                run = run[1:] + run[:1]
+                points = np.roll(points, -1, axis=0)
+            colours = np.full_like(points, .99)
+            colours[points[:, 2] == 0] = .79
+            if core:
+                colours[:] = .31
+            uv = np.column_stack((s[run] / (atlas.REPEAT * PITCH),
+                                  1 - points[:, 2] / HEIGHT * (1 - atlas.WALL / atlas.SIZE)))
+            mesh.fan(points, normal[run], colours, uv, side > 0, close=False)
+    cross = np.array([-1, 0, 1] if lod == 1 else [-1, 1])
+    xy = centre[:, None] + left[:, None] * (radius[:, None] * cross)[..., None]
+    points = np.concatenate((xy, np.where(cross == 0, h[:, None], edge[:, None])[..., None]), -1)
+    normals = np.ones_like(points)
+    normals[..., :2] = unit(left)[:, None] * (.61 * cross[:, None])
+    uv = np.empty_like(xy)
+    uv[..., 0] = (np.interp(s, wall.joints, np.arange(len(wall.joints)))[:, None] + .5) / atlas.REPEAT
+    uv[..., 1] = (atlas.PARAPET + (1 - cross) / 2 * (atlas.WALL - atlas.PARAPET)) / atlas.SIZE
+    mesh.grid(points, unit(normals), np.full_like(points, .32 if core else .92), uv)
+    for i in (0, -1):
+        along = np.array([left[i, 1], -left[i, 0], 0.])
+        foot = np.column_stack((centre[i] + np.outer([-base, base], left[i]), [0, 0]))
+        end = np.vstack((foot[:1], points[i], foot[1:]))
+        n = unit(along) * (1 if i else -1)
+        uv = np.column_stack((np.linspace(0, .09, len(end)), 1 - end[:, 2] / HEIGHT * (1 - atlas.WALL / atlas.SIZE)))
+        mesh.fan(end, np.broadcast_to(n, end.shape), np.full_like(end, .32 if core else .87), uv, i != 0, close=False)
+
+
+walls = [Wall(line, True) for line in PERIMETER] + [Wall(line, False) for line in REVETMENTS]
+
+
+def level(lod):
+    mesh = Mesh()
+    for seed, wall in enumerate(walls):
+        if lod == 0:
+            bags(mesh, wall, seed)
+        shell(mesh, wall, lod)
+    print('LEVEL', lod, len(mesh.indices) // 3, 'TRIS', len(mesh.vertices) // 12, 'VERTICES')
     return {'materials': [SANDBAG],
             'meshes': [{'attributes': ATTRIBUTES, 'vertices': mesh.vertices,
                         'parts': [{'id': 'sandbags', 'type': 'TRIANGLES', 'indices': mesh.indices}]}],
@@ -567,6 +427,5 @@ for middle, out in POSITIONS:
 places += [(f'vehicle-{i}', (0, side * PARK, 0), (-1, 0)) for i, side in enumerate((-1, 1))]
 hide = (math.cos(math.radians(HIDE)), math.sin(math.radians(HIDE)))
 places.append(('hide-0', (hide[0] * HIDE_AT, hide[1] * HIDE_AT, 0), hide))
-write_glb(OUT, levels={0: level('bags'), 1: level('detailed'), 2: level('simple')},
-          groups={'stands': ew.stands(places)})
+write_glb(OUT, levels={i: level(i) for i in range(3)}, groups={'stands': ew.stands(places)})
 print('WROTE', OUT)
