@@ -1,0 +1,1394 @@
+# MegaMek Data (C) 2025-2026 by The MegaMek Team is licensed under CC BY-NC-SA 4.0.
+# To view a copy of this license, visit https://creativecommons.org/licenses/by-nc-sa/4.0/
+#
+# NOTICE: The MegaMek organization is a non-profit group of volunteers
+# creating free software for the BattleTech community.
+#
+# MechWarrior, BattleMech, `Mech and AeroTech are registered trademarks
+# of The Topps Company, Inc. All Rights Reserved.
+#
+# Catalyst Game Labs and the Catalyst Game Labs logo are trademarks of
+# InMediaRes Productions, LLC.
+#
+# MechWarrior Copyright Microsoft Corporation. MegaMek Data was created under
+# Microsoft's "Game Content Usage Rules"
+# <https://www.xbox.com/en-US/developers/rules> and it is not endorsed by or
+# affiliated with Microsoft.
+
+<UUID>
+01a28fde-a831-7698-a60a-9b39dc528839
+</UUID>
+
+<UnitType>
+BuildingEntity
+</UnitType>
+
+<Name>
+Castle Brian Anti-Aerospace Bunker
+</Name>
+
+<Model>
+
+</Model>
+
+<year>
+3075
+</year>
+
+<type>
+IS Level 3
+</type>
+
+<role>
+None
+</role>
+
+<motion_type>
+None
+</motion_type>
+
+<cruiseMP>
+0
+</cruiseMP>
+
+<armor>
+100
+</armor>
+
+<Level 0 0.0,0.0,0.0 Equipment>
+ISTAG (FL)
+Machine Gun (RL)
+Machine Gun (RL)
+Machine Gun (RL)
+Machine Gun (FL)
+Machine Gun (FL)
+Machine Gun (FL)
+ISMediumPulseLaser (RL)
+ISMediumPulseLaser (RL)
+ISMediumPulseLaser (RL)
+ISMediumPulseLaser (FL)
+ISMediumPulseLaser (FL)
+ISMediumPulseLaser (FL)
+Flamer (F)
+Flamer (RL)
+Flamer (FL)
+IS Ammo MG - Full:Shots200#
+IS Ammo MG - Full:Shots200#
+IS Ammo MG - Full:Shots200#
+IS Ammo MG - Full:Shots200#
+IS Ammo MG - Full:Shots200#
+IS Ammo MG - Full:Shots200#
+Communications Equipment:SIZE:3.0
+FieldKitchen
+Paramedic Equipment
+FUSION PowerGenerator:SIZE:8.0
+</Level 0 0.0,0.0,0.0 Equipment>
+
+<Level 1 0.0,0.0,0.0 Equipment>
+ISLargePulseLaser(ST)
+ISLargePulseLaser(ST)
+ISLargePulseLaser(ST)
+ISLargePulseLaser(ST)
+ISLBXAC10(ST)
+ISLBXAC10(ST)
+ISLBXAC10(ST)
+ISLBXAC10(ST)
+ISLBXAC10(ST)
+ISLBXAC10(ST)
+ISThumper(ST)
+ISThumper(ST)
+SRM 6 (RL)
+SRM 6 (RL)
+SRM 6 (RL)
+SRM 6 (FL)
+SRM 6 (FL)
+SRM 6 (FL)
+ISArtemisIV
+ISArtemisIV
+ISArtemisIV
+ISArtemisIV
+ISArtemisIV
+ISArtemisIV
+ISAntiMissileSystem (RL)
+ISAntiMissileSystem (RL)
+ISAntiMissileSystem (RL)
+ISAntiMissileSystem (FL)
+ISAntiMissileSystem (FL)
+ISAntiMissileSystem (FL)
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+LRM 20(ST)
+LRM 20(ST)
+LRM 20(ST)
+ISArtemisIV
+ISArtemisIV
+ISArtemisIV
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+</Level 1 0.0,0.0,0.0 Equipment>
+
+<Level 0 1.0,-1.0,0.0 Equipment>
+ISTAG (F)
+Machine Gun (FR)
+Machine Gun (FR)
+Machine Gun (FR)
+Machine Gun (FL)
+Machine Gun (FL)
+Machine Gun (FL)
+ISMediumPulseLaser (FR)
+ISMediumPulseLaser (FR)
+ISMediumPulseLaser (FR)
+ISMediumPulseLaser (FL)
+ISMediumPulseLaser (FL)
+ISMediumPulseLaser (FL)
+Flamer (F)
+Flamer (FR)
+Flamer (FL)
+IS Ammo MG - Full:Shots200#
+IS Ammo MG - Full:Shots200#
+IS Ammo MG - Full:Shots200#
+IS Ammo MG - Full:Shots200#
+IS Ammo MG - Full:Shots200#
+IS Ammo MG - Full:Shots200#
+FieldKitchen
+Paramedic Equipment
+ISGuardianECMSuite
+FUSION PowerGenerator:SIZE:8.0
+</Level 0 1.0,-1.0,0.0 Equipment>
+
+<Level 1 1.0,-1.0,0.0 Equipment>
+ISLargePulseLaser(ST)
+ISLargePulseLaser(ST)
+ISLargePulseLaser(ST)
+ISLargePulseLaser(ST)
+ISLBXAC10(ST)
+ISLBXAC10(ST)
+ISLBXAC10(ST)
+ISLBXAC10(ST)
+ISLBXAC10(ST)
+ISLBXAC10(ST)
+ISThumper(ST)
+ISThumper(ST)
+SRM 6 (FR)
+SRM 6 (FR)
+SRM 6 (FR)
+SRM 6 (FL)
+SRM 6 (FL)
+SRM 6 (FL)
+ISArtemisIV
+ISArtemisIV
+ISArtemisIV
+ISArtemisIV
+ISArtemisIV
+ISArtemisIV
+ISAntiMissileSystem (FR)
+ISAntiMissileSystem (FR)
+ISAntiMissileSystem (FR)
+ISAntiMissileSystem (FL)
+ISAntiMissileSystem (FL)
+ISAntiMissileSystem (FL)
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+LRM 20(ST)
+LRM 20(ST)
+LRM 20(ST)
+ISArtemisIV
+ISArtemisIV
+ISArtemisIV
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+</Level 1 1.0,-1.0,0.0 Equipment>
+
+<Level 0 1.0,0.0,-1.0 Equipment>
+ISTAG (FR)
+Machine Gun (FR)
+Machine Gun (FR)
+Machine Gun (FR)
+Machine Gun (RR)
+Machine Gun (RR)
+Machine Gun (RR)
+ISMediumPulseLaser (FR)
+ISMediumPulseLaser (FR)
+ISMediumPulseLaser (FR)
+ISMediumPulseLaser (RR)
+ISMediumPulseLaser (RR)
+ISMediumPulseLaser (RR)
+Flamer (FR)
+Flamer (RR)
+Flamer (R)
+IS Ammo MG - Full:Shots200#
+IS Ammo MG - Full:Shots200#
+IS Ammo MG - Full:Shots200#
+IS Ammo MG - Full:Shots200#
+IS Ammo MG - Full:Shots200#
+IS Ammo MG - Full:Shots200#
+Paramedic Equipment
+FUSION PowerGenerator:SIZE:8.0
+</Level 0 1.0,0.0,-1.0 Equipment>
+
+<Level 1 1.0,0.0,-1.0 Equipment>
+ISLargePulseLaser(ST)
+ISLargePulseLaser(ST)
+ISLargePulseLaser(ST)
+ISLargePulseLaser(ST)
+ISLBXAC10(ST)
+ISLBXAC10(ST)
+ISLBXAC10(ST)
+ISLBXAC10(ST)
+ISLBXAC10(ST)
+ISLBXAC10(ST)
+ISThumper(ST)
+ISThumper(ST)
+SRM 6 (FR)
+SRM 6 (FR)
+SRM 6 (FR)
+SRM 6 (FR)
+SRM 6 (FR)
+SRM 6 (FR)
+ISArtemisIV
+ISArtemisIV
+ISArtemisIV
+ISArtemisIV
+ISArtemisIV
+ISArtemisIV
+ISAntiMissileSystem (FR)
+ISAntiMissileSystem (FR)
+ISAntiMissileSystem (FR)
+ISAntiMissileSystem (RR)
+ISAntiMissileSystem (RR)
+ISAntiMissileSystem (RR)
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+IS LB 10-X AC Ammo:Shots10#
+LRM 20(ST)
+LRM 20(ST)
+LRM 20(ST)
+ISArtemisIV
+ISArtemisIV
+ISArtemisIV
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISAMS Ammo:Shots12#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+ISThumperAmmo:Shots20#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo SRM-6 Artemis-capable:Shots15#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+IS Ammo LRM-20 Artemis-capable:Shots6#
+</Level 1 1.0,0.0,-1.0 Equipment>
+
+<height>
+2
+</height>
+
+<building_class>
+4
+</building_class>
+
+<building_type>
+4
+</building_type>
+
+<height>
+2
+</height>
+
+<cf>
+100
+</cf>
+
+<coords>
+0.0,0.0,0.0
+1.0,-1.0,0.0
+1.0,0.0,-1.0
+</coords>
