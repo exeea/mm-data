@@ -19,6 +19,7 @@ uniform sampler2D texture_emission : hint_default_black, filter_linear_mipmap_an
 uniform float emission_power : hint_range(0.1, 5.0) = 1.0;
 uniform float mask_power : hint_range(0.1, 5.0) = 1.0;
 uniform float emission_energy = 1.0;
+uniform vec4 emission_tint : source_color = vec4(1.0);
 // Exposed melt (linear, 0 to 1): where the melt shows through its cooling skin, which alone reflects light.
 uniform sampler2D texture_coverage : hint_default_black, filter_linear_mipmap_anisotropic, repeat_enable;
 
@@ -29,5 +30,6 @@ void fragment() {
 	METALLIC = metallic;
 	NORMAL_MAP = texture(texture_normal, UV).rgb;
 	NORMAL_MAP_DEPTH = normal_scale;
-	EMISSION = pow(texture(texture_emission, UV).rgb, vec3(emission_power)) * emission_energy;
+	vec3 heat = pow(texture(texture_emission, UV).rgb, vec3(emission_power));
+	EMISSION = clamp(heat * emission_tint.rgb, vec3(0.0), vec3(1.0)) * emission_energy;
 }

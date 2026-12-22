@@ -18,8 +18,9 @@ shader_parameter/roughness = 0.91
 shader_parameter/metallic = 0.0
 shader_parameter/normal_scale = 0.56
 shader_parameter/heightmap_scale = 0.509803925
-shader_parameter/emission_energy = 5.65
+shader_parameter/emission_energy = 6.55
 shader_parameter/texture_coverage = ExtResource("emission")
-shader_parameter/emission_power = 2.2
-shader_parameter/mask_power = 0.59
+shader_parameter/emission_tint = Color(1.0, 1.58000004291534, 0.60000002384186, 1)
+shader_parameter/emission_power = 3.12
+shader_parameter/mask_power = 0.84
 

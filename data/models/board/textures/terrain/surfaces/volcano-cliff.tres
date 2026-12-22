@@ -5,7 +5,7 @@
 [ext_resource path="volcano-cliff_normal.png" type="Texture" id=4]
 [ext_resource path="volcano-cliff_heightmap.png" type="Texture" id=5]
 [resource]
-albedo_color = Color(0.81999999284744, 0.83999997377396, 0.86000001430511, 1.0)
+albedo_color = Color(0.46999999880791, 0.49799999594688, 0.56999999284744, 1.0)
 albedo_texture = ExtResource( 1 )
 metallic = 0.0
 roughness = 1.0
@@ -15,7 +15,7 @@ ao_enabled = true
 ao_texture = ExtResource( 3 )
 ao_texture_channel = 0
 normal_enabled = true
-normal_scale = 0.94
+normal_scale = 1.17
 normal_texture = ExtResource( 4 )
 heightmap_enabled = true
 heightmap_scale = 1.37

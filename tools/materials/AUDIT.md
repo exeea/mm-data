@@ -30,8 +30,8 @@ The two incline masks trace to Classic artwork in Git history at `4ad98f6713`.
 
 Eighteen new entries cover 13 shared decal materials, cargo-crate paint, demolition hessian and
 three additional plant cards. This leaves 263 resources, including 261 graphs and two resources
-authored separately. Of these, 217 materials use 770 references to 557 distinct original PNGs
-from 148 assets. The board texture directory contains about 1,974 MiB of PNGs, up from 294 MiB.
+authored separately. Of these, 217 materials use 771 references to 553 distinct original PNGs
+from 147 assets. The board texture directory contains about 1,968 MiB of PNGs, up from 294 MiB.
 The separate graph inputs fell from 286 MiB to 4 MiB. Keeping original files increases the
 installed size. Reused images have the same Git blob when the names differ.
 
@@ -42,7 +42,7 @@ installed size. Reused images have the same Git blob when the names differ.
   as approximated. For the latter, some surface channels were inferred from the colour image.
   See the [creation methods](https://docs.ambientcg.com/creation-methods/) and
   [CC0 terms](https://docs.ambientcg.com/license/).
-- [Poly Haven](https://polyhaven.com/textures) contributed 71 assets, including individual
+- [Poly Haven](https://polyhaven.com/textures) contributed 70 assets, including individual
   textures distributed with models. The register includes the credited artists. The
   [production FAQ](https://docs.polyhaven.com/en/faq) describes their photographic workflow
   and excludes generative AI. See the [CC0 terms](https://polyhaven.com/license).
@@ -70,6 +70,18 @@ review only. They never supply replacement texture files.
   supplies `dirt-floor`. The game blends rotated and translated samples anchored in world space,
   with a common projection for the surface channels and a matching rotation for normals.
   Linear features such as roads retain their directed UVs. The board hex overlay remains intentional.
+- The sand uses [Aerial Beach 01](https://polyhaven.com/a/aerial_beach_01). Its wind ripples vary
+  slightly in bearing between patches. Quarter-turns introduced visible right angles in those
+  ridges. Single surfaces and mixed rock and sand now follow the same prevailing direction.
+- [Ground037](https://ambientcg.com/view?id=Ground037) provides a scanned meadow with exposed soil.
+  The 21 models with lawns, gardens and planted courtyards reference the separate occlusion map.
+  Their UVs, mesh buffers and accessors are unchanged. The game reads roughness from the material.
+  [Rock048](https://ambientcg.com/view?id=Rock048) breaks up exposed rock without imposing straight
+  bands. [Rock022](https://ambientcg.com/view?id=Rock022) retains the horizontal beds on temperate cliffs.
+- The lava material controls the response of [Lava005](https://ambientcg.com/view?id=Lava005) to
+  heat and exposure independently. Its sRGB emission tint is applied in linear space before
+  energy scaling. The visible melt and area lights use the same radiance. The darker
+  [Lava002](https://ambientcg.com/view?id=Lava002) supplies both crust and glowing crevices.
 - Ice fractures, floes, lava coverage, fissures, heat and emission use the game shaders and
   Material Maker parameters. Frost and translucency stay tied to the foliage. Fitted paint,
   glazing, lights, frames, hazard bands and openings use original model coordinates. The sandbag
@@ -113,12 +125,12 @@ review only. They never supply replacement texture files.
 The migration checked the original ZIP lengths and individual entries, plus Poly Haven's
 reported file sizes and MD5s. It compared each installed PNG with the original bytes by SHA-256.
 The same check on Git objects verified that every new or modified image in the data branch is
-a supplier file. All 1,178 previous and 947 current board texture PNGs are in the comparison.
+a supplier file. All 1,178 previous and 948 current board texture PNGs are in the comparison.
 Of 620 original images stored beside the graphs, 33 remain unchanged. The report also links
 18 superseded reference images from the tunnel, sandbag and vehicle tools.
 The customized Material Maker native MCP validated all 261 saved graphs. A fresh descriptor-only
 export for each of the 217 migrated graphs matched its installed resource, including metadata.
-The game directory staged by Gradle contained the same 947 PNG paths. Each of the 770 supplied
+The game directory staged by Gradle contained the same 948 PNG paths. Each of the 771 supplied
 images still matched its source hash and the 217 descriptors matched the data checkout.
 
 From `mm-data/tools`, run the following integrity and geometry tests.
@@ -161,9 +173,20 @@ start and shutdown. It used an isolated preferences file.
 
 The Industrial Park comparison holds camera, light and maps fixed. It changes only terrain
 sampling. In the 1280 × 850 overhead view, high-pass red minus green detail on interior grass
-had correlations of 0.57 to 0.63 at the first five 12 m intervals along both axes. With varied
-sampling the largest absolute correlation was 0.018. Fine contrast rose from 2.91 to 3.05.
+had correlations of 0.4961 to 0.5511 at the first five 12 m intervals along both axes. With varied
+sampling the largest absolute correlation was 0.0076. Fine contrast held at 3.03 in both captures.
 Separate comparisons switch the hex grid off and compare the original UI board with the full update.
+The same check on uniform grassland and sunken grassland gave correlations of at most 0.0081
+in magnitude after the change. These measurements test periodicity at the expected tile spacing.
+They do not measure how noticeable an individual rock or clump is.
+
+The calibration board supplied 204 pairs at 1920 × 1200. They cover two whole-board angles,
+40 regions and three contacts at dawn, midday, dusk and midnight, plus 24 close views at 21 m.
+All 204 updated views repeated exactly in colour, depth and hex ID. The original angled night
+view changed colour at one pixel. A negative extrapolated tint near a lava edge also produced
+unstable colours on Caustic Valley. The crust shader clamps negative weights in helper pixels
+so that neighbouring highlights use a consistent normal. Replay checks include molten edges.
+
 On a 256 m view, the former 64 m repeat in ash had a detail correlation of 0.976 on both axes.
 Mud reached 0.236. Both now measure at most 0.001 in magnitude on interior ground. The two
 procedural materials retain their original graphs and images. The Vulkan mineral ground check

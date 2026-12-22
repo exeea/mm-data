@@ -71,7 +71,7 @@
 				"y": 185.0
 			},
 			"text": "The original maps are shared with the board. Dryness moves the roughness towards a diffuse, dusty finish. Depth times 25 gives relief in percent of one repeat. Export only the resource.",
-			"title": "rock-ground  /  ambientCG  /  Rock047",
+			"title": "rock-ground  /  ambientCG  /  Rock048",
 			"type": "comment"
 		},
 		{
@@ -188,9 +188,9 @@
 			"parameters": {
 				"albedo_color": {
 					"a": 1.0,
-					"b": 0.879999995231628,
-					"g": 0.829999983310699,
-					"r": 0.850000023841858,
+					"b": 0.774999976158142,
+					"g": 0.790000021457672,
+					"r": 0.810000002384186,
 					"type": "Color"
 				},
 				"ao": 1.0,
@@ -199,7 +199,7 @@
 				"emission_energy": 1.0,
 				"flags_transparent": false,
 				"metallic": 0.0,
-				"normal": 1.34,
+				"normal": 1.16,
 				"roughness": 1.0,
 				"size": 10.0,
 				"sss": 0.0
@@ -453,7 +453,7 @@
 		}
 	],
 	"parameters": {},
-	"project_thumbnail": "UklGRkQFAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSJQCAAANoCNteyJJevXrV9HAMpNX7Q9UrMd4gGEea5ksZmYGi3n3AG12ZIzVFT0X4BmrrOXdqqiUUlooyNIJImICmFOsBzh//bn89tcvAK6K1C9SVmbLdb1uM1Y0ZXysX6yVaIx1aRmvObyDqe3OZd3edRt/+PQkGmqR5K945gZIFWIwJFLELu3cv/LMWWPifFry8D0QxFomGoxAjK2Dj374ZtIwjxtd9BN4dcwrksL6lzZvGzg/mxtu+gavDeo0msLNn+xZdX4WN7z2PXyHuo36S5fvP+L8NB1teo/QZoEuNIv7VzVMkvKibwgtFqqhubxnIHFC4id8mwWrv/STbYn/q38Y32Hhzt+8+U0NIOUV96BkqLz04VmJSHwa38jB+PWPPCtRymtuQMlSObhyUmx1GN/Iw/jOvk+tNzuwZGrZ+UPJFlI2kpY2rnEdVTZU9rqCHln3+nSRfITusfObmHwMl43XR7LuyLkVJh9Du0n2vzXbyWSTzGj8l3TIeRh/GV+WTDbJDOBYN0o2UY5Bv0fOfSius/lYCljbuBQlk2iP/YErf9hZ2Uwq+z2u4tN9nWSySA3/FVXUkysHg2YR9HO0JPLsI+uTySA1xq8QIerZD18KmkHQx9ASCObNzTd7tzDfKY4az/9N2vbJpUEXFNo/34lJE6IO9iw3gy4ktKo70JLJwa3eXzS9W4BvV9fhRkz37sj9y5d6NTWl0Pn5DtyQWb1b3fPJzXg1NaTQ0OJO3JDZvQ62bX5pPUFkjhidjh87io6YN0h688NHD7ZIFWIwJFLEWgmfv4wxJfNH9OwzK/t3LlkmGozAse+/BPWJWoPIyU9/2Hhdr3tZp81oODjWL/4AjSV1xyi2XCv6x8bSZBz5v6tKZgdWUDggigIAABARAJ0BKjAAMAA+hTCVR6UioiEx3M34oBCJbGM+UXlhv4vXeSKgL5wuwDrAbcDzAfoB6//SAf2v+3dYB6AHkyful8JP7VfrB7Qt341wNIFgZ+m/md+jfYF6Fv62ewB+uQ9RRtSqG0wRwA061bZyGbrsYbvIb3UzKu7DN+MXDAjGbEHgiYKF+eqWZ2g8KhWplKAA/v1T7DokMhimlQaZ+Xd7Mkq3R1VQgYMe8OSgIGlb05MvhTww/5HOUQbzcsNDFX+6O4dcUP94v28APtzUV5w0cRwGvxsa0oX8Td9aUx2/QzMcJSDJJZabwwDNbBWTqlsTyTCoDMQTmsZdGoq6axiFaGf03mmxmKLJP0kS1sFO9idTSqAjuop48fzK2y/xsbSmyqSg39E//phIr7BWVsg1p+qbVsniaSm2xjSDEET6MweAaf4tNnfkbIxy9N/aL53wWgWnvYtrDOoDlONpmk9vd6HPdjcbmlaaE6llVTDhBXjuGEsyiaPjPw5ax+1g2MgihVTJMX2tOgFNtT0Gjjeqlh2x6bQwNcWT3hc5U0ZOckjcKrAF7nMOCgbdpSNl7cc+EnoLZ1iDT66INeBhFFyc7xkuIr3D7x0HWwkWDEAp+cfUHllypfwUZn8ZNCQEd+a6PfPfrsMOfQlJ++5x+rrU/LDYpCVCjTG6/K9x3Bv4r2U6pHrnWU4sNVNc17Rbi40vgAapUfNRrUPGk5jpC9q5E7iq/mj+c9xC7aMF9gpaVKRcPL0E4jDLH7Q3TwmV2hz7Jx0IyXzabXkNjktlH1i3qey6I9anna7Qjame7eMlrHKpMMvL+RZ2vwRujFwe/9SIvrfIrRkzaTFprLuQm4Ab+RWjJuhw+rAA",
+	"project_thumbnail": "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",
 	"seed_int": 0,
 	"shortdesc": "",
 	"type": "graph"

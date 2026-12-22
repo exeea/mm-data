@@ -70,7 +70,7 @@
 				"x": 900.0,
 				"y": 185.0
 			},
-			"text": "Original provider maps. Radiant molten stream. The red emission channel controls exposed melt separately from linear heat. Adjust the Material controls and export with Godot 4 Original Maps. MegaMek evaluates the additional shader controls when loading. The lit preview shows the base finish.",
+			"text": "Original provider maps. Ridges of moving melt. Independent colour and coverage curves preserve the cooling skin and let the orange emission light nearby terrain. Adjust the Material controls and export with Godot 4 Original Maps. MegaMek evaluates the additional shader controls when loading. The lit preview shows the base finish.",
 			"title": "lava-flow  /  ambientCG  /  Lava005",
 			"type": "comment"
 		},
@@ -195,10 +195,17 @@
 				},
 				"ao": 1.0,
 				"depth_scale": 0.020392157,
-				"emission_energy": 5.65,
-				"emission_power": 2.2,
+				"emission_energy": 6.55,
+				"emission_power": 3.12,
+				"emission_tint": {
+					"a": 1.0,
+					"b": 0.600000023841858,
+					"g": 1.58000004291534,
+					"r": 1.0,
+					"type": "Color"
+				},
 				"flags_transparent": false,
-				"mask_power": 0.59,
+				"mask_power": 0.84,
 				"metallic": 0.0,
 				"normal": 0.56,
 				"roughness": 0.91,
@@ -215,7 +222,7 @@
 							{
 								"file_name": "$(path_prefix).tres",
 								"prompt_overwrite": false,
-								"template": "[gd_resource type=\"ShaderMaterial\" load_steps=7 format=3]\n\n[ext_resource type=\"Shader\" path=\"$(file_prefix).gdshader\" id=\"shader\"]\n[ext_resource type=\"Texture2D\" path=\"$(file_prefix)_albedo.png\" id=\"albedo\"]\n[ext_resource type=\"Texture2D\" path=\"$(file_prefix)_roughness.png\" id=\"roughness\"]\n[ext_resource type=\"Texture2D\" path=\"$(file_prefix)_normal.png\" id=\"normal\"]\n[ext_resource type=\"Texture2D\" path=\"$(file_prefix)_heightmap.png\" id=\"heightmap\"]\n[ext_resource type=\"Texture2D\" path=\"$(file_prefix)_emission.png\" id=\"emission\"]\n\n[resource]\nrender_priority = 0\nshader = ExtResource(\"shader\")\nshader_parameter/albedo = Color($(param:albedo_color.r), $(param:albedo_color.g), $(param:albedo_color.b), $(param:albedo_color.a))\nshader_parameter/texture_albedo = ExtResource(\"albedo\")\nshader_parameter/texture_roughness = ExtResource(\"roughness\")\nshader_parameter/texture_normal = ExtResource(\"normal\")\nshader_parameter/texture_heightmap = ExtResource(\"heightmap\")\nshader_parameter/texture_emission = ExtResource(\"emission\")\nshader_parameter/roughness = $(param:roughness)\nshader_parameter/metallic = $(param:metallic)\nshader_parameter/normal_scale = $(param:normal)\nshader_parameter/heightmap_scale = $(expr:25.0*$(param:depth_scale))\nshader_parameter/emission_energy = $(param:emission_energy)\nshader_parameter/texture_coverage = ExtResource(\"emission\")\nshader_parameter/emission_power = $(param:emission_power)\nshader_parameter/mask_power = $(param:mask_power)\n",
+								"template": "[gd_resource type=\"ShaderMaterial\" load_steps=7 format=3]\n\n[ext_resource type=\"Shader\" path=\"$(file_prefix).gdshader\" id=\"shader\"]\n[ext_resource type=\"Texture2D\" path=\"$(file_prefix)_albedo.png\" id=\"albedo\"]\n[ext_resource type=\"Texture2D\" path=\"$(file_prefix)_roughness.png\" id=\"roughness\"]\n[ext_resource type=\"Texture2D\" path=\"$(file_prefix)_normal.png\" id=\"normal\"]\n[ext_resource type=\"Texture2D\" path=\"$(file_prefix)_heightmap.png\" id=\"heightmap\"]\n[ext_resource type=\"Texture2D\" path=\"$(file_prefix)_emission.png\" id=\"emission\"]\n\n[resource]\nrender_priority = 0\nshader = ExtResource(\"shader\")\nshader_parameter/albedo = Color($(param:albedo_color.r), $(param:albedo_color.g), $(param:albedo_color.b), $(param:albedo_color.a))\nshader_parameter/texture_albedo = ExtResource(\"albedo\")\nshader_parameter/texture_roughness = ExtResource(\"roughness\")\nshader_parameter/texture_normal = ExtResource(\"normal\")\nshader_parameter/texture_heightmap = ExtResource(\"heightmap\")\nshader_parameter/texture_emission = ExtResource(\"emission\")\nshader_parameter/roughness = $(param:roughness)\nshader_parameter/metallic = $(param:metallic)\nshader_parameter/normal_scale = $(param:normal)\nshader_parameter/heightmap_scale = $(expr:25.0*$(param:depth_scale))\nshader_parameter/emission_energy = $(param:emission_energy)\nshader_parameter/texture_coverage = ExtResource(\"emission\")\nshader_parameter/emission_tint = Color($(param:emission_tint.r), $(param:emission_tint.g), $(param:emission_tint.b), 1)\nshader_parameter/emission_power = $(param:emission_power)\nshader_parameter/mask_power = $(param:mask_power)\n",
 								"type": "template"
 							}
 						]
@@ -376,7 +383,7 @@
 						"control": "None",
 						"default": 1.0,
 						"label": "Emission",
-						"max": 1.0,
+						"max": 16.0,
 						"min": 0.0,
 						"name": "emission_energy",
 						"step": 0.01,
@@ -455,16 +462,27 @@
 						"name": "mask_power",
 						"step": 0.01,
 						"type": "float"
+					},
+					{
+						"default": {
+							"a": 1.0,
+							"b": 1.0,
+							"g": 1.0,
+							"r": 1.0
+						},
+						"label": "Emission tint",
+						"name": "emission_tint",
+						"type": "color"
 					}
 				],
-				"preview_shader": "shader_type spatial;\nrender_mode blend_mix,cull_back,diffuse_burley,specular_schlick_ggx\n$if $(connected:opacity_tex) and $(param:flags_transparent)\n,depth_prepass_alpha\n$fi\n;\n\nuniform sampler2D texture_albedo : source_color; // $output(0)\nuniform sampler2D texture_emission : hint_default_black; // $output(2)\nuniform sampler2D texture_normal : hint_normal; // $output(3)\nuniform sampler2D texture_orm : hint_default_white; // $output(1)\nuniform sampler2D texture_subsurface_scattering : hint_default_white; // $output(5)\nuniform sampler2D texture_depth : hint_default_black; // $output(4)\nuniform int depth_min_layers = 64;\nuniform int depth_max_layers = 64;\nuniform vec2 depth_flip = vec2(1.0);\n\nuniform vec3 uv1_scale;\nuniform vec3 uv1_offset;\n\n$definitions\n\nvoid vertex() {\n\tUV=UV*uv1_scale.xy+uv1_offset.xy;\n}\n\nvoid fragment() {\n\tvec2 base_uv = UV;\n\tint texture_size = textureSize(texture_albedo, 0).x;\n\tif (texture_size < 256) {\n\t\tbase_uv = floor(float(texture_size)*base_uv+0.5)/float(texture_size);\n\t}\n$if $(connected:depth_tex)\n\t{\n$begin_generate\n\t\tfloat depth_scale = 0.2*$depth_scale;\n$end_generate\n\t\tvec3 view_dir = normalize(normalize(-VERTEX)*mat3(TANGENT*depth_flip.x,-BINORMAL*depth_flip.y,NORMAL));\n\t\tfloat num_layers = mix(float(depth_max_layers),float(depth_min_layers), abs(dot(vec3(0.0, 0.0, 1.0), view_dir)));\n\t\tfloat layer_depth = 1.0 / num_layers;\n\t\tfloat current_layer_depth = 0.0;\n\t\tvec2 P = view_dir.xy * depth_scale;\n\t\tvec2 delta = P / num_layers / dot(VIEW, NORMAL);\n\t\tvec2  ofs = base_uv;\n\t\tfloat depth = textureLod(texture_depth, ofs,0.0).r;\n\t\tfloat current_depth = 0.0;\n\t\twhile(current_depth < depth) {\n\t\t\tofs -= delta;\n\t\t\tdepth = textureLod(texture_depth, ofs,0.0).r;\n\t\t\tcurrent_depth += layer_depth;\n\t\t}\n\t\tvec2 prev_ofs = ofs + delta;\n\t\tfloat after_depth  = depth - current_depth;\n\t\tfloat before_depth = textureLod(texture_depth, prev_ofs, 0.0).r - current_depth + layer_depth;\n\t\tfloat weight = after_depth / (after_depth - before_depth);\n\t\tofs = mix(ofs,prev_ofs,weight);\n\t\tbase_uv=ofs;\n\t}\n$fi\n$begin_generate\n\tvec4 albedo_tex = texture(texture_albedo, base_uv);\n\tALBEDO = $albedo_color.rgb * mix(pow((albedo_tex + vec4(0.055))/vec4(1.055), vec4(2.4)), albedo_tex/vec4(12.92), lessThan(albedo_tex, vec4(0.04045))).rgb;\n\tvec4 orm_tex = texture(texture_orm, base_uv);\n\tMETALLIC = $metallic*orm_tex.b;\n\tROUGHNESS = $roughness*orm_tex.g;\n\tSPECULAR = 0.5;\n\tNORMAL_MAP = texture(texture_normal, base_uv).rgb;\n\tNORMAL_MAP_DEPTH = $normal;\n\tvec3 emission_tex = texture(texture_emission, base_uv).rgb;\n\tEMISSION = emission_tex*$emission_energy;\n\tAO = orm_tex.r;\n\tAO_LIGHT_AFFECT = $ao;\n$if $(connected:opacity_tex) and $(param:flags_transparent)\n\tALPHA = albedo_tex.a;\n$fi\n$if $(connected:sss_tex)\n\tfloat sss_tex = texture(texture_subsurface_scattering, base_uv).r;\n\tSSS_STRENGTH=$sss*sss_tex;\n$fi\n$end_generate\n}\n",
+				"preview_shader": "shader_type spatial;\nrender_mode blend_mix,cull_back,diffuse_burley,specular_schlick_ggx\n$if $(connected:opacity_tex) and $(param:flags_transparent)\n,depth_prepass_alpha\n$fi\n;\n\nuniform sampler2D texture_albedo : source_color; // $output(0)\nuniform sampler2D texture_emission : hint_default_black; // $output(2)\nuniform sampler2D texture_normal : hint_normal; // $output(3)\nuniform sampler2D texture_orm : hint_default_white; // $output(1)\nuniform sampler2D texture_subsurface_scattering : hint_default_white; // $output(5)\nuniform sampler2D texture_depth : hint_default_black; // $output(4)\nuniform int depth_min_layers = 64;\nuniform int depth_max_layers = 64;\nuniform vec2 depth_flip = vec2(1.0);\n\nuniform vec3 uv1_scale;\nuniform vec3 uv1_offset;\n\n$definitions\n\nvoid vertex() {\n\tUV=UV*uv1_scale.xy+uv1_offset.xy;\n}\n\nvoid fragment() {\n\tvec2 base_uv = UV;\n\tint texture_size = textureSize(texture_albedo, 0).x;\n\tif (texture_size < 256) {\n\t\tbase_uv = floor(float(texture_size)*base_uv+0.5)/float(texture_size);\n\t}\n$if $(connected:depth_tex)\n\t{\n$begin_generate\n\t\tfloat depth_scale = 0.2*$depth_scale;\n$end_generate\n\t\tvec3 view_dir = normalize(normalize(-VERTEX)*mat3(TANGENT*depth_flip.x,-BINORMAL*depth_flip.y,NORMAL));\n\t\tfloat num_layers = mix(float(depth_max_layers),float(depth_min_layers), abs(dot(vec3(0.0, 0.0, 1.0), view_dir)));\n\t\tfloat layer_depth = 1.0 / num_layers;\n\t\tfloat current_layer_depth = 0.0;\n\t\tvec2 P = view_dir.xy * depth_scale;\n\t\tvec2 delta = P / num_layers / dot(VIEW, NORMAL);\n\t\tvec2  ofs = base_uv;\n\t\tfloat depth = textureLod(texture_depth, ofs,0.0).r;\n\t\tfloat current_depth = 0.0;\n\t\twhile(current_depth < depth) {\n\t\t\tofs -= delta;\n\t\t\tdepth = textureLod(texture_depth, ofs,0.0).r;\n\t\t\tcurrent_depth += layer_depth;\n\t\t}\n\t\tvec2 prev_ofs = ofs + delta;\n\t\tfloat after_depth  = depth - current_depth;\n\t\tfloat before_depth = textureLod(texture_depth, prev_ofs, 0.0).r - current_depth + layer_depth;\n\t\tfloat weight = after_depth / (after_depth - before_depth);\n\t\tofs = mix(ofs,prev_ofs,weight);\n\t\tbase_uv=ofs;\n\t}\n$fi\n$begin_generate\n\tvec4 albedo_tex = texture(texture_albedo, base_uv);\n\tALBEDO = $albedo_color.rgb * mix(pow((albedo_tex + vec4(0.055))/vec4(1.055), vec4(2.4)), albedo_tex/vec4(12.92), lessThan(albedo_tex, vec4(0.04045))).rgb;\n\tvec4 orm_tex = texture(texture_orm, base_uv);\n\tMETALLIC = $metallic*orm_tex.b;\n\tROUGHNESS = $roughness*orm_tex.g;\n\tSPECULAR = 0.5;\n\tNORMAL_MAP = texture(texture_normal, base_uv).rgb;\n\tNORMAL_MAP_DEPTH = $normal;\n\tvec3 emission_tex = texture(texture_emission, base_uv).rgb;\n\tvec3 hot = pow(emission_tex, vec3($emission_power));\n\tvec3 tint = pow(($emission_tint.rgb + .055) / 1.055, vec3(2.4));\n\tEMISSION = clamp(hot * tint, vec3(0.0), vec3(1.0)) * $emission_energy;\n\tALBEDO *= 1.0 - smoothstep(.28, .56, pow(emission_tex.r, $mask_power));\n\tAO = orm_tex.r;\n\tAO_LIGHT_AFFECT = $ao;\n$if $(connected:opacity_tex) and $(param:flags_transparent)\n\tALPHA = albedo_tex.a;\n$fi\n$if $(connected:sss_tex)\n\tfloat sss_tex = texture(texture_subsurface_scattering, base_uv).r;\n\tSSS_STRENGTH=$sss*sss_tex;\n$fi\n$end_generate\n}\n",
 				"shortdesc": "Static PBR Material"
 			},
 			"type": "material_export"
 		}
 	],
 	"parameters": {},
-	"project_thumbnail": "UklGRuAEAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSJQCAAANoCNteyJJevXrV9HAMpNX7Q9UrMd4gGEea5ksZmYGi3n3AG12ZIzVFT0X4BmrrOXdqqiUUlooyNIJImICmFOsBzh//bn89tcvAK6K1C9SVmbLdb1uM1Y0ZXysX6yVaIx1aRmvObyDqe3OZd3edRt/+PQkGmqR5K945gZIFWIwJFLELu3cv/LMWWPifFry8D0QxFomGoxAjK2Dj374ZtIwjxtd9BN4dcwrksL6lzZvGzg/mxtu+gavDeo0msLNn+xZdX4WN7z2PXyHuo36S5fvP+L8NB1teo/QZoEuNIv7VzVMkvKibwgtFqqhubxnIHFC4id8mwWrv/STbYn/q38Y32Hhzt+8+U0NIOUV96BkqLz04VmJSHwa38jB+PWPPCtRymtuQMlSObhyUmx1GN/Iw/jOvk+tNzuwZGrZ+UPJFlI2kpY2rnEdVTZU9rqCHln3+nSRfITusfObmHwMl43XR7LuyLkVJh9Du0n2vzXbyWSTzGj8l3TIeRh/GV+WTDbJDOBYN0o2UY5Bv0fOfSius/lYCljbuBQlk2iP/YErf9hZ2Uwq+z2u4tN9nWSySA3/FVXUkysHg2YR9HO0JPLsI+uTySA1xq8QIerZD18KmkHQx9ASCObNzTd7tzDfKY4az/9N2vbJpUEXFNo/34lJE6IO9iw3gy4ktKo70JLJwa3eXzS9W4BvV9fhRkz37sj9y5d6NTWl0Pn5DtyQWb1b3fPJzXg1NaTQ0OJO3JDZvQ62bX5pPUFkjhidjh87io6YN0h688NHD7ZIFWIwJFLEWgmfv4wxJfNH9OwzK/t3LlkmGozAse+/BPWJWoPIyU9/2Hhdr3tZp81oODjWL/4AjSV1xyi2XCv6x8bSZBz5v6tKZgdWUDggJgIAAJAOAJ0BKjAAMAA+kTqYSCWjIqEuOAswsBIJaQDL54Cf4Wu8mEv2zXILCZ9Jf+w8mvzz/zvcD/j39G/1HW8/Xb2AP0pKtNJya+CZvLTnDA3I6+tc3m6ne/44RFIioAdsionWMFeVPC4SzzskYpl8t0BTMt/qqvOZaEUHLuwAAP79U+ZHnowZ/ectK8/ngrTA4d/EWWo2uHI7hO/K/D5gq/dKfxckw436Hv6jARgkRiGipRnEJJbbOBW8yxEpww4DrguQkqUHFd7kw66TST//OUyEBH9oT6Gi/R+2f4Xy7EBGOk0WIGfAzVcnDgqf5c8mlCZ9fdu4KA0ZjuZffixnSG7vywuJKbEtgrexwQS0Q0dJykbK2iPJ8JCXKwfeWtV+kt0ys8zfZD0sGqOWB6VVWfwuDDkqlH5z+5Jc2GwcmQD+ypFJ42sg/42qFdK+ywux2l7y/ENndoKDWq6LTnz9qOf/NF/nbx2cZCillhNH/hqZkpPt2OustrJXEFr2XMOStPQE/l/g1/kUhtXWbEJYdab2Ri9dkPxWMa74H/D2VU5SVNolwRHDhUVo6ovK4iKSRULNyeVBCuKA1xBoOptmsyWchm14/qYFfrKTi2o3ENNQB/JOYMlcG+Ak5sqcxkj52/8GGbP1DFMko2B3LxbeksSlLtsBTH7qJOCI8d7zVSphUxNAsaQ4eLQ0NP9P4HXDvkT1s9pddc7vjvIrXlQ8Ct9uzI/kAAA=",
+	"project_thumbnail": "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",
 	"seed_int": 0,
 	"shortdesc": "",
 	"type": "graph"

@@ -5,7 +5,7 @@
 [ext_resource path="temperate-cliff_normal.png" type="Texture" id=4]
 [ext_resource path="temperate-cliff_heightmap.png" type="Texture" id=5]
 [resource]
-albedo_color = Color(0.99000000953674, 0.98000001907349, 0.94999998807907, 1.0)
+albedo_color = Color(1.4099999666214, 1.39999997615814, 1.37000000476837, 1.0)
 albedo_texture = ExtResource( 1 )
 metallic = 0.0
 roughness = 1.0
@@ -15,7 +15,7 @@ ao_enabled = true
 ao_texture = ExtResource( 3 )
 ao_texture_channel = 0
 normal_enabled = true
-normal_scale = 1.11
+normal_scale = 1.14
 normal_texture = ExtResource( 4 )
 heightmap_enabled = true
 heightmap_scale = 1.86

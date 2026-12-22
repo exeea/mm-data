@@ -311,6 +311,35 @@
         }
       }
     },
+    "Ground037": {
+      "title": "Ground 037",
+      "provider": "ambientCG",
+      "source": "https://ambientcg.com/a/Ground037",
+      "released": "2020-02-02",
+      "method": "photogrammetry",
+      "download": "https://ambientcg.com/get?file=Ground037_1K-PNG.zip",
+      "surfaceMetres": [
+        2.1,
+        2.1
+      ],
+      "files": {
+        "Ground037_1K-PNG_Color.png": {
+          "sha256": "d428f7b2ca3c724bb6534ef6313574b4c07712e41bab84be69ba41a0d32e947d"
+        },
+        "Ground037_1K-PNG_Roughness.png": {
+          "sha256": "4cd4057af73842857b529d29ae4a61fa67de8813333eda0c82bbee4d3fc357b7"
+        },
+        "Ground037_1K-PNG_AmbientOcclusion.png": {
+          "sha256": "9aba077d7150db1a11f64959b22d62711b13519edfbff5d7101bdea76507e7a7"
+        },
+        "Ground037_1K-PNG_NormalGL.png": {
+          "sha256": "163837046d8ea7c15a29f12367b7af90e6509e2e3d6168ecf55824746660b9a7"
+        },
+        "Ground037_1K-PNG_Displacement.png": {
+          "sha256": "69e7e66ebec48870257fd679561a9a7a28ded0fc0a2c2c48e5a8d858bb2e2ac2"
+        }
+      }
+    },
     "Ground056": {
       "title": "Ground 056",
       "provider": "ambientCG",
@@ -1330,28 +1359,28 @@
         }
       }
     },
-    "Rock023": {
-      "title": "Rock 023",
+    "Rock022": {
+      "title": "Rock 022",
       "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/Rock023",
-      "released": "2019-09-29",
+      "source": "https://ambientcg.com/a/Rock022",
+      "released": "2019-09-28",
       "method": "photogrammetry",
-      "download": "https://ambientcg.com/get?file=Rock023_1K-PNG.zip",
+      "download": "https://ambientcg.com/get?file=Rock022_1K-PNG.zip",
       "files": {
-        "Rock023_1K-PNG_Color.png": {
-          "sha256": "075a2f7e2cebc18db09c5e2a3b076fb0d04682ad1583dd766ce4882b975a5b4d"
+        "Rock022_1K-PNG_Color.png": {
+          "sha256": "9728a47a5aa3f8ad1cd73dd622cf741ce8014c0dfab5304cd5c2da20065d475d"
         },
-        "Rock023_1K-PNG_Roughness.png": {
-          "sha256": "e9c85ea8e19ed093f7da205ddbca88bde44447d368a1604886ca14c68d8396a7"
+        "Rock022_1K-PNG_Roughness.png": {
+          "sha256": "45a434cded96c030c455220b5899bcf11ccb440764c1b7aa87e5af6015fb28ac"
         },
-        "Rock023_1K-PNG_AmbientOcclusion.png": {
-          "sha256": "ca517a08699df2b17e5c70a0997105e275b494f0579acaad5ee31c1cb90aba22"
+        "Rock022_1K-PNG_AmbientOcclusion.png": {
+          "sha256": "cb7ae208ae45feada50fbeb2f76717eff2abaacd986733b88ee462f3d6c165f1"
         },
-        "Rock023_1K-PNG_NormalGL.png": {
-          "sha256": "08ca9ef7c27db075e416041479acade60d1a7f2b474b262bdb17ebc50b31bfda"
+        "Rock022_1K-PNG_NormalGL.png": {
+          "sha256": "af0f9768b14263b9fbcd6f24d18a1135a62ccb526276269ef900bf155a06f159"
         },
-        "Rock023_1K-PNG_Displacement.png": {
-          "sha256": "f99a26d2d474f65d6f4e102b64a16bf326ce602b9bd6aac8e5619eaaa3902175"
+        "Rock022_1K-PNG_Displacement.png": {
+          "sha256": "13256c45791ee1894d3f4d40551e7a60cc4957b49cb9839e17a9c931908f49c6"
         }
       }
     },
@@ -1438,31 +1467,6 @@
         }
       }
     },
-    "Rock047": {
-      "title": "Rock 047",
-      "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/Rock047",
-      "released": "2021-11-07",
-      "method": "photogrammetry",
-      "download": "https://ambientcg.com/get?file=Rock047_1K-PNG.zip",
-      "files": {
-        "Rock047_1K-PNG_Color.png": {
-          "sha256": "2e1697ac35b85872e4713ebe8a84918515509cf650b6686661b7e327cdffc1ca"
-        },
-        "Rock047_1K-PNG_Roughness.png": {
-          "sha256": "b0b5d6d1c292e8c3ceb37017cfaf368b43241eeed2decb03a9d3824e74cdc911"
-        },
-        "Rock047_1K-PNG_AmbientOcclusion.png": {
-          "sha256": "45a2eeb98a1bde62aeff4112f249624857758c887c072b17715a84d5e75238cd"
-        },
-        "Rock047_1K-PNG_NormalGL.png": {
-          "sha256": "08034c934f0d04eb39803ea75c2f004d4d556022f372bc38843587cadab71b90"
-        },
-        "Rock047_1K-PNG_Displacement.png": {
-          "sha256": "5dae1e68c069df9e1f215243466cf224784d93e6cdd697f201799c594b43277c"
-        }
-      }
-    },
     "Rock048": {
       "title": "Rock 048",
       "provider": "ambientCG",
@@ -1482,6 +1486,9 @@
         },
         "Rock048_1K-PNG_NormalGL.png": {
           "sha256": "90561e3de12eafe960c4d2bad904db96552043df02d4babebffb2372c9d1e1e3"
+        },
+        "Rock048_1K-PNG_Displacement.png": {
+          "sha256": "83575f10695100b6b42807029a88b85e2af78d694f8f256e9aaf402e582b8bdf"
         }
       }
     },
@@ -1529,9 +1536,6 @@
         },
         "Rock058_1K-PNG_NormalGL.png": {
           "sha256": "781ab9b964409cb5cb3e6cdda3ea8f8fe2dcad824cf474a0df775d4b47a79054"
-        },
-        "Rock058_1K-PNG_Displacement.png": {
-          "sha256": "b9168014bc3914a8b0f1b4f5891f7e528d473a0ceae11ba0f35af3b8376a86b6"
         }
       }
     },
@@ -2739,37 +2743,6 @@
         "ground_grey_diff_1k.png": {
           "sha256": "ea60b5e62430c545c9ddf4fd46bdf7c6b6b9bcf07ce653c324f4703d9f2f07c0",
           "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/ground_grey/ground_grey_diff_1k.png"
-        }
-      }
-    },
-    "leafy_grass": {
-      "title": "Leafy Grass",
-      "provider": "Poly Haven",
-      "source": "https://polyhaven.com/a/leafy_grass",
-      "released": "2023-05-27",
-      "authors": {
-        "Charlotte Baglioni": "All"
-      },
-      "surfaceMetres": [
-        2.0,
-        2.0
-      ],
-      "files": {
-        "leafy_grass_diff_1k.png": {
-          "sha256": "2a4356e6aef5db70bb803a31fa265321b733b1f77c7c80ac26ae9aa0552f345d",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/leafy_grass/leafy_grass_diff_1k.png"
-        },
-        "leafy_grass_arm_1k.png": {
-          "sha256": "49d0cc8d0354eef10383c2a19323b2e690d5feec7a9e583876a5cc53d4cdce15",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/leafy_grass/leafy_grass_arm_1k.png"
-        },
-        "leafy_grass_nor_gl_1k.png": {
-          "sha256": "7cba8d8a3cbd14663fd974b73ecebcbb42e0cc258d912867e9dd67a5582ca4d9",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/leafy_grass/leafy_grass_nor_gl_1k.png"
-        },
-        "leafy_grass_disp_1k.png": {
-          "sha256": "6e77cbd0c745bf02700dc235ac107083be788c23ac1d8a9d86e56863eecbc537",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/leafy_grass/leafy_grass_disp_1k.png"
         }
       }
     },
@@ -5018,7 +4991,7 @@
     },
     "terrain/lava/lava-flow": {
       "asset": "Lava005",
-      "reason": "Radiant molten stream. The red emission channel controls exposed melt separately from linear heat.",
+      "reason": "Ridges of moving melt. Independent colour and coverage curves preserve the cooling skin and let the orange emission light nearby terrain.",
       "maps": {
         "albedo": "Lava005_1K-PNG_Color.png",
         "roughness": "Lava005_1K-PNG_Roughness.png",
@@ -5237,13 +5210,14 @@
       }
     },
     "terrain/surfaces/grassland-ground": {
-      "asset": "leafy_grass",
-      "reason": "Scattered small leaves and grasses with a green meadow tint.",
+      "asset": "Ground037",
+      "reason": "Grass, moss and bare soil from the same scan. Broken patches meet the live meadow blades without a repeated lawn pattern.",
       "maps": {
-        "albedo": "leafy_grass_diff_1k.png",
-        "orm": "leafy_grass_arm_1k.png",
-        "normal": "leafy_grass_nor_gl_1k.png",
-        "heightmap": "leafy_grass_disp_1k.png"
+        "albedo": "Ground037_1K-PNG_Color.png",
+        "roughness": "Ground037_1K-PNG_Roughness.png",
+        "ao": "Ground037_1K-PNG_AmbientOcclusion.png",
+        "normal": "Ground037_1K-PNG_NormalGL.png",
+        "heightmap": "Ground037_1K-PNG_Displacement.png"
       }
     },
     "terrain/surfaces/lunar-cliff": {
@@ -5340,19 +5314,19 @@
       }
     },
     "terrain/surfaces/rock-ground": {
-      "asset": "Rock047",
-      "reason": "Uneven exposed bedrock with weathered patches.",
+      "asset": "Rock048",
+      "reason": "Broken, weathered bedrock with irregular fissures. The fractured grain stays legible where the plate meets gravel and sand.",
       "maps": {
-        "albedo": "Rock047_1K-PNG_Color.png",
-        "roughness": "Rock047_1K-PNG_Roughness.png",
-        "ao": "Rock047_1K-PNG_AmbientOcclusion.png",
-        "normal": "Rock047_1K-PNG_NormalGL.png",
-        "heightmap": "Rock047_1K-PNG_Displacement.png"
+        "albedo": "Rock048_1K-PNG_Color.png",
+        "roughness": "Rock048_1K-PNG_Roughness.png",
+        "ao": "Rock048_1K-PNG_AmbientOcclusion.png",
+        "normal": "Rock048_1K-PNG_NormalGL.png",
+        "heightmap": "Rock048_1K-PNG_Displacement.png"
       }
     },
     "terrain/surfaces/sand-ground": {
       "asset": "aerial_beach_01",
-      "reason": "Aerial sand ripples, even colour, no footprints.",
+      "reason": "Wind ripples from an aerial sand scan. The renderer varies their phase and keeps a prevailing direction wherever sand meets rock.",
       "maps": {
         "albedo": "aerial_beach_01_diff_1k.png",
         "orm": "aerial_beach_01_arm_1k.png",
@@ -5403,14 +5377,14 @@
       }
     },
     "terrain/surfaces/temperate-cliff": {
-      "asset": "Rock023",
-      "reason": "Weathered stratified stone with long bed joints.",
+      "asset": "Rock022",
+      "reason": "Stratified stone keeps long, dark bed joints visible on the vertical faces.",
       "maps": {
-        "albedo": "Rock023_1K-PNG_Color.png",
-        "roughness": "Rock023_1K-PNG_Roughness.png",
-        "ao": "Rock023_1K-PNG_AmbientOcclusion.png",
-        "normal": "Rock023_1K-PNG_NormalGL.png",
-        "heightmap": "Rock023_1K-PNG_Displacement.png"
+        "albedo": "Rock022_1K-PNG_Color.png",
+        "roughness": "Rock022_1K-PNG_Roughness.png",
+        "ao": "Rock022_1K-PNG_AmbientOcclusion.png",
+        "normal": "Rock022_1K-PNG_NormalGL.png",
+        "heightmap": "Rock022_1K-PNG_Displacement.png"
       }
     },
     "terrain/surfaces/temperate-debris": {
@@ -5496,14 +5470,14 @@
       }
     },
     "terrain/surfaces/volcano-cliff": {
-      "asset": "Rock058",
-      "reason": "Charcoal basalt with vertical fractures.",
+      "asset": "Rock048",
+      "reason": "Pitted grey rock with a cool charcoal tint. Irregular breaks remain visible next to the bright molten falls.",
       "maps": {
-        "albedo": "Rock058_1K-PNG_Color.png",
-        "roughness": "Rock058_1K-PNG_Roughness.png",
-        "ao": "Rock058_1K-PNG_AmbientOcclusion.png",
-        "normal": "Rock058_1K-PNG_NormalGL.png",
-        "heightmap": "Rock058_1K-PNG_Displacement.png"
+        "albedo": "Rock048_1K-PNG_Color.png",
+        "roughness": "Rock048_1K-PNG_Roughness.png",
+        "ao": "Rock048_1K-PNG_AmbientOcclusion.png",
+        "normal": "Rock048_1K-PNG_NormalGL.png",
+        "heightmap": "Rock048_1K-PNG_Displacement.png"
       }
     },
     "terrain/surfaces/volcano-floor": {

@@ -5,7 +5,7 @@
 [ext_resource path="rock-ground_normal.png" type="Texture" id=4]
 [ext_resource path="rock-ground_heightmap.png" type="Texture" id=5]
 [resource]
-albedo_color = Color(0.85000002384186, 0.8299999833107, 0.87999999523163, 1.0)
+albedo_color = Color(0.81000000238419, 0.79000002145767, 0.77499997615814, 1.0)
 albedo_texture = ExtResource( 1 )
 metallic = 0.0
 roughness = 1.0
@@ -15,7 +15,7 @@ ao_enabled = true
 ao_texture = ExtResource( 3 )
 ao_texture_channel = 0
 normal_enabled = true
-normal_scale = 1.34
+normal_scale = 1.16
 normal_texture = ExtResource( 4 )
 heightmap_enabled = true
 heightmap_scale = 3.35

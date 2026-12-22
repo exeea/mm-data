@@ -8,7 +8,7 @@
 [resource]
 render_priority = 0
 shader = ExtResource("shader")
-shader_parameter/albedo = Color(0.88999998569489, 0.97000002861023, 0.85000002384186, 1.0)
+shader_parameter/albedo = Color(0.96299999952316, 1.02600002288818, 0.95099997520447, 1.0)
 shader_parameter/texture_albedo = ExtResource("albedo")
 shader_parameter/texture_roughness = ExtResource("roughness")
 shader_parameter/texture_normal = ExtResource("normal")
@@ -20,6 +20,6 @@ shader_parameter/normal_scale = 1.06
 shader_parameter/heightmap_scale = 7.921568625
 shader_parameter/emission_energy = 1.0
 shader_parameter/texture_glow = ExtResource("emission")
-shader_parameter/emission_power = 3.2
-shader_parameter/mask_power = 2.25
+shader_parameter/emission_power = 4.93
+shader_parameter/mask_power = 4.82
 
