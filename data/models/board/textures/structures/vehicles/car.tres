@@ -3,14 +3,13 @@
 [ext_resource path="car_roughness.png" type="Texture" id=2]
 [ext_resource path="car_normal.png" type="Texture" id=3]
 [resource]
-albedo_color = Color(0.96200001239777, 0.966000020504, 0.97699999809265, 1.0)
+albedo_color = Color(1.0, 1.0, 1.0, 1.0)
 albedo_texture = ExtResource( 1 )
-metallic = 0.16
-roughness = 0.63
+metallic = 0.24
+roughness = 0.8
 roughness_texture = ExtResource( 2 )
 roughness_texture_channel = 0
 normal_enabled = true
-normal_scale = 0.2
+normal_scale = 0.18
 normal_texture = ExtResource( 3 )
-metadata/mmFittings = Vector4(1, 0.271, 0.43, 0.745)
 metadata/mmPaintMask = true

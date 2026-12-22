@@ -212,7 +212,7 @@ class Shell:
 
 
 def board_material(key, depth):
-    """A GLB material that draws a board material: the maps its folder holds. `#cut` marks the cutout use of one."""
+    """Keep cutout and two-sided glazing in their respective board render passes."""
     name = key.split('#')[0]
     textures = []
     for kind, suffix in (('DIFFUSE', 'albedo'), ('NORMAL', 'normal'), ('AMBIENT', 'orm'), ('METALLIC_ROUGHNESS', 'orm')):
@@ -223,6 +223,8 @@ def board_material(key, depth):
     material = {'id': key, 'diffuse': [1.0, 1.0, 1.0], 'roughness': 1.0, 'metallic': 1.0, 'textures': textures}
     if key.endswith('#cut'):
         material['alphaTest'] = .5
+    elif key.endswith('#glass'):
+        material.update(alphaMode='BLEND', doubleSided=True)
     return material
 
 

@@ -9,10 +9,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 from photo_shell import BOARD, Sheet, Shell, carried
-from car_body import CARS, Car
+from car_body import CARS, TRIANGLE_BUDGETS, Car
 from glb_geometry import write_glb
 
-HEAVY_WHEEL, CAR_WHEEL = 'structures/vehicles/heavy-wheel', 'structures/vehicles/car-wheel'
+HEAVY_WHEEL = 'structures/vehicles/heavy-wheel'
 CAR_PRESETS = [["Silver", "#b8b8b8"], ["Gray", "#707070"], ["White", "#d1d1d1"], ["Blue", "#142ba6"], ["Steel", "#546985"], ["Azure", "#245c99"],
                ["Orange", "#996121"], ["Olive", "#7a701a"], ["Yellow", "#b8b014"], ["Teal", "#248f8a"], ["Pink", "#7a3d5c"], ["Purple", "#8f2482"],
                ["Green", "#14ab1a"], ["Red", "#a6140a"], ["Maroon", "#54120f"], ["Mustard", "#806b1a"], ["Turquoise", "#267380"],
@@ -377,33 +377,7 @@ def parking_barrier(lod):
 # -- Cars -------------------------------------------------------------------------------------------
 
 def car(name):
-    """Loft the body through its measured outlines. The distant shell uses only the main corners."""
-    body = Car(name)
-
-    def build(lod):
-        shell = Shell(body.sheet, paint=CAR_PAINT)
-        far = lod == 2
-        stations = body.stations
-        if far:
-            stations = [(y, [outline[k] for k in (0, 2, 4)]) for y, outline in (stations[s] for s in (0, 2, 3, 4, 5, 7))]
-        for (y0, a), (y1, b) in zip(stations, stations[1:]):
-            away = (0, (y0+y1)/2, 1.2)
-            for band in range(len(a)-1):
-                for sx in (1, -1):
-                    shell.project(None, [(sx*a[band][0], y0, a[band][1]), (sx*a[band+1][0], y0, a[band+1][1]),
-                                         (sx*b[band+1][0], y1, b[band+1][1]), (sx*b[band][0], y1, b[band][1])], away)
-            if far:
-                shell.project(None, [(a[-1][0], y0, a[-1][1]), (-a[-1][0], y0, a[-1][1]),
-                                     (-b[-1][0], y1, b[-1][1]), (b[-1][0], y1, b[-1][1])], away)
-        for (y_end, outline), view in ((stations[0], 'front'), (stations[-1], 'rear')):
-            ring = [(x, y_end, z_) for x, z_ in outline]+[(-x, y_end, z_) for x, z_ in outline[-1 if far else -2::-1]]
-            shell.project(view, ring, (0, 0, 1.2))
-        for sx in (1, -1):
-            for y, radius in body.wheels:
-                shell.wheel(sx*(body.half-.3), y, radius, .6, sx, CAR_WHEEL, (10, 6, 4)[lod], back=lod == 0, lowest=far,
-                            tread=not far)
-        return shell
-    return build
+    return lambda lod: Car(name, lod, CAR_PAINT)
 
 
 PAINT_SLOT = {'name': 'Paint', 'colour': '#a6140a', 'presets': CAR_PRESETS}
@@ -417,7 +391,7 @@ VEHICLES = {'straddle-carrier': (straddle_carrier, 'scenery/seaport/yard', 3, 90
             'parking-barrier': (parking_barrier, 'scenery/vehicles', 2, 80, None),
             'parking-shelter': (shelter(True), 'scenery/vehicles', 2, 200, None),
             'parking-shelter-no-floor': (shelter(False), 'scenery/vehicles', 2, 200, None),
-            **{name: (car(name), 'scenery/vehicles', 3, 500, PAINT_SLOT)
+            **{name: (car(name), 'scenery/vehicles', 3, TRIANGLE_BUDGETS[0], PAINT_SLOT)
                for name in CARS}}
 
 

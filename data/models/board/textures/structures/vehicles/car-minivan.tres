@@ -3,14 +3,13 @@
 [ext_resource path="car-minivan_roughness.png" type="Texture" id=2]
 [ext_resource path="car-minivan_normal.png" type="Texture" id=3]
 [resource]
-albedo_color = Color(0.96899998188019, 0.96499997377396, 0.94999998807907, 1.0)
+albedo_color = Color(1.0, 1.0, 1.0, 1.0)
 albedo_texture = ExtResource( 1 )
-metallic = 0.16
-roughness = 0.63
+metallic = 0.22
+roughness = 0.86
 roughness_texture = ExtResource( 2 )
 roughness_texture_channel = 0
 normal_enabled = true
-normal_scale = 0.2
+normal_scale = 0.18
 normal_texture = ExtResource( 3 )
-metadata/mmFittings = Vector4(1, 0.147, 0.371, 0.932)
 metadata/mmPaintMask = true

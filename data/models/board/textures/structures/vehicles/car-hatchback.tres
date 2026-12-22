@@ -3,14 +3,13 @@
 [ext_resource path="car-hatchback_roughness.png" type="Texture" id=2]
 [ext_resource path="car-hatchback_normal.png" type="Texture" id=3]
 [resource]
-albedo_color = Color(0.96299999952316, 0.96399998664856, 0.97799998521805, 1.0)
+albedo_color = Color(1.0, 1.0, 1.0, 1.0)
 albedo_texture = ExtResource( 1 )
-metallic = 0.16
-roughness = 0.63
+metallic = 0.17
+roughness = 0.89
 roughness_texture = ExtResource( 2 )
 roughness_texture_channel = 0
 normal_enabled = true
-normal_scale = 0.2
+normal_scale = 0.18
 normal_texture = ExtResource( 3 )
-metadata/mmFittings = Vector4(1, 0.232, 0.446, 0.885)
 metadata/mmPaintMask = true
