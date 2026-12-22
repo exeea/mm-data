@@ -260,6 +260,23 @@ def retextured(family_name, name):
     return [sum(len(part['indices']) for part in levels[index]['meshes'][0]['parts']) // 3 for index in range(3)]
 
 
+def blend_cup_skin(vertices):
+    """The stalk and cap share skin but have different corner colours at the weld.
+    Join their linear RGB after each decimation, keeping the lip, gills and UV seams intact.
+    """
+    skin = {}
+    for i in range(0, len(vertices), 12):
+        u, v = vertices[i + 10:i + 12]
+        if u < .5 and v < .5:
+            skin.setdefault(tuple(vertices[i:i + 3]), []).append(i + 6)
+    for corners in skin.values():
+        colors = {tuple(vertices[i:i + 3]) for i in corners}
+        if len(colors) > 1:
+            shared = [sum(channel) / len(colors) for channel in zip(*colors)]
+            for i in corners:
+                vertices[i:i + 3] = shared
+
+
 def build(family_name, name):
     family = FAMILIES[family_name]
     original = authored(family_name, name)
@@ -287,6 +304,8 @@ def build(family_name, name):
             if kept >= COVERAGE:
                 break
             budget = int(budget * GROWTH)
+        if name.startswith('cup-'):
+            blend_cup_skin(vertices)
         node = f'{name}-lod{index}'
         part = f'{node}-{material["id"]}'
         levels[index] = {'id': node, 'meshes': [{'attributes': ['POSITION', 'NORMAL', 'COLOR', 'TEXCOORD0'],
