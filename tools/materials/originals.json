@@ -1191,6 +1191,31 @@
         }
       }
     },
+    "Rock023": {
+      "title": "Rock 023",
+      "provider": "ambientCG",
+      "source": "https://ambientcg.com/a/Rock023",
+      "released": "2019-09-29",
+      "method": "photogrammetry",
+      "download": "https://ambientcg.com/get?file=Rock023_1K-PNG.zip",
+      "files": {
+        "Rock023_1K-PNG_Color.png": {
+          "sha256": "075a2f7e2cebc18db09c5e2a3b076fb0d04682ad1583dd766ce4882b975a5b4d"
+        },
+        "Rock023_1K-PNG_Roughness.png": {
+          "sha256": "e9c85ea8e19ed093f7da205ddbca88bde44447d368a1604886ca14c68d8396a7"
+        },
+        "Rock023_1K-PNG_AmbientOcclusion.png": {
+          "sha256": "ca517a08699df2b17e5c70a0997105e275b494f0579acaad5ee31c1cb90aba22"
+        },
+        "Rock023_1K-PNG_NormalGL.png": {
+          "sha256": "08ca9ef7c27db075e416041479acade60d1a7f2b474b262bdb17ebc50b31bfda"
+        },
+        "Rock023_1K-PNG_Displacement.png": {
+          "sha256": "f99a26d2d474f65d6f4e102b64a16bf326ce602b9bd6aac8e5619eaaa3902175"
+        }
+      }
+    },
     "Rock040": {
       "title": "Rock 040",
       "provider": "ambientCG",
@@ -1758,6 +1783,37 @@
         "brown_mud_rocks_01_disp_1k.png": {
           "sha256": "74f59ec7f8dc5f531abc8232f18d92efd336e542df4394cbd3df9a8310b9ab69",
           "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brown_mud_rocks_01/brown_mud_rocks_01_disp_1k.png"
+        }
+      }
+    },
+    "burned_ground_01": {
+      "title": "Burned Ground 01",
+      "provider": "Poly Haven",
+      "source": "https://polyhaven.com/a/burned_ground_01",
+      "released": "2018-08-24",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "surfaceMetres": [
+        1.0,
+        1.0
+      ],
+      "files": {
+        "burned_ground_01_diff_1k.png": {
+          "sha256": "d66dba8dedc3b71a6255d00afd4a5d7931cb776939902657ff71f02bf72a1c85",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/burned_ground_01/burned_ground_01_diff_1k.png"
+        },
+        "burned_ground_01_arm_1k.png": {
+          "sha256": "ae965c6e88da5ae2371028c862a275a3229957d89dabbfea6f585759ed4f52db",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/burned_ground_01/burned_ground_01_arm_1k.png"
+        },
+        "burned_ground_01_nor_gl_1k.png": {
+          "sha256": "116bb3d2daed538e6b3f0a9bf6c5a8c4180331d877a6efe1ff7db5e019ff0b56",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/burned_ground_01/burned_ground_01_nor_gl_1k.png"
+        },
+        "burned_ground_01_disp_1k.png": {
+          "sha256": "d0b7efd09b1f7f8790532d48b2ec3b9e59c4e3a30e71cafe93bbd0654a180fe9",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/burned_ground_01/burned_ground_01_disp_1k.png"
         }
       }
     },
@@ -2501,6 +2557,37 @@
         }
       }
     },
+    "marble_cliff_06": {
+      "title": "Marble Cliff 06",
+      "provider": "Poly Haven",
+      "source": "https://polyhaven.com/a/marble_cliff_06",
+      "released": "2026-05-28",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "surfaceMetres": [
+        8.141,
+        8.141
+      ],
+      "files": {
+        "marble_cliff_06_diff_1k.png": {
+          "sha256": "9d1a3e3f8bb26455ac6f6c4b507f64ee6b437ed353033333271f4ab314348bfe",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_06/marble_cliff_06_diff_1k.png"
+        },
+        "marble_cliff_06_arm_1k.png": {
+          "sha256": "1137caafb24e0cbadb337913c3527b500e119bd66f6f394cc3410f4744e73013",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_06/marble_cliff_06_arm_1k.png"
+        },
+        "marble_cliff_06_nor_gl_1k.png": {
+          "sha256": "2ec9356ade41038b51dd0446a740a853e4aa1c2a8f571050477f8ab7feb50348",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_06/marble_cliff_06_nor_gl_1k.png"
+        },
+        "marble_cliff_06_disp_1k.png": {
+          "sha256": "0466b31af9ad5cf4b0b78e2626f93ae7bed5b072d531300ff61832ca39c1cd95",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_06/marble_cliff_06_disp_1k.png"
+        }
+      }
+    },
     "mud_forest": {
       "title": "Mud Forest",
       "provider": "Poly Haven",
@@ -2560,37 +2647,6 @@
         "old_planks_02_disp_1k.png": {
           "sha256": "85658e5e26a6b8c0242dc490686ee1ad9b47bd8813daf7b7fcce97752b391f13",
           "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/old_planks_02/old_planks_02_disp_1k.png"
-        }
-      }
-    },
-    "old_sandstone_02": {
-      "title": "Old Sandstone 02",
-      "provider": "Poly Haven",
-      "source": "https://polyhaven.com/a/old_sandstone_02",
-      "released": "2023-05-23",
-      "authors": {
-        "Dimitrios Savva": "All"
-      },
-      "surfaceMetres": [
-        1.53,
-        1.53
-      ],
-      "files": {
-        "old_sandstone_02_diff_1k.png": {
-          "sha256": "ca3e5b07f6c15590382efe65c28d75356373d24612d6b1f1c42a108b6f0c2a13",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/old_sandstone_02/old_sandstone_02_diff_1k.png"
-        },
-        "old_sandstone_02_arm_1k.png": {
-          "sha256": "c629651141eb11020b332f33d33a04b04648e44e977dac6f8449c25cea6e65ae",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/old_sandstone_02/old_sandstone_02_arm_1k.png"
-        },
-        "old_sandstone_02_nor_gl_1k.png": {
-          "sha256": "30ba8ed16b7fee1aadf369064f9d1c02d5b986d0ea4a48c18c28d4074d1cfdd1",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/old_sandstone_02/old_sandstone_02_nor_gl_1k.png"
-        },
-        "old_sandstone_02_disp_1k.png": {
-          "sha256": "7d46c51589a15b2cebf226e7053702d64a0f400df4f31103ba06ac7ab98adc65",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/old_sandstone_02/old_sandstone_02_disp_1k.png"
         }
       }
     },
@@ -2794,70 +2850,6 @@
         "rock_04_disp_1k.png": {
           "sha256": "86a55161a9cde5119140b5dad500f6d98378ad1a70a9f59d840b5ce9a4cf11e0",
           "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_04/rock_04_disp_1k.png"
-        }
-      }
-    },
-    "rock_boulder_dry": {
-      "title": "Rock Boulder Dry",
-      "provider": "Poly Haven",
-      "source": "https://polyhaven.com/a/rock_boulder_dry",
-      "released": "2021-11-02",
-      "authors": {
-        "Dimitrios Savva": "Photography",
-        "Rico Cilliers": "Processing"
-      },
-      "surfaceMetres": [
-        1.8,
-        1.8
-      ],
-      "files": {
-        "rock_boulder_dry_diff_1k.png": {
-          "sha256": "0bfb547e1785e4639a3735b2412099dac8d3077e39777299e4e273da6efd8ed5",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_boulder_dry/rock_boulder_dry_diff_1k.png"
-        },
-        "rock_boulder_dry_arm_1k.png": {
-          "sha256": "577f8e95d91e83e4786d1706f3136ea6f2435829e8699533857723ae254981f9",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_boulder_dry/rock_boulder_dry_arm_1k.png"
-        },
-        "rock_boulder_dry_nor_gl_1k.png": {
-          "sha256": "7ae21a2702d613d9d3eedcfb8b42d212b69302c07e2c4fd94ecaa91d52e9345b",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_boulder_dry/rock_boulder_dry_nor_gl_1k.png"
-        },
-        "rock_boulder_dry_disp_1k.png": {
-          "sha256": "9c5115c569d8f3c1520193266de069768b0cb15337f22a6756dfebf1bb6eb612",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_boulder_dry/rock_boulder_dry_disp_1k.png"
-        }
-      }
-    },
-    "rock_face_03": {
-      "title": "Rock Face 03",
-      "provider": "Poly Haven",
-      "source": "https://polyhaven.com/a/rock_face_03",
-      "released": "2024-02-06",
-      "authors": {
-        "Dario Barresi": "Photography",
-        "Rico Cilliers": "Processing"
-      },
-      "surfaceMetres": [
-        2.7,
-        2.7
-      ],
-      "files": {
-        "rock_face_03_diff_1k.png": {
-          "sha256": "6f3be181a09c1489e9a355f86810bcfe5e43e4de9f9e21648cef51fa68220f91",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_face_03/rock_face_03_diff_1k.png"
-        },
-        "rock_face_03_arm_1k.png": {
-          "sha256": "eaaa652739e6ba9374251cd639ba855885b189bfc0e80e1a15359b13eb10543a",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_face_03/rock_face_03_arm_1k.png"
-        },
-        "rock_face_03_nor_gl_1k.png": {
-          "sha256": "69cb133b4c6e7d046820bf5d1642dde3bbbaa56e5d4c889992ba251db8cf5218",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_face_03/rock_face_03_nor_gl_1k.png"
-        },
-        "rock_face_03_disp_1k.png": {
-          "sha256": "db8c173dd33a21d6eaa1c16f1f369bde045260a10c0576016d08a3f89f97bbd6",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_face_03/rock_face_03_disp_1k.png"
         }
       }
     },
@@ -3251,6 +3243,37 @@
         "sandstone_blocks_08_nor_gl_1k.png": {
           "sha256": "375b4b78d1b406b7d4a72d3dcf1340154ff196c08701d84385eba73c065aa153",
           "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/sandstone_blocks_08/sandstone_blocks_08_nor_gl_1k.png"
+        }
+      }
+    },
+    "sandstone_cracks": {
+      "title": "Sandstone Cracks",
+      "provider": "Poly Haven",
+      "source": "https://polyhaven.com/a/sandstone_cracks",
+      "released": "2018-11-05",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "surfaceMetres": [
+        2.0,
+        2.0
+      ],
+      "files": {
+        "sandstone_cracks_diff_1k.png": {
+          "sha256": "29a5164a73c78244570a3c21a46caf8f702004d21da644ff70d9e2a282abb3cf",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/sandstone_cracks/sandstone_cracks_diff_1k.png"
+        },
+        "sandstone_cracks_arm_1k.png": {
+          "sha256": "a37f4645eceebd348d97b7b30ac399d902ca2195970222b894cb8c74087d884e",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/sandstone_cracks/sandstone_cracks_arm_1k.png"
+        },
+        "sandstone_cracks_nor_gl_1k.png": {
+          "sha256": "fff4b00ade517fa543ff86cb1d688cf2536578fc6fecf36d9b42ef37bfba8a64",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/sandstone_cracks/sandstone_cracks_nor_gl_1k.png"
+        },
+        "sandstone_cracks_disp_1k.png": {
+          "sha256": "392254d0851e84d1750a679a7add8f96d4043c3634763758f738762a55d3c8c2",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/sandstone_cracks/sandstone_cracks_disp_1k.png"
         }
       }
     },
@@ -4469,13 +4492,14 @@
       }
     },
     "terrain/surfaces/arid-cliff": {
-      "asset": "rock_face_03",
-      "reason": "Stratified ochre rock face with horizontal weathering.",
+      "asset": "Rock023",
+      "reason": "Broken horizontal beds and fine joints in a warm, layered cliff. The ledges follow the rock face through each bend.",
       "maps": {
-        "albedo": "rock_face_03_diff_1k.png",
-        "orm": "rock_face_03_arm_1k.png",
-        "normal": "rock_face_03_nor_gl_1k.png",
-        "heightmap": "rock_face_03_disp_1k.png"
+        "albedo": "Rock023_1K-PNG_Color.png",
+        "roughness": "Rock023_1K-PNG_Roughness.png",
+        "ao": "Rock023_1K-PNG_AmbientOcclusion.png",
+        "normal": "Rock023_1K-PNG_NormalGL.png",
+        "heightmap": "Rock023_1K-PNG_Displacement.png"
       }
     },
     "terrain/surfaces/arid-debris": {
@@ -4490,13 +4514,13 @@
       }
     },
     "terrain/surfaces/arid-stone": {
-      "asset": "old_sandstone_02",
-      "reason": "Layered ochre sandstone on individual arid rocks.",
+      "asset": "marble_cliff_06",
+      "reason": "Individual weathered stones with angular fractures and a dusty ochre surface.",
       "maps": {
-        "albedo": "old_sandstone_02_diff_1k.png",
-        "orm": "old_sandstone_02_arm_1k.png",
-        "normal": "old_sandstone_02_nor_gl_1k.png",
-        "heightmap": "old_sandstone_02_disp_1k.png"
+        "albedo": "marble_cliff_06_diff_1k.png",
+        "orm": "marble_cliff_06_arm_1k.png",
+        "normal": "marble_cliff_06_nor_gl_1k.png",
+        "heightmap": "marble_cliff_06_disp_1k.png"
       }
     },
     "terrain/surfaces/beach-ground": {
@@ -4551,13 +4575,13 @@
       }
     },
     "terrain/surfaces/desert-cap": {
-      "asset": "rock_boulder_dry",
-      "reason": "Pale dry caprock, contrasting with the sand below.",
+      "asset": "sandstone_cracks",
+      "reason": "Pale compacted sandstone with tight fissures and fine sand on the rim of the plateau.",
       "maps": {
-        "albedo": "rock_boulder_dry_diff_1k.png",
-        "orm": "rock_boulder_dry_arm_1k.png",
-        "normal": "rock_boulder_dry_nor_gl_1k.png",
-        "heightmap": "rock_boulder_dry_disp_1k.png"
+        "albedo": "sandstone_cracks_diff_1k.png",
+        "orm": "sandstone_cracks_arm_1k.png",
+        "normal": "sandstone_cracks_nor_gl_1k.png",
+        "heightmap": "sandstone_cracks_disp_1k.png"
       }
     },
     "terrain/surfaces/desert-floor": {
@@ -4820,6 +4844,16 @@
         "orm": "rock_04_arm_1k.png",
         "normal": "rock_04_nor_gl_1k.png",
         "heightmap": "rock_04_disp_1k.png"
+      }
+    },
+    "terrain/surfaces/scorch-detail": {
+      "asset": "burned_ground_01",
+      "reason": "Fine charred earth, scattered gravel and ash under the existing 64 m burn pattern. Severity still controls coverage, glass and heat.",
+      "maps": {
+        "albedo": "burned_ground_01_diff_1k.png",
+        "orm": "burned_ground_01_arm_1k.png",
+        "normal": "burned_ground_01_nor_gl_1k.png",
+        "heightmap": "burned_ground_01_disp_1k.png"
       }
     },
     "terrain/surfaces/snow-ground": {

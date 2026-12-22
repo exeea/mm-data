@@ -149,6 +149,10 @@
       "pixels": 512,
       "metres": 64.0
     },
+    "terrain/surfaces/scorch-detail": {
+      "pixels": 1024,
+      "metres": 1.0
+    },
     "terrain/surfaces/temperate-debris": {
       "pixels": 1024,
       "metres": 12.0
