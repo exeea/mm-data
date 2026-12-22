@@ -4,7 +4,7 @@
 
 These materials are exclusive to Enhanced. The renderer chooses the ground, wall, rim, debris and basin materials independently. The [shared ground and cliff table](COMMON.md#terrainsurfaces) contains the main surface of each terrain family, because Classic also uses those materials on bridges and props.
 
-The tables cover **74 materials**. The final table lists eight additional foliage resources with no current model binding. Paths are relative to [data/models/board/textures](../../data/models/board/textures/). Each file links to the resource the game reads. Local sources link to the editable graph where one exists.
+The tables cover **75 materials**. A separate table lists [another 7 resources with no active binding](#no-active-binding). Paths are relative to [data/models/board/textures](../../data/models/board/textures/). Each file links to the resource the game reads. Local sources link to the editable graph where one exists.
 
 Classic can allocate some of the same floor, beach and riverbed textures while preparing the terrain palette. The sculpted surfaces that display those layers belong to Enhanced. Classic uses its own tiles for geysers, rubble and fortifications.
 
@@ -77,6 +77,7 @@ Classic can allocate some of the same floor, beach and riverbed textures while p
 | --- | --- | --- | --- |
 | apple-skin | [vegetation/apple-skin.tres](../../data/models/board/textures/vegetation/apple-skin.tres) | [Procedural · Material Maker](vegetation/apple-skin/apple-skin.ptex) | Gives the apples on orchard trees a red blush, small pores and a waxy surface. |
 | bark | [vegetation/bark.tres](../../data/models/board/textures/vegetation/bark.tres) | [ambientCG · Bark 004](https://ambientcg.com/a/Bark004) | Wraps woody stems, palms and small branches with bark grain. |
+| broadleaf-snow-cutout | [vegetation/broadleaf-snow-cutout.tres](../../data/models/board/textures/vegetation/broadleaf-snow-cutout.tres) | [ambientCG · Leaf 003](https://ambientcg.com/a/Leaf003) | Replaces the leaf cards on all six orchard crowns when snow covers the trees. |
 | cactus-skin | [vegetation/cactus-skin.tres](../../data/models/board/textures/vegetation/cactus-skin.tres) | [ambientCG · Bark 005](https://ambientcg.com/a/Bark005) | Covers the ribbed surface of cactus pads and stems. |
 | conifer-cutout | [vegetation/conifer-cutout.tres](../../data/models/board/textures/vegetation/conifer-cutout.tres) | [Poly Haven · Fir Tree 01](https://polyhaven.com/a/fir_tree_01) | Defines evergreen sprays on small shrubs. |
 | conifer-snow-cutout | [vegetation/conifer-snow-cutout.tres](../../data/models/board/textures/vegetation/conifer-snow-cutout.tres) | [Poly Haven · Fir Tree 01](https://polyhaven.com/a/fir_tree_01) | Supplies snow-bearing sprays on small evergreens. |
@@ -117,15 +118,14 @@ Classic can allocate some of the same floor, beach and riverbed textures while p
 | palm-frond-cutout | [vegetation/palm-frond-cutout.tres](../../data/models/board/textures/vegetation/palm-frond-cutout.tres) | [Poly Haven · Fern 02](https://polyhaven.com/a/fern_02) | Cuts out leaflets on arching palm fronds. |
 | sagebrush-cutout | [vegetation/sagebrush-cutout.tres](../../data/models/board/textures/vegetation/sagebrush-cutout.tres) | [ambientCG · Leaf 003](https://ambientcg.com/a/Leaf003) | Separates small leaves on sagebrush twigs. |
 
-## Unbound foliage resources
+## No active binding
 
-These resources remain in the catalog. No shipped board GLB or material lookup in the tested scenes selects them. Their roles below describe the artwork.
+The catalog includes these resources, but the shipped models and tested boards have no active reference to them. The descriptions give their intended roles. They are excluded from the mode counts.
 
 | Material | Path and file | Source | What it does |
 | --- | --- | --- | --- |
 | birch-bark | [vegetation/birch-bark.tres](../../data/models/board/textures/vegetation/birch-bark.tres) | [ambientCG · Bark 009](https://ambientcg.com/a/Bark009) | Provides an alternate pale birch finish for trunk geometry. |
 | broadleaf-cutout | [vegetation/broadleaf-cutout.tres](../../data/models/board/textures/vegetation/broadleaf-cutout.tres) | [ambientCG · Leaf 003](https://ambientcg.com/a/Leaf003) | Supplies a broadleaf spray with transparent gaps. |
-| broadleaf-snow-cutout | [vegetation/broadleaf-snow-cutout.tres](../../data/models/board/textures/vegetation/broadleaf-snow-cutout.tres) | [ambientCG · Leaf 003](https://ambientcg.com/a/Leaf003) | Supplies the winter variant of a broadleaf spray. |
 | snow | [vegetation/snow.tres](../../data/models/board/textures/vegetation/snow.tres) | [ambientCG · Snow 006](https://ambientcg.com/a/Snow006) | Covers patches of snow on winter vegetation. |
 | twig-cutout | [vegetation/twig-cutout.tres](../../data/models/board/textures/vegetation/twig-cutout.tres) | [Poly Haven · Wild Rooibos Bush](https://polyhaven.com/a/wild_rooibos_bush) | Defines thin twigs and their leaf tips. |
 | cinder-bark | [vegetation/volcano/cinder-bark.tres](../../data/models/board/textures/vegetation/volcano/cinder-bark.tres) | [Poly Haven · Bark Willow 02](https://polyhaven.com/a/bark_willow_02) | Provides the bark finish for the earlier cinder tree material set. |

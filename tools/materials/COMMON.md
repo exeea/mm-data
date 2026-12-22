@@ -4,7 +4,7 @@
 
 These materials serve both Classic and Enhanced. The two modes share structure kits, placed objects, road paint, units and damage. A shared model can use a material even when Classic depicts the surrounding terrain with a flat tile.
 
-The tables cover **159 materials**. Paths are relative to [data/models/board/textures](../../data/models/board/textures/). Each file links to the resource the game reads. Local sources link to the editable graph where one exists.
+The tables cover **150 materials**. A separate table lists [another 9 resources with no active binding](#no-active-binding). Paths are relative to [data/models/board/textures](../../data/models/board/textures/). Each file links to the resource the game reads. Local sources link to the editable graph where one exists.
 
 In Classic a natural bridge normally takes its top artwork from an adjoining bank. Its exposed sides still use the corresponding rock. A missing land tile leaves the full deck material visible. Built bridges use concrete and steel. The shared ice sheet covers frozen water in both modes. Scorch marks and terrain damage appear when a map or game event calls for them. The original damage brushes and decals are retained by request.
 
@@ -91,7 +91,6 @@ In Classic a natural bridge normally takes its top artwork from an adjoining ban
 | debug-panels | [structures/buildings/debug-panels.tres](../../data/models/board/textures/structures/buildings/debug-panels.tres) | Local panel alignment graphic | Marks panel boundaries during building alignment checks. |
 | fortress-concrete | [structures/buildings/fortress-concrete.tres](../../data/models/board/textures/structures/buildings/fortress-concrete.tres) | [Handmade · building kit](structures/buildings/fortress-concrete/fortress-concrete.ptex) | Surfaces structural concrete in the fortress kit. |
 | fortress-dark | [structures/buildings/fortress-dark.tres](../../data/models/board/textures/structures/buildings/fortress-dark.tres) | [Procedural · Material Maker](structures/buildings/fortress-dark/fortress-dark.ptex) | Shades recessed bays, joints and deep trim. |
-| fortress-far | [structures/buildings/fortress-far.tres](../../data/models/board/textures/structures/buildings/fortress-far.tres) | [Handmade · building kit](structures/buildings/fortress-far/fortress-far.ptex) | Supplies the distant view of the fortress kit. |
 | fortress-glass | [structures/buildings/fortress-glass.tres](../../data/models/board/textures/structures/buildings/fortress-glass.tres) | [Procedural · Material Maker](structures/buildings/fortress-glass/fortress-glass.ptex) | Shades fortress windows and reflected light. |
 | fortress-light-far | [structures/buildings/fortress-light-far.tres](../../data/models/board/textures/structures/buildings/fortress-light-far.tres) | [Local render of the near kit](structures/buildings/fortress-light-far/fortress-light-far.ptex) | Carries the lighter fortress elevations into the distant view. |
 | fortress-roof | [structures/buildings/fortress-roof.tres](../../data/models/board/textures/structures/buildings/fortress-roof.tres) | [Handmade · building kit](structures/buildings/fortress-roof/fortress-roof.ptex) | Covers the upper decks of the fortress kit. |
@@ -108,7 +107,6 @@ In Classic a natural bridge normally takes its top artwork from an adjoining ban
 
 | Material | Path and file | Source | What it does |
 | --- | --- | --- | --- |
-| aluminium-plate | [structures/common/aluminium-plate.tres](../../data/models/board/textures/structures/common/aluminium-plate.tres) | [Procedural · Material Maker](structures/common/aluminium-plate/aluminium-plate.ptex) | Covers exposed light metal panels and fittings. |
 | barbed-wire | [structures/common/barbed-wire.tres](../../data/models/board/textures/structures/common/barbed-wire.tres) | [Procedural · Material Maker](structures/common/barbed-wire/barbed-wire.ptex) | Defines the strands and barbs of wire barriers. |
 | cast-concrete | [structures/common/cast-concrete.tres](../../data/models/board/textures/structures/common/cast-concrete.tres) | [Poly Haven · Concrete Wall 009](https://polyhaven.com/a/concrete_wall_009) | Shows faint shutter lines on poured structural concrete. |
 | chain-link | [structures/common/chain-link.tres](../../data/models/board/textures/structures/common/chain-link.tres) | [Procedural · Material Maker](structures/common/chain-link/chain-link.ptex) | Draws the open diamond mesh of chain-link fences. |
@@ -141,18 +139,6 @@ In Classic a natural bridge normally takes its top artwork from an adjoining ban
 | weathered-paint | [structures/common/weathered-paint.tres](../../data/models/board/textures/structures/common/weathered-paint.tres) | [ambientCG · Painted Metal 012](https://ambientcg.com/a/PaintedMetal012) | Shows chipped enamel and oxidised metal on tanks. |
 | white-stone | [structures/common/white-stone.tres](../../data/models/board/textures/structures/common/white-stone.tres) | [ambientCG · Concrete 046](https://ambientcg.com/a/Concrete046) | Clads pale Utopia building facades. |
 | worn-diamond-plate | [structures/common/worn-diamond-plate.tres](../../data/models/board/textures/structures/common/worn-diamond-plate.tres) | [Procedural · Material Maker](structures/common/worn-diamond-plate/worn-diamond-plate.ptex) | Shows wear on raised anti-slip decking. |
-
-## structures/facades
-
-| Material | Path and file | Source | What it does |
-| --- | --- | --- | --- |
-| facade-fortress | [structures/facades/facade-fortress.tres](../../data/models/board/textures/structures/facades/facade-fortress.tres) | [ambientCG · Concrete 041 A](https://ambientcg.com/a/Concrete041A) | Clads fortress bays with dark shuttered concrete. |
-| facade-hangar | [structures/facades/facade-hangar.tres](../../data/models/board/textures/structures/facades/facade-hangar.tres) | [ambientCG · Metal Plates 007](https://ambientcg.com/a/MetalPlates007) | Fills wide hangar openings with ribbed metal doors. |
-| facade-hard | [structures/facades/facade-hard.tres](../../data/models/board/textures/structures/facades/facade-hard.tres) | [ambientCG · Concrete 044 A](https://ambientcg.com/a/Concrete044A) | Surfaces hardened bays in reinforced concrete. |
-| facade-heavy | [structures/facades/facade-heavy.tres](../../data/models/board/textures/structures/facades/facade-heavy.tres) | [ambientCG · Concrete 008](https://ambientcg.com/a/Concrete008) | Gives heavy buildings a modular industrial elevation. |
-| facade-industrial | [structures/facades/facade-industrial.tres](../../data/models/board/textures/structures/facades/facade-industrial.tres) | [ambientCG · Metal Walkway 010](https://ambientcg.com/a/MetalWalkway010) | Clads workshops and plant buildings. |
-| facade-light | [structures/facades/facade-light.tres](../../data/models/board/textures/structures/facades/facade-light.tres) | [ambientCG · Facade 018 A](https://ambientcg.com/a/Facade018A) | Covers the repeating bays of light buildings. |
-| facade-medium | [structures/facades/facade-medium.tres](../../data/models/board/textures/structures/facades/facade-medium.tres) | [Poly Haven · Concrete Slab Wall](https://polyhaven.com/a/concrete_slab_wall) | Forms the panel courses on medium building walls. |
 
 ## structures/frontier
 
@@ -256,6 +242,22 @@ In Classic a natural bridge normally takes its top artwork from an adjoining ban
 | desert-shrub-cutout | [vegetation/desert-shrub-cutout.tres](../../data/models/board/textures/vegetation/desert-shrub-cutout.tres) | [ambientCG · Leaf Set 002](https://ambientcg.com/a/LeafSet002) | Supplies sparse foliage on arid shrubs and pond-edge landscaping. |
 | forest-willow-cutout | [vegetation/forest-willow-cutout.tres](../../data/models/board/textures/vegetation/forest-willow-cutout.tres) | [ambientCG · Leaf Set 026](https://ambientcg.com/a/LeafSet026) | Supplies hanging leaves on willows and garden plants. |
 | hedge-foliage | [vegetation/hedge-foliage.tres](../../data/models/board/textures/vegetation/hedge-foliage.tres) | [Procedural · Material Maker](vegetation/hedge-foliage/hedge-foliage.ptex) | Gives clipped garden hedges a dense green surface. |
+
+## No active binding
+
+The catalog includes these resources, but the shipped models and tested boards have no active reference to them. The descriptions give their intended roles. They are excluded from the mode counts.
+
+| Material | Path and file | Source | What it does |
+| --- | --- | --- | --- |
+| fortress-far | [structures/buildings/fortress-far.tres](../../data/models/board/textures/structures/buildings/fortress-far.tres) | [Handmade · building kit](structures/buildings/fortress-far/fortress-far.ptex) | Supplies the distant view of the fortress kit. |
+| aluminium-plate | [structures/common/aluminium-plate.tres](../../data/models/board/textures/structures/common/aluminium-plate.tres) | [Procedural · Material Maker](structures/common/aluminium-plate/aluminium-plate.ptex) | Covers exposed light metal panels and fittings. |
+| facade-fortress | [structures/facades/facade-fortress.tres](../../data/models/board/textures/structures/facades/facade-fortress.tres) | [ambientCG · Concrete 041 A](https://ambientcg.com/a/Concrete041A) | Clads fortress bays with dark shuttered concrete. |
+| facade-hangar | [structures/facades/facade-hangar.tres](../../data/models/board/textures/structures/facades/facade-hangar.tres) | [ambientCG · Metal Plates 007](https://ambientcg.com/a/MetalPlates007) | Fills wide hangar openings with ribbed metal doors. |
+| facade-hard | [structures/facades/facade-hard.tres](../../data/models/board/textures/structures/facades/facade-hard.tres) | [ambientCG · Concrete 044 A](https://ambientcg.com/a/Concrete044A) | Surfaces hardened bays in reinforced concrete. |
+| facade-heavy | [structures/facades/facade-heavy.tres](../../data/models/board/textures/structures/facades/facade-heavy.tres) | [ambientCG · Concrete 008](https://ambientcg.com/a/Concrete008) | Gives heavy buildings a modular industrial elevation. |
+| facade-industrial | [structures/facades/facade-industrial.tres](../../data/models/board/textures/structures/facades/facade-industrial.tres) | [ambientCG · Metal Walkway 010](https://ambientcg.com/a/MetalWalkway010) | Clads workshops and plant buildings. |
+| facade-light | [structures/facades/facade-light.tres](../../data/models/board/textures/structures/facades/facade-light.tres) | [ambientCG · Facade 018 A](https://ambientcg.com/a/Facade018A) | Covers the repeating bays of light buildings. |
+| facade-medium | [structures/facades/facade-medium.tres](../../data/models/board/textures/structures/facades/facade-medium.tres) | [Poly Haven · Concrete Slab Wall](https://polyhaven.com/a/concrete_slab_wall) | Forms the panel courses on medium building walls. |
 
 ## Decals and diagnostic cards
 
