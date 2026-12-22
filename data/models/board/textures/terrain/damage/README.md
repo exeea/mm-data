@@ -1,8 +1,8 @@
 # Ground scar artwork
 
-The game samples original rock, ash and soil textures inside impact footprints.
-Each style has its own Material Maker resource under `tools/materials/terrain/damage/`.
-The pigment supplies grain. Combat events and the receiving geometry supply shape and scale.
+These materials are the editable source artwork for the 3D board's combat scars: Godot 4
+Standard materials whose `NAME_albedo.png` holds the artwork (alpha is coverage).
+The game loads them from `data/models/board/textures/terrain/damage/` when preparing a board.
 
 | Material | Used for |
 | --- | --- |
@@ -13,18 +13,32 @@ The pigment supplies grain. Combat events and the receiving geometry supply shap
 | `fire-burn` | Flamer scorch patches, without excavated relief |
 | `plasma-splash` | Melted splashes, selected by `F_PLASMA` or `F_PLASMA_MFUK` |
 
-## Surface and footprint
+## Editing
 
-Keep each provider file byte-identical. The [supplier manifest](../../../../../tools/materials/originals.json)
-identifies all nine sources. The graph controls the colour and intensity of the grain.
-For opaque material samples, `GpuGroundDamage.impactCoverage` supplies the irregular feathered boundary.
-Gouges have rounded ends and a 5:1 aspect ratio. Blasts are round with chipped edges. Laser edges are
-smoother than fragmented ballistic or plasma impacts. Flamer burns use a broader fade. The runtime still
-honours a cutout's own alpha when a material supplies one.
+Keep RGBA PNG transparency. Alpha controls coverage and must fade out along the
+ragged perimeter. RGB is grayscale material detail: dark regions become charred
+cores, and lighter regions become disturbed debris. The image modulates the
+receiving material's colour and grain: middle gray leaves its brightness unchanged,
+darker values char it. Grass uses its existing soil texture beneath the scar.
+The round stamps have a translucent irregular fringe, with an opaque center.
+This lets the same mark blend into grass, dirt and sand without an opaque gray rim.
+Transparent pixels contribute nothing, regardless
+of their RGB. Avoid a solid background, directional lighting, baked highlights,
+text or a checkerboard painted into the image.
 
-The renderer computes coverage, luminance, glass and shallow relief in the damage buffer. PPC and
-plasma impacts are glassy, plasma relief is shallow and flamer burns have no depression. Burns use
-65% opacity. Grass reveals the underlying soil where the impact removes the blades.
+Keep the art simple enough to read when displayed 30 to 100 pixels wide: broad
+dark forms, a few coarse variations, no bright raised rims or fine rendered rocks.
+Gouges run left to right and use a 256-by-64 canvas with 240-by-48 artwork (5:1).
+Round marks use a 256-square canvas with 240-square artwork. Leave eight pixels
+of transparent padding. This common layout makes damage scaling comparable.
+Runtime ignores margins below alpha 16/255 when measuring the visible footprint,
+and keeps mip chains capped at 256 pixels on the longest side.
+
+At load time `GpuGroundDamage` converts alpha and grayscale detail into its shared
+coverage, premultiplied luminance, glass and shallow-relief channels. Weapon style
+sets the material response: PPC and plasma are glassy; plasma is shallow; flamer
+burns have no glass or depression and use a fixed 65% opacity. The loaded image supplies the actual
+silhouette and detail. There is no second procedural shape generator.
 
 Damage, minimum size, impact placement, direction and grass clearing remain in the
 renderer. Damage is clamped to one only for scar sizing. Base visible span is
@@ -62,5 +76,15 @@ Wall projection is limited to two queued impacts per frame. The shared GPU array
 layer limit still bounds total history. Trees, foliage and transparent surfaces
 are not wall scar receivers.
 
-After changing the material, stage the data and reopen the board. An unreadable material logs a warning
-and disables that style. The original artwork and the runtime mask remain separate.
+After editing, stage the data and reopen the board (or restart the client) to reload
+the artwork. An absent or unreadable PNG logs a warning and disables that style;
+it is not silently replaced with a different shape.
+
+## Provenance
+
+Generated with Codex's built-in ImageGen, fitted to its visible alpha bounds and
+exported at the dimensions above with premultiplied-alpha downsampling; no
+procedural shapes or painted replacement alpha masks were added. Each image's
+Material Maker project, `tools/materials/terrain/damage/<name>/<name>.ptex`, holds
+an identical copy under `sources/` and its export settings. In-game material
+conversion and filtering do not modify these source files.

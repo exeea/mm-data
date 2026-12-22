@@ -48,7 +48,7 @@ Scenery meshes live in topic folders under `scenery/`, with kebab-case names:
 | `maglev/` | route marker (the only rail mesh), station platform, city and colony vehicles, the city gangway coupler; `train.png` and `colony-train.png` are the stamps' thumbnails |
 | `military/` | orbital gun, fortification (dug, and sandbags where paved), the trench of a dug-in platoon, an olive container of cargo set down on the ground |
 | `rubble/` | a collapsed building by structure type, and (`-path`) its hex cleared: the debris collected into heaps, the salvage stacked |
-| `geysers/` | The two variants of each geyser use the sinter or spatter material for their raised vent and the matching apron. The mesh supplies the rim, the shader fits the deposits and `GpuGeysers.vent` starts the steam and eruption. |
+| `geysers/` | Each geyser pairs a sinter or spatter finish on the raised vent with its original ground decal. The mesh supplies the rim and `GpuGeysers.vent` starts the steam and eruption. |
 
 No mesh sits at a legacy key. A legacy key is `scenery/<2D tileset image path
 without extension>`, which the Classic tileset names for the token it stands for
@@ -343,10 +343,10 @@ on the other mesh. `geysers/water-dormant` and `water-erupting` (and their `-b` 
 
 ## Decals
 
-`decals/decals.json` gives each decal its board footprint. A `material` field selects a board finish.
-`DecalInk` handles the projected masks and orientation for urban, industrial, damage and geyser markings.
-The editor and the board use the same footprint. Other IDs of the form `decal/<group>/<name>` use
-`decals/<group>/<name>.png` with straight RGBA and north (+y) at the top.
+A decal id `decal/<group>/<name>` is the image `decals/<group>/<name>.png`; no
+catalog is needed to find it. Images are straight RGBA with north (+y) at the
+top; transparent texels carry the colour of the nearest ink so filtering and
+mipmaps do not darken edges. The groups:
 
 | Folder | Decals | Source |
 |---|---|---|
@@ -358,7 +358,7 @@ The editor and the board use the same footprint. Other IDs of the form `decal/<g
 | `lettering/` | `letter-a` ... `letter-z`, `digit-0` ... `digit-9` (40 x 40) | the upright black sprite's shape, 4x bicubic, blurred and re-sharpened, white: the object's paint colour (`size` entry `"colour": "#ffffff"`) multiplies it |
 | `sport/` | `tennis-court-green`, `-blue` (33 x 63); `basketball-court-green`, `-blue` (39 x 71) | redrawn at 8 image px per model px, 0.75 px lines |
 | `elevator/` | `level-minus-10` ... `level-minus-1`, `level-0` ... `level-10` (665 x 576) | an up-and-down arrow and the level, painted by `tools/decals/elevator_levels.py` at 8 image px per model px in Exo 2 Bold (`data/fonts`, OFL), worn white paint at 95 %, over the elevator platform's diamond plate; rows of the elevator's rule terrain, not palette decals |
-| `geysers/` | `magma`, `magma-b`, `water`, `water-b` | The board draws the existing footprint with a matching spatter or sinter material. These are terrain effects. |
+| `geysers/` | `magma`, `magma-b`, `water`, `water-b` (512 x 512) | each geyser look's photographic study at 8 image px per model px, centred on the model's origin: opaque under the model, fading out 3-9 px beyond it; rows of the geyser's rule terrain (the hex's look), not palette decals |
 | `rail/` | `level-crossing` (16 x 27) | retained for standalone authored artwork; native crossings use the continuous road and embedded rails |
 
 The 2D tileset's ground-symbol pieces stay for the 2D board, which draws a
@@ -856,10 +856,10 @@ Roof/terrain/water art comes from the existing MegaMek data tileset; its license
 headers and original paths are retained. The repository license remains at
 `../../../LICENSE`.
 
-The plant meshes, crop model and bridge terminal and pier kits are original work. Earlier generated or
-unverified image studies were retired from the material library. The [audit](../../../tools/materials/AUDIT.md)
-covers the retained handmade art, procedural graphs and runtime effects, including separate pigment and
-silhouette treatment on the board decals. Existing tiles and sign drawings retain their original credits.
+The plant meshes, crop model and bridge terminal and pier kits are original work. The
+[material audit](../../../tools/materials/AUDIT.md) records supplier images, procedural
+graphs and retained artwork. Classic, terrain damage and the decal library keep the original
+UI files, including their source projects and credits where present.
 
 ## Plant GLB packaging
 

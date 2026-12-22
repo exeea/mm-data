@@ -519,183 +519,157 @@
       "size": [
         18.0,
         18.0
-      ],
-      "material": "decals/white-paint"
+      ]
     },
     "decal/urban/lane-arrow-straight": {
       "size": [
         14.0,
         14.0
-      ],
-      "material": "decals/lane-ahead"
+      ]
     },
     "decal/urban/lane-arrow-left": {
       "size": [
         14.0,
         14.0
-      ],
-      "material": "decals/lane-turn"
+      ]
     },
     "decal/urban/lane-arrow-right": {
       "size": [
         14.0,
         14.0
-      ],
-      "material": "decals/lane-turn"
+      ]
     },
     "decal/urban/lane-arrow-straight-left": {
       "size": [
         16.0,
         16.0
-      ],
-      "material": "decals/lane-fork"
+      ]
     },
     "decal/urban/stop-line-worn": {
       "size": [
         18.0,
         18.0
-      ],
-      "material": "decals/white-paint"
+      ]
     },
     "decal/urban/keep-clear-box": {
       "size": [
         24.0,
         24.0
-      ],
-      "material": "decals/cross-hatch"
+      ]
     },
     "decal/urban/loading-bay": {
       "size": [
         26.0,
         13.0
-      ],
-      "material": "decals/yellow-paint"
+      ]
     },
     "decal/industrial/hazard-chevron-strip": {
       "size": [
         24.0,
         8.0
-      ],
-      "material": "structures/common/hazard-stripes"
+      ]
     },
     "decal/industrial/mech-service-bay": {
       "size": [
         44.0,
         44.0
-      ],
-      "material": "decals/yellow-paint"
+      ]
     },
     "decal/industrial/coolant-service-zone": {
       "size": [
         22.0,
         22.0
-      ],
-      "material": "decals/white-paint"
+      ]
     },
     "decal/industrial/cargo-drop-zone": {
       "size": [
         30.0,
         30.0
-      ],
-      "material": "decals/white-paint"
+      ]
     },
     "decal/industrial/maintenance-hatch": {
       "size": [
         12.0,
         12.0
-      ],
-      "material": "decals/access-hatch"
+      ]
     },
     "decal/industrial/drain-grate": {
       "size": [
         12.0,
         4.0
-      ],
-      "material": "decals/drain"
+      ]
     },
     "decal/industrial/oil-spill": {
       "size": [
         18.0,
         18.0
-      ],
-      "material": "decals/oil"
+      ]
     },
     "decal/industrial/coolant-spill": {
       "size": [
         20.0,
         20.0
-      ],
-      "material": "decals/coolant"
+      ]
     },
     "decal/spaceport/vtol-landing-pad": {
       "size": [
         68.0,
         68.0
-      ],
-      "material": "decals/white-paint"
+      ]
     },
     "decal/spaceport/approach-chevrons": {
       "size": [
         42.0,
         42.0
-      ],
-      "material": "decals/yellow-paint"
+      ]
     },
     "decal/spaceport/cargo-pad": {
       "size": [
         52.0,
         52.0
-      ],
-      "material": "decals/white-paint"
+      ]
     },
     "decal/spaceport/blast-exclusion-ring": {
       "size": [
         76.0,
         76.0
-      ],
-      "material": "decals/yellow-paint"
+      ]
     },
     "decal/damage/blast-scorch": {
       "size": [
         48.0,
         48.0
-      ],
-      "material": "terrain/damage/fire-burn"
+      ]
     },
     "decal/damage/laser-scoring": {
       "size": [
         36.0,
         36.0
-      ],
-      "material": "terrain/damage/laser-gouge"
+      ]
     },
     "decal/damage/autocannon-pockmarks": {
       "size": [
         28.0,
         28.0
-      ],
-      "material": "terrain/damage/ballistic-blast"
+      ]
     },
     "decal/damage/shattered-concrete": {
       "size": [
         34.0,
         34.0
-      ],
-      "material": "decals/spalling"
+      ]
     },
     "decal/damage/rubble-scatter": {
       "size": [
         40.0,
         40.0
-      ],
-      "material": "decals/rubble"
+      ]
     },
     "decal/damage/glass-scatter": {
       "size": [
         22.0,
         22.0
-      ],
-      "material": "decals/shards"
+      ]
     },
     "decal/damage/cleared-rubble-gravel": {
       "size": [
@@ -1349,29 +1323,25 @@
       "size": [
         64,
         64
-      ],
-      "material": "scenery/geyser-spatter"
+      ]
     },
     "decal/geysers/magma-b": {
       "size": [
         64,
         64
-      ],
-      "material": "scenery/geyser-spatter-b"
+      ]
     },
     "decal/geysers/water": {
       "size": [
         64,
         64
-      ],
-      "material": "scenery/geyser-sinter"
+      ]
     },
     "decal/geysers/water-b": {
       "size": [
         64,
         64
-      ],
-      "material": "scenery/geyser-sinter-b"
+      ]
     }
   },
   "legacy": {

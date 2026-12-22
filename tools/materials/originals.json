@@ -1,25 +1,5 @@
 {
   "assets": {
-    "AsphaltDamage001": {
-      "title": "Asphalt Damage 001",
-      "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/AsphaltDamage001",
-      "released": "2020-11-01",
-      "method": "photogrammetry",
-      "download": "https://ambientcg.com/get?file=AsphaltDamage001_1K-PNG.zip",
-      "surfaceMetres": [
-        1.2,
-        1.2
-      ],
-      "files": {
-        "AsphaltDamage001_1K-PNG_Color.png": {
-          "sha256": "3bb233f98cd6749c358ac33735985becd10720cd960a94dba50e7fe5f1402110"
-        },
-        "AsphaltDamage001_1K-PNG_Opacity.png": {
-          "sha256": "b8987bdba3707b024ef21916b626e7664f3e14a39384698e7b89801509c312c3"
-        }
-      }
-    },
     "Bark004": {
       "title": "Bark 004",
       "provider": "ambientCG",
@@ -111,19 +91,6 @@
         },
         "Concrete008_1K-PNG_NormalGL.png": {
           "sha256": "e32eaf02826b647854c60e7f108f922cbf5fc61db556286a6bcc44aadf4346bf"
-        }
-      }
-    },
-    "Concrete030": {
-      "title": "Concrete 030",
-      "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/Concrete030",
-      "released": "2020-10-04",
-      "method": "fully procedural",
-      "download": "https://ambientcg.com/get?file=Concrete030_1K-PNG.zip",
-      "files": {
-        "Concrete030_1K-PNG_Color.png": {
-          "sha256": "dd967998814ac475800db91a3c29a07cca9834a24e582511bcbb708307920144"
         }
       }
     },
@@ -242,22 +209,6 @@
         },
         "FlowerSet001_1K-PNG_Opacity.png": {
           "sha256": "128f1a35122285c524cdd5f3d3692161ff1e9c91bc1cb0575da12f075c709b6c"
-        }
-      }
-    },
-    "Grate002": {
-      "title": "Grate 002",
-      "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/Grate002",
-      "released": "2021-11-14",
-      "method": "photogrammetry",
-      "download": "https://ambientcg.com/get?file=Grate002_1K-PNG.zip",
-      "files": {
-        "Grate002_1K-PNG_Color.png": {
-          "sha256": "2ee5ef65cc7a722f98465c22cadfb24b8f626be06ab7e858754fb59b79ffd677"
-        },
-        "Grate002_1K-PNG_Opacity.png": {
-          "sha256": "e0ca007607e5d13ffb32c5f31e1cb4b9ef266b3da3c5527932ceeb2434f43f9e"
         }
       }
     },
@@ -423,36 +374,6 @@
         }
       }
     },
-    "Ground073": {
-      "title": "Ground 073",
-      "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/Ground073",
-      "released": "2023-11-13",
-      "method": "photogrammetry",
-      "download": "https://ambientcg.com/get?file=Ground073_1K-PNG.zip",
-      "surfaceMetres": [
-        2.0,
-        2.0
-      ],
-      "files": {
-        "Ground073_1K-PNG_Color.png": {
-          "sha256": "8e8b73401aa4c92f5ccfbf68cfff6425c7124be95afcc5f26f1fbd4df736e577"
-        }
-      }
-    },
-    "Ground079L": {
-      "title": "Ground 079 L",
-      "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/Ground079L",
-      "released": "2024-08-18",
-      "method": "photogrammetry",
-      "download": "https://ambientcg.com/get?file=Ground079L_1K-PNG.zip",
-      "files": {
-        "Ground079L_1K-PNG_Color.png": {
-          "sha256": "8250b90e1a24e4523bf3ab467156e7524c8b69ecfb7b7cf78c004bb791105f82"
-        }
-      }
-    },
     "Ground084": {
       "title": "Ground 084",
       "provider": "ambientCG",
@@ -529,23 +450,6 @@
         },
         "Ground108_1K-PNG_Displacement.png": {
           "sha256": "45e09bc5e0a9bf6464933999abd38fccda452175222a8b24f037ee7e4912de70"
-        }
-      }
-    },
-    "Ground110": {
-      "title": "Ground 110",
-      "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/Ground110",
-      "released": "2026-08-22",
-      "method": "photogrammetry",
-      "download": "https://ambientcg.com/get?file=Ground110_1K-PNG.zip",
-      "surfaceMetres": [
-        2.1,
-        2.1
-      ],
-      "files": {
-        "Ground110_1K-PNG_Color.png": {
-          "sha256": "ecbf168756fc3f513d7653b6a59f957e816df2fc07bd7ac194cd2adc82c6bab1"
         }
       }
     },
@@ -811,26 +715,6 @@
         },
         "LeafSet026_1K-PNG_Opacity.png": {
           "sha256": "3cb6dcdf3b50578f9ecce0043af3b4f8b4cefe9df2918158ced15d964be2f788"
-        }
-      }
-    },
-    "ManholeCover011": {
-      "title": "Manhole Cover 011",
-      "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/ManholeCover011",
-      "released": "2026-08-14",
-      "method": "photogrammetry",
-      "download": "https://ambientcg.com/get?file=ManholeCover011_1K-PNG.zip",
-      "surfaceMetres": [
-        0.9,
-        0.9
-      ],
-      "files": {
-        "ManholeCover011_1K-PNG_Color.png": {
-          "sha256": "290b890dc00aab5b7873638b86c51ccb7cfd2938b3e2e7b30a12970a15c42843"
-        },
-        "ManholeCover011_1K-PNG_Opacity.png": {
-          "sha256": "899cfeb423442734dc0fc547e28727d9fdc7e453a88617afd873dec5c78fef35"
         }
       }
     },
@@ -1282,83 +1166,6 @@
         }
       }
     },
-    "RoadLines012": {
-      "title": "Road Lines 012",
-      "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/RoadLines012",
-      "released": "2019-04-05",
-      "method": "fully procedural",
-      "download": "https://ambientcg.com/get?file=RoadLines012_1K-PNG.zip",
-      "files": {
-        "RoadLines012_1K-PNG_Color.png": {
-          "sha256": "7b1fb4bdca5abeb6aa1368d5f8daaba6dcbf80c64eb610245c256a9a998106ef"
-        },
-        "RoadLines012_1K-PNG_Opacity.png": {
-          "sha256": "3e4b8672e3382143df40db6b17f55b73d0ca1a4a09b3cbc29b25c1326d46bbfa"
-        }
-      }
-    },
-    "RoadLines013": {
-      "title": "Road Lines 013",
-      "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/RoadLines013",
-      "released": "2019-04-06",
-      "method": "fully procedural",
-      "download": "https://ambientcg.com/get?file=RoadLines013_1K-PNG.zip",
-      "files": {
-        "RoadLines013_1K-PNG_Color.png": {
-          "sha256": "6f2f75ea81eb003abb0cd6cb31a9e622dbd1cf97d3c40a95a73f487fd5476ae2"
-        },
-        "RoadLines013_1K-PNG_Opacity.png": {
-          "sha256": "e52a40243afb3b7fb0df1d87c02c4fb36cff5510e3df9c7224f1c8913b7c9b56"
-        }
-      }
-    },
-    "RoadLines014": {
-      "title": "Road Lines 014",
-      "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/RoadLines014",
-      "released": "2019-04-07",
-      "method": "fully procedural",
-      "download": "https://ambientcg.com/get?file=RoadLines014_1K-PNG.zip",
-      "files": {
-        "RoadLines014_1K-PNG_Color.png": {
-          "sha256": "7379e3a1ee7bb2560770b325a83991cb43588d1fdb2a5ebbd68db17ba9475521"
-        },
-        "RoadLines014_1K-PNG_Opacity.png": {
-          "sha256": "89cf8abc79aa375305fa919326a154afd01c2ef7479cf36cbeadd88b351dad3c"
-        }
-      }
-    },
-    "RoadLines019B": {
-      "title": "Road Lines 019 B",
-      "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/RoadLines019B",
-      "released": "2026-02-22",
-      "method": "fully procedural",
-      "download": "https://ambientcg.com/get?file=RoadLines019B_1K-PNG.zip",
-      "files": {
-        "RoadLines019B_1K-PNG_Color.png": {
-          "sha256": "8a42d7b03ec0bc7bda3f60f607bb3c6b42ab1dfe31c5a46c60da42e07a8987a2"
-        }
-      }
-    },
-    "RoadLines021A": {
-      "title": "Road Lines 021 A",
-      "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/RoadLines021A",
-      "released": "2026-02-22",
-      "method": "fully procedural",
-      "download": "https://ambientcg.com/get?file=RoadLines021A_1K-PNG.zip",
-      "files": {
-        "RoadLines021A_1K-PNG_Color.png": {
-          "sha256": "2daf3d8ffeefe87e9a1c739bcee93d4572b15d3a0c041ace059d2600a88adfd6"
-        },
-        "RoadLines021A_1K-PNG_Opacity.png": {
-          "sha256": "a97a4e731aaf328c395fd65fc78f96e771864466e11411c545e0c935e7f6e6a7"
-        }
-      }
-    },
     "Rock022": {
       "title": "Rock 022",
       "provider": "ambientCG",
@@ -1619,28 +1426,6 @@
         },
         "Rocks025_1K-PNG_Displacement.png": {
           "sha256": "8c56154a5f4151c9d594c4f4ae29ac7ae9220878fd6fd1951a59eb8210bee459"
-        }
-      }
-    },
-    "Sign031A": {
-      "title": "Sign 031 A",
-      "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/Sign031A",
-      "released": "2026-12-19",
-      "method": "fully procedural",
-      "download": "https://ambientcg.com/get?file=Sign031A_1K-PNG.zip",
-      "files": {
-        "Sign031A_1K-PNG_Color.png": {
-          "sha256": "b66f4d3a58871b378342dacf97f4736ff10b4d2985271b809290be33694c9efc"
-        },
-        "Sign031A_1K-PNG_Roughness.png": {
-          "sha256": "6137a5f36da256754902af32d09ecb9c01dc3ab8ea95f05fd9cf500a755041fb"
-        },
-        "Sign031A_1K-PNG_NormalGL.png": {
-          "sha256": "d54913d1f9fd07f8c259f6cb02538ca37322e29f9b716a59c41607a9e18c4704"
-        },
-        "Sign031A_1K-PNG_Displacement.png": {
-          "sha256": "4b436e74ac73467e5b1510c46f1ff9f964e842f1369a205ee3cd3432b4927584"
         }
       }
     },
@@ -1973,25 +1758,6 @@
         "brown_mud_rocks_01_disp_1k.png": {
           "sha256": "74f59ec7f8dc5f531abc8232f18d92efd336e542df4394cbd3df9a8310b9ab69",
           "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brown_mud_rocks_01/brown_mud_rocks_01_disp_1k.png"
-        }
-      }
-    },
-    "burned_ground_01": {
-      "title": "Burned Ground 01",
-      "provider": "Poly Haven",
-      "source": "https://polyhaven.com/a/burned_ground_01",
-      "released": "2018-08-24",
-      "authors": {
-        "Rob Tuytel": "All"
-      },
-      "surfaceMetres": [
-        1.0,
-        1.0
-      ],
-      "files": {
-        "burned_ground_01_diff_1k.png": {
-          "sha256": "d66dba8dedc3b71a6255d00afd4a5d7931cb776939902657ff71f02bf72a1c85",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/burned_ground_01/burned_ground_01_diff_1k.png"
         }
       }
     },
@@ -2380,25 +2146,6 @@
         }
       }
     },
-    "dark_rock": {
-      "title": "Dark Rock",
-      "provider": "Poly Haven",
-      "source": "https://polyhaven.com/a/dark_rock",
-      "released": "2026-07-01",
-      "authors": {
-        "Amal Kumar": "All"
-      },
-      "surfaceMetres": [
-        2.421,
-        2.421
-      ],
-      "files": {
-        "dark_rock_diff_1k.png": {
-          "sha256": "b3729eabfeb40a02d245ce7c3115db951c03c790d10e94b3fa3829d06b63b7a1",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/dark_rock/dark_rock_diff_1k.png"
-        }
-      }
-    },
     "dark_rock_02": {
       "title": "Dark Rock 02",
       "provider": "Poly Haven",
@@ -2724,25 +2471,6 @@
         "grey_roof_tiles_02_nor_gl_1k.png": {
           "sha256": "679990ddbc1b43c6dac3800cffc9c68ab3156247a25ea1429a6e65634de91a68",
           "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/grey_roof_tiles_02/grey_roof_tiles_02_nor_gl_1k.png"
-        }
-      }
-    },
-    "ground_grey": {
-      "title": "Ground Grey",
-      "provider": "Poly Haven",
-      "source": "https://polyhaven.com/a/ground_grey",
-      "released": "2020-04-07",
-      "authors": {
-        "Rob Tuytel": "All"
-      },
-      "surfaceMetres": [
-        1.0,
-        1.0
-      ],
-      "files": {
-        "ground_grey_diff_1k.png": {
-          "sha256": "ea60b5e62430c545c9ddf4fd46bdf7c6b6b9bcf07ce653c324f4703d9f2f07c0",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/ground_grey/ground_grey_diff_1k.png"
         }
       }
     },
@@ -3130,25 +2858,6 @@
         "rock_face_03_disp_1k.png": {
           "sha256": "db8c173dd33a21d6eaa1c16f1f369bde045260a10c0576016d08a3f89f97bbd6",
           "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_face_03/rock_face_03_disp_1k.png"
-        }
-      }
-    },
-    "rock_face_04": {
-      "title": "Rock Face 04",
-      "provider": "Poly Haven",
-      "source": "https://polyhaven.com/a/rock_face_04",
-      "released": "2026-08-24",
-      "authors": {
-        "Dimitrios Savva": "All"
-      },
-      "surfaceMetres": [
-        2.0,
-        2.0
-      ],
-      "files": {
-        "rock_face_04_diff_1k.png": {
-          "sha256": "4761f69c25e78b3ee4193695a1e11457cc12b8eabbf0bfdf47e39436400db841",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_face_04/rock_face_04_diff_1k.png"
         }
       }
     },
@@ -3807,104 +3516,6 @@
     }
   },
   "materials": {
-    "decals/access-hatch": {
-      "asset": "ManholeCover011",
-      "reason": "Square framed access panel set into the maintenance yard.",
-      "maps": {
-        "albedo": "ManholeCover011_1K-PNG_Color.png",
-        "opacity": "ManholeCover011_1K-PNG_Opacity.png"
-      }
-    },
-    "decals/coolant": {
-      "asset": "Ice001",
-      "reason": "Pale translucent blue-green residue on the irregular spill outline.",
-      "maps": {
-        "albedo": "Ice001_1K-PNG_Color.png"
-      }
-    },
-    "decals/cross-hatch": {
-      "asset": "RoadLines021A",
-      "reason": "Crossed keep-clear lines, framed within the specified service box.",
-      "maps": {
-        "albedo": "RoadLines021A_1K-PNG_Color.png",
-        "opacity": "RoadLines021A_1K-PNG_Opacity.png"
-      }
-    },
-    "decals/drain": {
-      "asset": "Grate002",
-      "reason": "Scanned drain bars with the exposed slots and original open centre.",
-      "maps": {
-        "albedo": "Grate002_1K-PNG_Color.png",
-        "opacity": "Grate002_1K-PNG_Opacity.png"
-      }
-    },
-    "decals/lane-ahead": {
-      "asset": "RoadLines013",
-      "reason": "Weathered straight arrow in the original 14-unit lane square.",
-      "maps": {
-        "albedo": "RoadLines013_1K-PNG_Color.png",
-        "opacity": "RoadLines013_1K-PNG_Opacity.png"
-      }
-    },
-    "decals/lane-fork": {
-      "asset": "RoadLines014",
-      "reason": "Straight and left directions share a single painted stem.",
-      "maps": {
-        "albedo": "RoadLines014_1K-PNG_Color.png",
-        "opacity": "RoadLines014_1K-PNG_Opacity.png"
-      }
-    },
-    "decals/lane-turn": {
-      "asset": "RoadLines012",
-      "reason": "White lane-turn stencil. The board projects the same original opacity to the left and right.",
-      "maps": {
-        "albedo": "RoadLines012_1K-PNG_Color.png",
-        "opacity": "RoadLines012_1K-PNG_Opacity.png"
-      }
-    },
-    "decals/oil": {
-      "asset": "dark_rock_02",
-      "reason": "Dark mottled stain with a broken amber fringe at oil spills.",
-      "maps": {
-        "albedo": "dark_rock_02_diff_1k.png"
-      }
-    },
-    "decals/rubble": {
-      "asset": "concrete_debris",
-      "reason": "Scanned concrete fragments exposed inside the broken rubble footprint.",
-      "maps": {
-        "albedo": "concrete_debris_diff_1k.png"
-      }
-    },
-    "decals/shards": {
-      "asset": "Ice001",
-      "reason": "Cold blue-grey reflective chips used only in the glass-shard shapes.",
-      "maps": {
-        "albedo": "Ice001_1K-PNG_Color.png"
-      }
-    },
-    "decals/spalling": {
-      "asset": "AsphaltDamage001",
-      "reason": "Rough broken road surface with an irregular perimeter on damaged concrete.",
-      "maps": {
-        "albedo": "AsphaltDamage001_1K-PNG_Color.png",
-        "opacity": "AsphaltDamage001_1K-PNG_Opacity.png"
-      }
-    },
-    "decals/white-paint": {
-      "asset": "RoadLines012",
-      "reason": "Chalky off-white traffic paint for the stop bar, crossing, cargo and landing stencils.",
-      "maps": {
-        "albedo": "RoadLines012_1K-PNG_Color.png"
-      }
-    },
-    "decals/yellow-paint": {
-      "asset": "RoadLines019B",
-      "reason": "Scuffed yellow traffic enamel. Each service marking has its own board-space stencil.",
-      "maps": {
-        "albedo": "RoadLines019B_1K-PNG_Color.png"
-      }
-    },
     "roads/asphalt": {
       "asset": "asphalt_01",
       "reason": "Dark compact asphalt with restrained aggregate and wear.",
@@ -4230,16 +3841,6 @@
         "roughness": "MetalWalkway006_1K-PNG_Roughness.png",
         "metallic": "MetalWalkway006_1K-PNG_Metalness.png",
         "normal": "MetalWalkway006_1K-PNG_NormalGL.png"
-      }
-    },
-    "structures/common/hazard-stripes": {
-      "asset": "Sign031A",
-      "reason": "Diagonal safety yellow and charcoal bands at the original UV scale.",
-      "maps": {
-        "albedo": "Sign031A_1K-PNG_Color.png",
-        "roughness": "Sign031A_1K-PNG_Roughness.png",
-        "normal": "Sign031A_1K-PNG_NormalGL.png",
-        "heightmap": "Sign031A_1K-PNG_Displacement.png"
       }
     },
     "structures/common/hollow-brick": {
@@ -4833,139 +4434,6 @@
         "albedo": "Metal062B_1K-PNG_Color.png",
         "roughness": "Metal062B_1K-PNG_Roughness.png",
         "normal": "Metal062B_1K-PNG_NormalGL.png"
-      }
-    },
-    "terrain/classic/concrete": {
-      "asset": "Concrete030",
-      "reason": "Poured concrete with light streaks. The Classic wall retains its colour-only material.",
-      "maps": {
-        "albedo": "Concrete030_1K-PNG_Color.png"
-      }
-    },
-    "terrain/classic/dirt": {
-      "asset": "Ground073",
-      "reason": "Earthy soil inclusions with a warm ochre cast. The Classic wall retains its colour-only material.",
-      "maps": {
-        "albedo": "Ground073_1K-PNG_Color.png"
-      }
-    },
-    "terrain/classic/fungus": {
-      "asset": "Rock046L",
-      "reason": "Light lichen and purple mineral veins. The Classic wall retains its colour-only material.",
-      "maps": {
-        "albedo": "Rock046L_1K-PNG_Color.png"
-      }
-    },
-    "terrain/classic/lunar": {
-      "asset": "Rock050",
-      "reason": "Fractured light grey stone on lunar cliffs. The Classic wall retains its colour-only material.",
-      "maps": {
-        "albedo": "Rock050_1K-PNG_Color.png"
-      }
-    },
-    "terrain/classic/mars": {
-      "asset": "cliff_side",
-      "reason": "Iron-red horizontal strata. The Classic wall retains its colour-only material.",
-      "maps": {
-        "albedo": "cliff_side_diff_1k.png"
-      }
-    },
-    "terrain/classic/rock": {
-      "asset": "Rock048",
-      "reason": "Broken grey cliff face. The Classic wall retains its colour-only material.",
-      "maps": {
-        "albedo": "Rock048_1K-PNG_Color.png"
-      }
-    },
-    "terrain/classic/sand": {
-      "asset": "old_sandstone_02",
-      "reason": "Dry yellow sandstone courses. The Classic wall retains its colour-only material.",
-      "maps": {
-        "albedo": "old_sandstone_02_diff_1k.png"
-      }
-    },
-    "terrain/classic/snow": {
-      "asset": "Snow006",
-      "reason": "Cold blue-white snow. The Classic wall retains its colour-only material.",
-      "maps": {
-        "albedo": "Snow006_1K-PNG_Color.png"
-      }
-    },
-    "terrain/classic/volcano": {
-      "asset": "dark_rock_02",
-      "reason": "Charcoal volcanic plates. The Classic wall retains its colour-only material.",
-      "maps": {
-        "albedo": "dark_rock_02_diff_1k.png"
-      }
-    },
-    "terrain/classic/water-bed": {
-      "asset": "Ground079L",
-      "reason": "Dark sandy bed below the waterline. The Classic wall retains its colour-only material.",
-      "maps": {
-        "albedo": "Ground079L_1K-PNG_Color.png"
-      }
-    },
-    "terrain/damage/ballistic-blast": {
-      "asset": "rock_ground",
-      "reason": "Fractured grit and debris around a round projectile strike. The renderer shapes the impact and fades its edges.",
-      "maps": {
-        "albedo": "rock_ground_diff_1k.png"
-      }
-    },
-    "terrain/damage/ballistic-gouge": {
-      "asset": "Ground110",
-      "reason": "Fractured earth in the wake of a kinetic round. The renderer shapes the impact and fades its edges.",
-      "maps": {
-        "albedo": "Ground110_1K-PNG_Color.png"
-      }
-    },
-    "terrain/damage/explosive-blast": {
-      "asset": "rubble",
-      "reason": "Broken masonry grain in an explosive excavation. The renderer shapes the impact and fades its edges.",
-      "maps": {
-        "albedo": "rubble_diff_1k.png"
-      }
-    },
-    "terrain/damage/fire-burn": {
-      "asset": "burned_ground_01",
-      "reason": "Scorched earth fading into nearby unburned ground. The renderer shapes the impact and fades its edges.",
-      "maps": {
-        "albedo": "burned_ground_01_diff_1k.png"
-      }
-    },
-    "terrain/damage/laser-blast": {
-      "asset": "Rock050",
-      "reason": "Fused stone with low contrast in the laser spot. The renderer shapes the impact and fades its edges.",
-      "maps": {
-        "albedo": "Rock050_1K-PNG_Color.png"
-      }
-    },
-    "terrain/damage/laser-gouge": {
-      "asset": "ground_grey",
-      "reason": "Smooth annealed material beneath the beam. The renderer shapes the impact and fades its edges.",
-      "maps": {
-        "albedo": "ground_grey_diff_1k.png"
-      }
-    },
-    "terrain/damage/plasma-splash": {
-      "asset": "rock_face_04",
-      "reason": "Vitreous cracked stone in a shallow splash. The renderer shapes the impact and fades its edges.",
-      "maps": {
-        "albedo": "rock_face_04_diff_1k.png"
-      }
-    },
-    "terrain/damage/ppc-blast": {
-      "asset": "dark_rock_02",
-      "reason": "Fractured dark plates at the electrical strike. The renderer shapes the impact and fades its edges.",
-      "maps": {
-        "albedo": "dark_rock_02_diff_1k.png"
-      }
-    },
-    "terrain/damage/ppc-gouge": {
-      "asset": "dark_rock",
-      "reason": "Jagged fractured rock along a grazing strike. The renderer shapes the impact and fades its edges.",
-      "maps": {
-        "albedo": "dark_rock_diff_1k.png"
       }
     },
     "terrain/ice/ice-sheet": {
