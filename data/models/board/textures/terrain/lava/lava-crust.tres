@@ -1,25 +1,26 @@
-[gd_resource type="ShaderMaterial" load_steps=7 format=3]
+[gd_resource type="ShaderMaterial" load_steps=6 format=3]
 [ext_resource type="Shader" path="lava-crust.gdshader" id="shader"]
 [ext_resource type="Texture2D" path="lava-crust_albedo.png" id="albedo"]
-[ext_resource type="Texture2D" path="lava-crust_roughness.png" id="roughness"]
+[ext_resource type="Texture2D" path="lava-crust_orm.png" id="orm"]
 [ext_resource type="Texture2D" path="lava-crust_normal.png" id="normal"]
 [ext_resource type="Texture2D" path="lava-crust_heightmap.png" id="heightmap"]
-[ext_resource type="Texture2D" path="lava-crust_emission.png" id="emission"]
 [resource]
 render_priority = 0
 shader = ExtResource("shader")
-shader_parameter/albedo = Color(0.96299999952316, 1.02600002288818, 0.95099997520447, 1.0)
+shader_parameter/albedo = Color(0.32800000905991, 0.38100001215935, 0.47200000286102, 1.0)
 shader_parameter/texture_albedo = ExtResource("albedo")
-shader_parameter/texture_roughness = ExtResource("roughness")
+shader_parameter/texture_orm = ExtResource("orm")
 shader_parameter/texture_normal = ExtResource("normal")
 shader_parameter/texture_heightmap = ExtResource("heightmap")
-shader_parameter/texture_emission = ExtResource("emission")
 shader_parameter/roughness = 1.0
 shader_parameter/metallic = 0.0
-shader_parameter/normal_scale = 1.06
-shader_parameter/heightmap_scale = 7.921568625
-shader_parameter/emission_energy = 1.0
-shader_parameter/texture_glow = ExtResource("emission")
-shader_parameter/emission_power = 4.93
-shader_parameter/mask_power = 4.82
+shader_parameter/normal_scale = 1.47
+shader_parameter/heightmap_scale = 4.5
+shader_parameter/texture_emission = ExtResource("heightmap")
+shader_parameter/emission_energy = 1.1
+shader_parameter/texture_glow = ExtResource("heightmap")
+shader_parameter/emission_power = 0.63
+shader_parameter/mask_power = 2.6
+shader_parameter/heat_height = 0.288
+shader_parameter/glow_height = 0.465
 

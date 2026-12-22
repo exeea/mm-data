@@ -6,7 +6,7 @@ shader_type spatial;
 
 uniform vec4 albedo : source_color = vec4(1.0);
 uniform sampler2D texture_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D texture_roughness : hint_roughness_r, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D texture_orm : hint_roughness_g, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float roughness : hint_range(0.0, 1.0) = 1.0;
 uniform float metallic : hint_range(0.0, 1.0) = 0.0;
 uniform sampler2D texture_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -14,8 +14,10 @@ uniform float normal_scale : hint_range(-16.0, 16.0) = 1.0;
 // Height, white highest. heightmap_scale is the relief depth in UV, times 100, as in StandardMaterial3D.
 uniform sampler2D texture_heightmap : hint_default_black, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float heightmap_scale = 5.0;
-// Sample the provider's emission as data. The two power curves control heat and exposed area separately.
+// Both inputs use the original height map. Only the deepest cracks expose molten rock.
 uniform sampler2D texture_emission : hint_default_black, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float heat_height : hint_range(0.01, 1.0) = 0.28;
+uniform float glow_height : hint_range(0.01, 1.0) = 0.46;
 uniform float emission_power : hint_range(0.1, 5.0) = 1.0;
 uniform float mask_power : hint_range(0.1, 5.0) = 1.0;
 uniform float emission_energy = 1.0;
@@ -23,10 +25,12 @@ uniform float emission_energy = 1.0;
 uniform sampler2D texture_glow : hint_default_black, filter_linear_mipmap_anisotropic, repeat_enable;
 
 void fragment() {
-	float heat = pow(texture(texture_emission, UV).r, emission_power);
-	float glow = pow(texture(texture_glow, UV).r, mask_power);
+	float heat = pow(max(0.0, 1.0 - texture(texture_emission, UV).r / heat_height), emission_power);
+	float glow = pow(max(0.0, 1.0 - texture(texture_glow, UV).r / glow_height), mask_power);
 	ALBEDO = albedo.rgb * texture(texture_albedo, UV).rgb;
-	ROUGHNESS = roughness * texture(texture_roughness, UV).r;
+	vec3 orm = texture(texture_orm, UV).rgb;
+	AO = orm.r;
+	ROUGHNESS = roughness * orm.g;
 	METALLIC = metallic;
 	NORMAL_MAP = texture(texture_normal, UV).rgb;
 	NORMAL_MAP_DEPTH = normal_scale;

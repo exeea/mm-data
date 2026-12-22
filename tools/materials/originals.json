@@ -522,31 +522,6 @@
         }
       }
     },
-    "Lava002": {
-      "title": "Lava 002",
-      "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/Lava002",
-      "released": "2019-12-10",
-      "method": "fully procedural",
-      "download": "https://ambientcg.com/get?file=Lava002_1K-PNG.zip",
-      "files": {
-        "Lava002_1K-PNG_Color.png": {
-          "sha256": "53c5a284e083571250ce89c19e2a02cc36a272ecee8c0054b53be240afcdc95e"
-        },
-        "Lava002_1K-PNG_Roughness.png": {
-          "sha256": "be8ec3def5af9544b9522716d4cc891a70a6e64ac85925ec9c4da28472b093a8"
-        },
-        "Lava002_1K-PNG_NormalGL.png": {
-          "sha256": "d284ee116ec5b19f3131421232cc7f9376338cfc1b7c0a44074f5ca2f642b01e"
-        },
-        "Lava002_1K-PNG_Displacement.png": {
-          "sha256": "76d699b041626a85c1ee2bfdac36012f4014e42d913eabcf044201b39fa20448"
-        },
-        "Lava002_1K-PNG_Emission.png": {
-          "sha256": "4239478260598c2f0d78671570af02888975da7141e7a00720653dbf305dc085"
-        }
-      }
-    },
     "Leaf003": {
       "title": "Leaf 003",
       "provider": "ambientCG",
@@ -2469,6 +2444,38 @@
         }
       }
     },
+    "mud_cracked_dry_03": {
+      "title": "Mud Cracked Dry 03",
+      "provider": "Poly Haven",
+      "source": "https://polyhaven.com/a/mud_cracked_dry_03",
+      "released": "2022-05-12",
+      "authors": {
+        "Dario Barresi": "Processing",
+        "Dimitrios Savva": "Photography"
+      },
+      "surfaceMetres": [
+        1.5,
+        1.5
+      ],
+      "files": {
+        "mud_cracked_dry_03_diff_1k.png": {
+          "sha256": "1648a3677dfc21c1b4753994ff7036009edf107629f476526926677f5e7ce4a5",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/mud_cracked_dry_03/mud_cracked_dry_03_diff_1k.png"
+        },
+        "mud_cracked_dry_03_arm_1k.png": {
+          "sha256": "284aef40af75cafff46ad23db847adbe9ac71a03914ff42ef3642a8f2e8e53af",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/mud_cracked_dry_03/mud_cracked_dry_03_arm_1k.png"
+        },
+        "mud_cracked_dry_03_nor_gl_1k.png": {
+          "sha256": "f827d14f05f23bc1e1aad410e5583fd851678761bd9a5d2d36d80f5d10a7322e",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/mud_cracked_dry_03/mud_cracked_dry_03_nor_gl_1k.png"
+        },
+        "mud_cracked_dry_03_disp_1k.png": {
+          "sha256": "94bf67ad8ccdedb47f90a13117fa91e1d4c64e1d7a9b7e97d8969d20443ec9ae",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/mud_cracked_dry_03/mud_cracked_dry_03_disp_1k.png"
+        }
+      }
+    },
     "mud_forest": {
       "title": "Mud Forest",
       "provider": "Poly Haven",
@@ -4338,14 +4345,13 @@
       }
     },
     "terrain/lava/lava-crust": {
-      "asset": "Lava002",
-      "reason": "Dark solid lava with glowing fractures. Distinct shader responses retain the hot core and dim red rim.",
+      "asset": "mud_cracked_dry_03",
+      "reason": "Solid charcoal plates over magma. The deepest fissures expose the molten core. Shallower cracks catch only its red glow.",
       "maps": {
-        "albedo": "Lava002_1K-PNG_Color.png",
-        "roughness": "Lava002_1K-PNG_Roughness.png",
-        "normal": "Lava002_1K-PNG_NormalGL.png",
-        "heightmap": "Lava002_1K-PNG_Displacement.png",
-        "emission": "Lava002_1K-PNG_Emission.png"
+        "albedo": "mud_cracked_dry_03_diff_1k.png",
+        "orm": "mud_cracked_dry_03_arm_1k.png",
+        "normal": "mud_cracked_dry_03_nor_gl_1k.png",
+        "heightmap": "mud_cracked_dry_03_disp_1k.png"
       }
     },
     "terrain/surfaces/arid-debris": {
