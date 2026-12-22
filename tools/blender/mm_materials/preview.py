@@ -1,6 +1,7 @@
 """Blender preview nodes. Never write material definitions or texture pixels."""
 from pathlib import Path
 import json
+import math
 
 import bpy
 from mathutils import Color
@@ -19,11 +20,12 @@ def build_preview(material, path, textures, *, vertex_colors=None):
         vertex_colors = material.get('_mm_vertex_colors', True)
     material['_mm_vertex_colors'] = vertex_colors
     images = {}
-    for key in ('albedo', 'normal', 'roughness_map', 'metallic_map', 'ao_map', 'emission', 'sss'):
+    for key in ('albedo', 'normal', 'roughness_map', 'metallic_map', 'ao_map', 'emission', 'sss', 'opacity'):
         file = spec.get(key)
         if file:
             image = bpy.data.images.load(str(file), check_existing=True)
-            image.colorspace_settings.name = 'sRGB' if key in ('albedo', 'emission') else 'Non-Color'
+            # A shader may read one pigment as both its colour and its scattering field.
+            image.colorspace_settings.name = 'sRGB' if file in (spec['albedo'], spec['emission']) else 'Non-Color'
             image.reload()
             images[key] = image
     # A GLB may combine a shared board albedo with its own lamp emission.
@@ -42,6 +44,20 @@ def build_preview(material, path, textures, *, vertex_colors=None):
     tree.links.new(principled.outputs['BSDF'], output.inputs['Surface'])
     sampler = json.loads(material.get('_mm_sampler', '{}'))
     nodes = {}
+    uv = None
+    if spec['uv_scale'] != (1, 1) or spec['uv_offset'] != (0, 0) or spec['turns']:
+        # Blender's UV origin is at the bottom. The board places the sprig from the top.
+        x, y = spec['uv_offset']
+        w, h = spec['uv_scale']
+        turn = spec['turns']
+        source = tree.nodes.new('ShaderNodeTexCoord')
+        source.location = (-1490, 0)
+        uv = tree.nodes.new('ShaderNodeMapping')
+        uv.location = (-1250, 0)
+        uv.inputs['Location'].default_value = (x + (w if turn >= 2 else 0), 1 - y - (h if turn in (0, 3) else 0), 0)
+        uv.inputs['Rotation'].default_value = (0, 0, -turn * math.pi / 2)
+        uv.inputs['Scale'].default_value = (h, w, 1) if turn % 2 else (w, h, 1)
+        tree.links.new(source.outputs['UV'], uv.inputs['Vector'])
 
     def texture(role, location):
         if role not in images:
@@ -51,17 +67,20 @@ def build_preview(material, path, textures, *, vertex_colors=None):
             return nodes[image.name]
         node = tree.nodes.new('ShaderNodeTexImage')
         node.image = image
+        if uv:
+            tree.links.new(uv.outputs[0], node.inputs['Vector'])
         node.label = role.replace('_map', '').title()
         node.location = location
         node.extension = 'EXTEND' if sampler.get('wrapS') == sampler.get('wrapT') == 33071 else 'REPEAT'
         nodes[image.name] = node
         return node
 
-    def multiply(socket, factor, location):
+    def multiply(socket, factor, location, offset=0):
         node = tree.nodes.new('ShaderNodeMath')
-        node.operation = 'MULTIPLY'
+        node.operation = 'MULTIPLY_ADD'
         node.location = location
         node.inputs[1].default_value = factor
+        node.inputs[2].default_value = offset
         tree.links.new(socket, node.inputs[0])
         return node.outputs[0]
 
@@ -125,7 +144,8 @@ def build_preview(material, path, textures, *, vertex_colors=None):
             # Keep AO available for inspection; multiplying albedo would bake lighting into pigment.
             node.label = 'ORM / AO (AO is not a Principled input)'
         else:
-            value = multiply(value, spec[role], (-150, 100 - i * 180))
+            dry = spec['dryness'] if role == 'roughness' else 0
+            value = multiply(value, spec[role] * (1 - dry), (-150, 100 - i * 180), dry)
             tree.links.new(value, principled.inputs[role.title()])
     normal = texture('normal', (-900, -700))
     if normal:
@@ -157,7 +177,8 @@ def build_preview(material, path, textures, *, vertex_colors=None):
         mask.operation = 'GREATER_THAN'
         mask.inputs[1].default_value = original.get('alphaCutoff', spec['alpha_cutoff'])
         mask.location = (100, 300)
-        tree.links.new(albedo.outputs['Alpha'], mask.inputs[0])
+        opacity = texture('opacity', (-900, 900))
+        tree.links.new(opacity.outputs['Color'] if opacity else albedo.outputs['Alpha'], mask.inputs[0])
         tree.links.new(mask.outputs[0], principled.inputs['Alpha'])
     material.use_backface_culling = not original.get('doubleSided', spec['double_sided'])
     material['_mm_tres'] = Path(path).relative_to(textures).as_posix()

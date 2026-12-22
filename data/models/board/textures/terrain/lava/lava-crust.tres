@@ -1,24 +1,25 @@
-[gd_resource type="ShaderMaterial" load_steps=8 format=3]
-[ext_resource type="Shader" path="lava-crust.gdshader" id="1_shader"]
-[ext_resource type="Texture2D" path="lava-crust_albedo.png" id="2_albedo"]
-[ext_resource type="Texture2D" path="lava-crust_orm.png" id="3_orm"]
-[ext_resource type="Texture2D" path="lava-crust_normal.png" id="4_normal"]
-[ext_resource type="Texture2D" path="lava-crust_heightmap.png" id="5_heightmap"]
-[ext_resource type="Texture2D" path="lava-crust_emission.png" id="6_emission"]
-[ext_resource type="Texture2D" path="lava-crust_glow.png" id="7_glow"]
+[gd_resource type="ShaderMaterial" load_steps=7 format=3]
+[ext_resource type="Shader" path="lava-crust.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="lava-crust_albedo.png" id="albedo"]
+[ext_resource type="Texture2D" path="lava-crust_roughness.png" id="roughness"]
+[ext_resource type="Texture2D" path="lava-crust_normal.png" id="normal"]
+[ext_resource type="Texture2D" path="lava-crust_heightmap.png" id="heightmap"]
+[ext_resource type="Texture2D" path="lava-crust_emission.png" id="emission"]
 [resource]
 render_priority = 0
-shader = ExtResource("1_shader")
-shader_parameter/albedo = Color(1.0, 1.0, 1.0, 1.0)
-shader_parameter/texture_albedo = ExtResource("2_albedo")
-shader_parameter/texture_orm = ExtResource("3_orm")
+shader = ExtResource("shader")
+shader_parameter/albedo = Color(0.88999998569489, 0.97000002861023, 0.85000002384186, 1.0)
+shader_parameter/texture_albedo = ExtResource("albedo")
+shader_parameter/texture_roughness = ExtResource("roughness")
+shader_parameter/texture_normal = ExtResource("normal")
+shader_parameter/texture_heightmap = ExtResource("heightmap")
+shader_parameter/texture_emission = ExtResource("emission")
 shader_parameter/roughness = 1.0
 shader_parameter/metallic = 0.0
-shader_parameter/texture_normal = ExtResource("4_normal")
-shader_parameter/normal_scale = 1.0
-shader_parameter/texture_heightmap = ExtResource("5_heightmap")
-shader_parameter/heightmap_scale = 7.921568627451
-shader_parameter/texture_emission = ExtResource("6_emission")
+shader_parameter/normal_scale = 1.06
+shader_parameter/heightmap_scale = 7.921568625
 shader_parameter/emission_energy = 1.0
-shader_parameter/texture_glow = ExtResource("7_glow")
+shader_parameter/texture_glow = ExtResource("emission")
+shader_parameter/emission_power = 3.2
+shader_parameter/mask_power = 2.25
 

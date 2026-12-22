@@ -2,7 +2,7 @@
 
 Editable basal stems, branch curves and attached sprays live in sources/shrubs.blend and desert-shrubs.blend.
 The forest exporter retains the same woody scaffold and nested foliage samples at every mesh level.
-Rebake impostors with prepare_tree_lods.py after changing the source. No addon is needed to export it.
+Refresh the quad bounds with prepare_tree_lods.py after changing the geometry. No addon is needed.
 """
 import sys
 from pathlib import Path

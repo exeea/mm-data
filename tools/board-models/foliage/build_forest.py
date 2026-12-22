@@ -139,6 +139,8 @@ def wood(paths, lod, vertex, indices, birch):
 def model(scene, lod, paths, order):
     name = scene['mm_asset']
     spec = json.loads(scene['mm_surface']) if 'mm_surface' in scene else surface(name)
+    if spec.get('cutout') in ('conifer', 'conifer-snow'):
+        spec['cutout'] = 'forest-' + spec['cutout']
     budgets = scene.get('mm_budgets', BUDGETS)
     leaves = next(o.data for o in scene.objects if o.type == 'MESH')
     height = max(v.co.z for v in leaves.vertices)
@@ -236,7 +238,6 @@ def build(board=BOARD, names=None, source=SOURCE):
             if existing.exists():
                 old = read_glb(existing,3)
                 old['materials'] = [m for m in old['materials'] if m['id']=='impostor']
-                old['materials'][0]['alphaTest'] = .35 if 'volcano' in name else .2
                 levels[3] = old
             path = Path(board)/f'vegetation/{name}.glb'
             path.parent.mkdir(parents=True,exist_ok=True)
@@ -258,7 +259,6 @@ def build(board=BOARD, names=None, source=SOURCE):
                             mesh['vertices'][slot] = display(min(1, linear(mesh['vertices'][slot]) * shade[channel]))
                 old = read_glb(BOARD/f'vegetation/{name}-snow.glb', 3)
                 old['materials'] = [m for m in old['materials'] if m['id'] == 'impostor']
-                old['materials'][0]['alphaTest'] = .2
                 cold[3] = old
                 write_glb(Path(board)/f'vegetation/{name}-snow.glb', levels=cold)
             counts[name]=[dict(node=f'{name}-lod{i}',triangles=sum(len(p['indices'])//3 for p in m['meshes'][0]['parts']),

@@ -1,17 +1,15 @@
-"""Builds the photographic vehicles (photo_shell.py) from their reference sheets in this folder.
+"""Build the vehicle geometry and existing UV projections with python build.py model [name ...].
 
-    python build.py picture [name ...]   each vehicle's material picture: tools/materials/structures/vehicles/<name>/sources/artwork.png
-    python build.py model [name ...]     each vehicle's GLB, from its exported material (tools/materials/export.py)
-
-A vehicle's numbers are read off its sheet: sheet pixels for what a face shows, model units for where it stands.
+The material projects live under tools/materials/structures/vehicles. Projected details are drawn
+by MegaMek in those UVs and all source maps are unmodified provider originals.
 """
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
-from photo_shell import BOARD, TOOLS, Sheet, Shell, carried
-from car_body import Car
+from photo_shell import BOARD, Sheet, Shell, carried
+from car_body import CARS, Car
 from glb_geometry import write_glb
 
 HEAVY_WHEEL, CAR_WHEEL = 'structures/vehicles/heavy-wheel', 'structures/vehicles/car-wheel'
@@ -378,11 +376,9 @@ def parking_barrier(lod):
 
 # -- Cars -------------------------------------------------------------------------------------------
 
-def car(name, length, **options):
-    """A road car's builder, its bonnet to -y: a body lofted through the outlines its sheet gives (car_body.py), every
-    face showing the view it faces most; its pale paint takes the Paint slot. The far level (under 24 pixels) keeps the
-    outline's corners alone: no rounded nose and tail, flat sides, the roof in one piece, the wheels' faces."""
-    body = Car(name, HERE/name/'sheet.png', length, **options)
+def car(name):
+    """Loft the body through its measured outlines. The distant shell uses only the main corners."""
+    body = Car(name)
 
     def build(lod):
         shell = Shell(body.sheet, paint=CAR_PAINT)
@@ -407,27 +403,26 @@ def car(name, length, **options):
                 shell.wheel(sx*(body.half-.3), y, radius, .6, sx, CAR_WHEEL, (10, 6, 4)[lod], back=lod == 0, lowest=far,
                             tread=not far)
         return shell
-    return body.sheet, build
+    return build
 
 
-CARS = {'car': 9.3, 'car-hatchback': 8.4, 'car-wagon': 9.5, 'car-minivan': 9.6}  # Each car's length.
 PAINT_SLOT = {'name': 'Paint', 'colour': '#a6140a', 'presets': CAR_PRESETS}
 
-# name: (sheet, builder, folder, levels, near triangle limit, its picture's options, its own colour slot)
-VEHICLES = {'straddle-carrier': (STRADDLE, straddle_carrier, 'scenery/seaport/yard', 3, 900, {}, None),
-            'reach-stacker': (REACH, reach_stacker, 'scenery/seaport/yard', 3, 900, {}, None),
-            'yard-truck': (TRUCK, yard_truck, 'scenery/seaport/yard', 3, 600, {}, None),
-            'bulldozer': (DOZER, bulldozer, 'scenery/construction', 3, 500, {}, None),
-            'crawler-crane': (CRANE, crawler_crane, 'scenery/construction', 3, 500, {}, None),
-            'parking-barrier': (BARRIER, parking_barrier, 'scenery/vehicles', 2, 80, {}, None),
-            'parking-shelter': (SHELTER, shelter(True), 'scenery/vehicles', 2, 200, {}, None),
-            'parking-shelter-no-floor': (SHELTER, shelter(False), 'scenery/vehicles', 2, 200, {}, None),
-            **{name: (*car(name, length), 'scenery/vehicles', 3, 500, {'paint': .9}, PAINT_SLOT)
-               for name, length in CARS.items() if (HERE/name/'sheet.png').is_file()}}
+# name: (builder, folder, levels, near triangle limit, colour slot)
+VEHICLES = {'straddle-carrier': (straddle_carrier, 'scenery/seaport/yard', 3, 900, None),
+            'reach-stacker': (reach_stacker, 'scenery/seaport/yard', 3, 900, None),
+            'yard-truck': (yard_truck, 'scenery/seaport/yard', 3, 600, None),
+            'bulldozer': (bulldozer, 'scenery/construction', 3, 500, None),
+            'crawler-crane': (crawler_crane, 'scenery/construction', 3, 500, None),
+            'parking-barrier': (parking_barrier, 'scenery/vehicles', 2, 80, None),
+            'parking-shelter': (shelter(True), 'scenery/vehicles', 2, 200, None),
+            'parking-shelter-no-floor': (shelter(False), 'scenery/vehicles', 2, 200, None),
+            **{name: (car(name), 'scenery/vehicles', 3, 500, PAINT_SLOT)
+               for name in CARS}}
 
 
 def model(name):
-    sheet, builder, folder, count, limit, _, own = VEHICLES[name]
+    builder, folder, count, limit, own = VEHICLES[name]
     depth = '../'*len(folder.split('/'))
     levels, triangles, slots = {}, [], []
     for lod in range(count):
@@ -448,12 +443,8 @@ def model(name):
 
 
 if __name__ == '__main__':
-    names = [arg for arg in sys.argv[2:] if arg in VEHICLES] or list(VEHICLES)
-    for vehicle in names:
-        if sys.argv[1] == 'picture':
-            sheet = VEHICLES[vehicle][0]
-            sheet.picture(HERE/sheet.name/'sheet.png', TOOLS/f'materials/structures/vehicles/{sheet.name}/sources/artwork.png',
-                                         **VEHICLES[vehicle][5])
-            print('picture', vehicle)
-        else:
-            model(vehicle)
+    if sys.argv[1:2] != ['model']:
+        raise SystemExit('Usage: python build.py model [name ...] [--out path]')
+    names = sys.argv[2:sys.argv.index('--out')] if '--out' in sys.argv else sys.argv[2:]
+    for vehicle in names or VEHICLES:
+        model(vehicle)

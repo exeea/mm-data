@@ -2,8 +2,8 @@
 
 python review.py terrain/surfaces/dirt-ground/dirt-ground.ptex [--view VIEW ...] [--hour 13] [--label after] [--no-export]
 
-The export is export.py's: the maps go to data/models/board/textures, and the MegaMek build stages them like any other
-data before rendering. Each view renders twice, from straight above and obliquely:
+export.py writes the material into data/models/board/textures. Original-map projects export the descriptor alone.
+MegaMek stages the files before rendering. Each view renders twice, from straight above and obliquely.
   board                           the whole fixture
   rock, grassland, dirt           one of the fixture's three panels (rock, grassland and dirt themes)
   rock-back, grassland-back, ...  the same panel seen from the other side

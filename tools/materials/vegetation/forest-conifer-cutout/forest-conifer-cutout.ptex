@@ -1,0 +1,484 @@
+{
+	"connections": [
+		{
+			"from": "Albedo",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 0
+		},
+		{
+			"from": "Roughness",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 2
+		},
+		{
+			"from": "Normal",
+			"from_port": 0,
+			"to": "NormalGL",
+			"to_port": 0
+		},
+		{
+			"from": "NormalGL",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 4
+		},
+		{
+			"from": "Opacity",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 7
+		}
+	],
+	"label": "forest-conifer-cutout",
+	"longdesc": "",
+	"name": "forest-conifer-cutout",
+	"node_position": {
+		"x": 0.0,
+		"y": 0.0
+	},
+	"nodes": [
+		{
+			"color": {
+				"a": 1.0,
+				"b": 0.259999990463257,
+				"g": 0.259999990463257,
+				"r": 0.129999995231628,
+				"type": "Color"
+			},
+			"name": "Source",
+			"node_position": {
+				"x": 0.0,
+				"y": -310.0
+			},
+			"parameters": {},
+			"seed_int": 0,
+			"size": {
+				"x": 900.0,
+				"y": 185.0
+			},
+			"text": "The four Card controls on Material set the mesh UV offset and scale. Dense evergreen spray with a continuous stem. The shorter shrub needs more needle coverage than the tree card. Only the Godot resource is exported. The three alpha cutoffs preserve the silhouette as branch cards thin out across mesh levels.",
+			"title": "forest-conifer-cutout  /  ambientCG  /  LeafSet019",
+			"type": "comment"
+		},
+		{
+			"name": "Albedo",
+			"node_position": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": false,
+				"filter": true,
+				"fix_ar": false,
+				"image": "%PROJECT_PATH%/../../../../data/models/board/textures/vegetation/forest-conifer-cutout_albedo.png"
+			},
+			"seed_int": 0,
+			"type": "image"
+		},
+		{
+			"name": "Roughness",
+			"node_position": {
+				"x": 0.0,
+				"y": 320.0
+			},
+			"parameters": {
+				"clamp": false,
+				"filter": true,
+				"fix_ar": false,
+				"image": "%PROJECT_PATH%/../../../../data/models/board/textures/vegetation/forest-conifer-cutout_roughness.png"
+			},
+			"seed_int": 0,
+			"type": "image"
+		},
+		{
+			"name": "Normal",
+			"node_position": {
+				"x": 0.0,
+				"y": 640.0
+			},
+			"parameters": {
+				"clamp": false,
+				"filter": true,
+				"fix_ar": false,
+				"image": "%PROJECT_PATH%/../../../../data/models/board/textures/vegetation/forest-conifer-cutout_normal.png"
+			},
+			"seed_int": 0,
+			"type": "image"
+		},
+		{
+			"name": "NormalGL",
+			"node_position": {
+				"x": 365.0,
+				"y": 640.0
+			},
+			"parameters": {
+				"op": 0.0
+			},
+			"seed_int": 0,
+			"type": "normal_map_convert"
+		},
+		{
+			"name": "Opacity",
+			"node_position": {
+				"x": 0.0,
+				"y": 960.0
+			},
+			"parameters": {
+				"clamp": false,
+				"filter": true,
+				"fix_ar": false,
+				"image": "%PROJECT_PATH%/../../../../data/models/board/textures/vegetation/forest-conifer-cutout_opacity.png"
+			},
+			"seed_int": 0,
+			"type": "image"
+		},
+		{
+			"export": {},
+			"export_last_target": "Godot/Godot 4 Original Maps",
+			"export_paths": {},
+			"name": "Material",
+			"node_position": {
+				"x": 830.0,
+				"y": 320.0
+			},
+			"parameters": {
+				"albedo_color": {
+					"a": 1.0,
+					"b": 0.949999988079071,
+					"g": 0.720000028610229,
+					"r": 0.939999997615814,
+					"type": "Color"
+				},
+				"ao": 1.0,
+				"card_height": 0.3115234375,
+				"card_width": 0.8359375,
+				"card_x": 0.0703125,
+				"card_y": 0.3056640625,
+				"depth_scale": 0.0,
+				"emission_energy": 1.0,
+				"far_cutoff": 0.12,
+				"flags_transparent": true,
+				"metallic": 0.0,
+				"middle_cutoff": 0.3,
+				"near_cutoff": 0.3,
+				"normal": 0.73,
+				"roughness": 1.0,
+				"size": 10.0,
+				"sss": 0.43
+			},
+			"seed_int": 0,
+			"shader_model": {
+				"code": "",
+				"exports": {
+					"Godot/Godot 4 Original Maps": {
+						"export_extension": "tres",
+						"files": [
+							{
+								"file_name": "$(path_prefix).tres",
+								"prompt_overwrite": false,
+								"template": "[gd_resource type=\"StandardMaterial3D\" load_steps=5 format=2]\n\n[ext_resource path=\"$(file_prefix)_albedo.png\" type=\"Texture\" id=1]\n[ext_resource path=\"$(file_prefix)_roughness.png\" type=\"Texture\" id=2]\n[ext_resource path=\"$(file_prefix)_normal.png\" type=\"Texture\" id=3]\n[ext_resource path=\"$(file_prefix)_opacity.png\" type=\"Texture\" id=4]\n\n[resource]\nalbedo_color = Color($(param:albedo_color.r), $(param:albedo_color.g), $(param:albedo_color.b), $(param:albedo_color.a))\nalbedo_texture = ExtResource( 1 )\nmetallic = $(param:metallic)\nroughness = $(param:roughness)\nroughness_texture = ExtResource( 2 )\nroughness_texture_channel = 0\nnormal_enabled = true\nnormal_scale = $(param:normal)\nnormal_texture = ExtResource( 3 )\nsubsurf_scatter_enabled = true\nsubsurf_scatter_strength = $(param:sss)\ntransparency = 1\nmetadata/mmOpacity = ExtResource( 4 )\nuv1_offset = Vector3($(param:card_x), $(param:card_y), 0)\nuv1_scale = Vector3($(param:card_width), $(param:card_height), 1)\nmetadata/mmQuarterTurns = 3\nmetadata/mmMeshCutoffs = Vector3($(param:near_cutoff), $(param:middle_cutoff), $(param:far_cutoff))\n",
+								"type": "template"
+							}
+						]
+					}
+				},
+				"global": "",
+				"inputs": [
+					{
+						"default": "vec3(1.0)",
+						"group_size": 7.0,
+						"label": "",
+						"name": "albedo_tex",
+						"type": "rgb"
+					},
+					{
+						"default": "$metallic",
+						"label": "",
+						"name": "metallic_tex",
+						"type": "f"
+					},
+					{
+						"default": "1.0",
+						"label": "",
+						"name": "roughness_tex",
+						"type": "f"
+					},
+					{
+						"default": "vec3(0.0)",
+						"label": "",
+						"name": "emission_tex",
+						"type": "rgb"
+					},
+					{
+						"default": "vec3(0.5)",
+						"label": "",
+						"name": "normal_tex",
+						"type": "rgb"
+					},
+					{
+						"default": "1.0",
+						"label": "",
+						"name": "ao_tex",
+						"type": "f"
+					},
+					{
+						"default": "0.0",
+						"label": "",
+						"name": "depth_tex",
+						"type": "f"
+					},
+					{
+						"default": "1.0",
+						"label": "",
+						"name": "opacity_tex",
+						"type": "f"
+					},
+					{
+						"default": "0.0",
+						"label": "",
+						"name": "sss_tex",
+						"type": "f"
+					}
+				],
+				"instance": "",
+				"longdesc": "PBR material with maps generated as static images",
+				"name": "Static PBR Material",
+				"outputs": [
+					{
+						"rgba": "vec4($albedo_tex($uv), $opacity_tex($uv))",
+						"type": "rgba"
+					},
+					{
+						"rgb": "vec3($ao_tex($uv), $roughness_tex($uv), $metallic_tex($uv))",
+						"type": "rgb"
+					},
+					{
+						"rgb": "$emission_tex($uv)",
+						"type": "rgb"
+					},
+					{
+						"rgb": "$normal_tex($uv)*vec3(-1.0, 1.0, -1.0)+vec3(1.0, 0.0, 1.0)",
+						"type": "rgb"
+					},
+					{
+						"f": "clamp($depth_tex($uv), 0.0, 1.0)",
+						"type": "f"
+					},
+					{
+						"f": "$sss_tex($uv)",
+						"type": "f"
+					},
+					{
+						"rgba": "vec4(vec3($metallic_tex($uv)), 1.0-$roughness_tex($uv))",
+						"type": "rgba"
+					},
+					{
+						"rgb": "$normal_tex($uv)*vec3(-1.0, 1.0, -1.0)+vec3(1.0, 0.0, 1.0)",
+						"type": "rgb"
+					},
+					{
+						"f": "1.0-$depth_tex($uv)",
+						"type": "f"
+					},
+					{
+						"f": "$ao_tex($uv)",
+						"type": "f"
+					},
+					{
+						"rgb": "$normal_tex($uv)*vec3(-1.0)+vec3(1.0)",
+						"type": "rgb"
+					},
+					{
+						"rgba": "vec4($metallic_tex($uv), $ao_tex($uv), 1.0, 1.0-$roughness_tex($uv))",
+						"type": "rgba"
+					},
+					{
+						"f": "$metallic_tex($uv)",
+						"type": "f"
+					},
+					{
+						"f": "$roughness_tex($uv)",
+						"type": "f"
+					}
+				],
+				"parameters": [
+					{
+						"default": {
+							"a": 1.0,
+							"b": 1.0,
+							"g": 1.0,
+							"r": 1.0
+						},
+						"label": "Albedo",
+						"name": "albedo_color",
+						"type": "color"
+					},
+					{
+						"control": "None",
+						"default": 1.0,
+						"label": "Metallic",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "metallic",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 1.0,
+						"label": "Roughness",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "roughness",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 1.0,
+						"label": "Emission",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "emission_energy",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 1.0,
+						"label": "Normal",
+						"max": 10.0,
+						"min": 0.0,
+						"name": "normal",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 1.0,
+						"label": "Ambient occlusion",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "ao",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.5,
+						"label": "Depth",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "depth_scale",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"default": false,
+						"label": "Transparency",
+						"name": "flags_transparent",
+						"type": "boolean"
+					},
+					{
+						"control": "None",
+						"default": 0.0,
+						"label": "Subsurf. scatter.",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "sss",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"default": 11.0,
+						"first": 6.0,
+						"label": "Size",
+						"last": 13.0,
+						"name": "size",
+						"type": "size"
+					},
+					{
+						"control": "None",
+						"default": 0.0,
+						"label": "Card x",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "card_x",
+						"step": 0.00001,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.0,
+						"label": "Card y",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "card_y",
+						"step": 0.00001,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.0,
+						"label": "Card width",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "card_width",
+						"step": 0.00001,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.0,
+						"label": "Card height",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "card_height",
+						"step": 0.00001,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.5,
+						"label": "Near cutoff",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "near_cutoff",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.5,
+						"label": "Middle cutoff",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "middle_cutoff",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.5,
+						"label": "Far cutoff",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "far_cutoff",
+						"step": 0.01,
+						"type": "float"
+					}
+				],
+				"preview_shader": "shader_type spatial;\nrender_mode blend_mix,cull_back,diffuse_burley,specular_schlick_ggx\n$if $(connected:opacity_tex) and $(param:flags_transparent)\n,depth_prepass_alpha\n$fi\n;\n\nuniform sampler2D texture_albedo : source_color; // $output(0)\nuniform sampler2D texture_emission : hint_default_black; // $output(2)\nuniform sampler2D texture_normal : hint_normal; // $output(3)\nuniform sampler2D texture_orm : hint_default_white; // $output(1)\nuniform sampler2D texture_subsurface_scattering : hint_default_white; // $output(5)\nuniform sampler2D texture_depth : hint_default_black; // $output(4)\nuniform int depth_min_layers = 64;\nuniform int depth_max_layers = 64;\nuniform vec2 depth_flip = vec2(1.0);\n\nuniform vec3 uv1_scale;\nuniform vec3 uv1_offset;\n\n$definitions\n\nvoid vertex() {\n\tUV=UV*uv1_scale.xy+uv1_offset.xy;\n}\n\nvoid fragment() {\n\tvec2 base_uv = UV;\n\tint texture_size = textureSize(texture_albedo, 0).x;\n\tif (texture_size < 256) {\n\t\tbase_uv = floor(float(texture_size)*base_uv+0.5)/float(texture_size);\n\t}\n$if $(connected:depth_tex)\n\t{\n$begin_generate\n\t\tfloat depth_scale = 0.2*$depth_scale;\n$end_generate\n\t\tvec3 view_dir = normalize(normalize(-VERTEX)*mat3(TANGENT*depth_flip.x,-BINORMAL*depth_flip.y,NORMAL));\n\t\tfloat num_layers = mix(float(depth_max_layers),float(depth_min_layers), abs(dot(vec3(0.0, 0.0, 1.0), view_dir)));\n\t\tfloat layer_depth = 1.0 / num_layers;\n\t\tfloat current_layer_depth = 0.0;\n\t\tvec2 P = view_dir.xy * depth_scale;\n\t\tvec2 delta = P / num_layers / dot(VIEW, NORMAL);\n\t\tvec2  ofs = base_uv;\n\t\tfloat depth = textureLod(texture_depth, ofs,0.0).r;\n\t\tfloat current_depth = 0.0;\n\t\twhile(current_depth < depth) {\n\t\t\tofs -= delta;\n\t\t\tdepth = textureLod(texture_depth, ofs,0.0).r;\n\t\t\tcurrent_depth += layer_depth;\n\t\t}\n\t\tvec2 prev_ofs = ofs + delta;\n\t\tfloat after_depth  = depth - current_depth;\n\t\tfloat before_depth = textureLod(texture_depth, prev_ofs, 0.0).r - current_depth + layer_depth;\n\t\tfloat weight = after_depth / (after_depth - before_depth);\n\t\tofs = mix(ofs,prev_ofs,weight);\n\t\tbase_uv=ofs;\n\t}\n$fi\n$begin_generate\n\tvec4 albedo_tex = texture(texture_albedo, base_uv);\n\tALBEDO = $albedo_color.rgb * mix(pow((albedo_tex + vec4(0.055))/vec4(1.055), vec4(2.4)), albedo_tex/vec4(12.92), lessThan(albedo_tex, vec4(0.04045))).rgb;\n\tvec4 orm_tex = texture(texture_orm, base_uv);\n\tMETALLIC = $metallic*orm_tex.b;\n\tROUGHNESS = $roughness*orm_tex.g;\n\tSPECULAR = 0.5;\n\tNORMAL_MAP = texture(texture_normal, base_uv).rgb;\n\tNORMAL_MAP_DEPTH = $normal;\n\tvec3 emission_tex = texture(texture_emission, base_uv).rgb;\n\tEMISSION = emission_tex*$emission_energy;\n\tAO = orm_tex.r;\n\tAO_LIGHT_AFFECT = $ao;\n$if $(connected:opacity_tex) and $(param:flags_transparent)\n\tALPHA = albedo_tex.a;\n$fi\n$if $(connected:sss_tex)\n\tfloat sss_tex = texture(texture_subsurface_scattering, base_uv).r;\n\tSSS_STRENGTH=$sss*sss_tex;\n$fi\n$end_generate\n}\n",
+				"shortdesc": "Static PBR Material"
+			},
+			"type": "material_export"
+		}
+	],
+	"parameters": {},
+	"project_thumbnail": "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",
+	"seed_int": 0,
+	"shortdesc": "",
+	"type": "graph"
+}

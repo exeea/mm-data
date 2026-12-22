@@ -184,57 +184,15 @@ the `shape` of a `gable`, `bow`, `arch` or `plates`, in `segments` facets a side
 
 ### Far level
 
-The bays kits but the placeholders (the [Kits](#kits) whose far level `far_levels.py` builds, after the script that builds
-the kit) draw a closed outer hull from 80 pixels down (`TreeLod.PROPS`), their pieces GLB's `lod1`, and say so with `hull`
-in the kit's `shared`; no run of theirs has a `far` of its own:
+The migrated bay kits use the original panels and textures in the pieces GLB's `lod1`.
+Run `python tools/buildings/far_levels.py building-hard` after rebuilding that kit, or supply a
+folder and name such as `civic/civic`. The optional `--out <folder>` writes a separate model for inspection.
+The selector projects triangles from several azimuths and elevations. It keeps connected visible panels,
+glass, foliage, light fixtures and points that set the width and storey height. The usual roof slab
+remains active. This path does not need a distant pigment, normal or emission atlas.
 
-- Each wall piece (a bay, an entrance, an end, a module's joint, a rounded corner's facet) is one face on its storey's
-  face: the median of its pieces' own outermost planes, so a porch or a canopy in one bay is drawn on the face; sloped
-  where the storey leans out 1 or more over its height (a battered plinth). Storeys sharing a piece share one face. A
-  storey standing out from the one on it by 0.5 or more closes its top with a ledge; less, and the one on it stands on its
-  face. A ledge over a strip the near piece leaves hollow takes its storey face's colour, column by column; a roof edge strip whose view meets nothing (a hangar's step outside its gutter, where the near piece has nothing) is left out. A face more than 3 out of its wall line has the same face on the wall line behind it, which closes what shows
-  where it meets the next hex's at a corner they turn round. Shapes follow a piece's solid surfaces: its cutouts (a
-  planter's shrubs) are drawn on them.
-- A roof's edge pieces (those of roofs sharing one together) take one profile round their section: the convex hull of the
-  middle depth of the rows their bays cover half of, at most three faces (an eave's fascia and slope, a mansard's slope),
-  then a face towards the roof, and a lid under it at the storey's top, which closes its section where the kit cuts the
-  piece. Where it stands back from the storey under it, a step out closes that storey's top. A seam takes its own.
-- What stands 1.5 or more out of a piece's far face, 9 or more high and filling half its bounds there (a turret, a
-  spire), is a loft of up to three octagonal frusta, each side as close as encloses it; a rounded corner's piece is
-  shaped as the kit stretches it along its facet. A roof fitting is one box where its mesh fills 60% of the box from
-  above and the front, else a loft of up to two (a mast on a hut, a tree), or its near mesh where that is fewer
-  triangles. A joint's fill keeps its near mesh. No wall thickness, no reveals, frames, sills or mullions.
-- Past the near level a `hull` kit lays no roof body (`BayKit`).
-- A wall piece whose lit glass lies 2 or more behind its far face (between fins, in deep reveals) and that has at most
-  120 triangles keeps its near mesh at the far level.
-- A wall or roof edge piece's lit panes (each flat part of a material that glows: a lit window, a sign; on a facade lit
-  by its emission map, each lit window of it) within 8 of its far surface stand just outside it as geometry in their own
-  near material, drawn in to what the iso camera sees of them past the near piece (15, 45 and 75 degrees aside): a lit
-  window keeps its colour, brightness and edge, but does not hide behind fins or a grille as the view turns. A pane
-  three-quarters hidden head on (behind a column or a grille) or deeper has none. A kit's panes grow towards their
-  windows' full size, or shrink, by its `PANE_GROW` (`building-light` 0.65, `building-civilian` -0.4), so the far level
-  lights as many window pixels as the near at the switch.
-- Where the near's lit glass is under about 1.5 pixels wide at the switch (slits behind bars), its lit pixels are
-  sub-pixel noise: which windows light depends on where they fall between pixel centres, and changes on a half-pixel
-  pan. A far level is then matched to the supersampled near (rendered at 4 times the size and box-averaged down) by lit
-  energy, not to one frame's lit pixels. Such a kit (`ATLAS_GLOW`: `fortress-light`, now the light building's variant `battlements`, whose slits show their
-  glass between bars) has no panes: its glass glows in the far atlas as the far faces' own texels (filtered by the atlas's
-  mips, so steady on a pan, and no triangles), times the kit's share, in the supersampled near's lit colour, and falls
-  with the view as the near's slits do: the far material's `metadata/mmEmissionView = "scale offset"` multiplies its
-  emission by clamp(scale (N.V - offset), 0, 1); share and pair are fitted to the supersampled near's lit energy at a
-  hex's six rotations (`ATLAS_GLOW`); a material without the metadata glows as before.
-- The far level's scene objects stay resident beside the near's, so the switch is instant: on the 48x48 city the live
-  heap after load is 0.67-0.70 GB with these far levels, 0.63-0.66 GB with the kits before them (far levels for the six
-  building kits only): 37-42 MB more (2026-11-19).
-- Roof pieces a kit keeps at their near meshes (`NEAR_ROOF`): the roof fittings for `civic`; the roof fittings and every
-  roof edge piece (planting, railings, eaves, dormers) for `utopia`, `frontier`, `imperial` and `heritage`.
-- Every far face samples the kit's far atlas, the board material `structures/buildings/<kit>-far` (512 pixels, 2 a
-  unit). It holds what the near piece shows through the face from the iso camera's height, head on: albedo dimmed by
-  the sky the piece hides, times the kit's measured gain (`TONE`) and sharpened (an unsharp mask), the near `#paint`
-  surfaces as a paint mask (`mmPaintMask`; its mip levels keep the painted share of their luminance), roughness,
-  metallic and normals; no glow (a wall's or roof edge's light is its panes'). The game samples it with anisotropic
-  filtering (`ModelTextures`).
-- A piece no variant lays has no far node. `aviation-light.glb`'s far level is its lamp alone.
+The light and light-fortress variants retain their existing handmade artwork, measured hulls and
+two geometry-derived sheets. Leave their original GLB and resources intact.
 
 ## Kits
 
@@ -242,7 +200,7 @@ A kit's variants and roofs are those its JSON lists.
 
 | Kit | Style | Built by |
 | --- | --- | --- |
-| `standard/building-light` | bays | hand-made art (`art/building_light_00.glb`); its far level `far_levels.py`. Its variant `battlements` is the former light fortress kit (`art/fortress_light_a_52.glb`, pieces `battlements-<piece>`, far material `fortress-light-far`), merged into the file on 2026-12-11: `far_levels.py` still names it `fortress-light` and does not bake a variant of a file, so its far level is not regenerated by that tool |
+| `standard/building-light` | bays | hand-made art in `art/building_light_00.glb` and the battlements variant from `art/fortress_light_a_52.glb`. Both retain their original distant levels. |
 | the other `standard/building-<weight>` | bays | `standard_buildings.py`; medium, heavy and hardened from `art/building_<weight>-proposal.glb`; their far level `far_levels.py` |
 | `standard/hangar-light`, `-medium`, `-heavy`, `-hard` | bays | `hangar_kits.py`, from `art/hangar_<weight>_a-proposal.glb`; their far level `far_levels.py` |
 | `standard/hangar-civilian`, `-castle-brian` | bays | `hangar_civilian_castle_brian.py`, its pieces modelled from Blender option prototypes; their far level `far_levels.py` |
@@ -299,4 +257,4 @@ hangar-class building has no interior floors by default.
 Heavy-industrial hexes are laid out by `BoardIndustrial` from the pieces in `industrial/plant-pieces.glb`: machines
 stacked from a base, courses and a top to the hex's height, pipes to neighbouring industrial hexes, no interior floors.
 The GLB holds one node per piece and level (`<piece>-lod0` to `-lod2`), each on its origin. Its materials are the
-`structures/industrial/plant-*` atlases: `pipes`, `process`, `reactor`, `shafts`, `smelter`, `tower` and `works`.
+`structures/industrial/plant-*` materials with UV-based fittings for `pipes`, `process`, `reactor`, `shafts`, `smelter`, `tower` and `works`.

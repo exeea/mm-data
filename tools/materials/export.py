@@ -2,9 +2,8 @@
 
 A project at tools/materials/<folder>/<name>/<name>.ptex exports into data/models/board/textures/<folder>: <name>.tres
 and its <name>_albedo/_orm/_normal/_heightmap/_emission/_sss.png maps, plus each Export node's own map, as the editor's
-File > Export material writes them. The target is Material Maker's stock Godot/Godot 4 Standard, or the project's own
-Godot/Godot 4 ShaderMaterial when its Material node carries one (lava, crust and ice: their .tres is a ShaderMaterial
-of the <name>.gdshader beside it).
+File > Export material writes them. Projects using original provider maps export only a .tres. Their image nodes
+already read the shipped files, which must stay byte-for-byte unchanged.
 
 Material Maker's command line (1.8-mm.2 and later) writes each map at its node's Size, the pixels the editor's own
 export writes. Every exported map (albedo, orm, emission, normal, heightmap, sss and each Export node's) is compared with
@@ -25,6 +24,7 @@ MATERIAL_MAKER = shutil.which('material_maker') or 'C:/material_maker/material_m
 BAKED = ROOT.parents[1] / 'data/models/board/textures'
 TARGET = 'Godot/Godot 4 Standard'
 SHADER_TARGET = 'Godot/Godot 4 ShaderMaterial'
+ORIGINAL_TARGET = 'Godot/Godot 4 Original Maps'
 # Every map the target can write.
 MAPS = ('albedo', 'orm', 'emission', 'normal', 'heightmap', 'sss')
 
@@ -44,9 +44,12 @@ def material(graph):
 
 
 def target(project):
-    """The project's own ShaderMaterial target when its Material node carries one, else the stock target."""
+    """Use the project's own export when it has one."""
     node = material(json.loads(project.read_text(encoding='utf-8')))
-    return SHADER_TARGET if SHADER_TARGET in node.get('shader_model', {}).get('exports', {}) else TARGET
+    exports = node.get('shader_model', {}).get('exports', {})
+    if ORIGINAL_TARGET in exports:
+        return ORIGINAL_TARGET
+    return SHADER_TARGET if SHADER_TARGET in exports else TARGET
 
 
 def sizes(project):
@@ -99,9 +102,11 @@ def write_tres(exported, target):
         lines.pop()
     if target.exists():
         old = target.read_bytes().decode('utf-8')
-        # Engine scheduling is resource metadata, independent of Material Maker's PBR graph.
-        for metadata in [line for line in old.splitlines() if line.strip().startswith('metadata/')]:
-            if not any(line.split('=')[0].strip()==metadata.split('=')[0].strip() for line in lines):
+        # The stock exporter omits the kit's paint and light scheduling. Graph controls must be removable.
+        scheduled = {'metadata/mmPaintMask', 'metadata/mmEmission', 'metadata/mmEmissionView'}
+        exported_keys = {line.partition('=')[0].strip() for line in lines}
+        for metadata in old.splitlines():
+            if metadata.partition('=')[0].strip() in scheduled - exported_keys:
                 lines.append(metadata)
         kept = [line.strip() for line in old.splitlines() if line.strip()]
         if len(kept) == len([line for line in lines if line.strip()]) and all(
@@ -136,13 +141,23 @@ def check_catalog(name, width):
 def export(project):
     destination = BAKED / project.parent.parent.relative_to(ROOT)
     name = str(destination.relative_to(BAKED) / project.stem).replace('\\', '/')
+    profile = target(project)
     expected = sizes(project)
     print(f'Exporting {project.relative_to(ROOT)}', flush=True)
     with tempfile.TemporaryDirectory() as temporary:
         output = Path(temporary)
         subprocess.run([MATERIAL_MAKER, '--export-material', str(project),
-                        '--target', target(project), '--output-dir', str(output)], check=True)
+                        '--target', profile, '--output-dir', str(output)], check=True)
         written = sorted(output.iterdir())
+        if profile == ORIGINAL_TARGET:
+            resource = output / f'{project.stem}.tres'
+            if written != [resource]:
+                raise SystemExit(f'{project.relative_to(ROOT)}: expected only {resource.name} from {profile}')
+            print(f'  tres:{write_tres(resource, destination / resource.name)}')
+            from PIL import Image
+            with Image.open(destination / f'{project.stem}_albedo.png') as original:
+                check_catalog(name, original.width)
+            return
         if not (output / f'{project.stem}.tres').is_file() or not (output / f'{project.stem}_albedo.png').is_file():
             raise SystemExit(f'{project.relative_to(ROOT)}: the export wrote no {project.stem}.tres with an albedo map')
         from PIL import Image

@@ -1,7 +1,7 @@
 """Paved fortification, at the board's figure scale.
 
 blender -b --factory-startup --python tools/board-models/military/build_sandbags.py [-- <out.glb>]
-Run sandbag_atlas.py separately to rebake the cloth. The same courses locate exposed
+The original UV measurements locate exposed
 sacks, openings and raked ends in the close mesh and the two distant silhouettes.
 """
 import math

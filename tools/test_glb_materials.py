@@ -97,8 +97,8 @@ class GlbMaterialsTest(unittest.TestCase):
                         write_glb(path, {**model, 'materials': [{**material, key: value}]})
 
 
-class GlbColourRangeTest(unittest.TestCase):
-    """Blender's exporter clips vertex colours to 0..1, so a stored value above 1 would change when an author saves the file."""
+class StoredGlbMaterialsTest(unittest.TestCase):
+    """Check the shipped models and the source GLBs an artist opens to edit them."""
 
     @staticmethod
     def stored(path):
@@ -106,6 +106,18 @@ class GlbColourRangeTest(unittest.TestCase):
         length = struct.unpack_from('<I', raw, 12)[0]
         doc = json.loads(raw[20:20 + length])
         return raw, length, doc
+
+    def test_external_maps_resolve_relative_to_the_model(self):
+        root = Path(__file__).resolve().parents[1]
+        for folder in ('data/models', 'tools/buildings/art', 'tools/board-models'):
+            for path in (root / folder).rglob('*.glb'):
+                _, _, doc = self.stored(path)
+                images = {image['uri'] for image in doc.get('images', []) if 'uri' in image}
+                for material in doc.get('materials', []):
+                    winter = material.get('extras', {}).get('mmSnow', {})
+                    images.update(winter.get('textures', {}).values())
+                for name in images:
+                    self.assertTrue((path.parent / name).is_file(), f'{path.name} references {name}')
 
     def test_colours_above_one_are_fitted_keeping_each_parts_average(self):
         # A quad: half of its surface at 1.2, half at .4, in linear values.
@@ -126,6 +138,7 @@ class GlbColourRangeTest(unittest.TestCase):
         self.assertAlmostEqual(.3, loaded[7], places=6)
 
     def test_no_stored_model_holds_a_colour_outside_what_blender_keeps(self):
+        # Blender clips vertex colours to 0..1, so values above 1 change on the next export.
         over = []
         for path in sorted((Path(__file__).resolve().parents[1] / 'data/models').rglob('*.glb')):
             raw, length, doc = self.stored(path)

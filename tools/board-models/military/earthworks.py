@@ -5,7 +5,7 @@ The earth (floor, walls, spoil) is a heightfield over a square grid round the mo
 Blender: on the shared dirt-ground material, darkening with depth (vertex colours), any trodden floor on biome-mud.
 Spoil's foot frays into lobes, islands and patches, with clods thrown out over the ground round it, so no single contour
 outlines it. The earth and floor are a colour slot, which a placed earthwork tints to its hex's ground. Timber and
-sandbags are built directly on the shared demolition-materials atlas (weathered planks, hessian). Beside the levels:
+sandbags use separate planks and hessian materials with their original UV regions. Beside the levels:
 - `cut`: triangles at the floors' depth over the dug ground, widened so the cut edge lies under the spoil; the game
   removes the hex's top over them and makes them the ground there.
 - `stands`: empties where troops resting in the hex stand (`stand-N`), their +Y facing out, where a vehicle parks
@@ -33,7 +33,7 @@ STEP = .06  # sampling, metres
 LIP = .15  # the spoil's height where it meets a wall's top
 DIRT_REPEAT = 12.0  # metres: dirt-ground's size on the ground (textures/materials.json)
 MUD_REPEAT = 8.0  # biome-mud's patches at a trench floor's scale, not its 64 m over a whole MUD hex
-# The demolition-materials atlas's quadrants, inset from their seams: weathered planks and hessian.
+# The two original UV regions. The individual materials expand each region over the provider map.
 WOOD, HESSIAN = (.015, .015), (.515, .515)
 QUADRANT = .47
 EARTH = {'id': 'fortified-spoil', 'textures': [{'type': 'DIFFUSE',
@@ -42,6 +42,8 @@ FLOOR = {'id': 'fortified-floor', 'textures': [{'type': 'DIFFUSE',
                                                  'filename': '../../textures/terrain/surfaces/biome-mud_albedo.png'}]}
 TIMBER = {'id': 'fortified-revetment', 'textures': [{'type': 'DIFFUSE',
                                                       'filename': '../../textures/scenery/demolition-materials_albedo.png'}]}
+SACK = {'id': 'fortified-hessian', 'textures': [{'type': 'DIFFUSE',
+                                                 'filename': '../../textures/scenery/demolition-hessian_albedo.png'}]}
 ATTRIBUTES = ['POSITION', 'NORMAL', 'COLOR', 'TEXCOORD0']
 
 
@@ -318,11 +320,11 @@ class Ground:
 
 
 class Props:
-    """Timber and sandbags on the atlas, in metres: flat quads with their own normals, colours and atlas UVs."""
+    """Timber and sandbags in metres, grouped by finish while retaining the original UVs."""
 
     def __init__(self, rng):
         self.rng = rng
-        self.vertices, self.indices = [], []
+        self.parts = {WOOD: ([], []), HESSIAN: ([], [])}
 
     def quad(self, corners, facing, colour, uvs):
         """A quad facing {@code facing}, its corners in order round it and their atlas UVs."""
@@ -331,10 +333,11 @@ class Props:
         n /= np.linalg.norm(n)
         if n @ np.array(facing, float) < 0:
             corners, uvs, n = corners[::-1], uvs[::-1], -n
-        base = len(self.vertices) // 12
+        vertices, indices = self.parts[HESSIAN if uvs[0][0] > .5 else WOOD]
+        base = len(vertices) // 12
         for p, uv in zip(corners, uvs):
-            self.vertices.extend([*(p * M), *n, *colour, 1.0, *uv])
-        self.indices.extend([base, base + 1, base + 2, base, base + 2, base + 3])
+            vertices.extend([*(p * M), *n, *colour, 1.0, *uv])
+        indices.extend([base, base + 1, base + 2, base, base + 2, base + 3])
 
     def box(self, corner, x, y, z, colour, region, top=True):
         """A box from {@code corner} along edge vectors x, y (level) and z (up): its sides and top, never its bottom."""
@@ -391,7 +394,8 @@ def level(ground, obj, target, props, clods=0, part_of=None):
             for part, (part_vertices, part_indices) in sorted(split(vertices, indices, part_of).items()):
                 groups.setdefault(f'part-{part}', []).append((material, part_vertices, part_indices, True))
     if props is not None:
-        groups.setdefault('earthwork', []).append((TIMBER, props.vertices, props.indices, False))
+        for region, material in ((WOOD, TIMBER), (HESSIAN, SACK)):
+            groups.setdefault('earthwork', []).append((material, *props.parts[region], False))
     groups = {name: [part for part in parts if part[2]] for name, parts in groups.items()}
     print('LEVEL', target, *(f"{name}:{material['id']} {len(indices) // 3}" for name, parts in groups.items()
                              for material, _, indices, _ in parts))

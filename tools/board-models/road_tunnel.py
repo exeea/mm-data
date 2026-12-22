@@ -7,9 +7,8 @@ scree is and no road or rail leaves the road hex beside the tunnel's side (Board
 made. On the ground portals the cap's top and back carry a dust tint in the vertex colours, where
 the scree meets the concrete; the bridge portal, set into clean cast walls, keeps a plain cap and has no wings.
 
-The ground portals' headwall, cap and wing walls take the photo concrete (scenery/tunnel-portal): one picture of
-weathered board-formed concrete (tools/materials/portal_sources.py) whose regions each face maps to (`photo`); the
-lining keeps scenery/tunnel-concrete.
+The ground portals' headwall, cap and wing walls use scenery/tunnel-portal. Each face retains its measured
+UV region on the concrete. The lining uses scenery/tunnel-concrete.
 
 Run: python road_tunnel.py     (standard library only; the portals as first made come from the commit below)
 Contract: road-tunnel.md (the headwall's numbers are HEADWALL there and in BoardTunnel).
@@ -33,7 +32,7 @@ FIRST = '434f9b8e00'  # The last commit that held the portals without a headwall
 PORTALS = {'scenery/road/road-tunnel': ('scenery/road/road-tunnel', True, False, True),
            'scenery/road/road-tunnel-long-wings': ('scenery/road/road-tunnel', True, True, True),
            'scenery/road/road-tunnel-bridge': ('scenery/road/road-tunnel-bridge', False, False, False)}
-# The photo concrete's picture and its regions (pixel boxes, y down as glTF's V), written by portal_sources.py.
+# UV regions use the original coordinate space (pixel boxes, y down as in glTF).
 PHOTO = '../../textures/scenery/tunnel-portal_albedo.png'
 REGIONS = REPO/'tools/materials/scenery/tunnel-portal/sources/regions.json'
 CLAMP = 33071

@@ -4,22 +4,25 @@
 [ext_resource path="demolition-materials_normal.png" type="Texture" id=3]
 [ext_resource path="demolition-materials_heightmap.png" type="Texture" id=4]
 [resource]
-albedo_color = Color(1.0, 1.0, 1.0, 1.0)
+albedo_color = Color(1.04999995231628, 1.13999998569489, 1.22000002861023, 1.0)
 albedo_texture = ExtResource( 1 )
 metallic = 0.0
-roughness = 1.0
+roughness = 0.93
 roughness_texture = ExtResource( 2 )
 roughness_texture_channel = 1
-normal_enabled = true
-normal_scale = 1.0
-normal_texture = ExtResource( 3 )
 ao_enabled = true
 ao_texture = ExtResource( 2 )
 ao_texture_channel = 0
+normal_enabled = true
+normal_scale = 0.77
+normal_texture = ExtResource( 3 )
 heightmap_enabled = true
-heightmap_scale = 0.235294117647
+heightmap_scale = 0.234
 heightmap_deep_parallax = true
 heightmap_min_layers = 8
 heightmap_max_layers = 32
 heightmap_texture = ExtResource( 4 )
+uv1_offset = Vector3(0.0, 0.0, 0)
+uv1_scale = Vector3(2.0, 2.0, 1)
+metadata/mmQuarterTurns = 0
 

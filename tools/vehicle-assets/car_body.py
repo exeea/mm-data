@@ -1,124 +1,98 @@
-"""A road car read off its reference sheet: where its four views lie, its outline along its length, its belt line and
-roof, its width, and its wheels. build.py lofts the body through the outlines this gives and lays every face on the
-view it faces, so a new car needs its sheet and its length, nothing measured by hand.
+"""Measured cross sections and four orthographic UV projections for each road car.
 
-The sheet: side view top left and top view bottom left, both with the front to the left; front view top right, rear
-view bottom right; a flat background.
+Sections run from nose to tail as (y, half-width, top z). The projection dimensions are
+the original coordinate system for the existing meshes and the board shader.
 """
-import numpy as np
-from PIL import Image
-from scipy import ndimage
-
 from photo_shell import Sheet
 
 
-def boxes(solid):
-    """The four views' boxes: side, top, front, rear."""
-    labels, _ = ndimage.label(ndimage.binary_dilation(solid, iterations=6))
-    found = []
-    for index, area in enumerate(ndimage.find_objects(labels), 1):
-        part = solid[area] & (labels[area] == index)
-        if part.sum() > 4000:
-            ys, xs = np.where(part)
-            found.append((area[1].start+xs.min(), area[0].start+ys.min(), area[1].start+xs.max()+1, area[0].start+ys.max()+1))
-    assert len(found) == 4, found
-    middle_x, middle_y = solid.shape[1]/2, solid.shape[0]/2
-    place = {(b[0] > middle_x, b[1]+b[3] > 2*middle_y): b for b in found}
-    return place[(False, False)], place[(False, True)], place[(True, False)], place[(True, True)]
-
-
-def width_below(view, share):
-    """The middle and half width of a front or rear view's body below `share` of its height: under its mirrors."""
-    rows = view[int(view.shape[0]*share):int(view.shape[0]*.9)]
-    left = np.median([np.argmax(row) for row in rows if row.any()])
-    right = np.median([len(row)-np.argmax(row[::-1]) for row in rows if row.any()])
-    return (left+right)/2, (right-left)/2
+CARS = {
+    'car': dict(length=9.3, width=1.7843023255813955, sill=0.43960084033613445, belt=2.227310924369748,
+        wheels=[(-2.828098739495798, 0.731303293376174), (2.79390756302521, 0.7177273850716757)], roof_half=1.1246799233052946,
+        side=(952, 322), plan=(946, 417), front=(412, 322, 206.0), rear=(408, 321, 203.0), peak=322,
+        sections=(
+            (-4.65, 1.0420718816067653, 1.3188025210084033),
+            (-4.1385, 1.5778541226215645, 1.9635504201680671),
+            (-1.4067226890756301, 1.7843023255813955, 2.598529411764706),
+            (-0.6252100840336134, 1.7449788583509516, 3.0381302521008404),
+            (2.276155462184874, 1.769556025369979, 3.0381302521008404),
+            (3.2237394957983194, 1.7253171247357295, 2.5692226890756302),
+            (4.2315, 1.6220930232558142, 2.3054621848739494),
+            (4.6402310924369745, 1.4205602536997888, 1.348109243697479),
+        )),
+    'car-hatchback': dict(length=8.4, width=1.856890848952591, sill=0.4768558951965066, belt=2.558515283842795,
+        wheels=[(-2.61353711790393, 0.7614219432314411), (2.911572052401747, 0.747451555676856)], roof_half=1.2364604942077682,
+        side=(916, 409), plan=(907, 474), front=(475, 407, 237.0), rear=(477, 409, 238.0), peak=409,
+        sections=(
+            (-4.2, 1.1808158765159869, 1.5314410480349347),
+            (-3.7380000000000004, 1.6160970231532525, 2.228384279475983),
+            (-2.026637554585153, 1.856890848952591, 2.723580786026201),
+            (-0.32096069868995636, 1.85226019845645, 3.622270742358079),
+            (3.3104803493449784, 1.8198456449834621, 3.622270742358079),
+            (3.8548296943231435, 1.5836824696802647, 2.9895196506550223),
+            (4.022829694323144, 1.333627342888644, 2.6868995633187778),
+            (4.190829694323145, 1.3151047409040795, 1.7056768558951967),
+        )),
+    'car-wagon': dict(length=9.5, width=1.7497544204322202, sill=0.4655984919886899, belt=2.2563619227144205,
+        wheels=[(-2.963713477851084, 0.7345075400565505), (2.8204524033930256, 0.7345075400565505)], roof_half=0.9503742283565866,
+        side=(1061, 373), plan=(1018, 435), front=(436, 368, 217.0), rear=(425, 367, 213.5), peak=373,
+        sections=(
+            (-4.75, 1.0031925343811396, 1.4773798303487278),
+            (-4.2275, 1.4091355599214146, 1.9787935909519323),
+            (-1.89373232799246, 1.7264243614931238, 2.498114985862394),
+            (-0.1029688972667295, 1.731090373280943, 3.223374175306315),
+            (3.594957587181904, 1.7124263261296662, 3.223374175306315),
+            (4.361046182846371, 1.493123772102161, 2.632422243166824),
+            (4.551046182846371, 1.287819253438114, 2.3996229971724787),
+            (4.741046182846372, 1.2224950884086445, 1.3430725730442978),
+        )),
+    'car-minivan': dict(length=9.6, width=1.823030303030303, sill=0.4337349397590361, belt=2.525301204819277,
+        wheels=[(-3.16144578313253, 0.7906449326718639), (2.959036144578313, 0.7906449326718639)], roof_half=1.3601142313184198,
+        side=(996, 429), plan=(990, 446), front=(443, 430, 223.0), rear=(434, 432, 219.0), peak=429,
+        sections=(
+            (-4.8, 1.2751515151515151, 0.6746987951807228),
+            (-4.272, 1.5660606060606062, 2.2843373493975903),
+            (-2.9493975903614453, 1.789090909090909, 2.9301204819277107),
+            (-1.1084337349397588, 1.8133333333333332, 3.980722891566265),
+            (4.214361445783133, 1.7357575757575758, 3.9999999999999996),
+            (4.406361445783133, 1.6921212121212121, 3.980722891566265),
+            (4.598361445783133, 1.5709090909090908, 3.209638554216867),
+            (4.790361445783132, 1.5612121212121213, 1.195180722891566),
+        )),
+}
 
 
 class Car:
-    """A car's measures, in model units: y from its nose (-length/2) to its tail, z up from the ground."""
-
-    def __init__(self, name, sheet_file, length, roof_inset=None):
-        image = np.asarray(Image.open(sheet_file).convert('RGB')).astype(float)
-        flat = np.median(image[:8, :8].reshape(-1, 3), axis=0)
-        solid = ndimage.binary_opening(np.abs(image-flat).max(axis=2) > 14, iterations=1)
-        side, top, front, rear = boxes(solid)
-        self.length = length
-        scale = self.scale = length/(side[2]-side[0])  # Units a side-view pixel.
-        mask = solid[side[1]:side[3], side[0]:side[2]]
-        high, wide = mask.shape
-        ground = high  # The tyres stand on the box's lowest row.
-        outline = np.array([ground-np.argmax(column) if column.any() else 0 for column in mask.T], float)  # Top of the body, by column.
-        # Wheels: below the sills only the tyres are solid, and a tyre's chord at a height tells its radius.
-        self.wheels = []
-        h = max(6, round(.035*wide*.5))
-        chord = mask[ground-h]
-        runs, _ = ndimage.label(chord)
-        for run in ndimage.find_objects(runs):
-            w = run[0].stop-run[0].start
-            if w > .03*wide:
-                self.wheels.append((((run[0].start+run[0].stop)/2-wide/2)*scale, (w*w/4+h*h)/(2*h)*scale))
-        assert len(self.wheels) == 2, self.wheels
-        between = int((self.wheels[0][0]+self.wheels[1][0])/2/scale+wide/2)
-        self.sill = (ground-np.max(np.where(mask[:, between])[0])-1)*scale
-        # Glass: the dark band in the upper body. Its foot is the belt line, its ends the cabin's.
-        pixels = image[side[1]:side[3], side[0]:side[2]]
-        roof = outline.max()
-        dark = (pixels.max(axis=2) < 95) & mask
-        dark[int(high-.45*roof):] = False
-        dark = ndimage.binary_opening(dark, iterations=2)
-        tall = [column for column in dark.T if column.sum() > .12*roof]  # The side windows' columns.
-        belt_row = float(np.median([np.max(np.where(column)[0]) for column in tall]))
-        self.belt = (ground-belt_row-1)*scale
-        dark[int(belt_row)+1:] = False  # Lamps and grilles lie under the belt.
-        xs = np.where(dark)[1]
-        cabin = (np.percentile(xs, .5), np.percentile(xs, 99.5))
-        flat_roof = np.where(outline > roof-.035*roof)[0]
-        marks = [0, .055*wide, cabin[0], flat_roof.min(), flat_roof.max(), cabin[1], wide-.045*wide, wide-1]
-        for k in range(1, len(marks)):  # In order, each a little past the one before.
-            marks[k] = max(marks[k], marks[k-1]+.02*wide)
-        marks[-1] = wide-1
-        for k in range(len(marks)-2, 0, -1):
-            marks[k] = min(marks[k], marks[k+1]-.02*wide)
-        # Widths: the top view's outline by column (its mirrors stand out of it), the roof's share from the front view.
-        plan = solid[top[1]:top[3], top[0]:top[2]]
-        plan_middle = plan.shape[0]/2
-        plan_scale = length/plan.shape[1]
-        halves = np.array([(len(column)-np.argmax(column[::-1])-np.argmax(column))/2 if column.any() else 0 for column in plan.T])*plan_scale
-        body = np.percentile(halves, 80)
-        halves = np.minimum(halves, body)
-        self.half = body
-        face = solid[front[1]:front[3], front[0]:front[2]]
-        back = solid[rear[1]:rear[3], rear[0]:rear[2]]
-        face_scale = roof*scale/face.shape[0]
-        back_scale = roof*scale/back.shape[0]
-        face_middle, face_half = width_below(face, .55)
-        back_middle, _ = width_below(back, .55)
-        crown = face[int(face.shape[0]*.06)]
-        roof_share = roof_inset or min(.9, (crown.sum()/2)/face_half)
+    def __init__(self, name):
+        car = CARS[name]
+        self.wheels = car['wheels']
+        self.half = car['width']
+        sill = car['sill']
         self.stations = []
-        for k, mark in enumerate(marks):
-            column = int(min(wide-1, mark))
-            near = slice(max(0, column-2), column+3)
-            y = (mark-wide/2)*scale
-            inward = min(max(column, .02*wide), .98*wide)  # A nose or tail's face is as wide as the body just behind it.
-            half = max(.55*body, float(halves[int(np.clip(inward*plan.shape[1]/wide, 0, plan.shape[1]-1))]))
-            top_z = float(np.median(outline[near]))*scale
-            cabin_part = 2 <= k <= 5
-            shoulder = min(top_z, self.belt) if cabin_part else top_z
-            low = [(half-.08, self.sill), (half, self.sill+.5*(shoulder-self.sill)), (half, shoulder-.1)]
-            if cabin_part:
-                roof_half = body*roof_share if k in (3, 4) else half-.16
-                upper = [(half-.13, shoulder), (roof_half, max(top_z, shoulder+.02)), (0, max(top_z, shoulder+.02)+.04)]
+        for k, (y, half, top) in enumerate(car['sections']):
+            cabin = 2 <= k <= 5
+            shoulder = min(top, car['belt']) if cabin else top
+            low = [(half-.08, sill), (half, sill+.5*(shoulder-sill)), (half, shoulder-.1)]
+            if cabin:
+                edge = car['roof_half'] if k in (3, 4) else half-.16
+                upper = [(half-.13, shoulder), (edge, top), (0, top+.04)]
             else:
                 upper = [(half-.16, shoulder-.02), (half-.55, shoulder+.02), (0, shoulder+.04)]
             self.stations.append((y, low+upper))
+
+        w, h = car['side']
+        pw, ph = car['plan']
+        fw, fh, fx = car['front']
+        bw, bh, bx = car['rear']
+        scale = car['length']/w
+        roof = car['peak']*scale
+        plan = car['length']/pw
         self.sheet = Sheet(name, {
-            'side': {'box': side, 'rect': (0, 0, .70, .44),
-                     'map': lambda x, y, z: (side[0]+wide/2+y/scale, side[3]-z/scale)},
-            'front': {'box': front, 'rect': (.70, 0, 1, .44),
-                      'map': lambda x, y, z: (front[0]+face_middle+x/face_scale, front[3]-z/face_scale)},
-            'top': {'box': top, 'rect': (0, .44, .70, 1),
-                    'map': lambda x, y, z: (top[0]+plan.shape[1]/2+y/plan_scale, top[1]+plan_middle+x/plan_scale)},
-            'rear': {'box': rear, 'rect': (.70, .44, 1, 1),
-                     'map': lambda x, y, z: (rear[0]+back_middle-x/back_scale, rear[3]-z/back_scale)}})
+            'side': {'box': (0, 0, w, h), 'rect': (0, 0, .70, .44),
+                     'map': lambda x, y, z: (w/2+y/scale, h-z/scale)},
+            'front': {'box': (0, 0, fw, fh), 'rect': (.70, 0, 1, .44),
+                      'map': lambda x, y, z: (fx+x/(roof/fh), fh-z/(roof/fh))},
+            'top': {'box': (0, 0, pw, ph), 'rect': (0, .44, .70, 1),
+                    'map': lambda x, y, z: (pw/2+y/plan, ph/2+x/plan)},
+            'rear': {'box': (0, 0, bw, bh), 'rect': (.70, .44, 1, 1),
+                     'map': lambda x, y, z: (bx-x/(roof/bh), bh-z/(roof/bh))}})

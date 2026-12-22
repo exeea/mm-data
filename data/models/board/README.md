@@ -26,10 +26,10 @@ shipped and the game does not read it.
 
 ## Editor thumbnails
 
-The board editor's palette shows a model's picture from `data/board-editor/thumbnails/<entry id>.png`. After changing a
-model the palette shows, run `gradlew bakeEditorThumbnails` in megamek (it needs OpenGL): it draws them all again,
-rewrites only the pictures that changed and removes those of no entry. Nothing else notices a picture older than its
-model. An entry without a picture is drawn once in the editor, which keeps the picture in `mmconf/board-editor-thumbnails`.
+The board editor's palette shows a saved reference view from `data/board-editor/thumbnails/<entry id>.png`.
+These previews can predate a material change. Inspect the placed model to check its current finish.
+For a missing model or sample preview the editor draws the entry and caches its picture in
+`mmconf/board-editor-thumbnails`. The explicit stamp illustrations below have their own paths.
 
 ## Scenery folders
 
@@ -48,7 +48,7 @@ Scenery meshes live in topic folders under `scenery/`, with kebab-case names:
 | `maglev/` | route marker (the only rail mesh), station platform, city and colony vehicles, the city gangway coupler; `train.png` and `colony-train.png` are the stamps' thumbnails |
 | `military/` | orbital gun, fortification (dug, and sandbags where paved), the trench of a dug-in platoon, an olive container of cargo set down on the ground |
 | `rubble/` | a collapsed building by structure type, and (`-path`) its hex cleared: the debris collected into heaps, the salvage stacked |
-| `geysers/` | dormant and erupting water geysers and the magma geyser, two looks each (`<state>` and `<state>-b`, one or the other per hex): one top-down photographic study (`textures/scenery/geyser-sinter`, `geyser-spatter` and their `-b`) mapped straight down over a heightfield of the feature's relief, cut along a smooth outline and easing down to the ground at it, its water or lava just under the rim, where `GpuGeysers.vent` starts the steam and the eruption; the study's flat apron around it is the look's `decal/geysers/` decal |
+| `geysers/` | The two variants of each geyser use the sinter or spatter material for their raised vent and the matching apron. The mesh supplies the rim, the shader fits the deposits and `GpuGeysers.vent` starts the steam and eruption. |
 
 No mesh sits at a legacy key. A legacy key is `scenery/<2D tileset image path
 without extension>`, which the Classic tileset names for the token it stands for
@@ -118,20 +118,16 @@ All levels retain colour slots, placement and existing machinery. The props' exi
 chooses the three levels.
 The yard's quay crane and gantries are painted steel with glazed cabs: `tools/board-models/rematerial.py` gave their
 vertex-coloured faces the board's weathered paint and glass, as it did the plain roof pieces and the maglev platform.
-The straddle carrier, reach stacker and yard truck are photographic, as are the cars, the bulldozer, the crawler crane and
-the car park's shelters and barrier: each face shows the view it faces of the vehicle's orthographic reference sheet
-(`tools/vehicle-assets/<name>/sheet.png`, with the prompt that made it), packed into the vehicle's own material
-(`textures/structures/vehicles/<name>`, a Material Maker project); wheels, tyre tread and glass are shared materials.
-`tools/vehicle-assets/build.py picture` packs the pictures and `build.py model` builds the GLBs.
+The vehicles and parking structures retain their face projections. The Material Maker projects under
+`tools/materials/structures/vehicles` set the paint, glass, fittings and openings in the original UVs.
+Wheels, tyre tread and glass share materials. Use `python tools/vehicle-assets/build.py model` for geometry.
 Authoring sources and the reproducible build are in `tools/board-models/seaport/`; rerun that build after changing
 the source container or exporting its underlying Material Maker materials.
 
-The cargo crate's maps are baked, its olive paint worn to the metal, rusted and dirty. A
-material whose extras set `mmPaintMask` (a library material's `.tres`: `metadata/mmPaintMask`)
-keeps a paint mask in its albedo's alpha: the slot
-colour (the vertex colour) tints only the paint, never the bare metal, rust and grime. Its
-white vertices hold the slot's default as a ratio of 1. A material whose extras set `mmLabel`
-draws a label: each quad is one character place (its U's integer part), mapped to the first,
+The cargo crate uses the original metal maps in `textures/scenery/cargo-crate`. The shader fits paint
+and warning bands to its faces. A library material can opt into paint selection with
+`metadata/mmPaintMask`. White vertices hold the default slot colour at a ratio of 1.
+The `mmLabel` material draws a label. Each quad is one character place (its U's integer part), mapped to the first,
 blank cell of an 8 by 8 atlas of `RigidGlb.LABEL_CHARACTERS`, and the game writes the label's
 characters there, centred (`RigidGlb.label`): the crate's two-digit number, in worn stencils from its
 embedded stencil atlas.
@@ -347,10 +343,10 @@ on the other mesh. `geysers/water-dormant` and `water-erupting` (and their `-b` 
 
 ## Decals
 
-A decal id `decal/<group>/<name>` is the image `decals/<group>/<name>.png`; no
-catalog is needed to find it. Images are straight RGBA with north (+y) at the
-top; transparent texels carry the colour of the nearest ink so filtering and
-mipmaps do not darken edges. The groups:
+`decals/decals.json` gives each decal its board footprint. A `material` field selects a board finish.
+`DecalInk` handles the projected masks and orientation for urban, industrial, damage and geyser markings.
+The editor and the board use the same footprint. Other IDs of the form `decal/<group>/<name>` use
+`decals/<group>/<name>.png` with straight RGBA and north (+y) at the top.
 
 | Folder | Decals | Source |
 |---|---|---|
@@ -362,7 +358,7 @@ mipmaps do not darken edges. The groups:
 | `lettering/` | `letter-a` ... `letter-z`, `digit-0` ... `digit-9` (40 x 40) | the upright black sprite's shape, 4x bicubic, blurred and re-sharpened, white: the object's paint colour (`size` entry `"colour": "#ffffff"`) multiplies it |
 | `sport/` | `tennis-court-green`, `-blue` (33 x 63); `basketball-court-green`, `-blue` (39 x 71) | redrawn at 8 image px per model px, 0.75 px lines |
 | `elevator/` | `level-minus-10` ... `level-minus-1`, `level-0` ... `level-10` (665 x 576) | an up-and-down arrow and the level, painted by `tools/decals/elevator_levels.py` at 8 image px per model px in Exo 2 Bold (`data/fonts`, OFL), worn white paint at 95 %, over the elevator platform's diamond plate; rows of the elevator's rule terrain, not palette decals |
-| `geysers/` | `magma`, `magma-b`, `water`, `water-b` (512 x 512) | each geyser look's photographic study at 8 image px per model px, centred on the model's origin: opaque under the model, fading out 3-9 px beyond it; rows of the geyser's rule terrain (the hex's look), not palette decals |
+| `geysers/` | `magma`, `magma-b`, `water`, `water-b` | The board draws the existing footprint with a matching spatter or sinter material. These are terrain effects. |
 | `rail/` | `level-crossing` (16 x 27) | retained for standalone authored artwork; native crossings use the continuous road and embedded rails |
 
 The 2D tileset's ground-symbol pieces stay for the 2D board, which draws a
@@ -518,7 +514,7 @@ the six `orchard-*`, `pine`, `pine-broad`, `pine-slender`, `pine-layered`,
 `birch-young`, `tree-slender`, `tree` and `birch-tall`. Their materials' extras
 `mmSnow` give the snow canopy material and textures, a linear factor on
 the crown's vertex colours (the snow cards drop the species' pigment) and the
-winter impostor's textures and quad colours; the manifest points their `-snow`
+winter quad's lighting factors. The manifest points their `-snow`
 entry at the bare file (`"variant": "snow"`). The runtime builds the winter form
 from it (`RigidGlb.source`). `pine-tall`, `tree-dead`, `willow`, `tree-forked` and
 `foliage-snow` keep their own winter GLB: their snow geometry or bark differs.
@@ -626,7 +622,7 @@ no rock or scatter geometry is generated in-game.
   attached foliage in `sources/forest.blend` and `sources/forest-density.blend`, exported by `build_forest.py`.
   The latter adds mature and forked birches, an arching willow, and upright and spreading cinder crowns;
   birches and willow also carry snow material variants. Rebuild that source with
-  `build_forest.py --source tools/board-models/foliage/sources/forest-density.blend`, then bake its impostors.
+  `build_forest.py --source tools/board-models/foliage/sources/forest-density.blend`, then refresh the quad bounds.
   Their near sprays fold about
   the midrib. Coarser levels simplify the same branch paths and use nested spatial crown samples with
   fixed twig anchors, normals, pigmentation and crown bounds. Major limbs remain at the far mesh level.
@@ -636,46 +632,40 @@ no rock or scatter geometry is generated in-game.
   Level-one barren, highland, rocky, snow, temperate, volcanic and wetland cover uses 21 shrub forms
   in `sources/shrubs.blend`, exported by `build_shrubs.py` through the shared forest exporter.
   Three desert forms use `sources/desert-shrubs.blend` and the same exporter, with smaller narrow-leaf
-  sprays instead of whole-bush cards. Their isolated `desert-shrub-cutout` Material Maker graph adapts
-  the existing photographed twig source to muted foliage and a rougher surface.
+  sprays instead of whole-bush cards. Their `desert-shrub-cutout` Material Maker graph selects
+  a spray from LeafSet002 and sets the tint and roughness.
   Their basal forks, tapered branches and attached foliage retain the same source at every mesh level;
   stems grow above the ground rather than flattening below-ground branches into the root plane.
   They reuse the verified Material Maker bark and photographic leaf materials, including the new cinder leaves.
   These are live level-one woods assets, separate from taller forest trees. Planted fields use `BoardFields`
   and the instanced wheat/maize in `GpuGroundCover`; the obsolete field prop and its fallback have been removed.
-  The summer and winter forms share this geometry; each distant impostor is baked from its near model.
+  The summer and winter forms share this geometry. Their distant views use the active variant's materials.
   Their isolated `forest-*` Material Maker projects supply bark relief, roughness and leaf transmission.
-  The six apple orchard trees use editable Blender curves and photographic
-  fruiting sprays in `tools/board-models/foliage/sources/orchards.blend`.
+  The six apple orchard trees use editable Blender curves in
+  `tools/board-models/foliage/sources/orchards.blend`. The orchard cards read LeafSet005.
   `build_orchards.py` exports their rounded crowns and tapered branches, preserving
   dense foliage at all three mesh levels. Rounded apples hang by short stems from
   retained outer twigs, up to 144 per mature tree (72 on the young tree), with 96/48
   fruit retained at coarser levels (48/24 on the young tree). The distant meshes retain 900 and 360
   distributed sprays respectively, with the same crown bounds as the close tree.
   The fungus theme's woods (`fungus/cup-*`, `fungus/spore-*`, fluted
-  cup fungi and pitted spore pods on the fungus atlas) and the Mars corals
+  cup fungi and pitted spore pods sharing Ground084) and the Mars corals
   (`mars/*`) are modelled in Blender; `tools/board-models/alien_lods.py` builds
   their mesh levels from the original meshes (in git history), weathering their
   corner colours; it gives the cliffs' hanging mycelium the
   `textures/vegetation/fungus/mycelium` material, whose emission makes it glow.
-  Standard glTF `MASK` materials use a 0.5 alpha threshold. The authored forest and orchard sprays use
-  0.3 to retain their sparse photographed leaves under mip filtering at distance.
-  Each material's threshold is identical in color, depth and shadow passes. The bake uses each source material's own
-  cutoff when rendering its leaves and computing its lighting.
-  A `-lod3` group holds the plant's impostor, standing for its far mesh (LOD2): one quad (2 triangles, stored as a
-  horizontal square about the crown's centre on the plant's axis, as wide as the sphere there that holds the far mesh)
-  that the game turns toward the camera. `textures/vegetation/impostors/<name>.png` holds unlit renders of the far
-  mesh from 8 directions around it at 10, 35.26 (the board's isometric view), 60 and 90 degrees above the horizon,
-  48 by 48 texels each (384 by 192), with edge colours dilated for the cutout; `<name>_normal.png` holds the mean
-  normal of the surfaces each texel shows, in the plant's own axes, as short as they face different ways (a thin
-  branch's sides), and their depth along the render's view: the game lights each texel with that normal and its
-  spread, and takes its shadow and writes its depth at that surface, as the mesh's. Each pixel shows the render nearest its view (impostor-frames.glsl must match the
-  bake). The quad's vertex colour carries the plant's mean occlusion, its share of bark, cactus or snow (lit as
-  solid), and its leaves' roughness and scatter. `<name>_crown.png` is the far mesh's coverage from straight above,
-  which the game measures crown cover from. `prepare_tree_lods.py -- impostors` re-bakes them (see Editing and
-  checks); `calibrate_impostors.py` then fits each impostor's coverage and colour, per row of frames, so that it
-  covers what the far mesh covers and is as bright where the game switches to it, seen from that row's height,
-  measured in the game.
+  The fungal colony material controls lip, gill and pore light in separate UV regions.
+  Hanging mycelium has a cyan emission tint of its own.
+  The glTF `MASK` threshold is the default for each card. Sparse sprays use 0.3 to select
+  their coverage filter. Where branch counts change, Material Maker's `metadata/mmMeshCutoffs`
+  sets the three mesh thresholds. One vertex stream serves colour, camera depth and shadow draws.
+  The `-lod3` group holds one camera-facing quad about the crown's centre. At load time,
+  `VulkanTreeProjection` measures the last full mesh from eight azimuths at 10, 35.26, 60 and
+  90 degrees elevation. It projects geometry, normals, UVs, vertex light and actual leaf coverage.
+  At draw time the shader samples the original pigments for the chosen plant. The quad stores
+  the mean occlusion, solid fraction and branch response as vertex data. There are no separate
+  distant colour or normal images. `BoardTreeCoverage` also measures cutouts from above.
+  Solid models can retain a measured `textures/vegetation/impostors/<name>_crown.png` footprint.
   The manifest records every level; screen-pixel thresholds live in Java's
   `TreeLod`, so no camera or game state is baked into these assets.
 - Every plant's origin is the foot of its trunk, where the board places, grounds and
@@ -693,7 +683,7 @@ no rock or scatter geometry is generated in-game.
   priority over the coverage target. Ordinary plants retain their natural size. For level-two/three trees, the regional
   family is selected before its crown form. Light favours medium crowns, reserves its widest forms for heavy/ultra,
   and permits sparse accents only after two canopy plants. Heavy/ultra favour fuller forms within that same family.
-  Size classes use the existing LOD0 crown mask at the normal level-two scale; families with no medium form use their
+  Size classes use the measured crown footprint at the normal level-two scale. Families with no medium form use their
   fuller available forms. Terrain density edits may change these variants and their placement; camera and LOD never do.
   The added forms broaden the variant choices after the regional family draw, preserving biome family frequencies.
   Palms choose among four crowns after the unchanged regional family draw; light excludes the largest form
@@ -714,29 +704,19 @@ no rock or scatter geometry is generated in-game.
   terrain geometry, so camera movement and LOD changes cannot move them. Terrain edits refresh that geometry.
   Each fungal cup GLB also has a data-only `spores` root containing named Empty nodes, one inside each bowl, below its rim.
   X/Y scale gives the radius of the upward wisp. These nodes render no geometry and are independent of the four LOD
-  groups. Import a GLB in Blender to move or resize them. Both the alien mesh rebuild and impostor exporter preserve
+  groups. Import a GLB in Blender to move or resize them. Both the alien mesh rebuild and distant quad exporter preserve
   the nodes. The renderer applies each installed plant's full transform to them; plume width follows horizontal
   scale and its rise follows vertical scale. Porous round, pear and clustered spore forms emit no individual mist;
   the shared fungal-hex cloud remains independent of the cups' wisps.
   The leading colony member reaches the rules' cover height. Level-three forest crowns are 20% wider than
   level-two crowns; tropical understory remains a separate low layer.
-- `textures/vegetation/*-cutout`: eight shared 512 by 512 cutout materials
-  for broadleaf/conifer and their snow variants, palm fronds, cactus flowers, ferns and shrubs. Near, medium and far crowns
-  share these clamped images; impostors are baked from the same alpha-tested
-  geometry. The Material Maker projects under `tools/materials/vegetation/` generate them.
-  Bark textures are shared.
-- `textures/vegetation/cactus-skin`: 512-square photographic albedo, shallow normal
-  relief and packed roughness, shared by all five cactus variants at all three mesh
-  levels. Its Material Maker graph combines the photographic epidermis and areoles
-  with restrained procedural weathering: the same field varies pigmentation and
-  roughness (0.74–0.94). Near meshes carry the major ribs in their silhouettes;
-  coarser meshes retain the normal detail. Basal corking is vertex color, so it
-  never repeats up the arms. The normal-map tuning switch applies to these maps too.
-- `textures/vegetation/`: five shared 64 by 64 detail albedos for palm fronds,
-  ordinary bark, birch bark, ringed palm bark and snow. Source material boundaries keep snow caps separate
-  from green foliage and preserve the birch's pale trunk and dark scars. Existing
-  vertex colors tint the pale maps; dominant-axis UVs follow the tree's original
-  proportions. Snow variants use their own authored geometry.
+- `textures/vegetation/*-cutout` includes the leaf and flower atlases and their original opacity maps.
+  Graph controls specify UV offset, size and any quarter turn for the full spray. The renderer applies
+  them to the draw data, leaving the source mesh and its stem positions intact. The same maps also
+  supply material for the distant views. The canopy shader accumulates snow on upward-facing sprays.
+- `textures/vegetation/cactus-skin` uses a tinted bark texture for fine detail on the shared cactus
+  surface. The mesh supplies the ribs, vertex colour supplies basal corking, and the flower has
+  an independent cutout. Ordinary, scarred, birch and palm bark have separate material controls.
 - `orchard-*.glb`: six pruned apple tree forms (their winter files are the snow
   variant). Near foliage sprays meet real twigs at the photographed stem's
   U=0.5, V=0.978 endpoint. Rounded fruit and its stems share source twig anchors
@@ -749,27 +729,17 @@ no rock or scatter geometry is generated in-game.
   weathered ends and bark grain following each limb. The snow form keeps the same
   branching and adds snow to upward-facing surfaces. Their Material Maker
   `dead-wood` graph supplies the shared wood surface; they no longer use twig cards.
-- `textures/vegetation/marsh-sedge_albedo.png`: the editable 1254 by 1254 RGBA sedge/cattail
-  cutout for marsh vegetation. The renderer filters it to one shared 512 by 512
-  texture with mipmaps; all three plant LODs use this same image. Ground peat,
-  moss and pools are shaded separately using the existing sculpt earth maps.
-- `textures/structures/facades/`: shared 128 by 128 facade maps retained as material resources. Current
-  modular buildings use the authored panels and materials documented in `../buildings/README.md`.
-- `textures/terrain/classic/`: Classic mode's 128 by 128 column wall maps (concrete, dirt, rock,
-  sand, snow, lunar, fungus, mars and volcano; each repeats once per 96 world units), the
-  `water-bed` map for liquid banks and beds, and the two 84 by 72 incline rim masks
-  (`incline-dark`, `high-incline-dark`). The Material Maker projects under
-  `tools/materials/structures/facades/` and `tools/materials/terrain/classic/`
-  generate both folders.
-- `textures/terrain/surfaces/`: the sculpted terrain's 512 by 512 materials (ground,
-  debris, wall and mantle maps for every surface family): `NAME_albedo.png` is sRGB
-  albedo, `NAME_heightmap.png` normalized height, `NAME_normal.png` a tangent normal
-  (OpenGL convention) and `NAME_orm.png` ambient occlusion and optional authored
-  roughness. `textures/materials.json` gives the metres each repeat spans at the
-  catalogued width. The Material Maker projects under
-  `tools/materials/terrain/surfaces/` generate them; their relief is an artistic
-  estimate, not a measured scan. See `tools/terrain-realism/README.md` for the
-  stone sources and visual references.
+- `textures/vegetation/marsh-sedge.tres` uses a plant atlas with a separate opacity channel.
+  All three marsh levels use the same source. Ground peat, moss and pools use terrain materials.
+- `textures/structures/facades/` and `textures/terrain/classic/` hold the shared facade and Classic
+  wall materials. Classic repeats once per 96 world units and retains its two original 84 by 72
+  rim masks, `incline-dark` and `high-incline-dark`.
+- `textures/terrain/surfaces/` holds sculpted ground, debris, cliffs, banks and floors.
+  The resources specify separate provider maps or original packed channels. The catalogue in
+  `textures/materials.json` sets their footprint in metres at the listed width. Samples of the
+  same material overlap at stable, rotated world coordinates on natural terrain. This hides the
+  repetition of small stones and shrubs across several hexes while keeping colour, normals and
+  relief in register.
 - Liquid artwork comes from `classic/terrain/water/anim_water_N.gif`,
   `classic/terrain/ground/base_magma_anim.gif`, and `classic/terrain/water/rapids_anim.gif` /
   `torrent_anim.gif`, copies of the original 32-frame, 3.2-second animations. Mars
@@ -847,42 +817,30 @@ Enhanced draws its own ground materials; the Classic art has no normal maps.
 
 ## Materials
 
-Every material under `textures/` is a Godot 4 `StandardMaterial3D`, as Material Maker's Godot 4 Standard export
-writes it: `NAME.tres` with its `NAME_albedo.png` and, as it needs them, `NAME_orm.png` (occlusion, roughness,
-metallic), `NAME_normal.png` (OpenGL convention), `NAME_heightmap.png`, `NAME_emission.png` and `NAME_sss.png`.
-Models name these maps directly. `textures/materials.json` sorts the materials: loose ones repeat across the board
-at a fixed texel density, so a wider export covers more ground before repeating; constrained ones fit their
-footprint. `tools/materials/README.md` describes the export, and megamek's `docs/gpu-board-materials.md` how the
-game reads the files. `scenery/fortified-sandbag` is made from two photographic studies instead
-(`tools/board-models/military/sandbag_atlas.py`, its studies in `sources/` beside it), into the same files.
+Godot 4 resources live in `textures/`. The three lava and ice projects use a `ShaderMaterial`.
+Other materials use `StandardMaterial3D`. See the [Material Maker guide](../../../tools/materials/README.md)
+for channel conventions, original maps and fitted effects. The [supplier manifest](../../../tools/materials/originals.json)
+records each download and file checksum. The sandbag atlas module retains only the mesh's original UV measurements.
+The fortified sandbag, timber and fabric finishes use separate materials.
 
 ## Editing and checks
 
-The GLB, PNG and JSON files here are the source: edit them directly. Run the tools from the mm-data root
-(Python requires Pillow; `tools/materials/export.py` requires Material Maker):
+Treat provider PNGs as immutable. Edit the model geometry, graph parameters or game effects as appropriate.
+The commands below run from the mm-data root. The two Blender exporters need the original artist files.
 
 ```text
-python tools/materials/export.py
+python tools/materials/export.py terrain/surfaces/dirt-floor/dirt-floor.ptex
 python tools/board-models/foliage/build_trees.py [names...]
 blender --background --factory-startup --python tools/board-models/foliage/build_forest.py -- [forest-names...]
 blender --background --factory-startup --python tools/board-models/foliage/build_orchards.py -- [orchard-names...]
-blender --background --factory-startup --python tools/prepare_tree_lods.py -- impostors [names...]
-python tools/calibrate_impostors.py [--megamek PATH] [names...]
+python tools/prepare_tree_lods.py [names...]
 python tools/validate_board_assets.py
 ```
 
-`export.py` exports every Material Maker project under `tools/materials/` into `textures/`. After editing a
-plant GLB, `prepare_tree_lods.py` re-bakes its LOD3 impostor and crown mask (every plant's without names; plants
-whose fourth level is a mesh, the crystals, keep it); the bake preserves the three mesh levels and the impostor's
-cutoff and tints, owns a temporary Blender scene and preserves the active scene. For the 19 species whose `-snow` form lives
-in the bare file it also renders the winter impostor (`<name>-snow*.png` and its quad colours, `mmSnow` on the
-impostor material) from the far mesh in that form. `calibrate_impostors.py` then runs megamek's
-GpuImpostorCalibrationSmokeTest through Gradle in a megamek checkout (default: `../megamek`), which compares each
-plant's far mesh and impostor at the switch in the board's own frame at 8, 13 and 17 h, from each row's height
-(10, 35.26 and 60 degrees, and straight above), and writes each file's alpha cutoff into its GLB and, per atlas row,
-a colour factor and a coverage exponent into the atlas and its fits (`mmImpostorTint`: by atlas, per row
-[r, g, b, exponent], which a rebake applies); later runs refine them, and the same test without its property checks
-the result.
+The Original Maps target writes the descriptor only. For plants, refresh the quad bounds after changes to
+mesh geometry. `prepare_tree_lods.py` accepts plant names or manifest keys and skips crystals with a fourth
+geometry level. Pass `--out <directory>` to inspect the result without updating the installed GLB or manifest.
+The renderer refreshes distant appearances from the active materials.
 
 `validate_board_assets.py` checks each manifest entry against its GLB: the plant levels `-lod0` to `-lod3` and
 their family-specific triangle budgets, the triangle counts (at most 500 per other model),
@@ -898,13 +856,10 @@ Roof/terrain/water art comes from the existing MegaMek data tileset; its license
 headers and original paths are retained. The repository license remains at
 `../../../LICENSE`.
 
-The crop model, the grown plants and the bridge terminal and pier kits are original work. The plant cutouts and
-the dead tree's wood are photographic studies made with the built-in image_gen tool and keyed into their Material
-Maker projects by `../../../tools/materials/plant_sources.py`.
-Dirt, sandstone, rock, concrete and windowed facade albedos were generated with
-the built-in image_gen tool; exact prompts are in
-`../../../tools/board-texture-prompts.json`. The seven contextual facade albedos
-also used built-in image_gen. Only the 128 by 128 runtime maps are shipped.
+The plant meshes, crop model and bridge terminal and pier kits are original work. Earlier generated or
+unverified image studies were retired from the material library. The [audit](../../../tools/materials/AUDIT.md)
+covers the retained handmade art, procedural graphs and runtime effects, including separate pigment and
+silhouette treatment on the board decals. Existing tiles and sign drawings retain their original credits.
 
 ## Plant GLB packaging
 
@@ -913,8 +868,8 @@ identity groups `pine-lod0`, `pine-lod1`, `pine-lod2` and the impostor `pine-lod
 UVs and material roles are preserved. The runtime chooses one level and resolves
 missing optional levels toward LOD0 once while loading. Foliage PNGs are
 external, under `textures/vegetation`, shared by all variants and levels.
-All levels have natural proportions and a base at zero, including when inspected
-in an ordinary GLB viewer. Export and LOD preparation never flatten the height.
+Mesh levels have natural proportions and a base at zero. The fourth level is a flat quad until the renderer
+turns it toward the camera.
 LOD coverage checks compare the shipped near mesh with its coarser levels.
 
 ## Building GLBs and textures

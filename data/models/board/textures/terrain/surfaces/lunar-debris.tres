@@ -4,20 +4,20 @@
 [ext_resource path="lunar-debris_normal.png" type="Texture" id=3]
 [ext_resource path="lunar-debris_heightmap.png" type="Texture" id=4]
 [resource]
-albedo_color = Color(1.0, 1.0, 1.0, 1.0)
+albedo_color = Color(0.81999999284744, 0.87999999523163, 0.95999997854233, 1.0)
 albedo_texture = ExtResource( 1 )
 metallic = 0.0
 roughness = 1.0
 roughness_texture = ExtResource( 2 )
 roughness_texture_channel = 1
-normal_enabled = true
-normal_scale = 1.0
-normal_texture = ExtResource( 3 )
 ao_enabled = true
 ao_texture = ExtResource( 2 )
 ao_texture_channel = 0
+normal_enabled = true
+normal_scale = 0.82
+normal_texture = ExtResource( 3 )
 heightmap_enabled = true
-heightmap_scale = 2.0
+heightmap_scale = 1.81
 heightmap_deep_parallax = true
 heightmap_min_layers = 8
 heightmap_max_layers = 32

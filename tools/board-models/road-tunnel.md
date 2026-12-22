@@ -22,17 +22,14 @@ the field piles scree behind it (the portal's join). The generator that first ma
 Both use one LOD0. The bridge portal has no `tunnel-wings` part; the arch, deep
 shell and lining are identical.
 
-The ground portals' headwall, cap, shell front and wing walls take `scenery/tunnel-portal`: one 1024 picture of
-weathered board-formed concrete (`tools/materials/portal_sources.py` from two ImageGen studies in its project's
-`sources/`), each face mapped into its region by `road_tunnel.py` (`photo`, regions from `sources/regions.json`),
-clamped. Its export into `data/models/board/textures/scenery` is pending (Material Maker). The bridge portal keeps the
-plain material: the photo reads darker and dirtier than the clean cast walls it is set in.
+The headwall, cap, shell front and wing walls use `scenery/tunnel-portal`, with the original maps from
+[Concrete Layers](https://polyhaven.com/a/concrete_layers). The face coordinates in `sources/regions.json`
+still define the clamped UVs in `road_tunnel.py`. The bridge portal keeps its own material.
 
-The bridge portal and every lining take the shared `scenery/tunnel-concrete` material: cast concrete
-with continuous fine aggregate and pores, without panels or tie-hole patterns. Their base colour
-names its albedo (`../../textures/scenery/tunnel-concrete_albedo.png`) and its `.tres` gives the
-normal map (Material Maker project `tools/materials/scenery/tunnel-concrete/`); the retaining walls
-and dragon's teeth use the same material. The GLBs embed no images. The floor names
+The bridge portal and every lining use `scenery/tunnel-concrete` from
+[Concrete Wall 009](https://polyhaven.com/a/concrete_wall_009). Their base colour
+names its albedo (`../../textures/scenery/tunnel-concrete_albedo.png`) and its `.tres` supplies the
+other channels. The retaining walls and dragon's teeth use the same material. The GLBs embed no images. The floor names
 `roads/asphalt`; at runtime it receives its approach's
 road material (asphalt, gravel or dirt), including the existing normal/surface
 maps and world-space texture alignment. Concrete repeats every 24 units across
@@ -61,11 +58,6 @@ units in front of the opening, their outer faces flaring 0.4 a unit from X 21.44
 falling from the cap's underside (Z 25.4) at 45 degrees to 4 units (`BoardTunnel.Wings`). The headwall's cap reaches Z 26 between Y -0.35 and 1.75. `BoardTunnel` uses these dimensions when clipping
 the existing terrain for the opening. Update that contract if these change.
 
-Generated reference: `road-tunnel-reference.png`, made with the built-in imagegen
-tool. Prompt requested a realistic low-poly concrete portal in a natural cliff,
-a thick arched rim, flared wing walls, a deep dark lining, and a two-lane road
-width, viewed from the front and three-quarter angle.
-
 This is a visual entrance only; it does not add a traversable tunnel or change
 board elevations, exits or movement rules.
 
@@ -79,6 +71,3 @@ headwall carries no dust, which reads as a dark strip on clean cast walls.
 Whole decorative rocks are excluded from the shell, wing walls and immediate
 road approach. Formations above the portal and beside its cleared footprint
 remain. `BoardTunnel.obstructs` defines this small visual clearance.
-
-The shared plain concrete albedo was generated with the built-in imagegen tool.
-Its original prompt is saved in `road-tunnel-texture-prompt.json`.

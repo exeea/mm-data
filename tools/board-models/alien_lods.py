@@ -4,8 +4,8 @@ exec it from the Blender MCP).
 Rebuilds the alien plants' mesh levels from their original authored meshes, the Mars corals (`mars`) and the fungal
 colonies (`fungus`): each source GLB's first level (the authored sculpt) is welded, weathered in its corner colours and
 decimated in Blender to the alien budgets below, smooth-shaded, and written to data/models/board/<family>/<name>.glb
-with its material and atlas unchanged. The impostor (the fourth level) is then baked by `prepare_tree_lods.py --
-impostors <names>`. The fungal cliff's hanging mycelium (`RETEXTURED`) keeps its levels and takes the `mycelium`
+with its material unchanged. Run `python tools/prepare_tree_lods.py <names>` to add the fourth level.
+The fungal cliff's hanging mycelium (`RETEXTURED`) keeps its levels and takes the `mycelium`
 material, whose emission map makes it glow.
 The sources are the original GLBs as committed before the grown versions replaced them, read from git (`SOURCE`), never
 the tool's own output, which is already decimated.
@@ -30,7 +30,7 @@ MANIFEST = ROOT / 'tools/board-models/manifest.json'
 # The commit whose data/models/board/<family>/<name>.glb are the authored originals.
 SOURCE = 'e5e46803e5^'
 # Triangles per mesh level: twice the trees' near budgets (the user's allowance for alien plants), then the far level
-# the trees use; the impostor bake adds the fourth.
+# the trees use. prepare_tree_lods adds the fourth.
 BUDGETS = (3200, 820, 96)
 # The far level takes over from the middle one at this projected diameter (TreeLod's second threshold, in pixels). Its
 # silhouette there, from above and from the board's isometric view all round, keeps at least COVERAGE of the middle

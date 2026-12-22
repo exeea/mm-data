@@ -1,178 +1,52 @@
 {
 	"connections": [
 		{
-			"from": "IceResponse",
-			"from_port": 2,
-			"to": "PackedSurface",
-			"to_port": 0
-		},
-		{
-			"from": "IceResponse",
-			"from_port": 3,
-			"to": "PackedSurface",
-			"to_port": 1
-		},
-		{
-			"from": "IceResponse",
-			"from_port": 4,
-			"to": "PackedSurface",
-			"to_port": 2
-		},
-		{
-			"from": "IceResponse",
-			"from_port": 5,
-			"to": "PackedSurface",
-			"to_port": 3
-		},
-		{
-			"from": "PackedSurface",
-			"from_port": 0,
-			"to": "SurfacePNG8",
-			"to_port": 0
-		},
-		{
-			"from": "PigmentSource",
-			"from_port": 0,
-			"to": "PigmentPNG8",
-			"to_port": 0
-		},
-		{
-			"from": "StructureHigh",
-			"from_port": 0,
-			"to": "RegisteredStructure",
-			"to_port": 0
-		},
-		{
-			"from": "StructureLow",
-			"from_port": 0,
-			"to": "RegisteredStructure",
-			"to_port": 1
-		},
-		{
-			"from": "RegisteredStructure",
-			"from_port": 0,
-			"to": "IceResponse",
-			"to_port": 0
-		},
-		{
-			"from": "PigmentPNG8",
+			"from": "Albedo",
 			"from_port": 0,
 			"to": "Material",
 			"to_port": 0
 		},
 		{
-			"from": "IceResponse",
+			"from": "Roughness",
 			"from_port": 0,
-			"to": "EngineChannels",
-			"to_port": 0
-		},
-		{
-			"from": "EngineChannels",
-			"from_port": 1,
-			"to": "GodotGreen",
-			"to_port": 1
-		},
-		{
-			"from": "EngineChannels",
-			"from_port": 0,
-			"to": "GodotNormal",
-			"to_port": 0
-		},
-		{
-			"from": "GodotGreen",
-			"from_port": 0,
-			"to": "GodotNormal",
-			"to_port": 1
-		},
-		{
-			"from": "EngineChannels",
-			"from_port": 2,
-			"to": "GodotNormal",
+			"to": "Material",
 			"to_port": 2
 		},
 		{
-			"from": "EngineChannels",
-			"from_port": 3,
-			"to": "GodotNormal",
-			"to_port": 3
-		},
-		{
-			"from": "GodotNormal",
+			"from": "Normal",
 			"from_port": 0,
-			"to": "NormalPNG8",
+			"to": "NormalGL",
 			"to_port": 0
 		},
 		{
-			"from": "NormalPNG8",
-			"from_port": 0,
-			"to": "NormalCodes",
-			"to_port": 0
-		},
-		{
-			"from": "NormalCodes",
-			"from_port": 0,
-			"to": "NormalRGB",
-			"to_port": 0
-		},
-		{
-			"from": "NormalCodes",
-			"from_port": 1,
-			"to": "NormalRGB",
-			"to_port": 1
-		},
-		{
-			"from": "NormalCodes",
-			"from_port": 2,
-			"to": "NormalRGB",
-			"to_port": 2
-		},
-		{
-			"from": "NormalRGB",
-			"from_port": 0,
-			"to": "NormalForMaterial",
-			"to_port": 0
-		},
-		{
-			"from": "NormalForMaterial",
+			"from": "NormalGL",
 			"from_port": 0,
 			"to": "Material",
 			"to_port": 4
 		},
 		{
-			"from": "SurfacePNG8",
+			"from": "Heightmap",
 			"from_port": 0,
-			"to": "SurfaceCodes",
-			"to_port": 0
-		},
-		{
-			"from": "SurfaceCodes",
-			"from_port": 0,
-			"to": "DepthForMaterial",
+			"to": "Depth",
 			"to_port": 1
 		},
 		{
-			"from": "DepthForMaterial",
+			"from": "Depth",
 			"from_port": 0,
 			"to": "Material",
 			"to_port": 6
 		},
 		{
-			"from": "SurfaceCodes",
-			"from_port": 1,
-			"to": "Material",
-			"to_port": 2
+			"from": "Albedo",
+			"from_port": 0,
+			"to": "Cloudiness",
+			"to_port": 0
 		},
 		{
-			"from": "SurfaceCodes",
-			"from_port": 3,
+			"from": "Cloudiness",
+			"from_port": 0,
 			"to": "Material",
 			"to_port": 8
-		},
-		{
-			"from": "SurfaceCodes",
-			"from_port": 2,
-			"to": "ExportCracks",
-			"to_port": 0
 		},
 		{
 			"from": "Plates",
@@ -325,12 +199,6 @@
 			"to_port": 0
 		},
 		{
-			"from": "FloeMap",
-			"from_port": 0,
-			"to": "ExportFloes",
-			"to_port": 0
-		},
-		{
 			"from": "Shards",
 			"from_port": 2,
 			"to": "ShardValue",
@@ -409,7 +277,7 @@
 			"to_port": 3
 		}
 	],
-	"label": "Ice — surface / internal clouds and cracks",
+	"label": "ice-sheet",
 	"longdesc": "",
 	"name": "ice-sheet",
 	"node_position": {
@@ -420,28 +288,28 @@
 		{
 			"color": {
 				"a": 1.0,
-				"b": 0.300000011920929,
-				"g": 0.239999994635582,
-				"r": 0.140000000596046,
+				"b": 0.259999990463257,
+				"g": 0.259999990463257,
+				"r": 0.129999995231628,
 				"type": "Color"
 			},
-			"name": "About",
+			"name": "Source",
 			"node_position": {
 				"x": 0.0,
-				"y": -380.0
+				"y": -310.0
 			},
 			"parameters": {},
-			"seed": -380.0,
+			"seed_int": 0,
 			"size": {
 				"x": 900.0,
-				"y": 190.0
+				"y": 185.0
 			},
-			"text": "ice-sheet.tres is a ShaderMaterial of ice-sheet.gdshader: export it with this project's own target, File > Export material > Godot > Godot 4 ShaderMaterial (Godot 4 Standard would write a StandardMaterial3D the game refuses). The Export node writes ice-sheet_cracks.png, the map the shader adds. Edit IceResponse. The ...PNG8 groups and the nodes after them only store exact file values; leave them. Export into data/models/board/textures/terrain/ice, then Reload assets in the game's Tuning panel. The second Export node writes ice-sheet_floes.png, baked for the game and not in the preview: R joints, G where snow settles first (the game picks the snow line), B the cracks between a broken border's shards, A each shard's value. It repeats over 102 m: 6 plates and 16 floes across, so its nodes tile.",
-			"title": "About this material",
+			"text": "Original provider maps. Fractured ice. Displacement locates fissures and pigment drives scattering. The original image-independent floes, joints and snow remain. Adjust the Material controls and export with Godot 4 Original Maps. MegaMek evaluates the additional shader controls when loading. The lit preview shows the base finish.",
+			"title": "ice-sheet  /  ambientCG  /  Ice002",
 			"type": "comment"
 		},
 		{
-			"name": "PigmentSource",
+			"name": "Albedo",
 			"node_position": {
 				"x": 0.0,
 				"y": 0.0
@@ -450,2349 +318,108 @@
 				"clamp": false,
 				"filter": true,
 				"fix_ar": false,
-				"image": "%PROJECT_PATH%/sources/pigment.png"
+				"image": "%PROJECT_PATH%/../../../../../data/models/board/textures/terrain/ice/ice-sheet_albedo.png"
 			},
 			"seed_int": 0,
-			"seed_locked": true,
 			"type": "image"
 		},
 		{
-			"name": "PackedSurface",
-			"node_position": {
-				"x": 1400.0,
-				"y": 650.0
-			},
-			"parameters": {},
-			"seed_int": 0,
-			"seed_locked": true,
-			"type": "combine"
-		},
-		{
-			"connections": [
-				{
-					"from": "gen_inputs",
-					"from_port": 0,
-					"to": "RGBValidRange",
-					"to_port": 0
-				},
-				{
-					"from": "RGBValidRange",
-					"from_port": 0,
-					"to": "RGBCodes",
-					"to_port": 0
-				},
-				{
-					"from": "RGBCodes",
-					"from_port": 0,
-					"to": "RGBNearestCode",
-					"to_port": 0
-				},
-				{
-					"from": "RGBNearestCode",
-					"from_port": 0,
-					"to": "RGBBinCenter",
-					"to_port": 0
-				},
-				{
-					"from": "RGBBinCenter",
-					"from_port": 0,
-					"to": "RGBPNGValue",
-					"to_port": 0
-				},
-				{
-					"from": "RGBPNGValue",
-					"from_port": 0,
-					"to": "gen_outputs",
-					"to_port": 0
-				}
-			],
-			"label": "PNG8 numeric encoding (nearest code)",
-			"longdesc": "",
-			"name": "NormalPNG8",
-			"node_position": {
-				"x": 1800.0,
-				"y": 400.0
-			},
-			"nodes": [
-				{
-					"name": "gen_inputs",
-					"node_position": {
-						"x": 0.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"ports": [
-						{
-							"group_size": 0.0,
-							"name": "Unencoded numeric value",
-							"type": "rgb"
-						}
-					],
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "ios"
-				},
-				{
-					"name": "gen_outputs",
-					"node_position": {
-						"x": 1800.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"ports": [
-						{
-							"group_size": 0.0,
-							"name": "PNG bin center",
-							"type": "rgb"
-						}
-					],
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "ios"
-				},
-				{
-					"name": "RGBValidRange",
-					"node_position": {
-						"x": 250.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": true,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 0.0,
-						"d_in2_y": 0.0,
-						"d_in2_z": 0.0,
-						"op": 0.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBCodes",
-					"node_position": {
-						"x": 500.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": false,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 255.0,
-						"d_in2_y": 255.0,
-						"d_in2_z": 255.0,
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBNearestCode",
-					"node_position": {
-						"x": 750.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": false,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 0.0,
-						"d_in2_y": 0.0,
-						"d_in2_z": 0.0,
-						"op": 8.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBBinCenter",
-					"node_position": {
-						"x": 1000.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": false,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 0.5,
-						"d_in2_y": 0.5,
-						"d_in2_z": 0.5,
-						"op": 0.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBPNGValue",
-					"node_position": {
-						"x": 1250.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": true,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 255.0,
-						"d_in2_y": 255.0,
-						"d_in2_z": 255.0,
-						"op": 3.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				}
-			],
-			"parameters": {},
-			"seed_int": 0,
-			"seed_locked": true,
-			"shortdesc": "",
-			"type": "graph"
-		},
-		{
-			"connections": [
-				{
-					"from": "gen_inputs",
-					"from_port": 0,
-					"to": "RGBValidRange",
-					"to_port": 0
-				},
-				{
-					"from": "RGBValidRange",
-					"from_port": 0,
-					"to": "RGBCodes",
-					"to_port": 0
-				},
-				{
-					"from": "RGBCodes",
-					"from_port": 0,
-					"to": "RGBNearestCode",
-					"to_port": 0
-				},
-				{
-					"from": "RGBNearestCode",
-					"from_port": 0,
-					"to": "RGBBinCenter",
-					"to_port": 0
-				},
-				{
-					"from": "RGBBinCenter",
-					"from_port": 0,
-					"to": "RGBPNGValue",
-					"to_port": 0
-				},
-				{
-					"from": "gen_inputs",
-					"from_port": 0,
-					"to": "InputChannels",
-					"to_port": 0
-				},
-				{
-					"from": "InputChannels",
-					"from_port": 3,
-					"to": "AlphaValidRange",
-					"to_port": 0
-				},
-				{
-					"from": "AlphaValidRange",
-					"from_port": 0,
-					"to": "AlphaCodes",
-					"to_port": 0
-				},
-				{
-					"from": "AlphaCodes",
-					"from_port": 0,
-					"to": "AlphaNearestCode",
-					"to_port": 0
-				},
-				{
-					"from": "AlphaNearestCode",
-					"from_port": 0,
-					"to": "AlphaBinCenter",
-					"to_port": 0
-				},
-				{
-					"from": "AlphaBinCenter",
-					"from_port": 0,
-					"to": "AlphaPNGValue",
-					"to_port": 0
-				},
-				{
-					"from": "RGBPNGValue",
-					"from_port": 0,
-					"to": "RGBChannels",
-					"to_port": 0
-				},
-				{
-					"from": "RGBChannels",
-					"from_port": 0,
-					"to": "Packed",
-					"to_port": 0
-				},
-				{
-					"from": "RGBChannels",
-					"from_port": 1,
-					"to": "Packed",
-					"to_port": 1
-				},
-				{
-					"from": "RGBChannels",
-					"from_port": 2,
-					"to": "Packed",
-					"to_port": 2
-				},
-				{
-					"from": "AlphaPNGValue",
-					"from_port": 0,
-					"to": "Packed",
-					"to_port": 3
-				},
-				{
-					"from": "Packed",
-					"from_port": 0,
-					"to": "gen_outputs",
-					"to_port": 0
-				}
-			],
-			"label": "PNG8 numeric encoding (nearest code)",
-			"longdesc": "",
-			"name": "SurfacePNG8",
-			"node_position": {
-				"x": 1800.0,
-				"y": 400.0
-			},
-			"nodes": [
-				{
-					"name": "gen_inputs",
-					"node_position": {
-						"x": 0.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"ports": [
-						{
-							"group_size": 0.0,
-							"name": "Unencoded numeric value",
-							"type": "rgba"
-						}
-					],
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "ios"
-				},
-				{
-					"name": "gen_outputs",
-					"node_position": {
-						"x": 1800.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"ports": [
-						{
-							"group_size": 0.0,
-							"name": "PNG bin center",
-							"type": "rgba"
-						}
-					],
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "ios"
-				},
-				{
-					"name": "RGBValidRange",
-					"node_position": {
-						"x": 250.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": true,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 0.0,
-						"d_in2_y": 0.0,
-						"d_in2_z": 0.0,
-						"op": 0.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBCodes",
-					"node_position": {
-						"x": 500.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": false,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 255.0,
-						"d_in2_y": 255.0,
-						"d_in2_z": 255.0,
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBNearestCode",
-					"node_position": {
-						"x": 750.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": false,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 0.0,
-						"d_in2_y": 0.0,
-						"d_in2_z": 0.0,
-						"op": 8.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBBinCenter",
-					"node_position": {
-						"x": 1000.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": false,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 0.5,
-						"d_in2_y": 0.5,
-						"d_in2_z": 0.5,
-						"op": 0.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBPNGValue",
-					"node_position": {
-						"x": 1250.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": true,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 255.0,
-						"d_in2_y": 255.0,
-						"d_in2_z": 255.0,
-						"op": 3.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "InputChannels",
-					"node_position": {
-						"x": 250.0,
-						"y": 400.0
-					},
-					"parameters": {},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "decompose"
-				},
-				{
-					"name": "AlphaValidRange",
-					"node_position": {
-						"x": 250.0,
-						"y": 600.0
-					},
-					"parameters": {
-						"clamp": true,
-						"default_in1": 0.0,
-						"default_in2": 0.0,
-						"op": 0.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math"
-				},
-				{
-					"name": "AlphaCodes",
-					"node_position": {
-						"x": 500.0,
-						"y": 600.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 255.0,
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math"
-				},
-				{
-					"name": "AlphaNearestCode",
-					"node_position": {
-						"x": 750.0,
-						"y": 600.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 0.0,
-						"op": 8.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math"
-				},
-				{
-					"name": "AlphaBinCenter",
-					"node_position": {
-						"x": 1000.0,
-						"y": 600.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 0.5,
-						"op": 0.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math"
-				},
-				{
-					"name": "AlphaPNGValue",
-					"node_position": {
-						"x": 1250.0,
-						"y": 600.0
-					},
-					"parameters": {
-						"clamp": true,
-						"default_in1": 0.0,
-						"default_in2": 255.0,
-						"op": 3.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math"
-				},
-				{
-					"name": "RGBChannels",
-					"node_position": {
-						"x": 1500.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "decompose"
-				},
-				{
-					"name": "Packed",
-					"node_position": {
-						"x": 1750.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "combine"
-				}
-			],
-			"parameters": {},
-			"seed_int": 0,
-			"seed_locked": true,
-			"shortdesc": "",
-			"type": "graph"
-		},
-		{
-			"connections": [
-				{
-					"from": "gen_inputs",
-					"from_port": 0,
-					"to": "RGBValidRange",
-					"to_port": 0
-				},
-				{
-					"from": "RGBValidRange",
-					"from_port": 0,
-					"to": "RGBCodes",
-					"to_port": 0
-				},
-				{
-					"from": "RGBCodes",
-					"from_port": 0,
-					"to": "RGBNearestCode",
-					"to_port": 0
-				},
-				{
-					"from": "RGBNearestCode",
-					"from_port": 0,
-					"to": "RGBBinCenter",
-					"to_port": 0
-				},
-				{
-					"from": "RGBBinCenter",
-					"from_port": 0,
-					"to": "RGBPNGValue",
-					"to_port": 0
-				},
-				{
-					"from": "RGBPNGValue",
-					"from_port": 0,
-					"to": "gen_outputs",
-					"to_port": 0
-				}
-			],
-			"label": "Final pigment PNG8 storage",
-			"longdesc": "",
-			"name": "PigmentPNG8",
-			"node_position": {
-				"x": 2200.0,
-				"y": -250.0
-			},
-			"nodes": [
-				{
-					"name": "gen_inputs",
-					"node_position": {
-						"x": 0.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"ports": [
-						{
-							"group_size": 0.0,
-							"name": "Unencoded numeric value",
-							"type": "rgb"
-						}
-					],
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "ios"
-				},
-				{
-					"name": "gen_outputs",
-					"node_position": {
-						"x": 1800.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"ports": [
-						{
-							"group_size": 0.0,
-							"name": "PNG bin center",
-							"type": "rgb"
-						}
-					],
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "ios"
-				},
-				{
-					"name": "RGBValidRange",
-					"node_position": {
-						"x": 250.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": true,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 0.0,
-						"d_in2_y": 0.0,
-						"d_in2_z": 0.0,
-						"op": 0.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBCodes",
-					"node_position": {
-						"x": 500.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": false,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 255.0,
-						"d_in2_y": 255.0,
-						"d_in2_z": 255.0,
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBNearestCode",
-					"node_position": {
-						"x": 750.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": false,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 0.0,
-						"d_in2_y": 0.0,
-						"d_in2_z": 0.0,
-						"op": 8.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBBinCenter",
-					"node_position": {
-						"x": 1000.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": false,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 0.5,
-						"d_in2_y": 0.5,
-						"d_in2_z": 0.5,
-						"op": 0.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBPNGValue",
-					"node_position": {
-						"x": 1250.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": true,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 255.0,
-						"d_in2_y": 255.0,
-						"d_in2_z": 255.0,
-						"op": 3.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				}
-			],
-			"parameters": {},
-			"seed_int": 0,
-			"seed_locked": true,
-			"shortdesc": "",
-			"type": "graph"
-		},
-		{
-			"connections": [
-				{
-					"from": "gen_inputs",
-					"from_port": 0,
-					"to": "Fields",
-					"to_port": 0
-				},
-				{
-					"from": "Fields",
-					"from_port": 2,
-					"to": "HeightUMinus",
-					"to_port": 0
-				},
-				{
-					"from": "Fields",
-					"from_port": 2,
-					"to": "HeightUPlus",
-					"to_port": 0
-				},
-				{
-					"from": "HeightUPlus",
-					"from_port": 0,
-					"to": "HeightU",
-					"to_port": 0
-				},
-				{
-					"from": "HeightUMinus",
-					"from_port": 0,
-					"to": "HeightU",
-					"to_port": 1
-				},
-				{
-					"from": "HeightU",
-					"from_port": 0,
-					"to": "NormalU",
-					"to_port": 0
-				},
-				{
-					"from": "Fields",
-					"from_port": 2,
-					"to": "HeightVMinus",
-					"to_port": 0
-				},
-				{
-					"from": "Fields",
-					"from_port": 2,
-					"to": "HeightVPlus",
-					"to_port": 0
-				},
-				{
-					"from": "HeightVPlus",
-					"from_port": 0,
-					"to": "HeightV",
-					"to_port": 0
-				},
-				{
-					"from": "HeightVMinus",
-					"from_port": 0,
-					"to": "HeightV",
-					"to_port": 1
-				},
-				{
-					"from": "HeightV",
-					"from_port": 0,
-					"to": "NormalV",
-					"to_port": 0
-				},
-				{
-					"from": "NormalU",
-					"from_port": 0,
-					"to": "NormalVector",
-					"to_port": 0
-				},
-				{
-					"from": "NormalV",
-					"from_port": 0,
-					"to": "NormalVector",
-					"to_port": 1
-				},
-				{
-					"from": "NormalVector_Value2",
-					"from_port": 0,
-					"to": "NormalVector",
-					"to_port": 2
-				},
-				{
-					"from": "NormalVector",
-					"from_port": 0,
-					"to": "UnitNormal",
-					"to_port": 0
-				},
-				{
-					"from": "UnitNormal",
-					"from_port": 0,
-					"to": "NormalScale",
-					"to_port": 0
-				},
-				{
-					"from": "NormalScale",
-					"from_port": 0,
-					"to": "EngineNormal",
-					"to_port": 0
-				},
-				{
-					"from": "EngineNormal",
-					"from_port": 0,
-					"to": "PreviewNormal",
-					"to_port": 0
-				},
-				{
-					"from": "Fields",
-					"from_port": 2,
-					"to": "HeightOffset",
-					"to_port": 0
-				},
-				{
-					"from": "HeightOffset",
-					"from_port": 0,
-					"to": "HeightScale",
-					"to_port": 0
-				},
-				{
-					"from": "HeightScale",
-					"from_port": 0,
-					"to": "Height",
-					"to_port": 1
-				},
-				{
-					"from": "Fields",
-					"from_port": 1,
-					"to": "CloudOffset",
-					"to_port": 0
-				},
-				{
-					"from": "CloudOffset",
-					"from_port": 0,
-					"to": "Cloudiness",
-					"to_port": 0
-				},
-				{
-					"from": "Fields",
-					"from_port": 0,
-					"to": "FineMinusCloud",
-					"to_port": 0
-				},
-				{
-					"from": "Fields",
-					"from_port": 1,
-					"to": "FineMinusCloud",
-					"to_port": 1
-				},
-				{
-					"from": "FineMinusCloud",
-					"from_port": 0,
-					"to": "CrackOffset",
-					"to_port": 0
-				},
-				{
-					"from": "CrackOffset",
-					"from_port": 0,
-					"to": "Cracks",
-					"to_port": 0
-				},
-				{
-					"from": "Cloudiness",
-					"from_port": 0,
-					"to": "CloudRoughness",
-					"to_port": 0
-				},
-				{
-					"from": "CloudRoughness",
-					"from_port": 0,
-					"to": "Roughness",
-					"to_port": 1
-				},
-				{
-					"from": "EngineNormal",
-					"from_port": 0,
-					"to": "gen_outputs",
-					"to_port": 0
-				},
-				{
-					"from": "PreviewNormal",
-					"from_port": 0,
-					"to": "gen_outputs",
-					"to_port": 1
-				},
-				{
-					"from": "Height",
-					"from_port": 0,
-					"to": "gen_outputs",
-					"to_port": 2
-				},
-				{
-					"from": "Roughness",
-					"from_port": 0,
-					"to": "gen_outputs",
-					"to_port": 3
-				},
-				{
-					"from": "Cracks",
-					"from_port": 0,
-					"to": "gen_outputs",
-					"to_port": 4
-				},
-				{
-					"from": "Cloudiness",
-					"from_port": 0,
-					"to": "gen_outputs",
-					"to_port": 5
-				}
-			],
-			"label": "IceResponse",
-			"longdesc": "",
-			"name": "IceResponse",
-			"node_position": {
-				"x": 900.0,
-				"y": 350.0
-			},
-			"nodes": [
-				{
-					"name": "gen_inputs",
-					"node_position": {
-						"x": -250.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"ports": [
-						{
-							"group_size": 0.0,
-							"name": "Registered fine / cloud / broad fields",
-							"type": "rgba"
-						}
-					],
-					"seed": -25670.0,
-					"type": "ios"
-				},
-				{
-					"name": "gen_outputs",
-					"node_position": {
-						"x": 2200.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"ports": [
-						{
-							"group_size": 0.0,
-							"name": "Engine normal",
-							"type": "rgb"
-						},
-						{
-							"group_size": 0.0,
-							"name": "Preview normal",
-							"type": "rgb"
-						},
-						{
-							"group_size": 0.0,
-							"name": "Height",
-							"type": "f"
-						},
-						{
-							"group_size": 0.0,
-							"name": "Roughness",
-							"type": "f"
-						},
-						{
-							"group_size": 0.0,
-							"name": "Cracks",
-							"type": "f"
-						},
-						{
-							"group_size": 0.0,
-							"name": "Cloudy",
-							"type": "f"
-						}
-					],
-					"seed": 29288.0,
-					"type": "ios"
-				},
-				{
-					"name": "gen_parameters",
-					"node_position": {
-						"x": -250.0,
-						"y": 300.0
-					},
-					"parameters": {
-						"ClearRoughness": 0.06,
-						"CloudRange": 0.42,
-						"CloudRoughness": 0.26,
-						"CloudThreshold": 0.36,
-						"CrackRange": 0.1,
-						"CrackThreshold": 0.015,
-						"HeightCentre": 0.539162387174719,
-						"HeightStrength": 1.6,
-						"NormalStrength": 6.0
-					},
-					"seed_int": 0,
-					"type": "remote",
-					"widgets": [
-						{
-							"default": 0.539162387174719,
-							"label": "HeightCentre",
-							"max": 1.0,
-							"min": 0.0,
-							"name": "HeightCentre",
-							"step": 0.001,
-							"type": "named_parameter"
-						},
-						{
-							"default": 1.6,
-							"label": "HeightStrength",
-							"max": 4.0,
-							"min": 0.0,
-							"name": "HeightStrength",
-							"step": 0.001,
-							"type": "named_parameter"
-						},
-						{
-							"default": 6.0,
-							"label": "NormalStrength",
-							"max": 12.0,
-							"min": 0.0,
-							"name": "NormalStrength",
-							"step": 0.001,
-							"type": "named_parameter"
-						},
-						{
-							"default": 0.36,
-							"label": "CloudThreshold",
-							"max": 1.0,
-							"min": 0.0,
-							"name": "CloudThreshold",
-							"step": 0.001,
-							"type": "named_parameter"
-						},
-						{
-							"default": 0.42,
-							"label": "CloudRange",
-							"max": 1.0,
-							"min": 0.001,
-							"name": "CloudRange",
-							"step": 0.001,
-							"type": "named_parameter"
-						},
-						{
-							"default": 0.015,
-							"label": "CrackThreshold",
-							"max": 1.0,
-							"min": 0.0,
-							"name": "CrackThreshold",
-							"step": 0.001,
-							"type": "named_parameter"
-						},
-						{
-							"default": 0.1,
-							"label": "CrackRange",
-							"max": 1.0,
-							"min": 0.001,
-							"name": "CrackRange",
-							"step": 0.001,
-							"type": "named_parameter"
-						},
-						{
-							"default": 0.06,
-							"label": "ClearRoughness",
-							"max": 1.0,
-							"min": 0.0,
-							"name": "ClearRoughness",
-							"step": 0.001,
-							"type": "named_parameter"
-						},
-						{
-							"default": 0.26,
-							"label": "CloudRoughness",
-							"max": 1.0,
-							"min": 0.0,
-							"name": "CloudRoughness",
-							"step": 0.001,
-							"type": "named_parameter"
-						}
-					]
-				},
-				{
-					"name": "Fields",
-					"node_position": {
-						"x": 810.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"seed_int": 0,
-					"type": "decompose"
-				},
-				{
-					"name": "HeightUMinus",
-					"node_position": {
-						"x": 1080.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"repeat": true,
-						"rotate": 0.0,
-						"scale_x": 1.0,
-						"scale_y": 1.0,
-						"translate_x": 0.001953125,
-						"translate_y": 0.0
-					},
-					"seed_int": 0,
-					"type": "transform"
-				},
-				{
-					"name": "HeightUPlus",
-					"node_position": {
-						"x": 1350.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"repeat": true,
-						"rotate": 0.0,
-						"scale_x": 1.0,
-						"scale_y": 1.0,
-						"translate_x": -0.001953125,
-						"translate_y": 0.0
-					},
-					"seed_int": 0,
-					"type": "transform"
-				},
-				{
-					"name": "HeightU",
-					"node_position": {
-						"x": 1620.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 0.0,
-						"op": 1.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "NormalU",
-					"node_position": {
-						"x": 0.0,
-						"y": 180.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": "-$NormalStrength",
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "HeightVMinus",
-					"node_position": {
-						"x": 270.0,
-						"y": 180.0
-					},
-					"parameters": {
-						"repeat": true,
-						"rotate": 0.0,
-						"scale_x": 1.0,
-						"scale_y": 1.0,
-						"translate_x": 0.0,
-						"translate_y": 0.001953125
-					},
-					"seed_int": 0,
-					"type": "transform"
-				},
-				{
-					"name": "HeightVPlus",
-					"node_position": {
-						"x": 540.0,
-						"y": 180.0
-					},
-					"parameters": {
-						"repeat": true,
-						"rotate": 0.0,
-						"scale_x": 1.0,
-						"scale_y": 1.0,
-						"translate_x": 0.0,
-						"translate_y": -0.001953125
-					},
-					"seed_int": 0,
-					"type": "transform"
-				},
-				{
-					"name": "HeightV",
-					"node_position": {
-						"x": 810.0,
-						"y": 180.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 0.0,
-						"op": 1.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "NormalV",
-					"node_position": {
-						"x": 1080.0,
-						"y": 180.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": "-$NormalStrength",
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "NormalVector",
-					"node_position": {
-						"x": 1350.0,
-						"y": 180.0
-					},
-					"parameters": {},
-					"seed_int": 0,
-					"type": "combine"
-				},
-				{
-					"name": "NormalVector_Value2",
-					"node_position": {
-						"x": 1620.0,
-						"y": 180.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 1.0,
-						"default_in2": 0.0,
-						"op": 0.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "UnitNormal",
-					"node_position": {
-						"x": 0.0,
-						"y": 360.0
-					},
-					"parameters": {
-						"clamp": false,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 0.0,
-						"d_in2_y": 0.0,
-						"d_in2_z": 0.0,
-						"op": 24.0
-					},
-					"seed_int": 0,
-					"type": "math_v3"
-				},
-				{
-					"name": "NormalScale",
-					"node_position": {
-						"x": 270.0,
-						"y": 360.0
-					},
-					"parameters": {
-						"clamp": false,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 0.5,
-						"d_in2_y": 0.5,
-						"d_in2_z": 0.5,
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"type": "math_v3"
-				},
-				{
-					"name": "EngineNormal",
-					"node_position": {
-						"x": 540.0,
-						"y": 360.0
-					},
-					"parameters": {
-						"clamp": false,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 0.5,
-						"d_in2_y": 0.5,
-						"d_in2_z": 0.5,
-						"op": 0.0
-					},
-					"seed_int": 0,
-					"type": "math_v3"
-				},
-				{
-					"name": "PreviewNormal",
-					"node_position": {
-						"x": 810.0,
-						"y": 360.0
-					},
-					"parameters": {
-						"op": 1.0
-					},
-					"seed_int": 0,
-					"type": "normal_map_convert"
-				},
-				{
-					"name": "HeightOffset",
-					"node_position": {
-						"x": 1080.0,
-						"y": 360.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": "$HeightCentre",
-						"op": 1.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "HeightScale",
-					"node_position": {
-						"x": 1350.0,
-						"y": 360.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": "$HeightStrength",
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "Height",
-					"node_position": {
-						"x": 1620.0,
-						"y": 360.0
-					},
-					"parameters": {
-						"clamp": true,
-						"default_in1": 0.5,
-						"default_in2": 0.0,
-						"op": 0.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "CloudOffset",
-					"node_position": {
-						"x": 0.0,
-						"y": 540.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": "$CloudThreshold",
-						"op": 1.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "Cloudiness",
-					"node_position": {
-						"x": 270.0,
-						"y": 540.0
-					},
-					"parameters": {
-						"clamp": true,
-						"default_in1": 0.0,
-						"default_in2": "$CloudRange",
-						"op": 3.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "FineMinusCloud",
-					"node_position": {
-						"x": 540.0,
-						"y": 540.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 0.0,
-						"op": 1.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "CrackOffset",
-					"node_position": {
-						"x": 810.0,
-						"y": 540.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": "$CrackThreshold",
-						"op": 1.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "Cracks",
-					"node_position": {
-						"x": 1080.0,
-						"y": 540.0
-					},
-					"parameters": {
-						"clamp": true,
-						"default_in1": 0.0,
-						"default_in2": "$CrackRange",
-						"op": 3.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "CloudRoughness",
-					"node_position": {
-						"x": 1350.0,
-						"y": 540.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": "$CloudRoughness",
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "Roughness",
-					"node_position": {
-						"x": 1620.0,
-						"y": 540.0
-					},
-					"parameters": {
-						"clamp": true,
-						"default_in1": "$ClearRoughness",
-						"default_in2": 0.0,
-						"op": 0.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				}
-			],
-			"parameters": {
-				"ClearRoughness": 0.06,
-				"CloudRange": 0.42,
-				"CloudRoughness": 0.26,
-				"CloudThreshold": 0.36,
-				"CrackRange": 0.1,
-				"CrackThreshold": 0.015,
-				"HeightCentre": 0.539162387174719,
-				"HeightStrength": 1.6,
-				"NormalStrength": 6.0
-			},
-			"seed_int": 0,
-			"shortdesc": "",
-			"type": "graph"
-		},
-		{
-			"connections": [
-				{
-					"from": "gen_inputs",
-					"from_port": 0,
-					"to": "High",
-					"to_port": 0
-				},
-				{
-					"from": "gen_inputs",
-					"from_port": 1,
-					"to": "Low",
-					"to_port": 0
-				},
-				{
-					"from": "High",
-					"from_port": 0,
-					"to": "FineHighCodes",
-					"to_port": 0
-				},
-				{
-					"from": "FineHighCodes",
-					"from_port": 0,
-					"to": "FineHigh",
-					"to_port": 0
-				},
-				{
-					"from": "Low",
-					"from_port": 0,
-					"to": "FineLowCodes",
-					"to_port": 0
-				},
-				{
-					"from": "FineLowCodes",
-					"from_port": 0,
-					"to": "FineLow",
-					"to_port": 0
-				},
-				{
-					"from": "FineHigh",
-					"from_port": 0,
-					"to": "FineHighBits",
-					"to_port": 0
-				},
-				{
-					"from": "FineHighBits",
-					"from_port": 0,
-					"to": "FineCode",
-					"to_port": 0
-				},
-				{
-					"from": "FineLow",
-					"from_port": 0,
-					"to": "FineCode",
-					"to_port": 1
-				},
-				{
-					"from": "FineCode",
-					"from_port": 0,
-					"to": "Fine",
-					"to_port": 0
-				},
-				{
-					"from": "High",
-					"from_port": 1,
-					"to": "CloudHighCodes",
-					"to_port": 0
-				},
-				{
-					"from": "CloudHighCodes",
-					"from_port": 0,
-					"to": "CloudHigh",
-					"to_port": 0
-				},
-				{
-					"from": "Low",
-					"from_port": 1,
-					"to": "CloudLowCodes",
-					"to_port": 0
-				},
-				{
-					"from": "CloudLowCodes",
-					"from_port": 0,
-					"to": "CloudLow",
-					"to_port": 0
-				},
-				{
-					"from": "CloudHigh",
-					"from_port": 0,
-					"to": "CloudHighBits",
-					"to_port": 0
-				},
-				{
-					"from": "CloudHighBits",
-					"from_port": 0,
-					"to": "CloudCode",
-					"to_port": 0
-				},
-				{
-					"from": "CloudLow",
-					"from_port": 0,
-					"to": "CloudCode",
-					"to_port": 1
-				},
-				{
-					"from": "CloudCode",
-					"from_port": 0,
-					"to": "Cloud",
-					"to_port": 0
-				},
-				{
-					"from": "High",
-					"from_port": 2,
-					"to": "BroadHighCodes",
-					"to_port": 0
-				},
-				{
-					"from": "BroadHighCodes",
-					"from_port": 0,
-					"to": "BroadHigh",
-					"to_port": 0
-				},
-				{
-					"from": "Low",
-					"from_port": 2,
-					"to": "BroadLowCodes",
-					"to_port": 0
-				},
-				{
-					"from": "BroadLowCodes",
-					"from_port": 0,
-					"to": "BroadLow",
-					"to_port": 0
-				},
-				{
-					"from": "BroadHigh",
-					"from_port": 0,
-					"to": "BroadHighBits",
-					"to_port": 0
-				},
-				{
-					"from": "BroadHighBits",
-					"from_port": 0,
-					"to": "BroadCode",
-					"to_port": 0
-				},
-				{
-					"from": "BroadLow",
-					"from_port": 0,
-					"to": "BroadCode",
-					"to_port": 1
-				},
-				{
-					"from": "BroadCode",
-					"from_port": 0,
-					"to": "Broad",
-					"to_port": 0
-				},
-				{
-					"from": "High",
-					"from_port": 3,
-					"to": "UnusedHighCodes",
-					"to_port": 0
-				},
-				{
-					"from": "UnusedHighCodes",
-					"from_port": 0,
-					"to": "UnusedHigh",
-					"to_port": 0
-				},
-				{
-					"from": "Low",
-					"from_port": 3,
-					"to": "UnusedLowCodes",
-					"to_port": 0
-				},
-				{
-					"from": "UnusedLowCodes",
-					"from_port": 0,
-					"to": "UnusedLow",
-					"to_port": 0
-				},
-				{
-					"from": "UnusedHigh",
-					"from_port": 0,
-					"to": "UnusedHighBits",
-					"to_port": 0
-				},
-				{
-					"from": "UnusedHighBits",
-					"from_port": 0,
-					"to": "UnusedCode",
-					"to_port": 0
-				},
-				{
-					"from": "UnusedLow",
-					"from_port": 0,
-					"to": "UnusedCode",
-					"to_port": 1
-				},
-				{
-					"from": "UnusedCode",
-					"from_port": 0,
-					"to": "Unused",
-					"to_port": 0
-				},
-				{
-					"from": "Fine",
-					"from_port": 0,
-					"to": "Fields",
-					"to_port": 0
-				},
-				{
-					"from": "Cloud",
-					"from_port": 0,
-					"to": "Fields",
-					"to_port": 1
-				},
-				{
-					"from": "Broad",
-					"from_port": 0,
-					"to": "Fields",
-					"to_port": 2
-				},
-				{
-					"from": "Unused",
-					"from_port": 0,
-					"to": "Fields",
-					"to_port": 3
-				},
-				{
-					"from": "Fields",
-					"from_port": 0,
-					"to": "gen_outputs",
-					"to_port": 0
-				}
-			],
-			"label": "RegisteredStructure",
-			"longdesc": "",
-			"name": "RegisteredStructure",
-			"node_position": {
-				"x": 350.0,
-				"y": 500.0
-			},
-			"nodes": [
-				{
-					"name": "gen_inputs",
-					"node_position": {
-						"x": -250.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"ports": [
-						{
-							"group_size": 0.0,
-							"name": "High bytes",
-							"type": "rgba"
-						},
-						{
-							"group_size": 0.0,
-							"name": "Low bytes",
-							"type": "rgba"
-						}
-					],
-					"seed": -25670.0,
-					"type": "ios"
-				},
-				{
-					"name": "gen_outputs",
-					"node_position": {
-						"x": 2200.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"ports": [
-						{
-							"group_size": 0.0,
-							"name": "Registered fields",
-							"type": "rgba"
-						}
-					],
-					"seed": 29288.0,
-					"type": "ios"
-				},
-				{
-					"name": "High",
-					"node_position": {
-						"x": 540.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"seed_int": 0,
-					"type": "decompose"
-				},
-				{
-					"name": "Low",
-					"node_position": {
-						"x": 810.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"seed_int": 0,
-					"type": "decompose"
-				},
-				{
-					"name": "FineHighCodes",
-					"node_position": {
-						"x": 1080.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 255.0,
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "FineHigh",
-					"node_position": {
-						"x": 1350.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 0.0,
-						"op": 8.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "FineLowCodes",
-					"node_position": {
-						"x": 1620.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 255.0,
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "FineLow",
-					"node_position": {
-						"x": 0.0,
-						"y": 180.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 0.0,
-						"op": 8.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "FineHighBits",
-					"node_position": {
-						"x": 270.0,
-						"y": 180.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 256.0,
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "FineCode",
-					"node_position": {
-						"x": 540.0,
-						"y": 180.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 0.0,
-						"op": 0.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "Fine",
-					"node_position": {
-						"x": 810.0,
-						"y": 180.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 65535.0,
-						"op": 3.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "CloudHighCodes",
-					"node_position": {
-						"x": 1080.0,
-						"y": 180.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 255.0,
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "CloudHigh",
-					"node_position": {
-						"x": 1350.0,
-						"y": 180.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 0.0,
-						"op": 8.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "CloudLowCodes",
-					"node_position": {
-						"x": 1620.0,
-						"y": 180.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 255.0,
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "CloudLow",
-					"node_position": {
-						"x": 0.0,
-						"y": 360.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 0.0,
-						"op": 8.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "CloudHighBits",
-					"node_position": {
-						"x": 270.0,
-						"y": 360.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 256.0,
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "CloudCode",
-					"node_position": {
-						"x": 540.0,
-						"y": 360.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 0.0,
-						"op": 0.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "Cloud",
-					"node_position": {
-						"x": 810.0,
-						"y": 360.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 65535.0,
-						"op": 3.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "BroadHighCodes",
-					"node_position": {
-						"x": 1080.0,
-						"y": 360.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 255.0,
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "BroadHigh",
-					"node_position": {
-						"x": 1350.0,
-						"y": 360.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 0.0,
-						"op": 8.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "BroadLowCodes",
-					"node_position": {
-						"x": 1620.0,
-						"y": 360.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 255.0,
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "BroadLow",
-					"node_position": {
-						"x": 0.0,
-						"y": 540.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 0.0,
-						"op": 8.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "BroadHighBits",
-					"node_position": {
-						"x": 270.0,
-						"y": 540.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 256.0,
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "BroadCode",
-					"node_position": {
-						"x": 540.0,
-						"y": 540.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 0.0,
-						"op": 0.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "Broad",
-					"node_position": {
-						"x": 810.0,
-						"y": 540.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 65535.0,
-						"op": 3.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "UnusedHighCodes",
-					"node_position": {
-						"x": 1080.0,
-						"y": 540.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 255.0,
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "UnusedHigh",
-					"node_position": {
-						"x": 1350.0,
-						"y": 540.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 0.0,
-						"op": 8.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "UnusedLowCodes",
-					"node_position": {
-						"x": 1620.0,
-						"y": 540.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 255.0,
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "UnusedLow",
-					"node_position": {
-						"x": 0.0,
-						"y": 720.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 0.0,
-						"op": 8.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "UnusedHighBits",
-					"node_position": {
-						"x": 270.0,
-						"y": 720.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 256.0,
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "UnusedCode",
-					"node_position": {
-						"x": 540.0,
-						"y": 720.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 0.0,
-						"op": 0.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "Unused",
-					"node_position": {
-						"x": 810.0,
-						"y": 720.0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0.0,
-						"default_in2": 65535.0,
-						"op": 3.0
-					},
-					"seed_int": 0,
-					"type": "math"
-				},
-				{
-					"name": "Fields",
-					"node_position": {
-						"x": 1080.0,
-						"y": 720.0
-					},
-					"parameters": {},
-					"seed_int": 0,
-					"type": "combine"
-				}
-			],
-			"parameters": {},
-			"seed_int": 0,
-			"shortdesc": "",
-			"type": "graph"
-		},
-		{
-			"name": "StructureHigh",
+			"name": "Roughness",
 			"node_position": {
 				"x": 0.0,
-				"y": 500.0
+				"y": 320.0
 			},
 			"parameters": {
 				"clamp": false,
 				"filter": true,
 				"fix_ar": false,
-				"image": "%PROJECT_PATH%/sources/structure-high.png"
+				"image": "%PROJECT_PATH%/../../../../../data/models/board/textures/terrain/ice/ice-sheet_roughness.png"
 			},
 			"seed_int": 0,
 			"type": "image"
 		},
 		{
-			"name": "StructureLow",
+			"name": "Normal",
 			"node_position": {
 				"x": 0.0,
-				"y": 850.0
+				"y": 640.0
 			},
 			"parameters": {
 				"clamp": false,
 				"filter": true,
 				"fix_ar": false,
-				"image": "%PROJECT_PATH%/sources/structure-low.png"
+				"image": "%PROJECT_PATH%/../../../../../data/models/board/textures/terrain/ice/ice-sheet_normal.png"
 			},
 			"seed_int": 0,
 			"type": "image"
+		},
+		{
+			"name": "NormalGL",
+			"node_position": {
+				"x": 365.0,
+				"y": 640.0
+			},
+			"parameters": {
+				"op": 0.0
+			},
+			"seed_int": 0,
+			"type": "normal_map_convert"
+		},
+		{
+			"name": "Heightmap",
+			"node_position": {
+				"x": 0.0,
+				"y": 960.0
+			},
+			"parameters": {
+				"clamp": false,
+				"filter": true,
+				"fix_ar": false,
+				"image": "%PROJECT_PATH%/../../../../../data/models/board/textures/terrain/ice/ice-sheet_heightmap.png"
+			},
+			"seed_int": 0,
+			"type": "image"
+		},
+		{
+			"name": "Depth",
+			"node_position": {
+				"x": 365.0,
+				"y": 960.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1.0,
+				"default_in2": 0.0,
+				"op": 1.0
+			},
+			"seed_int": 0,
+			"type": "math"
 		},
 		{
 			"export": {},
-			"export_last_target": "Godot/Godot 4 Standard",
-			"export_paths": {
-				"Godot/Godot 4 Standard": "C:/Projects/megamek/megamek_temp/work/editor-load/ice-mm/export/ice-sheet"
-			},
+			"export_last_target": "Godot/Godot 4 Original Maps",
+			"export_paths": {},
 			"name": "Material",
 			"node_position": {
-				"x": 3550.0,
-				"y": 300.0
+				"x": 830.0,
+				"y": 320.0
 			},
 			"parameters": {
 				"albedo_color": {
 					"a": 1.0,
-					"b": 1.0,
+					"b": 1.28999996185303,
 					"g": 1.0,
-					"r": 1.0,
+					"r": 1.12000000476837,
 					"type": "Color"
 				},
 				"ao": 1.0,
+				"crack_depth": 0.45,
 				"depth_scale": 0.5,
 				"emission_energy": 1.0,
 				"flags_transparent": false,
 				"metallic": 0.0,
-				"normal": 1.0,
-				"roughness": 1.0,
+				"normal": 0.48,
+				"roughness": 0.82,
 				"size": 10.0,
 				"sss": 1.0
 			},
@@ -2800,100 +427,13 @@
 			"shader_model": {
 				"code": "",
 				"exports": {
-					"Godot/Godot 4 ShaderMaterial": {
+					"Godot/Godot 4 Original Maps": {
 						"export_extension": "tres",
 						"files": [
 							{
-								"conditions": "$(connected:albedo_tex)",
-								"file_name": "$(path_prefix)_albedo.png",
-								"output": 0.0,
-								"prompt_overwrite": false,
-								"type": "texture"
-							},
-							{
-								"conditions": "$(connected:ao_tex) or $(connected:roughness_tex) or $(connected:metallic_tex)",
-								"file_name": "$(path_prefix)_orm.png",
-								"output": 1.0,
-								"type": "texture"
-							},
-							{
-								"conditions": "$(connected:emission_tex)",
-								"file_name": "$(path_prefix)_emission.png",
-								"output": 2.0,
-								"type": "texture"
-							},
-							{
-								"conditions": "$(connected:normal_tex)",
-								"file_name": "$(path_prefix)_normal.png",
-								"output": 3.0,
-								"type": "texture"
-							},
-							{
-								"conditions": "$(connected:depth_tex)",
-								"file_name": "$(path_prefix)_heightmap.png",
-								"output": 8.0,
-								"prompt_overwrite": false,
-								"type": "texture"
-							},
-							{
-								"conditions": "$(connected:sss_tex)",
-								"file_name": "$(path_prefix)_sss.png",
-								"output": 5.0,
-								"type": "texture"
-							},
-							{
 								"file_name": "$(path_prefix).tres",
 								"prompt_overwrite": false,
-								"template": "[gd_resource type=\"ShaderMaterial\" load_steps=8 format=3]\n\n[ext_resource type=\"Shader\" path=\"$(file_prefix).gdshader\" id=\"1_shader\"]\n[ext_resource type=\"Texture2D\" path=\"$(file_prefix)_albedo.png\" id=\"2_albedo\"]\n[ext_resource type=\"Texture2D\" path=\"$(file_prefix)_orm.png\" id=\"3_orm\"]\n[ext_resource type=\"Texture2D\" path=\"$(file_prefix)_normal.png\" id=\"4_normal\"]\n[ext_resource type=\"Texture2D\" path=\"$(file_prefix)_heightmap.png\" id=\"5_heightmap\"]\n[ext_resource type=\"Texture2D\" path=\"$(file_prefix)_sss.png\" id=\"6_subsurface_scattering\"]\n[ext_resource type=\"Texture2D\" path=\"$(file_prefix)_cracks.png\" id=\"7_cracks\"]\n\n[resource]\nrender_priority = 0\nshader = ExtResource(\"1_shader\")\nshader_parameter/albedo = Color($(param:albedo_color.r), $(param:albedo_color.g), $(param:albedo_color.b), $(param:albedo_color.a))\nshader_parameter/texture_albedo = ExtResource(\"2_albedo\")\nshader_parameter/texture_orm = ExtResource(\"3_orm\")\nshader_parameter/roughness = $(param:roughness)\nshader_parameter/metallic = $(param:metallic)\nshader_parameter/texture_normal = ExtResource(\"4_normal\")\nshader_parameter/normal_scale = $(param:normal)\nshader_parameter/texture_heightmap = ExtResource(\"5_heightmap\")\nshader_parameter/heightmap_scale = $(expr:25.0*$(param:depth_scale))\nshader_parameter/texture_subsurface_scattering = ExtResource(\"6_subsurface_scattering\")\nshader_parameter/subsurface_scattering_strength = $(param:sss)\nshader_parameter/texture_cracks = ExtResource(\"7_cracks\")\n",
-								"type": "template"
-							}
-						]
-					},
-					"Godot/Godot 4 Standard": {
-						"export_extension": "tres",
-						"files": [
-							{
-								"conditions": "$(connected:albedo_tex)",
-								"file_name": "$(path_prefix)_albedo.png",
-								"output": 0.0,
-								"prompt_overwrite": false,
-								"type": "texture"
-							},
-							{
-								"conditions": "$(connected:ao_tex) or $(connected:roughness_tex) or $(connected:metallic_tex)",
-								"file_name": "$(path_prefix)_orm.png",
-								"output": 1.0,
-								"type": "texture"
-							},
-							{
-								"conditions": "$(connected:emission_tex)",
-								"file_name": "$(path_prefix)_emission.png",
-								"output": 2.0,
-								"type": "texture"
-							},
-							{
-								"conditions": "$(connected:normal_tex)",
-								"file_name": "$(path_prefix)_normal.png",
-								"output": 3.0,
-								"type": "texture"
-							},
-							{
-								"conditions": "$(connected:depth_tex)",
-								"file_name": "$(path_prefix)_heightmap.png",
-								"output": 8.0,
-								"prompt_overwrite": false,
-								"type": "texture"
-							},
-							{
-								"conditions": "$(connected:sss_tex)",
-								"file_name": "$(path_prefix)_sss.png",
-								"output": 5.0,
-								"type": "texture"
-							},
-							{
-								"file_name": "$(path_prefix).tres",
-								"prompt_overwrite": true,
-								"template": "[gd_resource type=\"StandardMaterial3D\" load_steps=5 format=2]\n$if $(connected:albedo_tex)\n[ext_resource path=\"$(file_prefix)_albedo.png\" type=\"Texture\" id=1]\n$fi\n$if $(connected:ao_tex) or $(connected:roughness_tex) or $(connected:metallic_tex)\n[ext_resource path=\"$(file_prefix)_orm.png\" type=\"Texture\" id=2]\n$fi\n$if $(connected:normal_tex)\n[ext_resource path=\"$(file_prefix)_normal.png\" type=\"Texture\" id=3]\n$fi\n$if $(connected:depth_tex)\n[ext_resource path=\"$(file_prefix)_heightmap.png\" type=\"Texture\" id=4]\n$fi\n$if $(connected:emission_tex)\n[ext_resource path=\"$(file_prefix)_emission.png\" type=\"Texture\" id=5]\n$fi\n$if $(connected:sss_tex)\n[ext_resource path=\"$(file_prefix)_sss.png\" type=\"Texture\" id=6]\n$fi\n[resource]\nalbedo_color = Color($(param:albedo_color.r), $(param:albedo_color.g), $(param:albedo_color.b), $(param:albedo_color.a))\n$if $(connected:albedo_tex)\nalbedo_texture = ExtResource( 1 )\n$fi\nmetallic = $(param:metallic)\n$if $(connected:metallic_tex)\nmetallic_texture = ExtResource( 2 )\nmetallic_texture_channel = 2\n$fi\nroughness = $(param:roughness)\n$if $(connected:ao_tex) or $(connected:roughness_tex) or $(connected:metallic_tex)\nroughness_texture = ExtResource( 2 )\nroughness_texture_channel = 1\n$fi\n$if $(connected:normal_tex)\nnormal_enabled = true\nnormal_scale = $(param:normal)\nnormal_texture = ExtResource( 3 )\n$fi\n$if $(connected:emission_tex)\nemission_enabled = true\nemission = Color( 0, 0, 0, 1 )\nemission_energy = $(param:emission_energy)\nemission_operator = 0\nemission_texture = ExtResource( 5 )\n$fi\n$if $(connected:ao_tex)\nao_enabled = true\nao_texture = ExtResource( 2 )\nao_texture_channel = 0\n$fi\n$if $(connected:depth_tex)\nheightmap_enabled = true\nheightmap_scale = $(expr:25.0*$(param:depth_scale))\nheightmap_deep_parallax = true\nheightmap_min_layers = 8\nheightmap_max_layers = 32\nheightmap_texture = ExtResource( 4 )\n$fi\n$if $(connected:sss_tex)\nsubsurf_scatter_enabled = true\nsubsurf_scatter_strength = $(param:sss)\nsubsurf_scatter_texture = ExtResource( 6 )\n$fi\n$if $(connected:opacity_tex) and $(param:flags_transparent)\ntransparency = 1\n$fi\n",
+								"template": "[gd_resource type=\"ShaderMaterial\" load_steps=6 format=3]\n\n[ext_resource type=\"Shader\" path=\"$(file_prefix).gdshader\" id=\"shader\"]\n[ext_resource type=\"Texture2D\" path=\"$(file_prefix)_albedo.png\" id=\"albedo\"]\n[ext_resource type=\"Texture2D\" path=\"$(file_prefix)_roughness.png\" id=\"roughness\"]\n[ext_resource type=\"Texture2D\" path=\"$(file_prefix)_normal.png\" id=\"normal\"]\n[ext_resource type=\"Texture2D\" path=\"$(file_prefix)_heightmap.png\" id=\"heightmap\"]\n\n[resource]\nrender_priority = 0\nshader = ExtResource(\"shader\")\nshader_parameter/albedo = Color($(param:albedo_color.r), $(param:albedo_color.g), $(param:albedo_color.b), $(param:albedo_color.a))\nshader_parameter/texture_albedo = ExtResource(\"albedo\")\nshader_parameter/texture_roughness = ExtResource(\"roughness\")\nshader_parameter/texture_normal = ExtResource(\"normal\")\nshader_parameter/texture_heightmap = ExtResource(\"heightmap\")\nshader_parameter/roughness = $(param:roughness)\nshader_parameter/metallic = $(param:metallic)\nshader_parameter/normal_scale = $(param:normal)\nshader_parameter/heightmap_scale = $(expr:25.0*$(param:depth_scale))\nshader_parameter/texture_subsurface_scattering = ExtResource(\"albedo\")\nshader_parameter/subsurface_scattering_strength = $(param:sss)\nshader_parameter/texture_cracks = ExtResource(\"heightmap\")\nshader_parameter/crack_depth = $(param:crack_depth)\n",
 								"type": "template"
 							}
 						]
@@ -3113,6 +653,16 @@
 						"last": 13.0,
 						"name": "size",
 						"type": "size"
+					},
+					{
+						"control": "None",
+						"default": 1.0,
+						"label": "Crack depth",
+						"max": 1.0,
+						"min": 0.01,
+						"name": "crack_depth",
+						"step": 0.01,
+						"type": "float"
 					}
 				],
 				"preview_shader": "shader_type spatial;\nrender_mode blend_mix,cull_back,diffuse_burley,specular_schlick_ggx\n$if $(connected:opacity_tex) and $(param:flags_transparent)\n,depth_prepass_alpha\n$fi\n;\n\nuniform sampler2D texture_albedo : source_color; // $output(0)\nuniform sampler2D texture_emission : hint_default_black; // $output(2)\nuniform sampler2D texture_normal : hint_normal; // $output(3)\nuniform sampler2D texture_orm : hint_default_white; // $output(1)\nuniform sampler2D texture_subsurface_scattering : hint_default_white; // $output(5)\nuniform sampler2D texture_depth : hint_default_black; // $output(4)\nuniform int depth_min_layers = 64;\nuniform int depth_max_layers = 64;\nuniform vec2 depth_flip = vec2(1.0);\n\nuniform vec3 uv1_scale;\nuniform vec3 uv1_offset;\n\n$definitions\n\nvoid vertex() {\n\tUV=UV*uv1_scale.xy+uv1_offset.xy;\n}\n\nvoid fragment() {\n\tvec2 base_uv = UV;\n\tint texture_size = textureSize(texture_albedo, 0).x;\n\tif (texture_size < 256) {\n\t\tbase_uv = floor(float(texture_size)*base_uv+0.5)/float(texture_size);\n\t}\n$if $(connected:depth_tex)\n\t{\n$begin_generate\n\t\tfloat depth_scale = 0.2*$depth_scale;\n$end_generate\n\t\tvec3 view_dir = normalize(normalize(-VERTEX)*mat3(TANGENT*depth_flip.x,-BINORMAL*depth_flip.y,NORMAL));\n\t\tfloat num_layers = mix(float(depth_max_layers),float(depth_min_layers), abs(dot(vec3(0.0, 0.0, 1.0), view_dir)));\n\t\tfloat layer_depth = 1.0 / num_layers;\n\t\tfloat current_layer_depth = 0.0;\n\t\tvec2 P = view_dir.xy * depth_scale;\n\t\tvec2 delta = P / num_layers / dot(VIEW, NORMAL);\n\t\tvec2  ofs = base_uv;\n\t\tfloat depth = textureLod(texture_depth, ofs,0.0).r;\n\t\tfloat current_depth = 0.0;\n\t\twhile(current_depth < depth) {\n\t\t\tofs -= delta;\n\t\t\tdepth = textureLod(texture_depth, ofs,0.0).r;\n\t\t\tcurrent_depth += layer_depth;\n\t\t}\n\t\tvec2 prev_ofs = ofs + delta;\n\t\tfloat after_depth  = depth - current_depth;\n\t\tfloat before_depth = textureLod(texture_depth, prev_ofs, 0.0).r - current_depth + layer_depth;\n\t\tfloat weight = after_depth / (after_depth - before_depth);\n\t\tofs = mix(ofs,prev_ofs,weight);\n\t\tbase_uv=ofs;\n\t}\n$fi\n$begin_generate\n\tvec4 albedo_tex = texture(texture_albedo, base_uv);\n\tALBEDO = $albedo_color.rgb * mix(pow((albedo_tex + vec4(0.055))/vec4(1.055), vec4(2.4)), albedo_tex/vec4(12.92), lessThan(albedo_tex, vec4(0.04045))).rgb;\n\tvec4 orm_tex = texture(texture_orm, base_uv);\n\tMETALLIC = $metallic*orm_tex.b;\n\tROUGHNESS = $roughness*orm_tex.g;\n\tSPECULAR = 0.5;\n\tNORMAL_MAP = texture(texture_normal, base_uv).rgb;\n\tNORMAL_MAP_DEPTH = $normal;\n\tvec3 emission_tex = texture(texture_emission, base_uv).rgb;\n\tEMISSION = emission_tex*$emission_energy;\n\tAO = orm_tex.r;\n\tAO_LIGHT_AFFECT = $ao;\n$if $(connected:opacity_tex) and $(param:flags_transparent)\n\tALPHA = albedo_tex.a;\n$fi\n$if $(connected:sss_tex)\n\tfloat sss_tex = texture(texture_subsurface_scattering, base_uv).r;\n\tSSS_STRENGTH=$sss*sss_tex;\n$fi\n$end_generate\n}\n",
@@ -3121,116 +671,20 @@
 			"type": "material_export"
 		},
 		{
-			"name": "EngineChannels",
+			"name": "Cloudiness",
 			"node_position": {
-				"x": 1750.0,
-				"y": 900.0
+				"x": 360.0,
+				"y": 0.0
 			},
 			"parameters": {},
 			"seed_int": 0,
 			"type": "decompose"
-		},
-		{
-			"name": "GodotGreen",
-			"node_position": {
-				"x": 1950.0,
-				"y": 900.0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 1.0,
-				"default_in2": 0.0,
-				"op": 1.0
-			},
-			"seed_int": 0,
-			"type": "math"
-		},
-		{
-			"name": "GodotNormal",
-			"node_position": {
-				"x": 2150.0,
-				"y": 900.0
-			},
-			"parameters": {},
-			"seed_int": 0,
-			"type": "combine"
-		},
-		{
-			"name": "NormalCodes",
-			"node_position": {
-				"x": 2650.0,
-				"y": 350.0
-			},
-			"parameters": {},
-			"seed_int": 0,
-			"type": "decompose"
-		},
-		{
-			"name": "NormalRGB",
-			"node_position": {
-				"x": 2850.0,
-				"y": 350.0
-			},
-			"parameters": {},
-			"seed_int": 0,
-			"type": "combine"
-		},
-		{
-			"name": "NormalForMaterial",
-			"node_position": {
-				"x": 3050.0,
-				"y": 350.0
-			},
-			"parameters": {
-				"op": 0.0
-			},
-			"seed_int": 0,
-			"type": "normal_map_convert"
-		},
-		{
-			"name": "SurfaceCodes",
-			"node_position": {
-				"x": 2650.0,
-				"y": 700.0
-			},
-			"parameters": {},
-			"seed_int": 0,
-			"type": "decompose"
-		},
-		{
-			"name": "DepthForMaterial",
-			"node_position": {
-				"x": 2850.0,
-				"y": 700.0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 1.0,
-				"default_in2": 0.0,
-				"op": 1.0
-			},
-			"seed_int": 0,
-			"type": "math"
-		},
-		{
-			"name": "ExportCracks",
-			"node_position": {
-				"x": 3550.0,
-				"y": 900.0
-			},
-			"parameters": {
-				"format": 0.0,
-				"size": 10.0,
-				"suffix": "ice-sheet_cracks"
-			},
-			"seed_int": 0,
-			"type": "export"
 		},
 		{
 			"name": "FloeBend",
 			"node_position": {
 				"x": 1400.0,
-				"y": -600.0
+				"y": 2280.0
 			},
 			"parameters": {
 				"folds": 0.0,
@@ -3248,7 +702,7 @@
 			"name": "Plates",
 			"node_position": {
 				"x": 1400.0,
-				"y": -450.0
+				"y": 2430.0
 			},
 			"parameters": {
 				"intensity": 1.0,
@@ -3265,7 +719,7 @@
 			"name": "Floes",
 			"node_position": {
 				"x": 1400.0,
-				"y": -300.0
+				"y": 2580.0
 			},
 			"parameters": {
 				"intensity": 1.0,
@@ -3283,7 +737,7 @@
 			"name": "PlateValue",
 			"node_position": {
 				"x": 1660.0,
-				"y": -450.0
+				"y": 2430.0
 			},
 			"parameters": {
 				"amount": 0.03,
@@ -3298,7 +752,7 @@
 			"name": "PlateEdge",
 			"node_position": {
 				"x": 1660.0,
-				"y": -300.0
+				"y": 2580.0
 			},
 			"parameters": {
 				"amount": 0.03,
@@ -3313,7 +767,7 @@
 			"name": "FloeValue",
 			"node_position": {
 				"x": 1660.0,
-				"y": -150.0
+				"y": 2730.0
 			},
 			"parameters": {
 				"amount": 0.03,
@@ -3328,7 +782,7 @@
 			"name": "FloeEdge",
 			"node_position": {
 				"x": 1660.0,
-				"y": 0.0
+				"y": 2880.0
 			},
 			"parameters": {
 				"amount": 0.03,
@@ -3342,7 +796,7 @@
 			"name": "Broad",
 			"node_position": {
 				"x": 1400.0,
-				"y": 150.0
+				"y": 3030.0
 			},
 			"parameters": {
 				"folds": 0.0,
@@ -3360,7 +814,7 @@
 			"name": "Drift",
 			"node_position": {
 				"x": 1400.0,
-				"y": 300.0
+				"y": 3180.0
 			},
 			"parameters": {
 				"folds": 0.0,
@@ -3378,7 +832,7 @@
 			"name": "Healed",
 			"node_position": {
 				"x": 1400.0,
-				"y": 450.0
+				"y": 3330.0
 			},
 			"parameters": {
 				"folds": 0.0,
@@ -3396,7 +850,7 @@
 			"name": "SnowPlate",
 			"node_position": {
 				"x": 1920.0,
-				"y": -450.0
+				"y": 2430.0
 			},
 			"parameters": {
 				"clamp": false,
@@ -3411,7 +865,7 @@
 			"name": "SnowFloe",
 			"node_position": {
 				"x": 1920.0,
-				"y": -150.0
+				"y": 2730.0
 			},
 			"parameters": {
 				"clamp": false,
@@ -3426,7 +880,7 @@
 			"name": "SnowBroad",
 			"node_position": {
 				"x": 1920.0,
-				"y": 150.0
+				"y": 3030.0
 			},
 			"parameters": {
 				"clamp": false,
@@ -3441,7 +895,7 @@
 			"name": "SnowDrift",
 			"node_position": {
 				"x": 1920.0,
-				"y": 300.0
+				"y": 3180.0
 			},
 			"parameters": {
 				"clamp": false,
@@ -3456,7 +910,7 @@
 			"name": "SnowA",
 			"node_position": {
 				"x": 2180.0,
-				"y": -300.0
+				"y": 2580.0
 			},
 			"parameters": {
 				"clamp": false,
@@ -3471,7 +925,7 @@
 			"name": "SnowB",
 			"node_position": {
 				"x": 2180.0,
-				"y": 150.0
+				"y": 3030.0
 			},
 			"parameters": {
 				"clamp": false,
@@ -3486,7 +940,7 @@
 			"name": "SnowField",
 			"node_position": {
 				"x": 2440.0,
-				"y": -150.0
+				"y": 2730.0
 			},
 			"parameters": {
 				"clamp": false,
@@ -3501,7 +955,7 @@
 			"name": "PlateJoint",
 			"node_position": {
 				"x": 1660.0,
-				"y": 600.0
+				"y": 3480.0
 			},
 			"parameters": {
 				"invert": true,
@@ -3515,7 +969,7 @@
 			"name": "FloeJoint",
 			"node_position": {
 				"x": 1660.0,
-				"y": 750.0
+				"y": 3630.0
 			},
 			"parameters": {
 				"invert": true,
@@ -3529,7 +983,7 @@
 			"name": "HealedMask",
 			"node_position": {
 				"x": 1660.0,
-				"y": 450.0
+				"y": 3330.0
 			},
 			"parameters": {
 				"invert": false,
@@ -3543,7 +997,7 @@
 			"name": "FloeJointFew",
 			"node_position": {
 				"x": 1920.0,
-				"y": 750.0
+				"y": 3630.0
 			},
 			"parameters": {
 				"clamp": false,
@@ -3558,7 +1012,7 @@
 			"name": "FloeJointFaint",
 			"node_position": {
 				"x": 2180.0,
-				"y": 750.0
+				"y": 3630.0
 			},
 			"parameters": {
 				"clamp": false,
@@ -3573,7 +1027,7 @@
 			"name": "Joints",
 			"node_position": {
 				"x": 2440.0,
-				"y": 600.0
+				"y": 3480.0
 			},
 			"parameters": {
 				"clamp": true,
@@ -3588,7 +1042,7 @@
 			"name": "Shards",
 			"node_position": {
 				"x": 1400.0,
-				"y": 1200.0
+				"y": 4080.0
 			},
 			"parameters": {
 				"intensity": 1.0,
@@ -3605,31 +1059,17 @@
 			"name": "FloeMap",
 			"node_position": {
 				"x": 2960.0,
-				"y": 300.0
+				"y": 3180.0
 			},
 			"parameters": {},
 			"seed_int": 0,
 			"type": "combine"
 		},
 		{
-			"name": "ExportFloes",
-			"node_position": {
-				"x": 3220.0,
-				"y": 300.0
-			},
-			"parameters": {
-				"format": 0.0,
-				"size": 10.0,
-				"suffix": "ice-sheet_floes"
-			},
-			"seed_int": 0,
-			"type": "export"
-		},
-		{
 			"name": "ShardValue",
 			"node_position": {
 				"x": 1400.0,
-				"y": 1350.0
+				"y": 4230.0
 			},
 			"parameters": {},
 			"seed_int": 0,
@@ -3639,7 +1079,7 @@
 			"name": "PlateRandom",
 			"node_position": {
 				"x": 1920.0,
-				"y": -450.0
+				"y": 2430.0
 			},
 			"parameters": {},
 			"seed_int": 0,
@@ -3649,7 +1089,7 @@
 			"name": "FloeRandom",
 			"node_position": {
 				"x": 1920.0,
-				"y": -150.0
+				"y": 2730.0
 			},
 			"parameters": {},
 			"seed_int": 0,
@@ -3659,7 +1099,7 @@
 			"name": "SnowScaled",
 			"node_position": {
 				"x": 2700.0,
-				"y": -150.0
+				"y": 2730.0
 			},
 			"parameters": {
 				"clamp": true,
@@ -3674,7 +1114,7 @@
 			"name": "Cloudy",
 			"node_position": {
 				"x": 1400.0,
-				"y": 700.0
+				"y": 3580.0
 			},
 			"parameters": {
 				"folds": 0.0,
@@ -3692,7 +1132,7 @@
 			"name": "SnowCloudy",
 			"node_position": {
 				"x": 1920.0,
-				"y": 700.0
+				"y": 3580.0
 			},
 			"parameters": {
 				"clamp": false,
@@ -3707,7 +1147,7 @@
 			"name": "SnowAll",
 			"node_position": {
 				"x": 2440.0,
-				"y": 150.0
+				"y": 3030.0
 			},
 			"parameters": {
 				"clamp": false,
@@ -3722,7 +1162,7 @@
 			"name": "ShardCrack",
 			"node_position": {
 				"x": 2180.0,
-				"y": 1200.0
+				"y": 4080.0
 			},
 			"parameters": {
 				"invert": true,
@@ -3731,10 +1171,33 @@
 			},
 			"seed_int": 0,
 			"type": "tones_step"
+		},
+		{
+			"color": {
+				"a": 1.0,
+				"b": 0.259999990463257,
+				"g": 0.259999990463257,
+				"r": 0.129999995231628,
+				"type": "Color"
+			},
+			"name": "FloesInfo",
+			"node_position": {
+				"x": 0.0,
+				"y": 1890.0
+			},
+			"parameters": {},
+			"seed_int": 0,
+			"size": {
+				"x": 900.0,
+				"y": 185.0
+			},
+			"text": "Original procedural field for the shipped ice-sheet_floes.png. FloeMap holds the independent joints, snow and shard channels. This branch is retained for inspection. Exporting this project writes only the resource.",
+			"title": "Ice floes",
+			"type": "comment"
 		}
 	],
 	"parameters": {},
-	"project_thumbnail": "UklGRpQFAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSJQCAAANoCNteyJJevXrV9HAMpNX7Q9UrMd4gGEea5ksZmYGi3n3AG12ZIzVFT0X4BmrrOXdqqiUUlooyNIJImICmFOsBzh//bn89tcvAK6K1C9SVmbLdb1uM1Y0ZXysX6yVaIx1aRmvObyDqe3OZd3edRt/+PQkGmqR5K945gZIFWIwJFLELu3cv/LMWWPifFry8D0QxFomGoxAjK2Dj374ZtIwjxtd9BN4dcwrksL6lzZvGzg/mxtu+gavDeo0msLNn+xZdX4WN7z2PXyHuo36S5fvP+L8NB1teo/QZoEuNIv7VzVMkvKibwgtFqqhubxnIHFC4id8mwWrv/STbYn/q38Y32Hhzt+8+U0NIOUV96BkqLz04VmJSHwa38jB+PWPPCtRymtuQMlSObhyUmx1GN/Iw/jOvk+tNzuwZGrZ+UPJFlI2kpY2rnEdVTZU9rqCHln3+nSRfITusfObmHwMl43XR7LuyLkVJh9Du0n2vzXbyWSTzGj8l3TIeRh/GV+WTDbJDOBYN0o2UY5Bv0fOfSius/lYCljbuBQlk2iP/YErf9hZ2Uwq+z2u4tN9nWSySA3/FVXUkysHg2YR9HO0JPLsI+uTySA1xq8QIerZD18KmkHQx9ASCObNzTd7tzDfKY4az/9N2vbJpUEXFNo/34lJE6IO9iw3gy4ktKo70JLJwa3eXzS9W4BvV9fhRkz37sj9y5d6NTWl0Pn5DtyQWb1b3fPJzXg1NaTQ0OJO3JDZvQ62bX5pPUFkjhidjh87io6YN0h688NHD7ZIFWIwJFLEWgmfv4wxJfNH9OwzK/t3LlkmGozAse+/BPWJWoPIyU9/2Hhdr3tZp81oODjWL/4AjSV1xyi2XCv6x8bSZBz5v6tKZgdWUDgg2gIAANAQAJ0BKjAAMAA+kT6aSiWjIiGqtVlYsBIJZQCsOgFZy71W7t3q1d7Re3uWXpjMGD1S/9Hzo/UXsD/yn+q9V39gPYR/UkxSKNqVQ7okCCZ1nJ86JQKycf1EKH9GQzs63xM+6v/chZf1qeaXk0YelGCt9cxzIDQUWmSvzfmZF99am7QCUmXieXGwdsrMLAoAAP7+SSeTBXlSdwfEp80bZRVTXaH/kR/cfE4YJdKPhShLl5OQTpbMrNSwEie4DpipryIWJZH+wQJrWNkXMtPMDZAW5tJBgUYHg4wg2p+k2XZhxEHoW8jP7E12/EqLgPzH/YZGaiWh/03iBo5T8JZ+NZ66E++Hx5TtIxLnWmHAVH4AULhnfhqOMp+5p8enf8SPOztEGpr/PE/m03GReZbXZ/ZEtsDBZ18/fGGNFTGhH5QAdvUwfyWQ5MUuF2BYZvRnqJdDA38A0DtLOr7fELtDHM6KuRRS/+sK1LK0GbK/UfemcUwOGHzEyLfclD6SC9vAPzT/ni9uEAZVcvDn7iibfeLXBSc69Dbm3ZbsD8/Vqdd4JnKmg1k89ug/QiwHBnaa86OO/f+utw1TvzRgNiu6F739Kx3Nz2ArZls/st8VUtKVSw/wM2H+3AOGRFHflBOl7+b6Yapt8jFnoRppSaZU5AIHh/5R9lCJJvhCl80XdWrCioQzkQukmxeoaz9XXtCxL20cCqT4bmtZRqv7pa2bInieUoNtp74FLSR0VeObQEzmMK9Miy1Q5RqLBdegPbg0zXt8EjC+vCnAAgDYpCOo8HOnM+cIrZ+kpszu8reAl+dhQjdhApkT6aTX78Pv9oIIe0/3KmdF+siFG/xeOtafKSKCN4n8EEqZWxy/q9DxlSo83yGtU4ibf8ZvB6fsUy6NneGS1LRP0S7IMpe2EyM86IlMULAH25bH4TAVW5GbapRCtYXaiRYpksa1O+YehgBvmasbQT5b4AgAAAA=",
+	"project_thumbnail": "UklGRroFAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSJQCAAANoCNteyJJevXrV9HAMpNX7Q9UrMd4gGEea5ksZmYGi3n3AG12ZIzVFT0X4BmrrOXdqqiUUlooyNIJImICmFOsBzh//bn89tcvAK6K1C9SVmbLdb1uM1Y0ZXysX6yVaIx1aRmvObyDqe3OZd3edRt/+PQkGmqR5K945gZIFWIwJFLELu3cv/LMWWPifFry8D0QxFomGoxAjK2Dj374ZtIwjxtd9BN4dcwrksL6lzZvGzg/mxtu+gavDeo0msLNn+xZdX4WN7z2PXyHuo36S5fvP+L8NB1teo/QZoEuNIv7VzVMkvKibwgtFqqhubxnIHFC4id8mwWrv/STbYn/q38Y32Hhzt+8+U0NIOUV96BkqLz04VmJSHwa38jB+PWPPCtRymtuQMlSObhyUmx1GN/Iw/jOvk+tNzuwZGrZ+UPJFlI2kpY2rnEdVTZU9rqCHln3+nSRfITusfObmHwMl43XR7LuyLkVJh9Du0n2vzXbyWSTzGj8l3TIeRh/GV+WTDbJDOBYN0o2UY5Bv0fOfSius/lYCljbuBQlk2iP/YErf9hZ2Uwq+z2u4tN9nWSySA3/FVXUkysHg2YR9HO0JPLsI+uTySA1xq8QIerZD18KmkHQx9ASCObNzTd7tzDfKY4az/9N2vbJpUEXFNo/34lJE6IO9iw3gy4ktKo70JLJwa3eXzS9W4BvV9fhRkz37sj9y5d6NTWl0Pn5DtyQWb1b3fPJzXg1NaTQ0OJO3JDZvQ62bX5pPUFkjhidjh87io6YN0h688NHD7ZIFWIwJFLEWgmfv4wxJfNH9OwzK/t3LlkmGozAse+/BPWJWoPIyU9/2Hhdr3tZp81oODjWL/4AjSV1xyi2XCv6x8bSZBz5v6tKZgdWUDggAAMAAFASAJ0BKjAAMAA+hTSVR6UjIiEuLmCgEIlsWfJGFnb9W9S5Jjo3uXiH0b55HzAfqT+mfvd/gB7gPN06gD0AP0A9K32Vf2M9Ia5zY6NpZc+gfIKv2gfHvnU+h/YI6Ev65ewB+uQ8xRtQ1kyTFotnNgLhoW7yI5QkNw4YGvy5fTCeqTnCaDqYgrcrQqH+7PHoUAoEUxAyGfGa9hMQAP79AiN0IaQkeG/YK10C6lzAfoARXL/DupwTLnllsqO9Ul8yIB48a+7JXqQEVf6BG/ObOlLZhuM77a9jpw8mjVDYe8NxrnPYb2exGvF186Sp3s+ybG23XSMmjL5YyAc268DJOJDFe/UQCZo7iJfdQJPQTeTkSpHD3pyDmR1v+xlKgT4zUJC8wdVupaDvpPV0hLYO4vrWPmDvlu7G5XeobJZBdGKPdainkHwWOWxgABb2kogXsPP9i82070xAHllfTPJ25AT8PA8TS7mF0UFuNHeLgEfHbNctqN5AtOTuO+kopxKETh9nMu8YNOyp/AqxcdZZgLtioHdy/Jn08zz5fLXJjyQd5Y/mnZ/Ndw2M0B/sx5w8tMbHYh0c+1cty4eWJVMOT6+e1YMBdKfvBTvdebrTyRxGu2IcbM1RQOpHRdA/JnLqKqpv7rP3Q8q5AjSDuXOcc9YbCORUhXC9M8zDjagiXEZoX0crBV7PRDo6PFrYxHR7i6e1ANiaV4nIrXHglXqILoyX/w+vJXNxLewBuEIPIvEfKqT94938pb9ymZwsculDbHSXO84rcgEt/W+g/z5Tcx5bv47BZJRSDECR5fyC7xy8Zzd5Tf6Ro/+rURl6WRfzfguGfjJD4OKhoG7+mnsNnKj2fHIpFa6CpkBo2stqeeXde0gysU/+R5dHT8FtN4m53TFjxmsOHhEq/ucpl44JSutU4ECVQXax3t3Qgem0+Od+QVtfNuDV78nVZ4QyjH6+Ukbe6LCGTmGP6VirB6/0NP8Q4iW++ts8e7Qcq2xdLYGy+QmXl35vRu1olLw6cgAAAA==",
 	"seed_int": 0,
 	"shortdesc": "",
 	"type": "graph"

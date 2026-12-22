@@ -16,8 +16,7 @@
       {"hatch": [[0, 0, 0]]},
       {"plant": [[-4, -5, 90]], "vent-cowl": [[9, 9, 0]]},
       {}
-    ],
-    "hull": true
+    ]
   },
   "roofs": {
     "vault": {

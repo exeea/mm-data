@@ -21,7 +21,7 @@ Woody shrubs use sources/shrubs.blend, sources/desert-shrubs.blend and build_shr
 
 The canopy's winter form is a material variant (mmSnow): the snow cutout, with a colour scale that turns the
 species' leaf tint grey. pine-tall-snow is its species' geometry with that variant
-applied, as files of their own. Afterwards refresh the impostors with Blender: tools/prepare_tree_lods.py -- impostors
+applied, as files of their own. Afterwards refresh the quads with python tools/prepare_tree_lods.py
 <names>. --out writes the GLBs into another board folder (its textures must resolve as ../textures from its
 vegetation folder) and leaves the manifest alone.
 """
@@ -72,7 +72,7 @@ CONIFERS = {
 }
 # The two nearest levels grow the same whorls. The middle one drops every sixth main branch and the
 # smaller shoots between tiers. From farther away a sparse spiral of wide sprays and two crossed cores
-# covers the crown even when the horizontal branches turn edge-on. The last mesh feeds the impostor bake.
+# covers the crown even when the horizontal branches turn edge-on. The renderer projects the last mesh at load time.
 CONIFER_LEVELS = (
     dict(spiral=0, skip=0, width=1, fold=True, sides=6, rings=7, core=3, leader=2, core_width=1.1),
     dict(spiral=0, skip=6, width=1.1, fold=False, sides=5, rings=3, core=2, leader=1, core_width=1.6),
@@ -199,6 +199,7 @@ def variants(plants):
 
 
 DRY, PALMS = variants(DRY), variants(PALMS)
+PALMS['foliage-jungle-3']['cutout'] = 'fern-tall'
 SPECIES = {**CONIFERS, **DRY, **PALMS, **CACTI}
 
 
@@ -221,6 +222,17 @@ def snow_scale(spec):
 MAPS = {'albedo': 'DIFFUSE', 'normal': 'NORMAL', 'orm': 'AMBIENT'}
 
 
+def plant_maps(name, suffixes=MAPS):
+    """An AO-only image uses its own red channel. Leave missing occlusion unbound."""
+    for suffix in suffixes:
+        role = MAPS[suffix]
+        if suffix == 'orm' and not (BOARD / f'textures/vegetation/{name}_orm.png').is_file():
+            if not (BOARD / f'textures/vegetation/{name}_ao.png').is_file():
+                continue
+            suffix = 'ao'
+        yield role, f'../textures/vegetation/{name}_{suffix}.png'
+
+
 def materials(kind, spec, snow):
     """The bark (or cactus skin) and the canopy's cutout. A tree with a winter variant carries it on the canopy (its
     winter file is that variant); a plant without one keeps its own cutout in winter, its snowy cards still taking the
@@ -231,22 +243,21 @@ def materials(kind, spec, snow):
         cutout = spec.get('snow_cutout', kind) + '-snow'
     canopy = {'id': spec.get('canopy_role', 'canopy-snow-cutout' if snow else 'canopy-cutout'),
               'diffuse': [1, 1, 1], 'roughness': 1, 'metallic': 0, 'alphaTest': .5, 'textures': [
-                  {'id': 'canopy', 'type': role, 'wrapS': 33071, 'wrapT': 33071,
-                   'filename': f'../textures/vegetation/{cutout}-cutout_{suffix}.png'}
-                  for suffix, role in MAPS.items()]}
+                  {'id': 'canopy', 'type': role, 'wrapS': 33071, 'wrapT': 33071, 'filename': path}
+                  for role, path in plant_maps(cutout + '-cutout')]}
     if winter and not snow:
         snowy = spec.get('snow_cutout', kind)
+        winter_roles = {'DIFFUSE': 'baseColor', 'NORMAL': 'normal', 'AMBIENT': 'occlusion'}
+        bound = {m['type'] for m in canopy['textures']}
         canopy['extras'] = {'mmSnow': {
             'name': 'canopy-snow-cutout',
-            'textures': {role: f'../textures/vegetation/{snowy}-snow-cutout_{suffix}.png'
-                         for role, suffix in (('baseColor', 'albedo'), ('normal', 'normal'), ('occlusion', 'orm'))},
+            'textures': {winter_roles[role]: path for role, path in plant_maps(snowy + '-snow-cutout') if role in bound},
             'colourScale': snow_scale(spec)}}
     role = 'snow' if snow and spec.get('source') == 'tree-dead' else spec.get('bark_role', 'bark')
     texture = spec.get('bark_texture', 'birch-bark' if role == 'bark-birch' else 'bark')
     bark = {'id': role, 'diffuse': [1, 1, 1], 'roughness': 1, 'metallic': 0,
-            'textures': [{'id': role, 'type': MAPS[suffix],
-                          'filename': f'../textures/vegetation/{texture}_{suffix}.png'}
-                         for suffix in spec.get('bark_maps', ('albedo',))]}
+            'textures': [{'id': role, 'type': kind, 'filename': path}
+                         for kind, path in plant_maps(texture, spec.get('bark_maps', ('albedo',)))]}
     return [bark, canopy]
 
 
@@ -1383,7 +1394,7 @@ def model(name, index):
 
 def build(name, board):
     levels = {index: model(name, index) for index in range(3)}
-    # The impostor (LOD3) stays until the impostor bake refreshes it.
+    # Keep the fitted quad until prepare_tree_lods refreshes its bounds.
     shipped = BOARD / f'vegetation/{name}.glb'
     if shipped.exists():
         old = read_glb(shipped, 3)
@@ -1395,7 +1406,7 @@ def build(name, board):
                'vertices': len(levels[index]['meshes'][0]['vertices']) // 12} for index in range(3)]
     if Path(board).resolve() == BOARD.resolve():
         manifest = json.loads(MANIFEST.read_text())
-        # A new plant (a shrub's variant) gets its entry; the impostor bake adds its fourth level.
+        # prepare_tree_lods adds the fourth level of new plants.
         manifest.setdefault(f'vegetation/{name}', {'mesh': f'vegetation/{name}.glb', 'lods': []})
         # The bare file's entry and its winter variant's (which reads the same file) share its levels.
         for key in (f'vegetation/{name}', f'vegetation/{name}-snow'):

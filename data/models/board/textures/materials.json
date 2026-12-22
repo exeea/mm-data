@@ -30,91 +30,91 @@
       "pixels": 1024
     },
     "terrain/surfaces/volcano-cap": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/concrete-bank": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/concrete-ground": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/desert-ground": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/dirt-ground": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/biome-soil": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 20.0
     },
     "terrain/surfaces/fungus-cliff": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/fungus-bank": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/fungus-ground": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 22.0
     },
     "terrain/surfaces/fungus-debris": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/scatter-stone": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/temperate-cliff": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/grassland-ground": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/dirt-debris": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/sand-ground": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/beach-ground": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/lunar-ground": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/lunar-cliff": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/lunar-debris": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/mars-cliff": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/mars-cap": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/mars-ground": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/biome-mud": {
@@ -122,27 +122,27 @@
       "metres": 64.0
     },
     "terrain/surfaces/arid-debris": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/rock-ground": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/sand-verge": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/arid-cliff": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/arid-stone": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 2.6
     },
     "terrain/surfaces/desert-cap": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/ground-scorch": {
@@ -150,27 +150,27 @@
       "metres": 64.0
     },
     "terrain/surfaces/temperate-debris": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/snow-ground": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/temperate-bank": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/concrete-mulch": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 1.0
     },
     "terrain/surfaces/tropical-ground": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/tundra-crust": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 28.0
     },
     "terrain/surfaces/tundra-ground": {
@@ -182,56 +182,71 @@
       "metres": 48.0
     },
     "terrain/surfaces/tundra-mat": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 24.0
     },
     "terrain/surfaces/volcano-cliff": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/volcano-ground": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/desert-floor": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/fungus-floor": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 24.0
     },
     "terrain/surfaces/grassland-floor": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/mars-floor": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/volcano-floor": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/dirt-floor": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/lunar-floor": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     },
     "terrain/surfaces/rock-floor": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 24.0
     },
     "terrain/surfaces/tropical-floor": {
-      "pixels": 512,
+      "pixels": 1024,
       "metres": 12.0
     }
   },
   "constrained": [
     "crystal/ruby-crystal",
+    "decals/access-hatch",
+    "decals/coolant",
+    "decals/cross-hatch",
+    "decals/drain",
+    "decals/lane-ahead",
+    "decals/lane-fork",
+    "decals/lane-turn",
+    "decals/oil",
+    "decals/rubble",
+    "decals/shards",
+    "decals/spalling",
+    "decals/white-paint",
+    "decals/yellow-paint",
+    "scenery/cargo-crate",
+    "scenery/demolition-hessian",
     "scenery/demolition-materials",
     "scenery/deposit-ore",
     "scenery/deposit-rock",
@@ -254,38 +269,22 @@
     "scenery/timber-endgrain",
     "scenery/tunnel-concrete",
     "scenery/tunnel-portal",
-    "structures/buildings/building-castle-brian-far",
-    "structures/buildings/building-civilian-far",
-    "structures/buildings/building-hard-far",
-    "structures/buildings/building-heavy-far",
     "structures/buildings/building-light-far",
-    "structures/buildings/building-medium-far",
-    "structures/buildings/civic-far",
     "structures/buildings/debug-panels",
     "structures/buildings/fortress-concrete",
     "structures/buildings/fortress-dark",
     "structures/buildings/fortress-far",
-    "structures/buildings/fortress-light-far",
     "structures/buildings/fortress-glass",
+    "structures/buildings/fortress-light-far",
     "structures/buildings/fortress-roof",
     "structures/buildings/fortress-steel",
     "structures/buildings/fortress-wall",
-    "structures/buildings/frontier-far",
-    "structures/buildings/hangar-castle-brian-far",
-    "structures/buildings/hangar-civilian-far",
-    "structures/buildings/hangar-hard-far",
-    "structures/buildings/hangar-heavy-far",
-    "structures/buildings/hangar-light-far",
-    "structures/buildings/hangar-medium-far",
-    "structures/buildings/heritage-far",
-    "structures/buildings/imperial-far",
     "structures/buildings/light-cornices",
     "structures/buildings/light-frames",
     "structures/buildings/light-roof",
     "structures/buildings/light-sidewalk",
     "structures/buildings/light-walls",
     "structures/buildings/tower-glass",
-    "structures/buildings/utopia-far",
     "structures/common/aluminium-plate",
     "structures/common/barbed-wire",
     "structures/common/cast-concrete",
@@ -345,14 +344,14 @@
     "structures/industrial/plant-works",
     "structures/lunar/biodome-garden",
     "structures/lunar/colony-panel",
-    "structures/lunar/dome-frame",
-    "structures/lunar/dome-glass",
     "structures/lunar/dome-cladding",
     "structures/lunar/dome-deck",
-    "structures/lunar/dome-trim",
-    "structures/lunar/dome-window",
+    "structures/lunar/dome-frame",
+    "structures/lunar/dome-glass",
     "structures/lunar/dome-light",
     "structures/lunar/dome-marker",
+    "structures/lunar/dome-trim",
+    "structures/lunar/dome-window",
     "structures/lunar/habitat-pier",
     "structures/lunar/habitat-roof",
     "structures/lunar/habitat-wall",
@@ -398,6 +397,7 @@
     "terrain/damage/ppc-blast",
     "terrain/damage/ppc-gouge",
     "units/armour-primer",
+    "vegetation/apple-skin",
     "vegetation/bark",
     "vegetation/birch-bark",
     "vegetation/broadleaf-cutout",
@@ -406,33 +406,35 @@
     "vegetation/cactus-skin",
     "vegetation/conifer-cutout",
     "vegetation/conifer-snow-cutout",
+    "vegetation/creosote-cutout",
+    "vegetation/date-palm-frond-cutout",
+    "vegetation/dead-wood",
+    "vegetation/desert-shrub-cutout",
     "vegetation/dry-grass",
     "vegetation/fern-cutout",
-    "vegetation/fungus/fungus-atlas",
-    "vegetation/hedge-foliage",
-    "vegetation/mars/mars-coral-atlas",
-    "vegetation/marsh-sedge",
-    "vegetation/palm-bark",
-    "vegetation/palm-frond-cutout",
-    "vegetation/snow",
-    "vegetation/volcano/cinder-bark",
-    "vegetation/volcano/cinder-cutout",
-    "vegetation/creosote-cutout",
-    "vegetation/sagebrush-cutout",
-    "vegetation/twig-cutout",
-    "vegetation/date-palm-frond-cutout",
-    "vegetation/desert-shrub-cutout",
-    "vegetation/willow-cutout",
-    "vegetation/dead-wood",
-    "vegetation/fungus/mycelium",
-    "vegetation/orchard-cutout",
-    "vegetation/apple-skin",
+    "vegetation/fern-tall-cutout",
     "vegetation/forest-bark",
     "vegetation/forest-birch-bark",
     "vegetation/forest-broadleaf-cutout",
     "vegetation/forest-broadleaf-snow-cutout",
     "vegetation/forest-cinder-bark",
     "vegetation/forest-cinder-cutout",
-    "vegetation/forest-willow-cutout"
+    "vegetation/forest-conifer-cutout",
+    "vegetation/forest-conifer-snow-cutout",
+    "vegetation/forest-willow-cutout",
+    "vegetation/fungus/fungus-atlas",
+    "vegetation/fungus/mycelium",
+    "vegetation/hedge-foliage",
+    "vegetation/mars/mars-coral-atlas",
+    "vegetation/marsh-sedge",
+    "vegetation/orchard-cutout",
+    "vegetation/palm-bark",
+    "vegetation/palm-frond-cutout",
+    "vegetation/sagebrush-cutout",
+    "vegetation/snow",
+    "vegetation/twig-cutout",
+    "vegetation/volcano/cinder-bark",
+    "vegetation/volcano/cinder-cutout",
+    "vegetation/willow-cutout"
   ]
 }

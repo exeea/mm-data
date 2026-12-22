@@ -15,8 +15,7 @@
       {"stovepipe": [[-8, 6, 0]], "skylight": [[3, -5, 0]]},
       {"ridge-vent": [[0, 8, 0]], "stovepipe": [[7, -8, 0]]},
       {}
-    ],
-    "hull": true
+    ]
   },
   "roofs": {
     "vault": {

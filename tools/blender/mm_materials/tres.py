@@ -84,12 +84,25 @@ def read_material(path, root):
     def enabled(key):
         return props.get(key, 'false') == 'true'
 
+    def vector(key, fallback):
+        if key not in props:
+            return fallback
+        match = re.fullmatch(r'Vector3\(([^)]+)\)', props[key])
+        values = tuple(float(v) for v in match[1].split(',')) if match else ()
+        if len(values) != 3 or not all(math.isfinite(v) for v in values):
+            raise ValueError(f'Invalid {key} in {path.name}')
+        return values[:2]
+
     albedo = texture('texture_albedo' if shader else 'albedo_texture')
     if albedo != path.with_name(path.stem + '_albedo.png'):
         raise ValueError(f'{path.name} must reference its adjacent {path.stem}_albedo.png for game lookup')
     result = dict(path=path, shader=shader, albedo=albedo,
+                  opacity=texture('metadata/mmOpacity'),
+                  uv_scale=vector('uv1_scale', (1, 1)), uv_offset=vector('uv1_offset', (0, 0)),
+                  turns=int(number('metadata/mmQuarterTurns', 0)) % 4,
                   tint=color('albedo' if shader else 'albedo_color', (1, 1, 1, 1)),
                   roughness=number('roughness', 1), metallic=number('metallic', 0),
+                  dryness=max(0, min(1, number('metadata/mmDryness', 0))),
                   normal_scale=number('normal_scale', 1),
                   transparent=not shader and number('transparency', 0) != 0,
                   alpha_cutoff=number('alpha_scissor_threshold', .5),
@@ -98,6 +111,9 @@ def read_material(path, root):
         active = shader or role != 'ao' or enabled('ao_enabled')
         result[role + '_map'] = texture('texture_orm' if shader else role + '_texture') if active else None
         result[role + '_channel'] = channel if shader else int(number(role + '_texture_channel', 0))
+        if shader and 'texture_' + role in props:
+            result[role + '_map'] = texture('texture_' + role)
+            result[role + '_channel'] = 0
         if result[role + '_channel'] not in range(5):
             raise ValueError(f'Invalid {role} channel in {path.name}')
     result['normal'] = texture('texture_normal' if shader else 'normal_texture') if shader or enabled('normal_enabled') else None

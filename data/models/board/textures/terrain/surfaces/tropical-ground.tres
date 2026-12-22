@@ -4,20 +4,20 @@
 [ext_resource path="tropical-ground_normal.png" type="Texture" id=3]
 [ext_resource path="tropical-ground_heightmap.png" type="Texture" id=4]
 [resource]
-albedo_color = Color(1.0, 1.0, 1.0, 1.0)
+albedo_color = Color(1.30999994277954, 1.54999995231628, 1.64999997615814, 1.0)
 albedo_texture = ExtResource( 1 )
 metallic = 0.0
 roughness = 1.0
 roughness_texture = ExtResource( 2 )
 roughness_texture_channel = 1
-normal_enabled = true
-normal_scale = 1.0
-normal_texture = ExtResource( 3 )
 ao_enabled = true
 ao_texture = ExtResource( 2 )
 ao_texture_channel = 0
+normal_enabled = true
+normal_scale = 1.06
+normal_texture = ExtResource( 3 )
 heightmap_enabled = true
-heightmap_scale = 0.8750000000000001
+heightmap_scale = 0.86
 heightmap_deep_parallax = true
 heightmap_min_layers = 8
 heightmap_max_layers = 32

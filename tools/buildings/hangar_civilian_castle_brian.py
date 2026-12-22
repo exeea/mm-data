@@ -3,7 +3,7 @@
 Run: blender -b --factory-startup --python hangar_civilian_castle_brian.py -- [civilian|castle-brian ...]
 Writes data/models/buildings/standard/hangar-<weight>-pieces.glb and hangar-<weight>.json, for the game's bays kit
 (GeneratedKit, BayKit), as hangar_kits.py writes the other four hangars. Then `python far_levels.py hangar-<weight>` (the
-system Python) replaces the far level with its closed hull and far atlas.
+system Python) selects the visible panels for the distant level.
 
 The user's picks (2026-12-11, from option sheets of pieces modelled in Blender): a civilian hangar is a timber `barn`
 (weathered boards on posts, a lean-to, sliding plank doors; the default) or a `tin-shed` (galvanised sheets bought over
@@ -120,8 +120,7 @@ def barn_bay(rng, kind, base):
 
 def timber_eave(rng, kind):
     """The roof's edge along every wall, either variant's: a fascia board on the rafters' ends, a galvanised gutter along its
-    face (under a gable, the tie). One straight front from its foot to its top: far_levels draws a roof edge as a profile
-    of a few steps, and a gutter standing proud of the fascia became a slanted band there, catching the sky."""
+    face (under a gable, the tie). A straight gutter front avoids a bright band of reflected sky."""
     cuboid('fascia', 0, W, -1.6, -1.3, -1.6, .1, PLANKS, TRIMWOOD, omit='klr')
     cuboid('fascia', 0, W, -1.6, 0, .1, .35, PLANKS, TRIMWOOD, omit='bklr')
     quad('gutter', MATTE, GALV, (0, -1.62, -.6), (W, -1.62, -.6), (W, -1.62, .1), (0, -1.62, .1))
@@ -184,9 +183,8 @@ def tin_bay(rng, kind, base):
 
 # -- Castle Brian: a casemate -----------------------------------------------------------------------------------------
 FACE = -1.2  # The ferrocrete face, out of the wall line.
-TOE = -6.0  # The glacis' foot: it leans back over the ground storey to FACE, one batter (far_levels slopes its far face).
-RIB = .55  # Half a gunmetal rib at each end of a bay: together under 5 % of a bay, so far_levels lays the far face on the wall
-# (far_levels.PLANE_SHARE), not 1.85 out on the ribs.
+TOE = -6.0  # The glacis' foot: it leans back over the ground storey to FACE.
+RIB = .55  # Half a gunmetal rib at each end of a bay.
 RIB_OUT = 1.85  # How far a rib stands out of its wall, its flange included.
 
 
@@ -256,8 +254,7 @@ def casemate_bay(rng, kind, base):
     """A ferrocrete wall standing FACE out between gunmetal ribs; on the ground the glacis, leaning back from TOE. kind:
     `plain`, `louvre` (an armoured louvre band up high), `slit` (armoured glass behind shutters), `lamp`; on the ground
     `plain`, `marked` (hazard stripes along the toe), `lamp`, `door` (a blast door in a ferrocrete porch) and `intake` (an
-    armoured intake at the glacis' foot). Most ground kinds keep the glacis clear, so far_levels' fit of the storey's
-    rows finds its batter (a median over the kinds)."""
+    armoured intake at the glacis' foot). Most ground kinds keep the glacis clear."""
     ribs(base)
     holes = []
     if kind == 'louvre':
@@ -297,8 +294,7 @@ def casemate_bay(rng, kind, base):
 def exo_bay(rng, kind, base):
     """Ferrocrete between gunmetal columns (the Castle Brian building's exoskeleton), a girt beam at mid height and the
     edge beam; braces across some bays. kind: `plain`, `band` (an armoured clerestory band), `brace-up`, `brace-down`; on
-    the ground also `vault` (a round vault door). Only the columns stand 1.5 or more out of the wall: far_levels draws
-    them as lofts of their own (far_levels.PROTRUDE, PLANE_SHARES), so the frame keeps its relief and shadows far."""
+    the ground also `vault` (a round vault door). The columns stand out from the wall and cast shadows at both distances."""
     sb.frame(base)
     holes = [(2.8, 21.2, 11.4, 14.8)] if kind == 'band' else []
     k.facade('wall ferrocrete', holes, 0, LEVEL, colour=PALE, du=4, dv=4.5, key=FERRO, amount=.7)

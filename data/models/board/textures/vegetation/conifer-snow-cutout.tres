@@ -2,22 +2,23 @@
 [ext_resource path="conifer-snow-cutout_albedo.png" type="Texture" id=1]
 [ext_resource path="conifer-snow-cutout_orm.png" type="Texture" id=2]
 [ext_resource path="conifer-snow-cutout_normal.png" type="Texture" id=3]
-[ext_resource path="conifer-snow-cutout_sss.png" type="Texture" id=6]
+[ext_resource path="conifer-snow-cutout_opacity.png" type="Texture" id=4]
 [resource]
-albedo_color = Color(1.0, 1.0, 1.0, 1.0)
+albedo_color = Color(0.98000001907349, 1.0, 1.0900000333786, 1.0)
 albedo_texture = ExtResource( 1 )
 metallic = 0.0
 roughness = 1.0
 roughness_texture = ExtResource( 2 )
 roughness_texture_channel = 1
-normal_enabled = true
-normal_scale = 1.0
-normal_texture = ExtResource( 3 )
 ao_enabled = true
 ao_texture = ExtResource( 2 )
 ao_texture_channel = 0
-subsurf_scatter_enabled = true
-subsurf_scatter_strength = 1.0
-subsurf_scatter_texture = ExtResource( 6 )
+normal_enabled = true
+normal_scale = 0.62
+normal_texture = ExtResource( 3 )
 transparency = 1
+metadata/mmOpacity = ExtResource( 4 )
+uv1_offset = Vector3(0.64453125, 0.0302734375, 0)
+uv1_scale = Vector3(0.306640625, 0.3583984375, 1)
+metadata/mmQuarterTurns = 0
 

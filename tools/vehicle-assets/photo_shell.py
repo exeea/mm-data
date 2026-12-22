@@ -1,10 +1,7 @@
-"""Photographic vehicles: a mesh fitted to an orthographic reference sheet (side, top, front and rear views of one
-vehicle), every face textured with the view it faces. The sheet's views, packed into one square picture, are the
-vehicle's own board material (a Material Maker project under tools/materials/structures/vehicles); wheels, tyre tread
-and glass are the board's shared ones.
+"""Rigid vehicle geometry in four orthographic views.
 
-A vehicle's module gives its Sheet (where each view lies in the sheet and in the picture) and builds its levels with a
-Shell. Model axes: y from the front (-y) to the rear, z up, +x the vehicle's left side. Sheet coordinates are pixels.
+The major axes are y from front to rear, z up, +x on the vehicle's left. Sheet coordinates
+remain in their original units so the fitted board materials line up at every detail level.
 """
 import json
 import math
@@ -23,8 +20,8 @@ class Sheet:
     """A reference sheet: `views` gives each view's `box` in the sheet (x0, y0, x1, y1) and its `rect` in the picture
     (the same, as shares of its width and height), and for a lofted body its `map` from model points to sheet pixels."""
 
-    def __init__(self, name, views, size=512):
-        self.name, self.views, self.size = name, views, size
+    def __init__(self, name, views):
+        self.name, self.views = name, views
         self.key = f'structures/vehicles/{name}'
 
     def uv(self, view, px, py):
@@ -32,61 +29,6 @@ class Sheet:
         x0, y0, x1, y1 = self.views[view]['box']
         u0, v0, u1, v1 = self.views[view]['rect']
         return u0+(px-x0)/(x1-x0)*(u1-u0), v0+(py-y0)/(y1-y0)*(v1-v0)
-
-    def picture(self, sheet_file, out_file, background=14, paint=None):
-        """Packs the views into the picture: the sheet's flat background becomes clear (alpha 0), under the colour of
-        the nearest part of the vehicle, so that no edge shows a halo. With `paint` (the brightness the paint is
-        brought to), alpha marks the body's pale paint instead, which a colour slot then tints (mmPaintMask)."""
-        import numpy as np
-        from PIL import Image
-        from scipy import ndimage
-        sheet = np.asarray(Image.open(sheet_file).convert('RGB')).astype(float)
-        flat = np.median(sheet[:8, :8].reshape(-1, 3), axis=0)
-        solid = np.abs(sheet-flat).max(axis=2) > background
-        # Specks of background colour inside the vehicle stay solid; specks of noise outside it go.
-        solid = ndimage.binary_opening(solid, iterations=1)
-        holes, count = ndimage.label(~solid)
-        sizes = ndimage.sum(~solid, holes, range(1, count+1))
-        for index, area in enumerate(sizes, 1):
-            if area < 40:
-                solid[holes == index] = True
-        if paint:  # A painted body has no openings: paint as grey as the background is still body.
-            solid = ndimage.binary_fill_holes(ndimage.binary_closing(solid, iterations=3)) | solid
-        nearest = ndimage.distance_transform_edt(~solid, return_distances=False, return_indices=True)
-        filled = sheet[nearest[0], nearest[1]]
-        alpha = solid*255.0
-        if paint:
-            high, low = filled.max(axis=2), filled.min(axis=2)
-            # Paint is pale and grey: not dark glass, seams and trim, nor coloured lamps. The mask reaches a pixel past
-            # the paint, so the blended pixels along its edge are paint in shadow, not a line of bare silver.
-            share = (high > 105)*np.clip(1-(high-low-45)/35, 0, 1)*solid
-            share = ndimage.grey_dilation(share, size=(5, 5))*solid
-            level = np.median(high[share > .9])
-            # Lit headlamps are no paint: the bright patches of the front view and of the other views' front ends
-            # (a glint along a crease is thinner, and stays paint).
-            front = np.zeros_like(solid)
-            for view, part in (('front', 1), ('side', .15), ('top', .12)):
-                x0, y0, x1, y1 = self.views[view]['box']
-                front[y0:y1, x0:int(x0+(x1-x0)*part)] = True
-            lamps = ndimage.binary_opening((high > level+42) & front, iterations=3)
-            share[ndimage.binary_dilation(lamps, iterations=4)] = 0
-            alpha = share*255.0
-            gain = paint*255/level
-            share = (alpha/255)[:, :, None]
-            filled = np.clip(filled*(1+(gain-1)*share), 0, 255)
-        rgba = np.dstack([filled, alpha]).astype('uint8')
-        picture = Image.new('RGBA', (self.size, self.size), tuple(int(v) for v in flat)+(0,))
-        for view in self.views.values():
-            x0, y0, x1, y1 = view['box']
-            u0, v0, u1, v1 = view['rect']
-            box = [round(u0*self.size), round(v0*self.size), round(u1*self.size), round(v1*self.size)]
-            # Colour and alpha apart: scaled together, a clear pixel would lose the colour kept under it.
-            size = (box[2]-box[0], box[3]-box[1])
-            colour = Image.fromarray(rgba[:, :, :3]).crop((x0, y0, x1, y1)).resize(size, Image.LANCZOS)
-            crop = Image.merge('RGBA', (*colour.split(), Image.fromarray(rgba[:, :, 3]).crop((x0, y0, x1, y1)).resize(size, Image.LANCZOS)))
-            picture.paste(crop, box[:2])
-        Path(out_file).parent.mkdir(parents=True, exist_ok=True)
-        picture.save(out_file)
 
 
 class Shell:
@@ -293,7 +235,7 @@ def carried(name, level, stride=12):
     meshes, parts, materials, slots = [], [], [], []
     places = json.loads((TOOLS/'board-models/seaport/container-placements.json').read_text(encoding='utf-8')).get(name, ())
     for index, place in enumerate(places):
-        container = read_glb(BOARD/'scenery/seaport/yard/container.glb', level=level)
+        container = read_glb(BOARD/'scenery/seaport/yard/container.glb', level=(0, 2, 3)[level])
         own = container['extras']['mmColourSlots'][0]
         base_colour = [int(own['colour'][i:i+2], 16)/255 for i in (1, 3, 5)]
         c, s = math.cos(math.radians(place['rotation'])), math.sin(math.radians(place['rotation']))
