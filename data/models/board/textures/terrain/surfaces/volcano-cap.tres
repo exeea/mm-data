@@ -4,7 +4,7 @@
 [ext_resource path="volcano-cap_normal.png" type="Texture" id=3]
 [ext_resource path="volcano-cap_heightmap.png" type="Texture" id=4]
 [resource]
-albedo_color = Color(1.27999997138977, 1.47000002861023, 1.66999995708466, 1.0)
+albedo_color = Color(0.5120000243187, 0.63599997758865, 0.80900001525879, 1.0)
 albedo_texture = ExtResource( 1 )
 metallic = 0.0
 roughness = 1.0
@@ -14,12 +14,13 @@ ao_enabled = true
 ao_texture = ExtResource( 2 )
 ao_texture_channel = 0
 normal_enabled = true
-normal_scale = 0.9
+normal_scale = 1.73
 normal_texture = ExtResource( 3 )
 heightmap_enabled = true
-heightmap_scale = 1.55
+heightmap_scale = 2.1
 heightmap_deep_parallax = true
 heightmap_min_layers = 8
 heightmap_max_layers = 32
 heightmap_texture = ExtResource( 4 )
+metadata/mmDryness = 0.39
 

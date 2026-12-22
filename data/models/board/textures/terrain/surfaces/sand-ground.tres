@@ -1,25 +1,27 @@
-[gd_resource type="StandardMaterial3D" load_steps=5 format=2]
+[gd_resource type="StandardMaterial3D" load_steps=6 format=2]
 [ext_resource path="sand-ground_albedo.png" type="Texture" id=1]
-[ext_resource path="sand-ground_orm.png" type="Texture" id=2]
-[ext_resource path="sand-ground_normal.png" type="Texture" id=3]
-[ext_resource path="sand-ground_heightmap.png" type="Texture" id=4]
+[ext_resource path="sand-ground_roughness.png" type="Texture" id=2]
+[ext_resource path="sand-ground_ao.png" type="Texture" id=3]
+[ext_resource path="sand-ground_normal.png" type="Texture" id=4]
+[ext_resource path="sand-ground_heightmap.png" type="Texture" id=5]
 [resource]
-albedo_color = Color(1.30999994277954, 1.16999995708466, 0.93000000715256, 1.0)
+albedo_color = Color(1.07299995422363, 1.0349999666214, 0.96700000762939, 1.0)
 albedo_texture = ExtResource( 1 )
 metallic = 0.0
 roughness = 1.0
 roughness_texture = ExtResource( 2 )
-roughness_texture_channel = 1
+roughness_texture_channel = 0
 ao_enabled = true
-ao_texture = ExtResource( 2 )
+ao_texture = ExtResource( 3 )
 ao_texture_channel = 0
 normal_enabled = true
-normal_scale = 1.87
-normal_texture = ExtResource( 3 )
+normal_scale = 0.94
+normal_texture = ExtResource( 4 )
 heightmap_enabled = true
-heightmap_scale = 1.87
+heightmap_scale = 0.84
 heightmap_deep_parallax = true
 heightmap_min_layers = 8
 heightmap_max_layers = 32
-heightmap_texture = ExtResource( 4 )
+heightmap_texture = ExtResource( 5 )
+metadata/mmDryness = 0.59
 
