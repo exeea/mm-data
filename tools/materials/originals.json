@@ -1025,9 +1025,6 @@
         },
         "MetalPlates014_1K-PNG_NormalGL.png": {
           "sha256": "b7350a090947a9ee1b3efbae2b0522ada68d6388ccd4fe7ebc425367b75fb607"
-        },
-        "MetalPlates014_1K-PNG_Metalness.png": {
-          "sha256": "53a0df4650665eeb3bb0e51e772b9572c209bd0afb5068aa09a95c833356aef3"
         }
       }
     },
@@ -4090,35 +4087,6 @@
         "roughness": "MetalPlates003_1K-PNG_Roughness.png",
         "metallic": "MetalPlates003_1K-PNG_Metalness.png",
         "normal": "MetalPlates003_1K-PNG_NormalGL.png"
-      }
-    },
-    "structures/lunar/habitat-pier": {
-      "asset": "corrugated_iron",
-      "reason": "Dark ribbing runs along the original pier UVs.",
-      "maps": {
-        "albedo": "corrugated_iron_diff_1k.png",
-        "orm": "corrugated_iron_arm_1k.png",
-        "normal": "corrugated_iron_nor_gl_1k.png"
-      }
-    },
-    "structures/lunar/habitat-roof": {
-      "asset": "MetalPlates014",
-      "reason": "Weathered pressure deck panels in a dusty grey finish.",
-      "maps": {
-        "albedo": "MetalPlates014_1K-PNG_Color.png",
-        "roughness": "MetalPlates014_1K-PNG_Roughness.png",
-        "metallic": "MetalPlates014_1K-PNG_Metalness.png",
-        "ao": "MetalPlates014_1K-PNG_AmbientOcclusion.png",
-        "normal": "MetalPlates014_1K-PNG_NormalGL.png"
-      }
-    },
-    "structures/lunar/habitat-wall": {
-      "asset": "MetalPlates004",
-      "reason": "Charcoal pressure panels. Retains two painted wall bands and the night-only cyan strip windows in their original UV positions.",
-      "maps": {
-        "albedo": "MetalPlates004_1K-PNG_Color.png",
-        "roughness": "MetalPlates004_1K-PNG_Roughness.png",
-        "normal": "MetalPlates004_1K-PNG_NormalGL.png"
       }
     },
     "structures/lunar/regolith-concrete": {

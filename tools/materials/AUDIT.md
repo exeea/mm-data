@@ -33,8 +33,8 @@ establishes nothing about how it was made.
 
 | Action on original catalog | Materials | Evidence |
 | --- | ---: | --- |
-| Change image inputs | 173 | 30 with documented generation, nine repeating floor studies, 23 unverified studies, 110 other undocumented inputs and a sandbag atlas from two views |
-| Keep original art | 72 | 33 procedural graphs, 12 Classic projects, seven handmade building materials, three geometry renders, one diagnostic resource, nine damage brushes and seven additional requested exceptions |
+| Change image inputs | 170 | 30 with documented generation, nine repeating floor studies, 20 unverified studies, 110 other undocumented inputs and a sandbag atlas from two views |
+| Keep original art | 75 | 33 procedural graphs, 12 Classic projects, seven handmade building materials, three geometry renders, one diagnostic resource, nine damage brushes and ten additional requested exceptions |
 | Share the near materials at distance | 16 | Distant building sheets inherited pixels of mixed origin from their component materials |
 | Total | 261 | Original library |
 
@@ -43,9 +43,9 @@ demolition hessian and fine scorch detail. After the initial migration, six entr
 into existing materials and an unreachable road shoulder was retired. This leaves 246 resources
 with 244 editable projects. The other two resources are the diagnostic panel and shared container fittings.
 
-The 175 migrated materials use **690 map paths, 504 distinct original PNGs and 125 supplier
+The 172 migrated materials use **679 map paths, 503 distinct original PNGs and 125 supplier
 assets**. Some paths use the same file. The board texture directory grew from 294.48 to
-1,795.07 MiB of PNGs. Images stored beside the projects fell from 286.47 to 24.10 MiB.
+1,776.83 MiB of PNGs. Images stored beside the projects fell from 286.47 to 27.02 MiB.
 The additional installed size is the cost of retaining the supplied files at full resolution.
 
 ### Shared materials
@@ -63,9 +63,11 @@ we also compared Vulkan samples and checked the model and terrain bindings.
 | `terrain/surfaces/sand-verge` | Retired | Road shoulders use the underlying geology. SAND is a cover and never selected this road material. Its four maps remain in `desert-floor`. |
 
 This removed 22 duplicate runtime images and one duplicate project input, totalling 53.87 MiB.
-Every unique image was retained. Three exact pairs remain in the bark library. The forest and
-standalone variants have separate model bindings or a reserved project. Identical images alone
-do not establish that the same material can serve two roles.
+The consolidation retained every unique image. Of the 30,135 remaining pairs, three match
+exactly and three share the same leaves with different coverage settings. Only the bark and
+forest-bark pair has both members in use. The other five pairs include a reserved project.
+Across the library, 61 materials in 27 groups share all their maps. Their settings and
+model bindings determine whether they can serve the same purpose.
 
 We checked 28 relinked GLBs against their previous binary chunks, mesh data, UVs and node trees.
 All 240 tree comparisons (40 models at six distances) matched pixel for pixel. The same test
@@ -84,6 +86,11 @@ hexes, with the local geology still visible through wind-scoured patches.
   procedural. The nine original
   [damage brushes](../../data/models/board/textures/terrain/damage/README.md) remain by
   request despite the ImageGen credit. They use the original alpha masks and impact shapes.
+- The habitat roof, pier and wall use their original UI projects, ten source images and
+  ten installed maps. The original notes call these photographic studies without identifying
+  a supplier. They remain unverified. The deck includes recessed grates, inspection hatches
+  and hazard stripes. The original wall's alpha controls paint coverage. Its emission map
+  lights the two window rows at different intensities.
 - The other seven requested originals are the temperate, arid, lunar and volcanic cliff
   faces, the dry desert cap, flowing lava and hazard stripes. Their authorship remains
   unverified. The four cliff families and the cap were compared with eight alternatives
@@ -180,13 +187,13 @@ review only. They never supply replacement texture files.
 The source checks covered ambientCG ZIP lengths and entries plus the Poly Haven file sizes
 and published MD5 values. Every installed supplier image matched the original by SHA-256.
 The same comparison on the Git blobs checked every new or modified tracked image. Other
-retained material images matched UI. The comparison covers all 1,178 former and 915 current
-board texture PNGs. Of 620 images previously stored beside the projects, 73 remain unchanged.
+retained material images matched UI. The comparison covers all 1,178 former and 914 current
+board texture PNGs. Of 620 images previously stored beside the projects, 83 remain unchanged.
 The source register in the review also covers 18 superseded tool references.
 
 The customized Material Maker native MCP validated all 244 graphs. A descriptor-only
-export of each of the 175 migrated projects matched its installed resource, including
-custom parameters. The staged game matched the data checkout by SHA-256 for all 915 PNGs,
+export of each of the 172 migrated projects matched its installed resource, including
+custom parameters. The staged game matched the data checkout by SHA-256 for all 914 PNGs,
 246 descriptors, three Godot shaders, the catalog and the damage notes.
 
 From `mm-data/tools`, run the following integrity and geometry tests.
@@ -218,7 +225,7 @@ material-specific probes, and repeated frames with depth and hex picking enabled
 
 ### Game checks and comparison cameras
 
-The GPU board and decal suite ran 5,060 cases. 5,056 passed and four were skipped on
+The GPU board and decal suite ran 5,065 cases. 5,061 passed and four were skipped on
 this Windows host. Two exercise symlink handling and two require macOS or Linux window
 ownership. Both main and test Checkstyle passed. The Enhanced corpus covered 2,439 boards
 and 3,792,317 hexes. A separate conversion check covered 754 legacy boards, 120,219 objects
@@ -234,10 +241,14 @@ each appeared in the expected area in both overhead and oblique views.
 | Scene | Result |
 | --- | --- |
 | 23 shipped boards | All passed on the updated build. The original UI preview had a one-level colour difference on Caustic Valley and a depth warning on the sloping melt in Lava Fall. |
-| Board views | 184 pairs at 3840 × 2400. Each new view repeated exactly. In the original Caustic Valley overhead view, two pixels differed by one colour level. |
+| Board views | 187 pairs at 3840 × 2400, including three night views of the lunar habitat. Each new view repeated exactly. In the original Caustic Valley overhead view, two pixels differed by one colour level. |
 | Calibration | 208 pairs per mode at 1920 × 1200. Both updated sets and original Classic repeated exactly. Original Enhanced changed by one colour level at one dusk pixel and three night pixels. |
 | Surface close-ups | 90 pairs at 3840 × 2400 with the grid hidden and the same 90 with the grid visible. All repeated exactly. The level −1 and level zero tests isolate floor and ground respectively. |
-| Material index | 236 active materials open on board or model comparisons. The 17 unbound resources use labeled panels. Twenty-two model fixtures supply 44 views. Editor examples add 13 views of a hangar, test building, lift and mineral deposits. |
+| Material index | 229 active materials open on board or model comparisons. The 17 unbound resources use labeled panels. Twenty-two model fixtures supply 44 views. Editor examples add 13 views of a hangar, test building, lift and mineral deposits. |
+
+All 416 calibration views matched their pre-consolidation captures when replayed in the
+same order. The four Enhanced Rise views varied slightly at the end of a combined run.
+They matched when captured separately in their original sequence.
 
 Exact replay means the same build at the same clock time produced identical colour, depth
 and hex IDs. The two builds can differ visually. All matched 4K and calibration views
