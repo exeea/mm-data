@@ -249,45 +249,55 @@ review only. They never supply replacement texture files.
 
 ### Enhanced terrain and mapsheets
 
-This pass compares MegaMek `5594b9a1b8` with `5e1df859d1` on the same mm-data assets
-at `211ce31450`. Both sides use the migrated maps. The newer game also includes the
-intervening UI bridge merge. The changes below are in terrain geometry, shaders and
-the print path. The earlier migration results follow separately.
+The comparison uses MegaMek `5594b9a1b8` at the start of the terrain pass and
+`2354e88c08` for the updated ground. The previous review used `5e1df859d1`.
+The two additional close views of the earlier terrain use `b63d3689e4`, which
+has the same terrain shaders. All views use the migrated mm-data assets from
+`211ce31450`. The first build predates the UI bridge integration.
 
 | Area | Visible change | Where to check |
 | --- | --- | --- |
-| Slopes | Grass rolls over one continuous bank. A lighter upper shoulder and darker foot become more distinct overhead. Both fade from the actual mesh contacts. | Alpine 2303 to 2304 and Rock Slopes and Cliffs |
-| Woods | Tree positions and crown overlap control the amount of leaf litter and remaining grass. | Alpine 1409, The Jungle 1612 |
+| Slopes | The dry shoulder fades into slightly darker soil within the slope. The effect ends at both joins and fades out as the bank meets a cliff. It uses height and the terrain material at the same strength from every camera. | Alpine 2303 to 2304 and Rock Slopes and Cliffs 0705 to 0806 |
+| Woods | Leaf litter gathers close to trunks and under overlapping crowns. The grass and litter share a soft boundary. Tufts stay shorter where grass is sparse. | Terrain Material Calibration 2616, Alpine 1409, The Jungle 1612 |
 | Water | Bends vary between gravel bars and eroded banks. Ripples turn with the flow. Shallow and deep chemical water scatter light differently. Fitted crossings keep their bank clearances. | The Jungle 1909, Industrial Park 1 0804, Kozice Valley |
 | Snow | Wind uncovers patches of rock across the rim. Snow drifts and loose stone meet the slope without a straight line at the foot. | Tundra 2108 and Terrain Material Calibration 2302 |
 | Built ground | Slab joints run across hexes. Recessed drains and wear at walls and court edges follow the paved ground. | Industrial Park 1 and HPG Complex |
 | Magma | Solid crust forms plates of different sizes. The broken rim varies along the boundary with flowing lava. | Lava Fall 0413 and Terrain Material Calibration |
 | Print | Each label stays in its own hex even when a model spans several hexes. Interactive height placement is unchanged. | Kozice Valley 1013 shows the number, level, depth and bridge height on separate lines. |
 
-The focused run passed 729 tests in 45 suites, including slope contacts, cover, ice, banks,
-bridges, motion, lighting, print capture and labels. Spotless and the main, test and Vulkan
-Checkstyle tasks passed. A live Kozice export verified all four corners, north-up output,
-identical JPEGs during terrain replacement, cancellation and release of GPU allocations.
+The latest shader build passed 182 targeted tests in 12 suites covering terrain,
+planting, cameras and print. The earlier terrain pass passed 729 tests in 45 suites,
+Spotless and Checkstyle. Its live Kozice export verified all four corners, north-up
+output, identical JPEGs during terrain replacement, cancellation and release of GPU
+allocations.
 
-The ten-board review includes 35 close views plus a whole view per board. Each has a
-3840 × 2400 isometric and overhead capture on each revision. Replaying a fixed frame
-gave identical colour, depth and object IDs within each build. Both revisions also have
-200 DPI colour and grayscale mapsheets from the game. These are digital proofs.
-Both Calibration reed views and the isometric shot over the Industrial Park parapet
-stayed byte-identical across revisions. The paving is visible on the overhead shot.
+The ten-board review has 37 close views plus a whole view per board. Each has a
+3840 × 2400 isometric and overhead capture. Each fixed frame reproduced identical
+colour, depth and object IDs within its build. Colour and grayscale mapsheets come
+from the game at 200 DPI. These are digital proofs.
 
-On Rock Slopes and Cliffs, the same near-edge samples cover 210 drops in rock, grass
-and dirt. At 13:00, the upper strip had equal or lower median brightness in 29 overhead
-samples, 30 colour print samples and 33 grayscale print samples before the pass. It was
-brighter in all 210 after the pass in each view. Overhead and grayscale checks also
-passed at 07:30 and 17:30. This measures local contrast on one board. Vegetation, deep
-shadow, paper stock and printer settings can change perceived contrast.
+On Rock Slopes and Cliffs, measurements cover 126 one- or two-level banks and 84
+steeper drops in rock, grass and dirt. A comparison with the slope effect disabled
+found no changed pixels in 227,819 samples inside cliff faces or 276,844 samples on
+flat ground beside the banks. This replaces the earlier test that rewarded darkening
+the ground outside the slope.
 
-For 30 fixed 1920 × 1080 views across six boards, two runs in opposite orders sampled 300
-GPU frames each after 30 warm-up frames. The mean of the per-view medians rose from
-3.458 to 3.692 ms. The largest increase was 0.581 ms for The Jungle overhead. The
-slowest updated frame took 7.633 ms on the RTX 4070 Laptop GPU. These measurements
-exclude presentation, loading and the desktop UI.
+At 13:00, the median upper-minus-lower difference **on the sloping faces** fell from
+20.9 to 9.8 points overhead, 20.3 to 9.6 on the colour sheet and 20.5 to 9.5 in
+grayscale on a 0–255 brightness scale. In two overhead samples, three colour samples
+and two grayscale samples, the upper portion was darker by more than three points.
+Read the terrain shape and level labels together where texture or sun shadows dominate.
+Additional checks covered 07:30 and 17:30. Tilting the camera from 0° to 60° in eight
+steps at 2606–2607 left the surrounding ground unchanged against the control.
+The maximum darkening on the bank is now 12% of linear reflectance, down from 43%
+overhead. These changes affect the renderer only. All material source files are unchanged.
+
+The earlier performance check at `5e1df859d1` covered 30 fixed 1920 × 1080 views
+across six boards. Two runs in opposite orders sampled 300 GPU frames each after 30
+warm-up frames. The mean of the per-view medians rose from 3.458 to 3.692 ms relative
+to the start of the terrain pass. The slowest frame took 7.633 ms on the RTX 4070
+Laptop GPU. These measurements predate the slope and woodland revision and exclude
+presentation, loading and the desktop UI.
 
 The data verification covered all 899 installed board PNGs and 244 material descriptors.
 All 637 supplied map paths matched the SHA-256 values in [the source register](originals.json).
