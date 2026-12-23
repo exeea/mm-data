@@ -4,7 +4,7 @@
 
 These materials are exclusive to Enhanced. The renderer chooses the ground, wall, rim, debris and basin materials independently. The [shared ground and cliff table](COMMON.md#terrainsurfaces) contains the main surface of each terrain family, because Classic also uses those materials on bridges and props.
 
-The tables cover **84 materials**. A separate table lists [another 7 resources with no active binding](#no-active-binding). Paths are relative to [data/models/board/textures](../../data/models/board/textures/). Each file links to the resource the game reads. Local sources link to the editable graph where one exists.
+The tables cover **83 materials**. A separate table lists [another 8 resources with no active binding](#no-active-binding). Paths are relative to [data/models/board/textures](../../data/models/board/textures/). Each file links to the resource the game reads. Local sources link to the editable graph where one exists.
 
 Classic can allocate some of the same floor, beach and riverbed textures while preparing the terrain palette. The sculpted surfaces that display those layers belong to Enhanced. Classic uses its own tiles for geysers, rubble and fortifications. The nine terrain damage brushes paint impacts during Enhanced combat. Classic disables new impact marks. Both modes can display the [original map decals](COMMON.md#decals-and-diagnostic-cards).
 
@@ -78,7 +78,6 @@ Classic can allocate some of the same floor, beach and riverbed textures while p
 | rubble-debris-concrete | [scenery/rubble-debris-concrete.tres](../../data/models/board/textures/scenery/rubble-debris-concrete.tres) | [Poly Haven · Rubble](https://polyhaven.com/a/rubble) | Covers concrete fragments and loose debris around a collapse. |
 | rubble-debris-masonry | [scenery/rubble-debris-masonry.tres](../../data/models/board/textures/scenery/rubble-debris-masonry.tres) | [Poly Haven · Concrete Debris](https://polyhaven.com/a/concrete_debris) | Picks out broken masonry and mortar in ruined walls. |
 | rubble-debris-timber | [scenery/rubble-debris-timber.tres](../../data/models/board/textures/scenery/rubble-debris-timber.tres) | [Poly Haven · Wood Chip Path](https://polyhaven.com/a/wood_chip_path) | Fills gaps under the larger beams with splintered wood. |
-| rubble-fines | [scenery/rubble-fines.tres](../../data/models/board/textures/scenery/rubble-fines.tres) | [ambientCG · Gravel 010](https://ambientcg.com/a/Gravel010) | Adds mortar powder and fine aggregate below larger fragments. |
 | rubble-slab | [scenery/rubble-slab.tres](../../data/models/board/textures/scenery/rubble-slab.tres) | [Poly Haven · Concrete Floor Worn 001](https://polyhaven.com/a/concrete_floor_worn_001) | Covers the broad faces of broken concrete slabs. |
 | rubble-steel | [scenery/rubble-steel.tres](../../data/models/board/textures/scenery/rubble-steel.tres) | [Poly Haven · Rust Coarse 01](https://polyhaven.com/a/rust_coarse_01) | Gives exposed wreckage and reinforcing metal a corroded finish. |
 | rubble-timber | [scenery/rubble-timber.tres](../../data/models/board/textures/scenery/rubble-timber.tres) | [Poly Haven · Old Planks 02](https://polyhaven.com/a/old_planks_02) | Shows the grain on broken structural timbers. |
@@ -138,6 +137,7 @@ The catalog includes these resources, but the shipped models and tested boards h
 
 | Material | Path and file | Source | What it does |
 | --- | --- | --- | --- |
+| rubble-fines | [scenery/rubble-fines.tres](../../data/models/board/textures/scenery/rubble-fines.tres) | [ambientCG · Gravel 010](https://ambientcg.com/a/Gravel010) | Intended for mortar powder below rubble. Ten models list the texture, but none assigns it to a mesh primitive. |
 | birch-bark | [vegetation/birch-bark.tres](../../data/models/board/textures/vegetation/birch-bark.tres) | [ambientCG · Bark 009](https://ambientcg.com/a/Bark009) | Provides an alternate pale birch finish for trunk geometry. |
 | broadleaf-cutout | [vegetation/broadleaf-cutout.tres](../../data/models/board/textures/vegetation/broadleaf-cutout.tres) | [ambientCG · Leaf 003](https://ambientcg.com/a/Leaf003) | Supplies a broadleaf spray with transparent gaps. |
 | snow | [vegetation/snow.tres](../../data/models/board/textures/vegetation/snow.tres) | [ambientCG · Snow 006](https://ambientcg.com/a/Snow006) | Covers patches of snow on winter vegetation. |

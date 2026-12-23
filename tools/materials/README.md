@@ -5,6 +5,10 @@ A Material Maker graph at `<folder>/<name>/<name>.ptex` authors the matching `<f
 The game reads the resource, its factors and the original maps. The shared container detail and diagnostic
 panel are separate resources. The [audit](AUDIT.md) explains which artwork was retained.
 
+For a material's file, source and use, start with [Common](COMMON.md) and add the table for
+[Enhanced](ENHANCED.md) or [Classic](CLASSIC.md). A material appears in just one list. The tables
+include uses outside the ground pass, such as bridge surfaces, building parts and unit finishes.
+
 ## Original maps
 
 [originals.json](originals.json) links every migrated material and channel to its supplier, original filename,
@@ -72,8 +76,8 @@ can read the same original file. The renderer interprets each value at load or d
 
 | Project | Original input | Additional controls |
 | --- | --- | --- |
-| `terrain/lava/lava-flow` | Lava005 emission also supplies `texture_coverage` | `mask_power` and `emission_power` control exposed melt and radiance. |
-| `terrain/lava/lava-crust` | Lava002 emission also supplies `texture_glow` | The two exponents separate fissure glow and cooling crust. |
+| `terrain/lava/lava-flow` | Original UI emission and coverage maps | Independent maps drive light and exposed melt. The game animates their flow. |
+| `terrain/lava/lava-crust` | [Cracked dry mud 03](https://polyhaven.com/a/mud_cracked_dry_03) height supplies both heat and glow | `heat_height` and `emission_power` place heat in deep cracks. `glow_height` and `mask_power` soften the edge of each plate. |
 | `terrain/ice/ice-sheet` | Ice002 displacement also supplies `texture_cracks` | `crack_depth` selects fissures. The existing procedural `_floes.png` preserves shard boundaries. |
 
 ### Fitted details
@@ -88,7 +92,9 @@ the live pigment. Changing a leaf does not require new views.
 `metadata/mmFittings` selects the fitted surface in MegaMek's `model-fittings.glsl` or its matching CPU path.
 The remaining vector components come from the graph's controls. They place paint, rims, glazing, structural
 bands and lights in the model's original UV space. `metadata/mmCutout` marks fitted openings.
-Decal art and ground damage use their own runtime footprints. Keep each pigment separate from these effects.
+The four passenger cars use model geometry for their panels, glazing, lamps, rims and trim.
+The Paint slot keeps the body colour independent of those parts.
+Projected decals and ground damage use the original brushes with their own opacity and placement.
 The [damage notes](../../data/models/board/textures/terrain/damage/README.md) describe impact shapes.
 
 ## Loose and constrained materials
@@ -177,7 +183,7 @@ also exports those graphs.
 From `tools`, run the following checks without launching the editor.
 
 ```text
-python -m unittest test_original_materials test_plant_materials test_glb_materials test_distant_materials
+python -m unittest test_original_materials test_plant_materials test_glb_materials test_distant_materials test_glb_anchors test_car_models
 ```
 
 See MegaMek's `docs/gpu-board-materials.md` for the runtime layout.

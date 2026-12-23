@@ -1,48 +1,87 @@
 # Board material audit
 
-This inventory compares the local UI branches at `mm-data 10e7072d` and `megamek 694a5382`.
-Use the two UI_ambientcg checkouts together. The renderer reads additional material properties,
-separate scalar maps, fitted details and live distant foliage.
+Use the paired `UI_ambientcg` checkouts. The comparison uses the local UI revisions
+`mm-data 6c1a3acfe1` and `megamek 26d879d2a1`. The two sides include the same
+board layouts, river updates, welded mushroom cups and frozen-shore correction.
 
-[originals.json](originals.json) is the source register. Look up a game path under `materials` for
-the choice, the reason and the file for every channel. A filename with an asset prefix comes from
-that additional set. Under `assets`, each entry gives the source page, release date, technique or
-authors, original download and SHA-256 for each image. An ambientCG download is a ZIP. Compare
-the named PNG member with the installed file. The Poly Haven links point to individual PNGs.
-The [authoring guide](README.md) describes the Material Maker projects and their export target.
+| Material list | Where the game uses it |
+| --- | --- |
+| [Common](COMMON.md) | 141 shared materials, including exposed bridge faces, plus decals, unit overlays and nine unbound structural resources |
+| [Enhanced](ENHANCED.md) | 83 exclusive materials including nine combat brushes, plus eight unbound resources |
+| [Classic](CLASSIC.md) | 12 exclusive materials, plus the 326 original tiles and animations |
+
+For either mode, read its own table together with Common. Every installed `.tres` occurs once.
+We inspected the game bindings, captured both palettes on 23 boards and exercised the bridge
+types with and without artwork from an adjacent bank. A material that the renderer allocates
+but never draws in a mode is excluded from that mode's count. Of 149 catalog materials
+referenced by the model materials, only `rubble-fines` was listed without a mesh primitive.
+The Enhanced appendix records it alongside seven unbound foliage resources.
+
+[originals.json](originals.json) records the source for every migrated channel. Look up a
+material by its path under `materials`. A filename prefixed with a different asset ID uses
+that asset for just that channel. Under `assets`, each entry gives the source page, supplier
+credits or creation method, download URL, original filename and SHA-256. For ambientCG, compare
+the named PNG inside the downloaded ZIP. The Poly Haven links go directly to the PNG.
+The [authoring guide](README.md) describes the Material Maker projects and export target.
 
 ## Decisions
 
-The 261 original catalog entries break down as follows.
+We traced image inputs from the editable graphs and game descriptors to model bindings,
+source studies, credits, authoring scripts and Git history. The supplied spreadsheet helped
+locate evidence. An undocumented input was a replacement candidate. That designation alone
+establishes nothing about how it was made.
 
-| Action | Entries | Evidence |
+| Action on original catalog | Materials | Evidence |
 | --- | ---: | --- |
-| Replace image inputs | 199 | 43 with generation documented in credits or tool notes, nine processed floor studies, 23 studies with no traceable photographer, 123 other unverified inputs and one sandbag material made from two reference views |
-| Keep | 46 | 33 procedural graphs, seven documented handmade materials, two legacy incline masks, two light-kit renders, the diagnostic panels and the container fittings |
-| Use the near materials at distance | 16 | Distant building sheets inherited mixed-origin pixels from their component materials |
+| Change image inputs | 173 | 30 with documented generation, nine repeating floor studies, 23 unverified studies, 110 other undocumented inputs and a sandbag atlas from two views |
+| Keep original art | 72 | 33 procedural graphs, 12 Classic projects, seven handmade building materials, three geometry renders, one diagnostic resource, nine damage brushes and seven additional requested exceptions |
+| Share the near materials at distance | 16 | Distant building sheets inherited pixels of mixed origin from their component materials |
+| Total | 261 | Original library |
 
-We followed the image references in each graph, checked the corresponding resources, inspected
-model bindings and traced the supporting scripts, credits and history. The developer spreadsheet
-helped locate evidence. An unverified source is a reason to replace it here, without drawing a
-conclusion about how it was made. The seven handmade resources are `light-cornices`, `light-frames`,
-`light-walls`, `fortress-concrete`, `fortress-roof`, `fortress-wall` and `fortress-far`.
-The two incline masks trace to Classic artwork in Git history at `4ad98f6713`.
+Eight new materials separate three plant cards, car glass, car reflectors, crate paint,
+demolition hessian and fine scorch detail. This gives 253 resources with 251 editable
+projects. The other two resources are the diagnostic panel and shared container fittings.
 
-Eighteen new entries cover 13 shared decal materials, cargo-crate paint, demolition hessian and
-three additional plant cards. This leaves 263 resources, including 261 graphs and two resources
-authored separately. Of these, 217 materials use 771 references to 553 distinct original PNGs
-from 147 assets. The board texture directory contains about 1,968 MiB of PNGs, up from 294 MiB.
-The separate graph inputs fell from 286 MiB to 4 MiB. Keeping original files increases the
-installed size. Reused images have the same Git blob when the names differ.
+The 181 migrated materials use **711 map paths, 504 distinct original PNGs and 125 supplier
+assets**. Some paths use the same file. The board texture directory grew from 294.48 to
+1,848.91 MiB of PNGs. Images stored beside the projects fell from 286.47 to 24.14 MiB.
+The additional installed size is the cost of retaining the supplied files at full resolution.
+
+### Retained artwork and exceptions
+
+- The seven handmade building materials are `light-cornices`, `light-frames`, `light-walls`,
+  `fortress-concrete`, `fortress-roof`, `fortress-wall` and `fortress-far`. The project owner
+  confirmed that all of Classic is handmade. Its two edge masks also trace to `4ad98f6713`.
+- All 157 original board decal images remain, including 154 registered stamps and three
+  diagnostic cards. Thirty decal origins remain unverified. The road markings graph remains
+  procedural. The nine original
+  [damage brushes](../../data/models/board/textures/terrain/damage/README.md) remain by
+  request despite the ImageGen credit. They use the original alpha masks and impact shapes.
+- The other seven requested originals are the temperate, arid, lunar and volcanic cliff
+  faces, the dry desert cap, flowing lava and hazard stripes. Their authorship remains
+  unverified. The four cliff families and the cap were compared with eight alternatives
+  each on the calibration board. The originals retained finer bedding and weathering.
+  The temperate face includes the grass and dirt cliffs. The same choice affects loose
+  rocks wherever they share the cliff material.
+- The painted hazard strip on the ground is a projected decal. The renderer filters
+  along the long axis of its pixel footprint and weights the colour by opacity. This
+  preserves the stripe edges at a shallow viewing angle without changing the decal,
+  the fitted structural bands or the `hazard-stripes` maps.
+- The eight 128 × 128 unit damage overlays are outside the board material library. The
+  old unit guide at `2541fde5c4` calls the art authored and the destroyed armour approved.
+  The original references are absent. `armor-worn.png` and `body-damage-25.png` are identical.
+  Google's [SynthID Detector](https://synthid.com/) could not resolve the shared file at
+  this size. The other six distinct files returned errors. None of the seven received a
+  positive or negative verdict. The eight files remain unchanged with origin marked unknown.
 
 ## Source evidence and limits
 
-- [ambientCG](https://ambientcg.com/) contributed 77 sets. The [catalog](https://docs.ambientcg.com/api/v3/assets/)
-  describes 37 as fully procedural, 31 as photogrammetry, one as photometric stereo and eight
+- [ambientCG](https://ambientcg.com/) contributed 61 sets. The [catalog](https://docs.ambientcg.com/api/v3/assets/)
+  describes 28 as fully procedural, 24 as photogrammetry, one as photometric stereo and eight
   as approximated. For the latter, some surface channels were inferred from the colour image.
   See the [creation methods](https://docs.ambientcg.com/creation-methods/) and
   [CC0 terms](https://docs.ambientcg.com/license/).
-- [Poly Haven](https://polyhaven.com/textures) contributed 70 assets, including individual
+- [Poly Haven](https://polyhaven.com/textures) contributed 64 assets, including individual
   textures distributed with models. The register includes the credited artists. The
   [production FAQ](https://docs.polyhaven.com/en/faq) describes their photographic workflow
   and excludes generative AI. See the [CC0 terms](https://polyhaven.com/license).
@@ -53,7 +92,7 @@ here to the nearest millimetre. Model dimensions describe the object, so they ar
 For ambientCG, sizes such as [Concrete 046](https://ambientcg.com/view?id=Concrete046) refer
 to the full material, including when a prop uses only part of it.
 
-All 55 board spans in `materials.json` retain their original values. The game uses the board
+All 55 existing board spans in `materials.json` retain their original values. The game uses the board
 span for its UVs. A photo can cover a different area in the field. On `dirt-floor`, for example,
 the 1.3 m scan covers 12 m of board, keeping gravel visible at play distance. The map details
 and CSV show both measurements so differences in the apparent size of features can be reviewed.
@@ -63,80 +102,70 @@ file. It cannot establish every step of an artist's production process. Supplier
 remain intact. Other scalar channels stay separate. Preview renders and game captures are for
 review only. They never supply replacement texture files.
 
-## Special cases
+## Surface and model behaviour
 
-- The old floor preparation repeated features at half the image width and height. The nine floors
-  now use continuous original surfaces. For example, [Brown Mud Rocks 01](https://polyhaven.com/a/brown_mud_rocks_01)
-  supplies `dirt-floor`. The game blends rotated and translated samples anchored in world space,
-  with a common projection for the surface channels and a matching rotation for normals.
-  Linear features such as roads retain their directed UVs. The board hex overlay remains intentional.
-- The sand uses [Aerial Beach 01](https://polyhaven.com/a/aerial_beach_01). Its wind ripples vary
-  slightly in bearing between patches. Quarter-turns introduced visible right angles in those
-  ridges. Single surfaces and mixed rock and sand now follow the same prevailing direction.
-- [Ground037](https://ambientcg.com/view?id=Ground037) provides a scanned meadow with exposed soil.
-  The 21 models with lawns, gardens and planted courtyards reference the separate occlusion map.
-  Their UVs, mesh buffers and accessors are unchanged. The game reads roughness from the material.
-  [Rock048](https://ambientcg.com/view?id=Rock048) breaks up exposed rock without imposing straight
-  bands. [Rock022](https://ambientcg.com/view?id=Rock022) retains the horizontal beds on temperate cliffs.
-- The lava material controls the response of [Lava005](https://ambientcg.com/view?id=Lava005) to
-  heat and exposure independently. Its sRGB emission tint is applied in linear space before
-  energy scaling. The visible melt and area lights use the same radiance. The darker
-  [Lava002](https://ambientcg.com/view?id=Lava002) supplies both crust and glowing crevices.
-- Ice fractures, floes, lava coverage, fissures, heat and emission use the game shaders and
-  Material Maker parameters. Frost and translucency stay tied to the foliage. Fitted paint,
-  glazing, lights, frames, hazard bands and openings use original model coordinates. The sandbag
-  and demolition materials have distinct mesh assignments. The original geometry and card
-  footprints determine the layout.
-- The 112 plant variants no longer depend on stored distant colours or normal/depth sheets.
-  The renderer projects the existing geometry into transient lookup data and samples the
-  live materials. The 32 solid footprints include seven crystal cluster shapes. Visible leaf
-  shapes and density change with the supplier species. Mesh-specific cutoffs control coverage
-  across zoom levels.
-- The fungus projects control colour, energy and the brightness of the lip, gills and pores.
-  Emission samples the original colour map before tinting. The near mesh and its distant
-  projection use the same UVs and light settings. Hanging mycelium keeps a separate cyan glow.
-  On cliffs the shader confines the luminous crust to pale, raised features of the rock.
-- An additional 26 authored buildings used distant image sheets outside the catalog. Together
-  with the 16 catalog cases, 42 models now use visibility-selected geometry with original
-  material bindings. This trades stored images for additional triangles at distance.
-- Thirty projected decals now use runtime shapes and shared pigments. The remaining 127 local
-  graphics, 326 Classic tiles and animations, 38 sign references, the two handmade proposal
-  models and original crate lettering retain their artwork. The hard-building proposal and
-  cargo crate now use the same source materials as their board counterparts.
-- Five source proposals for hangars and buildings had broken relative links to the inspection
-  panels. The URI repairs leave their 195 mesh accessors and binary chunks unchanged.
-  The two HPG outline references and the Classic building contact sheet are layout guides.
-- Eleven scenery stamp previews and 413 board-editor palette images illustrate selections.
-  These unchanged UI references can still show the previous finish. The board does not sample
-  them as materials. No editor thumbnails were rebaked. External artist working files are
-  outside this checkout.
-- The eight 128 px unit damage overlays are separate from the board material library. The
-  unit README at `2541fde5c4` identifies them as authored art. The modelling guide at that
-  revision calls the destroyed-armour finish approved. All eight remain unchanged.
-  `armor-worn.png` and `body-damage-25.png` share the same bytes. The seven distinct PNGs
-  have no creator information in their metadata. A metadata check cannot detect an invisible
-  watermark. The full-resolution references are missing and authorship remains unverified.
-  The unit overlay section shows each original and installed file.
-  The unit models' board material references are included in the map checks. The separate HQ
-  scene models, player-supplied camouflage and unrelated interface art are outside this review.
+- The retired floor preparation repeated the same features after half an image width and
+  height. The nine floors now use whole supplier maps. Overlapping world-space projections
+  vary the position and orientation together for colour, relief and finish. The shader
+  rotates sampled normals back into a common frame. Road markings, fitted features and
+  model UVs keep their direction. The board hex overlay is independent of the material.
+- [Grass 004](https://ambientcg.com/view?id=Grass004) gives the meadow its yellow and
+  green blades. The renderer adds bent strands close to the camera. [Marble Rock 01](https://polyhaven.com/a/marble_rock_01)
+  provides fractured exposed stone. [Ground 079 L](https://ambientcg.com/view?id=Ground079L)
+  supplies sand grain. Wind and shoreline ridges follow metres on the board.
+- Lunar dust and scree have separate sources. Impact bowls and ejecta follow the crater
+  geometry. [Pitted mossy rock](https://polyhaven.com/a/rock_pitted_mossy) breaks up the
+  volcanic rim while the lower ash surface keeps its own source. [Burned Ground 01](https://polyhaven.com/a/burned_ground_01)
+  adds close detail to the 64 m procedural scorch field. Its severity and rules are unchanged.
+- The solid lava project uses [Cracked dry mud 03](https://polyhaven.com/a/mud_cracked_dry_03)
+  as a field of cooled plates. Heat and glow read the same height image at different thresholds.
+  Flowing lava keeps the UI maps, coverage, emission and moving coordinates. The ice sheet
+  reads its crack mask from displacement and keeps its procedural floe boundaries.
+- The original damage and decal art remains separate from the ground underneath. The snow
+  and soil blend follows the same bank along frozen and open water. The bed stays below the
+  ice. Empty frozen hexes also receive an ice sheet in Classic.
+- The four passenger cars have separate bodies, shaped windows and interiors, lamps, mirrors,
+  wheel wells and wheels. Geometry was reviewed through Blender MCP. The reproducible model
+  source is [car_body.py](../vehicle-assets/car_body.py). All three mesh levels keep the
+  19 colour presets. Industrial vehicles and parking structures retain their fitted UV details.
+- Plant cutouts use supplier opacity and the original model placement. Each mesh level
+  has a cutoff for the number of leaf sprays. All 112 plant variants use geometry and
+  live materials in distant views. The 32 solid footprints include seven crystal shapes.
+  Changes in leaf shape and projected coverage can change automatic planting.
+- Mushroom lips, gills, pores and hanging mycelium have independent emission controls.
+  The shader lights raised veins in the cliff crust. The underlying map of a violet floor
+  can be green moss. The final appearance depends on the tint, relief and lighting.
+- Another 26 buildings used distant image sheets outside the catalog. Together with the
+  16 catalog entries, 42 now use visibility-selected geometry and the near bindings.
+  This adds triangles at distance. The sandbag and demolition materials use distinct
+  mesh assignments. Two handmade proposal models and original crate lettering remain.
+- Five hangar and building proposals had broken relative links to the inspection panels.
+  The URI repairs leave their 195 mesh accessors and binary chunks unchanged. The two
+  HPG outline references and Classic building contact sheet are layout guides.
+- The 38 sign references, eleven scenery stamp previews and 413 editor palette pictures
+  are unchanged. The eleven scenery previews have unverified origins. Some thumbnails still show the old finish. The renderer does not use them
+  as replacement texture maps. The unit models' board material references were checked.
+  The unrelated HQ scenes, player camouflage and external artist workspaces are outside
+  the board material library.
 
 ## Verification
 
-The migration checked the original ZIP lengths and individual entries, plus Poly Haven's
-reported file sizes and MD5s. It compared each installed PNG with the original bytes by SHA-256.
-The same check on Git objects verified that every new or modified image in the data branch is
-a supplier file. All 1,178 previous and 948 current board texture PNGs are in the comparison.
-Of 620 original images stored beside the graphs, 33 remain unchanged. The report also links
-18 superseded reference images from the tunnel, sandbag and vehicle tools.
-The customized Material Maker native MCP validated all 261 saved graphs. A fresh descriptor-only
-export for each of the 217 migrated graphs matched its installed resource, including metadata.
-The game directory staged by Gradle contained the same 948 PNG paths. Each of the 771 supplied
-images still matched its source hash and the 217 descriptors matched the data checkout.
+The source checks covered ambientCG ZIP lengths and entries plus the Poly Haven file sizes
+and published MD5 values. Every installed supplier image matched the original by SHA-256.
+The same comparison on the Git blobs checked every new or modified tracked image. Other
+retained material images matched UI. The comparison covers all 1,178 former and 937 current
+board texture PNGs. Of 620 images previously stored beside the projects, 74 remain unchanged.
+The source register in the review also covers 18 superseded tool references.
+
+The customized Material Maker native MCP validated all 251 graphs. A descriptor-only
+export of each of the 181 migrated projects matched its installed resource, including
+custom parameters. The staged game matched the data checkout by SHA-256 for all 937 PNGs,
+253 descriptors, three Godot shaders, the catalog and the damage notes.
 
 From `mm-data/tools`, run the following integrity and geometry tests.
 
 ```console
-python -B -m unittest test_original_materials test_plant_materials test_glb_materials test_glb_anchors test_distant_materials
+python -B -m unittest test_original_materials test_plant_materials test_glb_materials test_glb_anchors test_distant_materials test_car_models
 python -B validate_board_assets.py
 ```
 
@@ -156,73 +185,98 @@ $env:MEGAMEK_LEGACY_CORPUS = '1'
 .\gradlew.bat :megamek:vulkanBoard -PcheckFireIce=true '-Pboard=unofficial/Drewbacca/16x17 Fire And Ice 2.board'
 ```
 
-On Windows the 14 Python tests passed. The asset validator checked 144 features and 532 plant
-levels. Both Checkstyle tasks passed. The board and decal suite passed 5,036 tests, including
-the opt-in conversion checks for 2,439 boards and 3,792,317 hexes. The scenery checks covered
-754 boards with 120,219 objects in 17,590 groups. Four tests skipped, two for
-symbolic links unavailable to the process and one each for Linux and macOS dialog ownership.
-The Vulkan checks covered weather, ice and lava, shadows, glass, blackout, foliage transitions,
-normal and occlusion toggles, day and night, rain, lightning, terrain edits, decals, tunnel
-openings, undo and redo, depth and picking, live updates and unit playback. The unit damage
-preview changed 8,580 and 18,965 pixels in its two checks and left shadows, IDs and depth intact.
-The live game check exercised late board loading, window resizing, the native HUD, resolution
-and antialiasing changes, normal maps, settings retention, preview and editor switches, game
-start and shutdown. It used an isolated preferences file.
+All 16 Python tests passed on Windows. The asset validator checked 144 features and 532 plant
+levels. Game checks include full-board previews, close-ups at matched camera positions,
+material-specific probes, and repeated frames with depth and hex picking enabled.
 
-### Visual checks
+### Game checks and comparison cameras
 
-The Industrial Park comparison holds camera, light and maps fixed. It changes only terrain
-sampling. In the 1280 × 850 overhead view, high-pass red minus green detail on interior grass
-had correlations of 0.4961 to 0.5511 at the first five 12 m intervals along both axes. With varied
-sampling the largest absolute correlation was 0.0076. Fine contrast held at 3.03 in both captures.
-Separate comparisons switch the hex grid off and compare the original UI board with the full update.
-The same check on uniform grassland and sunken grassland gave correlations of at most 0.0081
-in magnitude after the change. These measurements test periodicity at the expected tile spacing.
-They do not measure how noticeable an individual rock or clump is.
+The GPU board and decal suite ran 5,060 cases. 5,056 passed and four were skipped on
+this Windows host. Two exercise symlink handling and two require macOS or Linux window
+ownership. Both main and test Checkstyle passed. The Enhanced corpus covered 2,439 boards
+and 3,792,317 hexes. A separate conversion check covered 754 legacy boards, 120,219 objects
+and 17,590 groups.
 
-The calibration board supplied 204 pairs at 1920 × 1200. They cover two whole-board angles,
-40 regions and three contacts at dawn, midday, dusk and midnight, plus 24 close views at 21 m.
-All 204 updated views repeated exactly in colour, depth and hex ID. The original angled night
-view changed colour at one pixel. A negative extrapolated tint near a lava edge also produced
-unstable colours on Caustic Valley. The crust shader clamps negative weights in helper pixels
-so that neighbouring highlights use a consistent normal. Replay checks include molten edges.
+The live check exercised map loading, preview, game and editor windows, resolution changes,
+SMAA, normal maps, HUD and close behaviour. The weather check included light spilling from
+a night colony onto violet ground. In the 18,691-pixel ground sample the original and updated
+mean RGB values were (87, 72, 92) and (87, 71, 92). The number of warm pixels was 651 and 881
+respectively. Both passed the same 500-pixel threshold. The nine restored combat impacts
+each appeared in the expected area in both overhead and oblique views.
 
-On a 256 m view, the former 64 m repeat in ash had a detail correlation of 0.976 on both axes.
-Mud reached 0.236. Both now measure at most 0.001 in magnitude on interior ground. The two
-procedural materials retain their original graphs and images. The Vulkan mineral ground check
-exercises both axes on grass, sunken dirt, Mars, volcanic terrain, mud and ash. Restoring the
-repeated grass or scorch projection triggered the regression check.
+| Scene | Result |
+| --- | --- |
+| 23 shipped boards | All passed on the updated build. The original UI preview had a one-level colour difference on Caustic Valley and a depth warning on the sloping melt in Lava Fall. |
+| Board views | 184 pairs at 3840 × 2400. Each new view repeated exactly. In the original Caustic Valley overhead view, two pixels differed by one colour level. |
+| Calibration | 208 pairs per mode at 1920 × 1200. Both updated sets and original Classic repeated exactly. Original Enhanced changed by one colour level at one dusk pixel and three night pixels. |
+| Surface close-ups | 90 pairs at 3840 × 2400 with the grid hidden and the same 90 with the grid visible. All repeated exactly. The level −1 and level zero tests isolate floor and ground respectively. |
+| Material index | 236 active materials open on board or model comparisons. The 17 unbound resources use labeled panels. Twenty-two model fixtures supply 44 views. Editor examples add 13 views of a hangar, test building, lift and mineral deposits. |
 
-The midnight fungal cup check samples four bearings at each of four zoom levels. The cap
-exceeded the stalk by 51 to 118 red levels on an 8-bit scale. Disabling the fitted emission
-dropped the difference below the 30-level threshold. A cliff scene with 184 mounted fungi
-also supplied 24 matching day and night views of the six largest clusters with hanging strands.
+Exact replay means the same build at the same clock time produced identical colour, depth
+and hex IDs. The two builds can differ visually. All matched 4K and calibration views
+preserved depth and picking on replay. The liquid check follows the grade of sloping water
+and verifies the identity of the adjacent surface before accepting a change along the
+view ray. The frozen-bank test covers five terrain detail levels. The published UI fix
+is [d7bc3b6e33](https://github.com/exeea/megamek/commit/d7bc3b6e3375e622e9c4ea8a08d37755e26182f1).
+A separate Classic case covers frozen water without a road or object.
 
-The review includes overhead and oblique views of the natural surfaces, close and distant
-plant comparisons, lit and unlit buildings, vehicles, markings, wetlands, ice, lava, geysers and
-roads. The eight-bearing plant sweep found no coverage change above 20% at any of the 336 outward
-zoom transitions. This measures consistency across levels. It does not imply identical leaf shapes.
-Against the previous art, the median footprint for the 93 foliage variants was about 99.7%, with
-individual changes from about −10% to +21%. Some building details also differ from the earlier
-painted facades. Visual checks cover these scenes and settings. They do not exhaust every board,
-GPU, sun angle and camera position.
+Across the 23 boards the renderer counted 25,420 features on UI and 25,426 after the
+changes. Only automatic tree placement changed, in 507 hexes. The plant sweep checked
+each of 336 distance transitions from eight bearings. The projected area remained within
+20% across each switch. This test permits changes in individual leaves and silhouettes.
+
+### Repetition and seams
+
+The old dirt floor repeated a near-identical half image along both axes. With a half-width
+shift 81.26% of albedo pixels matched exactly. With a half-height shift 83.41% matched.
+The new image matched at 0.0067% and 0.0063%. Across all nine floors, all 72 old channel
+and axis comparisons had correlations above 0.983. With the new files, the largest absolute
+half-image correlation was 0.347 for the desert height field and 0.073 for albedo.
+
+We compared mean absolute channel jumps at the wrap with the mean interior step in the same
+direction. Across 40 floor maps the largest ratio was 1.38 or less. Extending the test to
+221 supplier maps on 50 world-space materials found one material with ratios above two.
+[Concrete Wall 009](https://polyhaven.com/a/concrete_wall_009) has deliberate formwork
+joints at its borders, visible on the concrete cut in calibration view C05.
+
+The Industrial Park test held maps, camera and sunlight constant. It measured fine grass
+detail along both axes at 12, 24, 36, 48 and 60 m. The peak absolute correlation dropped
+from 0.1100 with fixed sampling to 0.0084 with varied sampling. Local contrast went from
+2.49 to 2.48. The same test on uniform grass went from 0.1304 to 0.0115 and on sunken
+grass from 0.4748 to 0.0107.
+
+The 4K checks compare complete builds. They measure fine luminance after subtracting a
+three-pixel Gaussian average, clipping outliers and excluding the outer 2.5% of each edge.
+The axial test covers half to twice each span where the two fields have sufficient overlap.
+A separate two-dimensional search compares all whole-pixel shifts between 3 and 28 m
+on the 99 m views, including diagonals. It divides the product sum by the overlap and
+the variance of the field. The regular grass and tropical peaks of 0.779 and 0.937 dropped
+to 0.032 and 0.015. The strongest updated peak across the nine floors was 0.045 on rock.
+Some individual floor peaks increased, including rock and fungus. UI already varied its floor
+coordinates, so the duplication in a source file did not always produce a large peak at a fixed
+screen offset. The independent 256 m views showed the sand peak at the expected intervals
+falling from 0.485 to 0.005, mud from 0.273 to 0.015 and scorch from 0.984 to 0.002.
+A low score cannot rule out every recognizable rock, shadow or colour patch.
 
 ### Rendering cost
 
-The Vulkan profiler measured two runs in opposite order on an RTX 4070 Laptop GPU, with Material
-Maker closed. Each view used 30 warm-up frames and 300 measured frames at 1920 × 1080. Values
-are the range of the two median offscreen GPU frame times, in milliseconds. They exclude board
-loading, presentation and UI activity. Groves and Hollows are 18 × 18 review boards with nine
-types of vegetation and sunken terrain respectively.
+The RTX 4070 Laptop GPU ran each fixed view twice in opposite build orders. Each run warmed
+up for 30 frames and measured 300 offscreen frames at 1920 × 1080. The table gives the mean
+of the two medians and the higher 95th percentile, in milliseconds. These GPU times exclude
+presentation, loading and the desktop UI.
 
-| Scene | UI overhead | Updated overhead | UI oblique | Updated oblique |
+| View | UI median | Updated median | UI p95 | Updated p95 |
 | --- | ---: | ---: | ---: | ---: |
-| Industrial Park | 0.791–0.798 | 0.948–0.956 | 1.495–1.520 | 1.605–1.616 |
-| Groves | 1.184–1.201 | 1.447–1.460 | 2.117–2.132 | 2.410–2.418 |
-| Hollows | 0.596 | 0.837–0.839 | 0.960 | 1.219–1.221 |
+| Industrial Park, isometric | 1.494 | 1.638 | 1.600 | 3.525 |
+| Industrial Park, overhead | 0.792 | 0.978 | 0.802 | 2.718 |
+| Groves, isometric | 2.110 | 2.446 | 2.306 | 6.030 |
+| Groves, overhead | 1.180 | 1.495 | 1.196 | 3.692 |
+| Hollows, isometric | 0.888 | 1.178 | 2.383 | 3.259 |
+| Hollows, overhead | 0.579 | 0.894 | 0.590 | 2.293 |
 
-The extra projections increase the cost of the soil pass. Device-local allocations reported by
-the profiler were about 237, 316 and 160 MiB on the three updated boards. The 1080p Groves
-scene took 5.17–5.24 s to load, compared with 4.41–4.68 s on UI. Industrial Park took
-2.62–3.33 s compared with 2.66–2.67 s. Other hardware, cache state, larger scenes and
-concurrent workloads can change these numbers.
+The slowest of the 7,200 measured frames took 9.491 ms. Industrial Park loaded in
+5.29–5.66 s versus 4.15–4.44 s on UI. The 18 × 18 review boards Groves and Hollows
+cover vegetation and sunken floors. Groves loaded in 6.89–8.24 s versus 5.56–5.99 s.
+Hollows took 3.07–3.31 s versus 2.69–2.71 s. The updated device-local allocations were
+about 238, 316 and 160 MiB respectively. Cache state, other processes, larger boards and
+different GPUs can change these figures.
