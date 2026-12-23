@@ -1,5 +1,5 @@
 """The outdoor sports courts: a fenced tennis court and a basketball court, to regulation plans at the hex's own scale
-(72 units to 30 m). Each is an asphalt slab under an acrylic colour coat, its lines, worn paint, stains and cracks cut
+(72 units to 30 m). Each is an asphalt slab under an acrylic colour coat, its lines and bare patches cut
 into the surface as geometry, so they stay sharp at any zoom, and its equipment: net, posts and fence; hoops.
 
 The coat's zones are colour slots over the near-white `court-acrylic`. Its weather is vertex colour, which never repeats:
@@ -164,8 +164,8 @@ def dense(path, step):
     return result
 
 
-def stroke(path, width=LINE, taper=False):
-    """The outline of a painted line or a crack, mitred at its bends: one ring, or the two of a closed path."""
+def stroke(path, width):
+    """The outline of a painted line, mitred at its bends: one ring, or the two of a closed path."""
     closed = math.dist(path[0], path[-1]) < 1e-6
     sides = ([], [])
     for i, p in enumerate(path):
@@ -173,7 +173,7 @@ def stroke(path, width=LINE, taper=False):
         after = path[i+1] if i+1 < len(path) else path[1] if closed else None
         turns = [((b[1]-a[1])/math.dist(a, b), (a[0]-b[0])/math.dist(a, b)) for a, b in ((before, p), (p, after)) if a and b]
         nx, ny = (sum(t[k] for t in turns)/len(turns) for k in (0, 1))
-        half = width/2*(min(1, .15+2.4*min(i, len(path)-1-i)/len(path)) if taper else 1)/(nx*nx+ny*ny)
+        half = width/2/(nx*nx+ny*ny)
         for side, sign in zip(sides, (1, -1)):
             side.append((p[0]+sign*nx*half, p[1]+sign*ny*half))
     return [*sides] if closed else [[*sides[0], *reversed(sides[1]), sides[0][0]]]
@@ -191,18 +191,6 @@ def rectangle(x, y):
 def mirrored(lines):
     """Lines of the court's +y end and their twins at the other."""
     return lines+[([(-x, -y) for x, y in path], width) for path, width in lines]
-
-
-def crack(start, heading, length, rng):
-    """A crack's path: it wanders about its heading in short reaches, as asphalt tears between its stones."""
-    path, turn = [start], 0
-    while length > 0:
-        reach = rng.uniform(.3, .75)
-        turn = .55*turn+rng.gauss(0, 21)
-        path.append((path[-1][0]+reach*math.cos(math.radians(heading+turn)), path[-1][1]+reach*math.sin(math.radians(heading+turn))))
-        heading += rng.gauss(0, 4)
-        length -= reach
-    return path
 
 
 def blob(x, y, reach, rng, points=13):
@@ -248,9 +236,6 @@ class Court:
         rng = random.Random(seed)
         spot = lambda share: (rng.uniform(-share, share)*x, rng.uniform(-share, share)*y)
         self.puddles = [(*spot(.85), rng.uniform(2.0, 4.6), rng.random()*99) for _ in range(7)]
-        side = rng.choice((-1, 1))
-        self.sealed = stroke(crack((side*x*.985, rng.uniform(-.5, .5)*y), 90+side*78, 16, rng), .22)
-        self.cracks = [stroke(crack(spot(.9), rng.uniform(0, 360), rng.uniform(5, 12), rng), .1, True) for _ in range(5)]
         self.bare = []
         while len(self.bare) < 46:
             at = spot(1)
@@ -270,7 +255,7 @@ class Court:
         colour = tinted(colour, (.52, .47, .34), .85*smooth(3.0, 0, rim+3.2*(cloud(x, y, 2.4, s+40)-.45)))
         return tuple(min(1, max(.01, c)) for c in colour)
 
-    def layers(self, step, flaws, lines):
+    def layers(self, step, bare, lines):
         """What is painted, each over those before it: colour slot, colour by point, outlines."""
         painted = lambda coat: lambda x, y: self.weathered(x, y, coat_colour(coat))
         base = 2, painted(self.zones[1][1]), [dense(rectangle(*self.inner), step)]
@@ -283,17 +268,15 @@ class Court:
             return self.weathered(x, y, mix(WHITE, (.50, .51, .49), min(1, max(0, thin))))
         if lines:
             result += [(0, line, stroke(dense(path, step), width)) for path, width in self.lines]
-        if flaws:
+        if bare:
             asphalt = lambda x, y: self.weathered(x, y, mix((.38, .38, .37), (.52, .52, .50), noise(x, y, .5, self.seed+90)))
-            weeds = lambda x, y: mix((.13, .13, .125), (.20, .24, .12), smooth(.45, .7, noise(x, y, 1.6, self.seed+95)))
             result += [(0, asphalt, patch) for patch in self.bare]
-            result += [(0, lambda x, y: (.17, .17, .17), self.sealed)]+[(0, weeds, path) for path in self.cracks]
         return result
 
-    def surface(self, mesh, step, flaws, lines):
+    def surface(self, mesh, step, bare, lines):
         """The coat, triangulated along everything painted on it over a grid of `step` units."""
         x, y = self.inner
-        layers = self.layers(step, flaws, lines)
+        layers = self.layers(step, bare, lines)
         points, links = [], []
         for _, _, outlines in layers:
             for outline in outlines:
@@ -590,7 +573,7 @@ def build(name):
     court, levels, counts = make(), {}, []
     for level, step in enumerate((1.0, 4.5, 16.0)):
         mesh = Mesh()
-        court.surface(mesh, step, flaws=level == 0, lines=level < 2)
+        court.surface(mesh, step, bare=level == 0, lines=level < 2)
         court.slab(mesh, (3.0, 12.0, 99.0)[level])
         equip(mesh, level)
         for mast in masts:
