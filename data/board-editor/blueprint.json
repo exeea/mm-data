@@ -2084,6 +2084,12 @@
       "section": "transportation/bridges"
     },
     {
+      "id": "bridge/military",
+      "label": "Military bridge",
+      "owner": "bridge",
+      "section": "transportation/bridges"
+    },
+    {
       "id": "bridge/natural",
       "label": "Natural bridge",
       "owner": "bridge",

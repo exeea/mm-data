@@ -83,6 +83,22 @@ gradlew :megamek:gpuBoardSmoke --tests *GpuRoadGradeFixtureSmokeTest -Dmegamek.g
 Images are saved under `gpu-board-review/grade-fixture` in the selected build directory. Detailed captures are
 opt-in so an ordinary fixture run does not produce hundreds of images.
 
+## Bridges
+
+**Bridges.board2** (48 × 42) holds every built bridge design, a note naming each case at its northern bank. The four
+eastern columns are military bridges, as units build them during a game.
+
+| Rows | Crossing |
+| --- | --- |
+| 05–07 | A river between banks one level up, and a dry valley |
+| 14–16 | A river level with its banks |
+| 23–25 | A dry canyon four levels deep |
+| 32–38 | Bends, a junction and sloped decks over a river two levels down |
+
+The columns repeat the same designs: standard with and without pillars, truss, a one-hex span, a railway, a field
+repair inside a standard bridge or a higher bank, then military with roads, of one hex or a level above its banks, without
+roads, and to a higher bank. `examples/32x24 River Crossings.board2` shows the three designs side by side in a meadow.
+
 ## Reported source-map checks
 
 `GpuRoadRampSourceSmokeTest` keeps close top/45°/225° views in Classic and Enhanced for these reported locations.

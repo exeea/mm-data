@@ -826,26 +826,28 @@ Z=18: one default board level, visible at useful proportions in ordinary GLB
 viewers. Placement fits their actual bounds to the game's feature height;
 interior floors/columns share the shell's coordinates and placement. Wall UVs
 and facade repetition remain independent of these authored coordinates.
-Crops retain their legacy height-one convention. Bridge decks, kerbs and trusses
-are generated and cached at runtime by `BoardBridgeMesh` and `BoardBridgeTruss`.
+Crops retain their legacy height-one convention. Bridge spans are generated at
+runtime: the standard concrete arch bridge by `BoardBridgeMesh`, a truss's steel by
+`BoardBridgeTruss` and the military bridge units build in play by `BoardBridgeMilitary`.
 Their outlines follow the shared road footprint and the actual railway routes
-on the deck. Kerbs and trusses follow the outside of the joined deck and leave
+on the deck. Parapets, trusses and panels follow the outside of the joined deck and leave
 connected exits open. Five- and six-way road junctions retain their roundabout
 islands; railway junctions have clear centres. No per-pattern span GLBs are used.
 The runtime places each span at the bridge elevation plus the road surface
 clearance. Board scale applies uniformly; terrain-level height affects only
 elevation, never slab thickness or rail height.
 The deck uses shared road asphalt and the road's normal/surface maps, lighting
-and world-space texture phase. Sides and underside use shared repeating concrete.
+and world-space texture phase. Concrete sides, arches, parapets, piers and abutments take
+`structures/common/bridge-concrete`.
 
 Two concrete kits complete the deck; each is a set of root meshes named `<part>-lod0`/`-lod1`, outside
-the manifest. `bridges/bridge-terminal.glb` is the bank end block. `bridges/bridge-pier.glb` is the hammerhead
-pier that stands under a deck joint, on the edge two bridge hexes share, never at a hex centre (56 triangles
-at LOD0, 40 at LOD1). Its origin is the edge midpoint; X runs along the edge (across the deck), Y along the
-deck. Three parts keep the pier undistorted at any height: `bridge-pier-cap` (17 by 9, Z=0 at the deck
-underside, top 0.75 up inside the slab, tapered soffit at Z=-6), `bridge-pier-shaft` (11 by 8 with chamfered
-corners, unit height Z=0..1, no end faces; stretched between footing and cap) and `bridge-pier-footing`
-(16 by 13, Z=0 at the floor, a 1-unit lip, buried 6). The runtime (`BoardBridgeFooting`) places one pier under
+the manifest. `bridges/bridge-terminal.glb` is the bank end block. `bridges/bridge-pier.glb` is the wall
+pier with rounded cutwater noses that stands under a deck joint, on the edge two bridge hexes share, never at a
+hex centre (188 triangles at LOD0, 76 at LOD1). Its origin is the edge midpoint; X runs along the edge (across the
+deck), Y along the deck. Three parts keep the pier undistorted at any height: `bridge-pier-cap` (39 by 9, Z=0 at
+the deck underside, top 0.75 up inside the deck, soffit at Z=-2.4), `bridge-pier-shaft` (36 by 7 at its head, 38 by
+8 at its foot, unit height Z=0..1, no end faces; stretched between footing and cap) and `bridge-pier-footing`
+(41 by 12, Z=0 at the floor, a 1-unit lip, buried 6). The runtime (`BoardBridgeFooting`) places one pier under
 each joint of a bridge whose Pillars toggle is on: each of the two hexes builds the half on its own side of the
 edge, cut at the kit's mirror plane and closed by its section there, so the pier must stay mirror-symmetric in X
 and Y and each part convex. `bridges/maglev-pier.glb` is the same kit for the elevated maglev's pillars, with
