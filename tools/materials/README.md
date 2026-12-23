@@ -5,6 +5,9 @@ A Material Maker graph at `<folder>/<name>/<name>.ptex` authors the matching `<f
 The game reads the resource, its factors and the original maps. The shared container detail and diagnostic
 panel are separate resources. The [audit](AUDIT.md) explains which artwork was retained.
 
+Keep export instructions and source notes here and in the source register. The editable
+graphs contain the material controls, connected nodes and export settings.
+
 For a material's file, source and use, start with [Common](COMMON.md) and add the table for
 [Enhanced](ENHANCED.md) or [Classic](CLASSIC.md). A material appears in just one list. The tables
 include uses outside the ground pass, such as bridge surfaces, building parts and unit finishes.
@@ -99,6 +102,8 @@ the live pigment. Changing a leaf does not require new views.
 `metadata/mmFittings` selects the fitted surface in MegaMek's `model-fittings.glsl` or its matching CPU path.
 The remaining vector components come from the graph's controls. They place paint, rims, glazing, structural
 bands and lights in the model's original UV space. `metadata/mmCutout` marks fitted openings.
+The cactus skin controls the depth of the ribs and the spacing and size of the spine clusters.
+The heavy industrial kit uses the original artwork fitted to each component.
 The four passenger cars use model geometry for their panels, glazing, lamps, rims and trim.
 The four bodies share `structures/vehicles/car`. Each model keeps its own UVs and Paint slot
 with 19 colour presets. Glazing, reflectors, wheels and tread use their own materials.
