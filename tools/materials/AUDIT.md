@@ -6,14 +6,14 @@ board layouts, river updates, welded mushroom cups and frozen-shore correction.
 
 | Material list | Where the game uses it |
 | --- | --- |
-| [Common](COMMON.md) | 141 shared materials, including exposed bridge faces, plus decals, unit overlays and nine unbound structural resources |
-| [Enhanced](ENHANCED.md) | 83 exclusive materials including nine combat brushes, plus eight unbound resources |
-| [Classic](CLASSIC.md) | 12 exclusive materials, plus the 326 original tiles and animations |
+| [Common](COMMON.md) | 137 shared materials, including exposed bridge faces, plus decals, unit overlays and nine unbound structural resources |
+| [Enhanced](ENHANCED.md) | 81 exclusive materials including nine combat brushes, plus eight unbound resources |
+| [Classic](CLASSIC.md) | 11 exclusive materials, plus the 326 original tiles and animations |
 
 For either mode, read its own table together with Common. Every installed `.tres` occurs once.
 We inspected the game bindings, captured both palettes on 23 boards and exercised the bridge
 types with and without artwork from an adjacent bank. A material that the renderer allocates
-but never draws in a mode is excluded from that mode's count. Of 149 catalog materials
+but never draws in a mode is excluded from that mode's count. Of 144 catalog materials
 referenced by the model materials, only `rubble-fines` was listed without a mesh primitive.
 The Enhanced appendix records it alongside seven unbound foliage resources.
 
@@ -39,13 +39,40 @@ establishes nothing about how it was made.
 | Total | 261 | Original library |
 
 Eight new materials separate three plant cards, car glass, car reflectors, crate paint,
-demolition hessian and fine scorch detail. This gives 253 resources with 251 editable
-projects. The other two resources are the diagnostic panel and shared container fittings.
+demolition hessian and fine scorch detail. After the initial migration, six entries were folded
+into existing materials and an unreachable road shoulder was retired. This leaves 246 resources
+with 244 editable projects. The other two resources are the diagnostic panel and shared container fittings.
 
-The 181 migrated materials use **711 map paths, 504 distinct original PNGs and 125 supplier
+The 175 migrated materials use **690 map paths, 504 distinct original PNGs and 125 supplier
 assets**. Some paths use the same file. The board texture directory grew from 294.48 to
-1,848.91 MiB of PNGs. Images stored beside the projects fell from 286.47 to 24.14 MiB.
+1,795.07 MiB of PNGs. Images stored beside the projects fell from 286.47 to 24.10 MiB.
 The additional installed size is the cost of retaining the supplied files at full resolution.
+
+### Shared materials
+
+The comparison covered 31,878 pairs in the 253-entry library. For exact matches we checked
+the graph inputs, bound image bytes, shader parameters, UVs and scale. For similar materials
+we also compared Vulkan samples and checked the model and terrain bindings.
+
+| Former resource | Current use | Reason |
+| --- | --- | --- |
+| `structures/vehicles/car-hatchback`, `car-minivan`, `car-wagon` | `structures/vehicles/car` | The three finishes differed in roughness and metallic strength. Each shape retains its UVs, paint presets, glass, reflectors and wheels. |
+| `vegetation/forest-broadleaf-snow-cutout` | `vegetation/broadleaf-snow-cutout` | The shared graph controls woodland coverage. Winter orchards keep their own glTF cutoff so the denser leaves cast the same shadows. |
+| `terrain/classic/lunar` | `terrain/classic/rock` | The handmade source, exported image and settings matched. Only the Classic wall binding changed. |
+| `scenery/tunnel-concrete` | `structures/common/cast-concrete` | Both used the same original maps. The shared finish is slightly cooler and less pronounced. The ground portal keeps its distinct facing and UV regions. |
+| `terrain/surfaces/sand-verge` | Retired | Road shoulders use the underlying geology. SAND is a cover and never selected this road material. Its four maps remain in `desert-floor`. |
+
+This removed 22 duplicate runtime images and one duplicate project input, totalling 53.87 MiB.
+Every unique image was retained. Three exact pairs remain in the bark library. The forest and
+standalone variants have separate model bindings or a reserved project. Identical images alone
+do not establish that the same material can serve two roles.
+
+We checked 28 relinked GLBs against their previous binary chunks, mesh data, UVs and node trees.
+All 240 tree comparisons (40 models at six distances) matched pixel for pixel. The same test
+covered the cars and three tunnel forms at daytime and night, with 32 repeatable views.
+Fifteen road views checked normal desert, gameplay SAND, their boundary and two sunken panels.
+The road used gravel on both surfaces. SAND contributed 94% of the ground cover in the test
+hexes, with the local geology still visible through wind-scoured patches.
 
 ### Retained artwork and exceptions
 
@@ -92,7 +119,7 @@ here to the nearest millimetre. Model dimensions describe the object, so they ar
 For ambientCG, sizes such as [Concrete 046](https://ambientcg.com/view?id=Concrete046) refer
 to the full material, including when a prop uses only part of it.
 
-All 55 existing board spans in `materials.json` retain their original values. The game uses the board
+All 54 surviving spans from the original `materials.json` retain their values. The game uses the board
 span for its UVs. A photo can cover a different area in the field. On `dirt-floor`, for example,
 the 1.3 m scan covers 12 m of board, keeping gravel visible at play distance. The map details
 and CSV show both measurements so differences in the apparent size of features can be reviewed.
@@ -153,14 +180,14 @@ review only. They never supply replacement texture files.
 The source checks covered ambientCG ZIP lengths and entries plus the Poly Haven file sizes
 and published MD5 values. Every installed supplier image matched the original by SHA-256.
 The same comparison on the Git blobs checked every new or modified tracked image. Other
-retained material images matched UI. The comparison covers all 1,178 former and 937 current
-board texture PNGs. Of 620 images previously stored beside the projects, 74 remain unchanged.
+retained material images matched UI. The comparison covers all 1,178 former and 915 current
+board texture PNGs. Of 620 images previously stored beside the projects, 73 remain unchanged.
 The source register in the review also covers 18 superseded tool references.
 
-The customized Material Maker native MCP validated all 251 graphs. A descriptor-only
-export of each of the 181 migrated projects matched its installed resource, including
-custom parameters. The staged game matched the data checkout by SHA-256 for all 937 PNGs,
-253 descriptors, three Godot shaders, the catalog and the damage notes.
+The customized Material Maker native MCP validated all 244 graphs. A descriptor-only
+export of each of the 175 migrated projects matched its installed resource, including
+custom parameters. The staged game matched the data checkout by SHA-256 for all 915 PNGs,
+246 descriptors, three Godot shaders, the catalog and the damage notes.
 
 From `mm-data/tools`, run the following integrity and geometry tests.
 

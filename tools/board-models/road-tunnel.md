@@ -26,9 +26,9 @@ The headwall, cap, shell front and wing walls use `scenery/tunnel-portal`, with 
 [Concrete Layers](https://polyhaven.com/a/concrete_layers). The face coordinates in `sources/regions.json`
 still define the clamped UVs in `road_tunnel.py`. The bridge portal keeps its own material.
 
-The bridge portal and every lining use `scenery/tunnel-concrete` from
+The bridge portal and every lining use `structures/common/cast-concrete` from
 [Concrete Wall 009](https://polyhaven.com/a/concrete_wall_009). Their base colour
-names its albedo (`../../textures/scenery/tunnel-concrete_albedo.png`) and its `.tres` supplies the
+names its albedo (`../../textures/structures/common/cast-concrete_albedo.png`) and its `.tres` supplies the
 other channels. The retaining walls and dragon's teeth use the same material. The GLBs embed no images. The floor names
 `roads/asphalt`; at runtime it receives its approach's
 road material (asphalt, gravel or dirt), including the existing normal/surface

@@ -121,7 +121,7 @@ vertex-coloured faces the board's weathered paint and glass, as it did the plain
 The industrial vehicles and parking structures retain their face projections. The four passenger cars use
 curved body sections, modelled window frames, lamps, mirrors and wheels at close range. Their three levels
 share the Paint slot and 19 presets. Edit [car_body.py](../../../tools/vehicle-assets/car_body.py) for the shapes
-and [the vehicle projects](../../../tools/materials/structures/vehicles) for the finishes. Rebuild the four cars
+and [car.ptex](../../../tools/materials/structures/vehicles/car/car.ptex) for the shared body finish. Rebuild the four cars
 with `python tools/vehicle-assets/build.py model car car-hatchback car-minivan car-wagon`.
 Authoring sources and the reproducible build are in `tools/board-models/seaport/`; rerun that build after changing
 the source container or exporting its underlying Material Maker materials.

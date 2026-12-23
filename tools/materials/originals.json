@@ -3637,15 +3637,6 @@
         "heightmap": "TreeEnd002_1K-PNG_Displacement.png"
       }
     },
-    "scenery/tunnel-concrete": {
-      "asset": "concrete_wall_009",
-      "reason": "Weathered formwork on tunnel and retaining walls.",
-      "maps": {
-        "albedo": "concrete_wall_009_diff_1k.png",
-        "orm": "concrete_wall_009_arm_1k.png",
-        "normal": "concrete_wall_009_nor_gl_1k.png"
-      }
-    },
     "scenery/tunnel-portal": {
       "asset": "concrete_layers",
       "reason": "Exposed lifts of concrete on the arched portal and wing walls.",
@@ -3657,7 +3648,7 @@
     },
     "structures/common/cast-concrete": {
       "asset": "concrete_wall_009",
-      "reason": "Pale cast surface with small shutter lines.",
+      "reason": "Poured concrete with shutter marks on structural elements, tunnel linings, bridge portals and retaining walls.",
       "maps": {
         "albedo": "concrete_wall_009_diff_1k.png",
         "orm": "concrete_wall_009_arm_1k.png",
@@ -4198,36 +4189,9 @@
         "normal": "Metal049C_1K-PNG_NormalGL.png"
       }
     },
-    "structures/vehicles/car-hatchback": {
-      "asset": "Metal049C",
-      "reason": "Glossy neutral enamel across the curved panels, with a choice of 19 colours. Glass, mirrors, running gear and trim have their own geometry and finishes.",
-      "maps": {
-        "albedo": "Metal049C_1K-PNG_Color.png",
-        "roughness": "Metal049C_1K-PNG_Roughness.png",
-        "normal": "Metal049C_1K-PNG_NormalGL.png"
-      }
-    },
-    "structures/vehicles/car-minivan": {
-      "asset": "Metal049C",
-      "reason": "Glossy neutral enamel across the curved panels, with a choice of 19 colours. Glass, mirrors, running gear and trim have their own geometry and finishes.",
-      "maps": {
-        "albedo": "Metal049C_1K-PNG_Color.png",
-        "roughness": "Metal049C_1K-PNG_Roughness.png",
-        "normal": "Metal049C_1K-PNG_NormalGL.png"
-      }
-    },
     "structures/vehicles/car-reflector": {
       "asset": "Metal049C",
       "reason": "Daytime running-light guides and narrow rings around the headlamp projectors. The lenses, turn indicators and rear reflectors respond separately to sunlight.",
-      "maps": {
-        "albedo": "Metal049C_1K-PNG_Color.png",
-        "roughness": "Metal049C_1K-PNG_Roughness.png",
-        "normal": "Metal049C_1K-PNG_NormalGL.png"
-      }
-    },
-    "structures/vehicles/car-wagon": {
-      "asset": "Metal049C",
-      "reason": "Glossy neutral enamel across the curved panels, with a choice of 19 colours. Glass, mirrors, running gear and trim have their own geometry and finishes.",
       "maps": {
         "albedo": "Metal049C_1K-PNG_Color.png",
         "roughness": "Metal049C_1K-PNG_Roughness.png",
@@ -4245,7 +4209,7 @@
     },
     "structures/vehicles/car": {
       "asset": "Metal049C",
-      "reason": "Glossy neutral enamel across the curved panels, with a choice of 19 colours. Glass, mirrors, running gear and trim have their own geometry and finishes.",
+      "reason": "A single paint mask and reflective finish serve the sedan, hatchback, minivan and wagon. Colour presets remain on the models.",
       "maps": {
         "albedo": "Metal049C_1K-PNG_Color.png",
         "roughness": "Metal049C_1K-PNG_Roughness.png",
@@ -4649,16 +4613,6 @@
         "heightmap": "Ground079L_1K-PNG_Displacement.png"
       }
     },
-    "terrain/surfaces/sand-verge": {
-      "asset": "dry_ground_rocks",
-      "reason": "Scattered stones breaking up a dry sand margin.",
-      "maps": {
-        "albedo": "dry_ground_rocks_diff_1k.png",
-        "orm": "dry_ground_rocks_arm_1k.png",
-        "normal": "dry_ground_rocks_nor_gl_1k.png",
-        "heightmap": "dry_ground_rocks_disp_1k.png"
-      }
-    },
     "terrain/surfaces/scatter-stone": {
       "asset": "rock_04",
       "reason": "Natural stone grain sized for the individual boulders.",
@@ -4839,7 +4793,7 @@
     },
     "vegetation/broadleaf-snow-cutout": {
       "asset": "Leaf003",
-      "reason": "Winter sprig with the same stem and tip as the green version. The canopy shader adds snow.",
+      "reason": "Shared winter spray for forest and orchard crowns. The canopy shader adds snow. Orchard models preserve their own leaf coverage.",
       "maps": {
         "albedo": "Leaf003_1K-PNG_Color.png",
         "roughness": "Leaf003_1K-PNG_Roughness.png",
@@ -4983,17 +4937,6 @@
     "vegetation/forest-broadleaf-cutout": {
       "asset": "Leaf003",
       "reason": "A complete compound leaf with the petiole anchored at the foot of the branch.",
-      "maps": {
-        "albedo": "Leaf003_1K-PNG_Color.png",
-        "roughness": "Leaf003_1K-PNG_Roughness.png",
-        "ao": "Leaf003_1K-PNG_AmbientOcclusion.png",
-        "normal": "Leaf003_1K-PNG_NormalGL.png",
-        "opacity": "Leaf003_1K-PNG_Opacity.png"
-      }
-    },
-    "vegetation/forest-broadleaf-snow-cutout": {
-      "asset": "Leaf003",
-      "reason": "Winter sprig with the same stem and tip as the green version. The canopy shader adds snow.",
       "maps": {
         "albedo": "Leaf003_1K-PNG_Color.png",
         "roughness": "Leaf003_1K-PNG_Roughness.png",

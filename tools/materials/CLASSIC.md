@@ -4,7 +4,7 @@
 
 Classic draws a flat hex top with the original tileset. Each cliff wall repeats the corresponding cross-section below the top. Two additional masks darken its upper edge. For bridges, road surfaces, ice and placed objects see [Common](COMMON.md).
 
-The tables cover **12 materials**. Paths are relative to [data/models/board/textures](../../data/models/board/textures/). Each file links to the resource the game reads. Local sources link to the editable graph where one exists.
+The tables cover **11 materials**. Paths are relative to [data/models/board/textures](../../data/models/board/textures/). Each file links to the resource the game reads. Local sources link to the editable graph where one exists.
 
 ## terrain/classic
 
@@ -15,9 +15,8 @@ The tables cover **12 materials**. Paths are relative to [data/models/board/text
 | fungus | [terrain/classic/fungus.tres](../../data/models/board/textures/terrain/classic/fungus.tres) | [Handmade · Classic](terrain/classic/fungus/fungus.ptex) | Wraps fungal columns in the purple terrain palette. |
 | high-incline-dark | [terrain/classic/high-incline-dark.tres](../../data/models/board/textures/terrain/classic/high-incline-dark.tres) | [Handmade · Classic](terrain/classic/high-incline-dark/high-incline-dark.ptex) | Draws the heavier rim of a steep drop or a marked cliff. |
 | incline-dark | [terrain/classic/incline-dark.tres](../../data/models/board/textures/terrain/classic/incline-dark.tres) | [Handmade · Classic](terrain/classic/incline-dark/incline-dark.ptex) | Darkens the lip of an ordinary drop in the tile artwork. |
-| lunar | [terrain/classic/lunar.tres](../../data/models/board/textures/terrain/classic/lunar.tres) | [Handmade · Classic](terrain/classic/lunar/lunar.ptex) | Covers the vertical regolith wall between lunar hex levels. |
 | mars | [terrain/classic/mars.tres](../../data/models/board/textures/terrain/classic/mars.tres) | [Handmade · Classic](terrain/classic/mars/mars.ptex) | Shows the red cross-section of a Martian column. |
-| rock | [terrain/classic/rock.tres](../../data/models/board/textures/terrain/classic/rock.tres) | [Handmade · Classic](terrain/classic/rock/rock.ptex) | Exposes grey stone below grassland, tropical and rocky hex tops. It also lines molten pools. |
+| rock | [terrain/classic/rock.tres](../../data/models/board/textures/terrain/classic/rock.tres) | [Handmade · Classic](terrain/classic/rock/rock.ptex) | Exposes grey stone below grassland, tropical, rocky and lunar hex tops. It also lines molten pools. |
 | sand | [terrain/classic/sand.tres](../../data/models/board/textures/terrain/classic/sand.tres) | [Handmade · Classic](terrain/classic/sand/sand.ptex) | Covers sand and desert drops and the dry edges of Classic waterways. |
 | snow | [terrain/classic/snow.tres](../../data/models/board/textures/terrain/classic/snow.tres) | [Handmade · Classic](terrain/classic/snow/snow.ptex) | Covers the vertical cut at the edge of a snowfield. |
 | volcano | [terrain/classic/volcano.tres](../../data/models/board/textures/terrain/classic/volcano.tres) | [Handmade · Classic](terrain/classic/volcano/volcano.ptex) | Shows dark volcanic rock below a lava-field hex. |

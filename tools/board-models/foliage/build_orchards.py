@@ -232,6 +232,8 @@ def model(scene, lod):
     # The photographic spray covers less than half its card. Keep the filtered
     # leaves visible when mipmaps average that coverage into a subpixel footprint.
     mats[1]['alphaTest'] = .3
+    # This dense winter crown keeps its own threshold even on the last mesh and in its shadow.
+    mats[1]['extras']['mmSnow']['useGltfCutoff'] = True
     mats.append(dict(id='fruit', diffuse=[1, 1, 1], roughness=1, metallic=0, textures=[
         dict(id='fruit', type=role, filename=f'../textures/vegetation/apple-skin_{suffix}.png')
         for role, suffix in [('DIFFUSE', 'albedo'), ('NORMAL', 'normal'), ('AMBIENT', 'orm')]]))

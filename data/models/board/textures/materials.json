@@ -129,10 +129,6 @@
       "pixels": 1024,
       "metres": 12.0
     },
-    "terrain/surfaces/sand-verge": {
-      "pixels": 1024,
-      "metres": 12.0
-    },
     "terrain/surfaces/arid-cliff": {
       "pixels": 1024,
       "metres": 12.0
@@ -258,7 +254,6 @@
     "scenery/rubble-timber",
     "scenery/timber-bark",
     "scenery/timber-endgrain",
-    "scenery/tunnel-concrete",
     "scenery/tunnel-portal",
     "structures/buildings/building-light-far",
     "structures/buildings/debug-panels",
@@ -355,10 +350,7 @@
     "structures/vehicles/bulldozer",
     "structures/vehicles/car",
     "structures/vehicles/car-glass",
-    "structures/vehicles/car-hatchback",
-    "structures/vehicles/car-minivan",
     "structures/vehicles/car-reflector",
-    "structures/vehicles/car-wagon",
     "structures/vehicles/car-wheel",
     "structures/vehicles/crawler-crane",
     "structures/vehicles/heavy-wheel",
@@ -373,7 +365,6 @@
     "terrain/classic/fungus",
     "terrain/classic/high-incline-dark",
     "terrain/classic/incline-dark",
-    "terrain/classic/lunar",
     "terrain/classic/mars",
     "terrain/classic/rock",
     "terrain/classic/sand",
@@ -409,7 +400,6 @@
     "vegetation/forest-bark",
     "vegetation/forest-birch-bark",
     "vegetation/forest-broadleaf-cutout",
-    "vegetation/forest-broadleaf-snow-cutout",
     "vegetation/forest-cinder-bark",
     "vegetation/forest-cinder-cutout",
     "vegetation/forest-conifer-cutout",

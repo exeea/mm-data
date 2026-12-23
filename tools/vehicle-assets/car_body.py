@@ -86,7 +86,7 @@ LENS = ('structures/vehicles/car-reflector', WHITE)
 SMOKED = ('structures/common/reflective-glass', (.95, .60, .59))
 
 
-def projection(name, car):
+def projection(car):
     w, h = car['side']
     pw, ph = car['plan']
     fw, fh, fx = car['front']
@@ -94,7 +94,7 @@ def projection(name, car):
     scale = car['length']/w
     roof = car['peak']*scale
     plan = car['length']/pw
-    return Sheet(name, {
+    return Sheet('car', {
         'side': {'box': (0, 0, w, h), 'rect': (0, 0, .70, .44),
                  'map': lambda x, y, z: (w/2+y/scale, h-z/scale)},
         'front': {'box': (0, 0, fw, fh), 'rect': (.70, 0, 1, .44),
@@ -112,7 +112,7 @@ def interpolate(a, b, t):
 class Car(Shell):
     def __init__(self, name, lod, paint):
         spec = CARS[name]
-        super().__init__(projection(name, spec), paint)
+        super().__init__(projection(spec), paint)
         self.body = (self.sheet.key, paint)
         self.controls = PROFILES[name]
         self.half = spec['width']

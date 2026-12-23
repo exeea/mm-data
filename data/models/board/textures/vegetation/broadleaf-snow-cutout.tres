@@ -22,4 +22,5 @@ metadata/mmOpacity = ExtResource( 5 )
 uv1_offset = Vector3(0.0234375, 0.0908203125, 0)
 uv1_scale = Vector3(0.4423828125, 0.849609375, 1)
 metadata/mmQuarterTurns = 0
+metadata/mmMeshCutoffs = Vector3(0.3, 0.3, 0.12)
 

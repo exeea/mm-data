@@ -8,7 +8,7 @@ made. On the ground portals the cap's top and back carry a dust tint in the vert
 the scree meets the concrete; the bridge portal, set into clean cast walls, keeps a plain cap and has no wings.
 
 The ground portals' headwall, cap and wing walls use scenery/tunnel-portal. Each face retains its measured
-UV region on the concrete. The lining uses scenery/tunnel-concrete.
+UV region on the concrete. The lining and bridge portal use structures/common/cast-concrete.
 
 Run: python road_tunnel.py     (standard library only; the portals as first made come from the commit below)
 Contract: road-tunnel.md (the headwall's numbers are HEADWALL there and in BoardTunnel).
@@ -62,6 +62,10 @@ def first(path):
     for node in model['nodes']:
         if node.get('translation') == [0, 0, 0]:
             del node['translation']
+    for material in model['materials']:
+        if material['id'] != 'tunnel-floor':
+            for texture in material['textures']:
+                texture['filename'] = '../../textures/structures/common/cast-concrete_albedo.png'
     return model
 
 

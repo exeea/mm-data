@@ -29,8 +29,12 @@ Terrain surfaces are named `<surface>-<role>`: the ground type, then what the ma
 bedrock), `bank` (soil on banks), `cap` (mesa cap plates) or `floor` (what gathers in sunken ground,
 in place of the ground from level -1 down: every natural family but sand and snow has one; sand, snow and concrete keep their ground).
 `temperate-*` is shared by grassland, dirt, rock, concrete, snow and tropical ground, `arid-*` by sand
-and desert; `biome-*` serve fields, marsh and mud, and a few name their one use (`sand-verge`,
-`concrete-mulch`, `ground-scorch`, `scatter-stone`).
+and desert. `biome-*` serve fields, marsh and mud. Other surfaces include
+`concrete-mulch`, `ground-scorch` and `scatter-stone`.
+
+The desert theme uses `desert-ground` at level zero and `desert-floor` for exposed hardpan
+and hollows. Gameplay SAND adds the distinct ripples of `sand-ground` over the local geology.
+A paved road across either has the same gravel shoulder. Snow covers that shoulder with `snow-ground`.
 
 ## The material
 
@@ -86,6 +90,9 @@ can read the same original file. The renderer interprets each value at load or d
 uses the same selection for colour, depth, shadow and planting. Winter variants retain their GLB `mmSnow`
 overrides. The optional Near, Middle and Far cutoff controls export as `metadata/mmMeshCutoffs`.
 They compensate for changes in spray count between the three mesh levels. The quad keeps its own glTF cutoff.
+Winter woodland and orchard trees share `vegetation/broadleaf-snow-cutout`. A dense orchard crown sets
+`mmSnow.useGltfCutoff` to keep its glTF threshold of 0.30 across the mesh levels, including shadow casting.
+Woodland trees take the graph's thresholds of 0.30, 0.30 and 0.12.
 At a distance, the game projects depth, normals, coverage and UVs from the plant mesh and samples
 the live pigment. Changing a leaf does not require new views.
 
@@ -93,7 +100,8 @@ the live pigment. Changing a leaf does not require new views.
 The remaining vector components come from the graph's controls. They place paint, rims, glazing, structural
 bands and lights in the model's original UV space. `metadata/mmCutout` marks fitted openings.
 The four passenger cars use model geometry for their panels, glazing, lamps, rims and trim.
-The Paint slot keeps the body colour independent of those parts.
+The four bodies share `structures/vehicles/car`. Each model keeps its own UVs and Paint slot
+with 19 colour presets. Glazing, reflectors, wheels and tread use their own materials.
 Projected decals and ground damage use the original brushes with their own opacity and placement.
 The [damage notes](../../data/models/board/textures/terrain/damage/README.md) describe impact shapes.
 
@@ -151,8 +159,8 @@ road shader. U runs across the width and V follows the course. `roads/markings` 
 grain in Material Maker. The renderer masks and tints it for lines, arrows and junctions. Edit
 `terrain/surfaces/concrete-ground` for pavement and the exposed concrete base beneath a poured road.
 Bridge parapets, piers and abutments use `terrain/surfaces/concrete-bank`. The truss colour
-tints `structures/common/painted-steel`. Precast retaining walls beside road cuts use
-`scenery/tunnel-concrete`.
+tints `structures/common/painted-steel`. Precast retaining walls, tunnel linings and the bridge
+portal use `structures/common/cast-concrete`. The two ground portals retain `scenery/tunnel-portal`.
 
 `vegetation/hedge-foliage` covers clipped hedges, shrubs and the foliage under flowers.
 `vegetation/dry-grass` supplies the dry grass tufts. The palm cutouts have their own artwork.

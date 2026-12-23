@@ -49,9 +49,9 @@ class RoadCarTest(unittest.TestCase):
         glass = (TEXTURES / 'structures/vehicles/car-glass.tres').read_text()
         self.assertIn('transparency = 1', glass)
         self.assertIn('blend_mode = 4', glass)
+        body = 'structures/vehicles/car'
+        self.assertIn('metadata/mmPaintMask = true', (TEXTURES / (body+'.tres')).read_text())
         for name in CARS:
-            body = 'structures/vehicles/'+name
-            self.assertIn('metadata/mmPaintMask = true', (TEXTURES / (body+'.tres')).read_text())
             for lod in range(3):
                 with self.subTest(car=name, level=lod):
                     model = read_glb(VEHICLES / (name+'.glb'), lod)
@@ -63,6 +63,8 @@ class RoadCarTest(unittest.TestCase):
                     materials = {m['id']: m for m in model['materials']}
                     parts = {p['meshpartid']: p['materialid'] for p in model['nodes'][0]['parts']}
                     self.assertIn(body, parts.values())
+                    self.assertIn('../../textures/'+body+'_albedo.png',
+                                  [texture['filename'] for texture in materials[body]['textures']])
                     self.assertEqual(lod == 0, PANE in parts.values())
                     for part in mesh['parts']:
                         key = parts[part['id']]

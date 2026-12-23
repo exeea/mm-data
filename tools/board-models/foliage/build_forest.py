@@ -42,7 +42,7 @@ def surface(name):
                 bark_texture='forest-birch-bark' if birch else 'forest-cinder-bark' if volcanic else 'forest-bark',
                 bark_maps=('albedo', 'normal', 'orm'), leaves=TINTS[name], winter=not volcanic,
                 cutout='forest-cinder' if volcanic else 'forest-willow' if willow else 'forest-broadleaf',
-                snow_cutout='forest-broadleaf')
+                snow_cutout='broadleaf')
 
 
 def crown_order(polygons):
