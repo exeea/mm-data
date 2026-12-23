@@ -4,9 +4,9 @@
 
 These materials are exclusive to Enhanced. The renderer chooses the ground, wall, rim, debris and basin materials independently. The [shared ground and cliff table](COMMON.md#terrainsurfaces) contains the main surface of each terrain family, because Classic also uses those materials on bridges and props.
 
-The tables cover **75 materials**. A separate table lists [another 7 resources with no active binding](#no-active-binding). Paths are relative to [data/models/board/textures](../../data/models/board/textures/). Each file links to the resource the game reads. Local sources link to the editable graph where one exists.
+The tables cover **84 materials**. A separate table lists [another 7 resources with no active binding](#no-active-binding). Paths are relative to [data/models/board/textures](../../data/models/board/textures/). Each file links to the resource the game reads. Local sources link to the editable graph where one exists.
 
-Classic can allocate some of the same floor, beach and riverbed textures while preparing the terrain palette. The sculpted surfaces that display those layers belong to Enhanced. Classic uses its own tiles for geysers, rubble and fortifications.
+Classic can allocate some of the same floor, beach and riverbed textures while preparing the terrain palette. The sculpted surfaces that display those layers belong to Enhanced. Classic uses its own tiles for geysers, rubble and fortifications. The nine terrain damage brushes paint impacts during Enhanced combat. Classic disables new impact marks. Both modes can display the [original map decals](COMMON.md#decals-and-diagnostic-cards).
 
 ## terrain/surfaces
 
@@ -45,6 +45,20 @@ Classic can allocate some of the same floor, beach and riverbed textures while p
 | --- | --- | --- | --- |
 | lava-crust | [terrain/lava/lava-crust.tres](../../data/models/board/textures/terrain/lava/lava-crust.tres) | [Poly Haven · Mud Cracked Dry 03](https://polyhaven.com/a/mud_cracked_dry_03) | Forms solid walkable plates and the cooled banks of magma flows. The deepest fissures emit light. |
 | lava-flow | [terrain/lava/lava-flow.tres](../../data/models/board/textures/terrain/lava/lava-flow.tres) | [Original UI · origin unverified](terrain/lava/lava-flow/lava-flow.ptex) | Animates moving melt, falls and their radiance. Emission and crust coverage retain separate maps. |
+
+## terrain/damage
+
+| Material | Path and file | Source | What it does |
+| --- | --- | --- | --- |
+| ballistic-blast | [terrain/damage/ballistic-blast.tres](../../data/models/board/textures/terrain/damage/ballistic-blast.tres) | [ImageGen · original UI brush](terrain/damage/ballistic-blast/ballistic-blast.ptex) | Stamps a compact projectile strike on the impact surface. |
+| ballistic-gouge | [terrain/damage/ballistic-gouge.tres](../../data/models/board/textures/terrain/damage/ballistic-gouge.tres) | [ImageGen · original UI brush](terrain/damage/ballistic-gouge/ballistic-gouge.ptex) | Draws a glancing projectile scar along its trajectory. |
+| explosive-blast | [terrain/damage/explosive-blast.tres](../../data/models/board/textures/terrain/damage/explosive-blast.tres) | [ImageGen · original UI brush](terrain/damage/explosive-blast/explosive-blast.ptex) | Leaves a radial blast crater and scattered ejecta. |
+| fire-burn | [terrain/damage/fire-burn.tres](../../data/models/board/textures/terrain/damage/fire-burn.tres) | [ImageGen · original UI brush](terrain/damage/fire-burn/fire-burn.ptex) | Darkens the ground after combustion or a fuel-air event. |
+| laser-blast | [terrain/damage/laser-blast.tres](../../data/models/board/textures/terrain/damage/laser-blast.tres) | [ImageGen · original UI brush](terrain/damage/laser-blast/laser-blast.ptex) | Leaves a concentrated thermal impact at a steep angle. |
+| laser-gouge | [terrain/damage/laser-gouge.tres](../../data/models/board/textures/terrain/damage/laser-gouge.tres) | [ImageGen · original UI brush](terrain/damage/laser-gouge/laser-gouge.ptex) | Cuts a heated line along a grazing laser strike. |
+| plasma-splash | [terrain/damage/plasma-splash.tres](../../data/models/board/textures/terrain/damage/plasma-splash.tres) | [ImageGen · original UI brush](terrain/damage/plasma-splash/plasma-splash.ptex) | Spreads a thermal splash around the point of impact. |
+| ppc-blast | [terrain/damage/ppc-blast.tres](../../data/models/board/textures/terrain/damage/ppc-blast.tres) | [ImageGen · original UI brush](terrain/damage/ppc-blast/ppc-blast.ptex) | Marks a near-normal particle cannon impact. |
+| ppc-gouge | [terrain/damage/ppc-gouge.tres](../../data/models/board/textures/terrain/damage/ppc-gouge.tres) | [ImageGen · original UI brush](terrain/damage/ppc-gouge/ppc-gouge.ptex) | Draws the elongated scar of a glancing particle cannon strike. |
 
 ## scenery
 

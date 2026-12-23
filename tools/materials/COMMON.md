@@ -2,11 +2,11 @@
 
 [Enhanced](ENHANCED.md) · [Classic](CLASSIC.md) · [Source register](originals.json) · [Audit](AUDIT.md)
 
-These materials serve both Classic and Enhanced. The two modes share structure kits, placed objects, road paint, units and damage. A shared model can use a material even when Classic depicts the surrounding terrain with a flat tile.
+These materials serve both Classic and Enhanced. The two modes share structure kits, placed objects, road paint, units and their damage overlays. A shared model can use a material even when Classic depicts the surrounding terrain with a flat tile.
 
-The tables cover **150 materials**. A separate table lists [another 9 resources with no active binding](#no-active-binding). Paths are relative to [data/models/board/textures](../../data/models/board/textures/). Each file links to the resource the game reads. Local sources link to the editable graph where one exists.
+The tables cover **141 materials**. A separate table lists [another 9 resources with no active binding](#no-active-binding). Paths are relative to [data/models/board/textures](../../data/models/board/textures/). Each file links to the resource the game reads. Local sources link to the editable graph where one exists.
 
-In Classic a natural bridge normally takes its top artwork from an adjoining bank. Its exposed sides still use the corresponding rock. A missing land tile leaves the full deck material visible. Built bridges use concrete and steel. The shared ice sheet covers frozen water in both modes. Scorch marks and terrain damage appear when a map or game event calls for them. The original damage brushes and decals are retained by request.
+In Classic a natural bridge normally takes its top artwork from an adjoining bank. Its exposed sides still use the corresponding rock. A missing land tile leaves the full deck material visible. Built bridges use concrete and steel. The shared ice sheet covers frozen water in both modes. A map can place damage decals in both modes. The separate [combat brushes](ENHANCED.md#terraindamage) belong to Enhanced.
 
 ## terrain/surfaces
 
@@ -53,20 +53,6 @@ In Classic a natural bridge normally takes its top artwork from an adjoining ban
 | dirt | [roads/dirt.tres](../../data/models/board/textures/roads/dirt.tres) | [ambientCG · Ground 088](https://ambientcg.com/a/Ground088) | Covers unpaved tracks in compacted earth. |
 | gravel | [roads/gravel.tres](../../data/models/board/textures/roads/gravel.tres) | [Poly Haven · Gravel Floor 03](https://polyhaven.com/a/gravel_floor_03) | Surfaces loose gravel roads and worn approaches. |
 | markings | [roads/markings.tres](../../data/models/board/textures/roads/markings.tres) | [Procedural · Material Maker](roads/markings/markings.ptex) | Supplies the paint for lane markings on the road mesh. |
-
-## terrain/damage
-
-| Material | Path and file | Source | What it does |
-| --- | --- | --- | --- |
-| ballistic-blast | [terrain/damage/ballistic-blast.tres](../../data/models/board/textures/terrain/damage/ballistic-blast.tres) | [ImageGen · original UI brush](terrain/damage/ballistic-blast/ballistic-blast.ptex) | Stamps a compact projectile strike on the impact surface. |
-| ballistic-gouge | [terrain/damage/ballistic-gouge.tres](../../data/models/board/textures/terrain/damage/ballistic-gouge.tres) | [ImageGen · original UI brush](terrain/damage/ballistic-gouge/ballistic-gouge.ptex) | Draws a glancing projectile scar along its trajectory. |
-| explosive-blast | [terrain/damage/explosive-blast.tres](../../data/models/board/textures/terrain/damage/explosive-blast.tres) | [ImageGen · original UI brush](terrain/damage/explosive-blast/explosive-blast.ptex) | Leaves a radial blast crater and scattered ejecta. |
-| fire-burn | [terrain/damage/fire-burn.tres](../../data/models/board/textures/terrain/damage/fire-burn.tres) | [ImageGen · original UI brush](terrain/damage/fire-burn/fire-burn.ptex) | Darkens the ground after combustion or a fuel-air event. |
-| laser-blast | [terrain/damage/laser-blast.tres](../../data/models/board/textures/terrain/damage/laser-blast.tres) | [ImageGen · original UI brush](terrain/damage/laser-blast/laser-blast.ptex) | Leaves a concentrated thermal impact at a steep angle. |
-| laser-gouge | [terrain/damage/laser-gouge.tres](../../data/models/board/textures/terrain/damage/laser-gouge.tres) | [ImageGen · original UI brush](terrain/damage/laser-gouge/laser-gouge.ptex) | Cuts a heated line along a grazing laser strike. |
-| plasma-splash | [terrain/damage/plasma-splash.tres](../../data/models/board/textures/terrain/damage/plasma-splash.tres) | [ImageGen · original UI brush](terrain/damage/plasma-splash/plasma-splash.ptex) | Spreads a thermal splash around the point of impact. |
-| ppc-blast | [terrain/damage/ppc-blast.tres](../../data/models/board/textures/terrain/damage/ppc-blast.tres) | [ImageGen · original UI brush](terrain/damage/ppc-blast/ppc-blast.ptex) | Marks a near-normal particle cannon impact. |
-| ppc-gouge | [terrain/damage/ppc-gouge.tres](../../data/models/board/textures/terrain/damage/ppc-gouge.tres) | [ImageGen · original UI brush](terrain/damage/ppc-gouge/ppc-gouge.ptex) | Draws the elongated scar of a glancing particle cannon strike. |
 
 ## crystal
 
