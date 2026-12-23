@@ -8,15 +8,15 @@ views keep their earlier UI control to show the change.
 | Material list | Where the game uses it |
 | --- | --- |
 | [Common](COMMON.md) | 137 shared materials, including exposed bridge faces, plus decals, unit overlays and nine unbound structural resources |
-| [Enhanced](ENHANCED.md) | 81 exclusive materials including nine combat brushes, plus eight unbound resources |
+| [Enhanced](ENHANCED.md) | 80 exclusive materials including nine combat brushes, plus three unbound resources |
 | [Classic](CLASSIC.md) | 11 exclusive materials, plus the 326 original tiles and animations |
 
 For either mode, read its own table together with Common. Every installed `.tres` occurs once.
 We inspected the game bindings, captured both palettes on 23 boards and exercised the bridge
 types with and without artwork from an adjacent bank. A material that the renderer allocates
-but never draws in a mode is excluded from that mode's count. Of 144 catalog materials
+but never draws in a mode is excluded from that mode's count. Of 143 catalog materials
 referenced by the model materials, only `rubble-fines` was listed without a mesh primitive.
-The Enhanced appendix records it alongside seven unbound foliage resources.
+The Enhanced appendix records it alongside two unbound foliage resources.
 
 [originals.json](originals.json) records the source for every migrated channel. Look up a
 material by its path under `materials`. A filename prefixed with a different asset ID uses
@@ -40,13 +40,13 @@ establishes nothing about how it was made.
 | Total | 261 | Original library |
 
 Eight new materials separate three plant cards, car glass, car reflectors, crate paint,
-demolition hessian and fine scorch detail. After the initial migration, six entries were folded
-into existing materials and an unreachable road shoulder was retired. This leaves 246 resources
-with 244 editable projects. The other two resources are the diagnostic panel and shared container fittings.
+demolition hessian and fine scorch detail. After the initial migration, twelve entries were folded
+into existing materials and an unreachable road shoulder was retired. This leaves 240 resources
+with 238 editable projects. The other two resources are the diagnostic panel and shared container fittings.
 
-The 165 migrated materials use **656 map paths, 496 distinct original PNGs and 123 supplier
+The 159 migrated materials use **630 map paths, 496 distinct original PNGs and 123 supplier
 assets**. Some paths use the same file. The board texture directory grew from 294.48 to
-1,734.60 MiB of PNGs. Images stored beside the projects fell from 286.47 to 30.50 MiB.
+1,690.17 MiB of PNGs. Images stored beside the projects fell from 286.47 to 30.50 MiB.
 The additional installed size is the cost of retaining the supplied files at full resolution.
 
 ### Shared materials
@@ -62,20 +62,40 @@ we also compared Vulkan samples and checked the model and terrain bindings.
 | `terrain/classic/lunar` | `terrain/classic/rock` | The handmade source, exported image and settings matched. Only the Classic wall binding changed. |
 | `scenery/tunnel-concrete` | `structures/common/cast-concrete` | Both used the same original maps. The shared finish is slightly cooler and less pronounced. The ground portal keeps its distinct facing and UV regions. |
 | `terrain/surfaces/sand-verge` | Retired | Road shoulders use the underlying geology. SAND is a cover and never selected this road material. Its four maps remain in `desert-floor`. |
+| `vegetation/bark` | `vegetation/forest-bark` | The pine, orchard and jungle trunks now use the same bark as 40 other models. The maps, settings and graph inputs were identical. |
+| `vegetation/birch-bark` | `vegetation/forest-birch-bark` | All six birch models already used this version. The spare was identical. |
+| `vegetation/volcano/cinder-bark` | `vegetation/forest-cinder-bark` | All eight volcanic models already used this version. The spare was identical. |
+| `vegetation/broadleaf-cutout` | `vegetation/forest-broadleaf-cutout` | The woodland canopy keeps its existing alpha thresholds at all three mesh levels. |
+| `vegetation/volcano/cinder-cutout` | `vegetation/forest-cinder-cutout` | The active volcanic canopy retains its distant silhouette and shadows. |
+| `vegetation/willow-cutout` | `vegetation/forest-willow-cutout` | Willow and garden models keep the active leaf material shared by both modes. |
 
-This removed 22 duplicate runtime images and one duplicate project input, totalling 53.87 MiB.
-The consolidation retained every unique image. Of the 30,135 remaining pairs, three match
-exactly and three share the same leaves with different coverage settings. Only the bark and
-forest-bark pair has both members in use. The other five pairs include a reserved project.
-Across the library, 59 materials in 26 groups share all their maps. Their settings and
-model bindings determine whether they can serve the same purpose.
+The two passes saved **98.31 MiB** by removing 48 duplicate runtime images and one
+duplicate project input. Each pass retained every unique image. The six forest merges
+account for 26 of these files and 44.44 MiB. The three unused leaf materials differed
+only in alpha thresholds. Their live counterparts retain thresholds of 0.30, 0.30 and
+0.12 from the nearest to the most distant mesh.
 
-We checked 28 relinked GLBs against their previous binary chunks, mesh data, UVs and node trees.
+The final scan compared all 28,680 pairs, including 575 shortlisted pairs at full panel
+resolution. No pair matched exactly, differed only in leaf coverage, or qualified as
+a close finish with the same maps and mapping. For close finishes the only allowed
+differences were tint, roughness, metallic strength and normal scale. Both mean and
+95th percentile CIELAB ΔE76 had to be at most 5. There are still 48 materials in
+21 groups sharing all maps. Different settings, scale or bindings justify keeping them.
+
+The first pass checked 28 relinked GLBs against their previous binary chunks, mesh data, UVs and node trees.
 All 240 tree comparisons (40 models at six distances) matched pixel for pixel. The same test
 covered the cars and three tunnel forms at daytime and night, with 32 repeatable views.
 Fifteen road views checked normal desert, gameplay SAND, their boundary and two sunken panels.
 The road used gravel on both surfaces. SAND contributed 94% of the ground cover in the test
 hexes, with the local geology still visible through wind-scoured patches.
+
+The forest pass changed 33 image paths in 15 GLBs. All other JSON values and binary
+chunks matched the previous models. Of the six former materials, only `bark` was in
+use. All 729 vegetation captures matched byte for byte, covering 112 variants at six
+daylight sizes and 19 variants at three night sizes. The 22 matching 3840 × 2400 views
+of Alpine, Jungle and Industrial Park included overheads, oblique views and close-ups.
+Both modes were traced again across 23 boards. The focused run passed 182 game tests
+and 12 Python tests. The asset validator checked 144 features and 532 plant levels.
 
 ### Retained artwork and exceptions
 
@@ -212,17 +232,17 @@ review only. They never supply replacement texture files.
 The source checks covered ambientCG ZIP lengths and entries plus the Poly Haven file sizes
 and published MD5 values. Every installed supplier image matched the original by SHA-256.
 The same comparison on the Git blobs checked every new or modified tracked image. Other
-retained material images matched UI. The comparison covers all 1,178 former and 912 current
+retained material images matched UI. The comparison covers all 1,178 former and 886 current
 board texture PNGs. Of 620 images previously stored beside the projects, 104 remain unchanged.
 The source register in the review also covers 18 superseded tool references.
 
-The customized Material Maker native MCP validated all 244 graphs. A descriptor-only
-export of each of the 165 migrated projects matched its installed resource, including
-custom parameters. The staged game matched the data checkout by SHA-256 for all 912 PNGs,
-246 descriptors, three Godot shaders, the catalog and the damage notes.
+The customized Material Maker native MCP validated all 238 graphs. A descriptor-only
+export of each of the 159 migrated projects matched its installed resource, including
+custom parameters. The staged game matched the data checkout by SHA-256 for all 886 PNGs,
+240 descriptors, three Godot shaders, the catalog and the damage notes.
 
 The native MCP removed 253 comment nodes, including six inside subgraphs. A separate
-description was removed from the vent project. A structural comparison of all 245
+description was removed from the vent project. At that stage a structural comparison of all 245
 `.ptex` files in the data repository, including the freight truck project outside this
 library, found no changes to connections, shader code, image references, exports or
 parameters from that cleanup.
@@ -250,13 +270,13 @@ $env:MEGAMEK_LEGACY_CORPUS = '1'
 .\gradlew.bat :megamek:vulkanBoard -PcheckFireIce=true '-Pboard=unofficial/Drewbacca/16x17 Fire And Ice 2.board'
 ```
 
-All 16 Python tests passed on Windows. The asset validator checked 144 features and 532 plant
+Before the forest merges, all 16 Python tests passed on Windows. The asset validator checked 144 features and 532 plant
 levels. Game checks include full-board previews, close-ups at matched camera positions,
 material-specific probes, and repeated frames with depth and hex picking enabled.
 
 ### Game checks and comparison cameras
 
-The GPU board and decal suite ran 5,122 cases. 5,118 passed and four were skipped on
+Before the forest merges, the GPU board and decal suite ran 5,122 cases. 5,118 passed and four were skipped on
 this Windows host. Two exercise symlink handling and two require macOS or Linux window
 ownership. Checkstyle passed for the game, tests and Vulkan smoke checks.
 The Enhanced corpus covered 2,439 boards
@@ -277,7 +297,7 @@ each appeared in the expected area in both overhead and oblique views.
 | Graphics changes | 53 matched 4K views in ten groups. The groupings reuse board details alongside additional cameras for the arch, roads, grass, shoreline, cactus skin, lava, industrial plant, painted areas, snow and lunar habitat. All 53 pairs repeated exactly. |
 | Calibration | 208 pairs per mode at 1920 × 1200. All Enhanced and Classic views repeated exactly in both builds, including the four Rise views in a separate run. |
 | Surface close-ups | 90 pairs at 3840 × 2400 with the grid hidden and the same 90 with the grid visible. All repeated exactly. The level −1 and level zero tests isolate floor and ground respectively. |
-| Material index | 229 active materials open on board or model comparisons. The 17 unbound resources use labeled panels. Twenty-two model fixtures supply 44 views. Editor examples add 13 views of a hangar, test building, lift and mineral deposits. |
+| Material index | 228 active materials open on board or model comparisons. The 12 unbound resources use labeled panels. Twenty-two model fixtures supply 44 views. Editor examples add 13 views of a hangar, test building, lift and mineral deposits. |
 
 When testing consolidation alone, all 416 calibration views matched the versions before
 sharing when replayed in the same order. Four Enhanced Rise views varied slightly at the

@@ -254,7 +254,7 @@ def materials(kind, spec, snow):
             'textures': {winter_roles[role]: path for role, path in plant_maps(snowy + '-snow-cutout') if role in bound},
             'colourScale': snow_scale(spec)}}
     role = 'snow' if snow and spec.get('source') == 'tree-dead' else spec.get('bark_role', 'bark')
-    texture = spec.get('bark_texture', 'birch-bark' if role == 'bark-birch' else 'bark')
+    texture = spec.get('bark_texture', 'forest-bark')
     bark = {'id': role, 'diffuse': [1, 1, 1], 'roughness': 1, 'metallic': 0,
             'textures': [{'id': role, 'type': kind, 'filename': path}
                          for kind, path in plant_maps(texture, spec.get('bark_maps', ('albedo',)))]}

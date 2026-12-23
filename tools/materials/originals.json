@@ -4602,39 +4602,6 @@
         "heightmap": "rock_ground_disp_1k.png"
       }
     },
-    "vegetation/bark": {
-      "asset": "Bark004",
-      "reason": "Pale scaly bark with vertical plates following the trunk.",
-      "maps": {
-        "albedo": "Bark004_1K-PNG_Color.png",
-        "roughness": "Bark004_1K-PNG_Roughness.png",
-        "ao": "Bark004_1K-PNG_AmbientOcclusion.png",
-        "normal": "Bark004_1K-PNG_NormalGL.png",
-        "heightmap": "Bark004_1K-PNG_Displacement.png"
-      }
-    },
-    "vegetation/birch-bark": {
-      "asset": "Bark009",
-      "reason": "Cream papery bark and horizontal peeling scars for silver trunks.",
-      "maps": {
-        "albedo": "Bark009_1K-PNG_Color.png",
-        "roughness": "Bark009_1K-PNG_Roughness.png",
-        "ao": "Bark009_1K-PNG_AmbientOcclusion.png",
-        "normal": "Bark009_1K-PNG_NormalGL.png",
-        "heightmap": "Bark009_1K-PNG_Displacement.png"
-      }
-    },
-    "vegetation/broadleaf-cutout": {
-      "asset": "Leaf003",
-      "reason": "A complete compound leaf with the petiole anchored at the foot of the branch.",
-      "maps": {
-        "albedo": "Leaf003_1K-PNG_Color.png",
-        "roughness": "Leaf003_1K-PNG_Roughness.png",
-        "ao": "Leaf003_1K-PNG_AmbientOcclusion.png",
-        "normal": "Leaf003_1K-PNG_NormalGL.png",
-        "opacity": "Leaf003_1K-PNG_Opacity.png"
-      }
-    },
     "vegetation/broadleaf-snow-cutout": {
       "asset": "Leaf003",
       "reason": "Shared winter spray for forest and orchard crowns. The canopy shader adds snow. Orchard models preserve their own leaf coverage.",
@@ -4939,35 +4906,6 @@
         "orm": "wild_rooibos_bush_arm_1k.png",
         "normal": "wild_rooibos_bush_nor_gl_1k.png",
         "opacity": "wild_rooibos_bush_alpha_1k.png"
-      }
-    },
-    "vegetation/volcano/cinder-bark": {
-      "asset": "bark_willow_02",
-      "reason": "Deep furrows darkened to charcoal for fire-scarred timber.",
-      "maps": {
-        "albedo": "bark_willow_02_diff_1k.png",
-        "orm": "bark_willow_02_arm_1k.png",
-        "normal": "bark_willow_02_nor_gl_1k.png"
-      }
-    },
-    "vegetation/volcano/cinder-cutout": {
-      "asset": "LeafSet015",
-      "reason": "Autumn red leaf cluster for the cinder trees.",
-      "maps": {
-        "albedo": "LeafSet015_1K-PNG_Color.png",
-        "roughness": "LeafSet015_1K-PNG_Roughness.png",
-        "normal": "LeafSet015_1K-PNG_NormalGL.png",
-        "opacity": "LeafSet015_1K-PNG_Opacity.png"
-      }
-    },
-    "vegetation/willow-cutout": {
-      "asset": "LeafSet026",
-      "reason": "A narrow pinnate spray of green leaves hanging from the original willow twigs.",
-      "maps": {
-        "albedo": "LeafSet026_1K-PNG_Color.png",
-        "roughness": "LeafSet026_1K-PNG_Roughness.png",
-        "normal": "LeafSet026_1K-PNG_NormalGL.png",
-        "opacity": "LeafSet026_1K-PNG_Opacity.png"
       }
     }
   }
