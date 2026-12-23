@@ -10,28 +10,6 @@
   "seed_int": 0,
   "nodes": [
     {
-      "name": "About",
-      "type": "comment",
-      "parameters": {},
-      "node_position": {
-        "x": 0,
-        "y": -350
-      },
-      "size": {
-        "x": 900,
-        "y": 190
-      },
-      "title": "About this material",
-      "text": "lava-flow.tres is a ShaderMaterial of lava-flow.gdshader: export it with this project's own target, File > Export material > Godot > Godot 4 ShaderMaterial (Godot 4 Standard would write a StandardMaterial3D the game refuses). The Export node writes lava-flow_coverage.png, the map the shader adds. Edit SurfaceResponse, HeatResponse. SurfaceResponse's Relief is the heightmap's height range as a percentage of the repeat, rounded to a whole code of the heightmap (Relief x 25.5): keep it a multiple of 10 / 255 (0.0392) and set the Material node's Depth scale to Relief / 25. The ...PNG8 groups and the nodes after them only store exact file values; leave them. Export into data/models/board/textures/terrain/lava, then Reload assets in the game's Tuning panel.",
-      "color": {
-        "type": "Color",
-        "r": 0.18,
-        "g": 0.23,
-        "b": 0.28,
-        "a": 1
-      }
-    },
-    {
       "name": "Pigment",
       "type": "image",
       "parameters": {

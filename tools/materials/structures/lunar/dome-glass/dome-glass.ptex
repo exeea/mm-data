@@ -876,29 +876,6 @@
 			"type": "material_export"
 		},
 		{
-			"color": {
-				"a": 1.0,
-				"b": 0.0,
-				"g": 0.5,
-				"r": 1.0,
-				"type": "Color"
-			},
-			"name": "About",
-			"node_position": {
-				"x": -700.0,
-				"y": -260.0
-			},
-			"parameters": {},
-			"seed": 6592.0,
-			"size": {
-				"x": 460.0,
-				"y": 120.0
-			},
-			"text": "Blue-tinted laminated dome glazing, transparent with premultiplied alpha (its Material node carries the stock Godot 4 Standard target plus Godot blend_mode 4, so its reflections stay whole): opacity 0.34 clear, up to 0.58 under drifts of regolith dust (Dust, Drifts), so the dome reads as a sealed volume; glossy where clean. 512 px. Export: File > Export material > Godot > Godot 4 Standard into data/models/board/textures/structures/lunar (or tools/materials/export.py), then Reload assets in the game's Tuning panel.",
-			"title": "Dome glass",
-			"type": "comment"
-		},
-		{
 			"name": "Dust",
 			"node_position": {
 				"x": -700.0,

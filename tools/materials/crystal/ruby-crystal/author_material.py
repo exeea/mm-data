@@ -41,11 +41,6 @@ assert 'error' not in added and not added.get('result', {}).get('isError'), adde
 changes.append(added)
 changes.append(client.call('connect_nodes', tab=tab, **{'from':'AmbientNoise', 'from_port':0, 'to':'BodyOpacity', 'to_port':0}))
 changes.append(client.call('connect_nodes', tab=tab, **{'from':'BodyOpacity', 'from_port':0, 'to':'Material', 'to_port':7}))
-changes.append(client.call('set_parameters', tab=tab, node='About', title='Ruby crystal — cover and giant outcrops',
-    text='Crimson ruby corundum with internal growth inclusions, polished dielectric facets, low relief and '
-         'partial light transmission. The geometry supplies the large flat facets and bevels; this graph supplies '
-         'body colour, fine inclusions, roughness, normal and subsurface scattering. No emission or alpha blending. '
-         'The same material is used by all cover heights and all five giant props. Export Godot 4 Standard.'))
 path = ROOT / 'tools/materials/crystal/ruby-crystal/ruby-crystal.ptex'
 path.parent.mkdir(parents=True, exist_ok=True)
 client.call('save_graph', tab=tab, path=str(path))

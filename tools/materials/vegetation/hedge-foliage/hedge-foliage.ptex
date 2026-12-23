@@ -116,29 +116,6 @@
 			"type": "material"
 		},
 		{
-			"color": {
-				"a": 1.0,
-				"b": 0.0,
-				"g": 0.0,
-				"r": 0.0,
-				"type": "Color"
-			},
-			"name": "About",
-			"node_position": {
-				"x": -1570.0,
-				"y": -445.0
-			},
-			"parameters": {},
-			"seed_int": 0,
-			"size": {
-				"x": 300.0,
-				"y": 200.0
-			},
-			"text": "Opaque planting for formal hedges, civic bushes and the foliage below flower beds. Leaves and Understory set the scale. Pigment and Relief share the same leaf field. The models tint the finished foliage.",
-			"title": "Clipped hedge foliage",
-			"type": "comment"
-		},
-		{
 			"name": "Leaf",
 			"node_position": {
 				"x": -1800.0,

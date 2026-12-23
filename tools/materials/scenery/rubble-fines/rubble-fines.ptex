@@ -52,29 +52,6 @@
 	},
 	"nodes": [
 		{
-			"color": {
-				"a": 1.0,
-				"b": 0.259999990463257,
-				"g": 0.259999990463257,
-				"r": 0.129999995231628,
-				"type": "Color"
-			},
-			"name": "Source",
-			"node_position": {
-				"x": 0.0,
-				"y": -310.0
-			},
-			"parameters": {},
-			"seed_int": 0,
-			"size": {
-				"x": 900.0,
-				"y": 185.0
-			},
-			"text": "The image nodes read the original board PNGs directly. Tune tint, normal strength, roughness and relief on Material. Depth times 25 gives relief in percent of one repeat. The Godot 4 Original Maps target exports only the material resource. Keep the source images unchanged.",
-			"title": "rubble-fines  /  ambientCG  /  Gravel010",
-			"type": "comment"
-		},
-		{
 			"name": "Albedo",
 			"node_position": {
 				"x": 0.0,

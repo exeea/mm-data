@@ -58,29 +58,6 @@
 	},
 	"nodes": [
 		{
-			"color": {
-				"a": 1.0,
-				"b": 0.259999990463257,
-				"g": 0.259999990463257,
-				"r": 0.129999995231628,
-				"type": "Color"
-			},
-			"name": "Source",
-			"node_position": {
-				"x": 0.0,
-				"y": -310.0
-			},
-			"parameters": {},
-			"seed_int": 0,
-			"size": {
-				"x": 900.0,
-				"y": 185.0
-			},
-			"text": "The four Card controls on Material set the mesh UV offset and scale. Weathered planks on the revetment faces that used the upper-left quadrant. A second material now supplies the separate hessian faces. No remaining mesh uses the obsolete rubble or rust quadrants. Only the Godot resource is exported.",
-			"title": "demolition-materials  /  Poly Haven  /  worn_planks",
-			"type": "comment"
-		},
-		{
 			"name": "Albedo",
 			"node_position": {
 				"x": 0.0,

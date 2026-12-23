@@ -5,28 +5,6 @@
   "parameters": {},
   "nodes": [
     {
-      "name": "About",
-      "type": "comment",
-      "parameters": {},
-      "node_position": {
-        "x": 0,
-        "y": -350
-      },
-      "size": {
-        "x": 900,
-        "y": 214
-      },
-      "title": "About this material",
-      "text": "Shared hazard stripes material: worn yellow and black hazard stripes painted on steel, about 1 m across, from a photographic study, built from sources/ (pigment and the 16-bit height fields). Models set the ground one repeat covers by their UVs. They tile seamlessly: keep them so. Relief is the heightmap's height range as a percentage of the repeat; the normals round it to a whole code of the heightmap (Relief x 25.5), so keep it a multiple of 10 / 255 (0.0392), and set the Material node's Depth scale to Relief / 25 (tools/materials/README.md). The ...PNG8 groups and the nodes after them only store exact file values; leave them. Export: File > Export material > Godot > Godot 4 Standard into data/models/board/textures/structures/common, then Reload assets in the game's Tuning panel.",
-      "color": {
-        "type": "Color",
-        "r": 0.14,
-        "g": 0.24,
-        "b": 0.3,
-        "a": 1
-      }
-    },
-    {
       "name": "PigmentSource",
       "type": "image",
       "node_position": {

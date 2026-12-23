@@ -52,29 +52,6 @@
 	},
 	"nodes": [
 		{
-			"color": {
-				"a": 1.0,
-				"b": 0.259999990463257,
-				"g": 0.259999990463257,
-				"r": 0.129999995231628,
-				"type": "Color"
-			},
-			"name": "Source",
-			"node_position": {
-				"x": 0.0,
-				"y": -310.0
-			},
-			"parameters": {},
-			"seed_int": 0,
-			"size": {
-				"x": 900.0,
-				"y": 185.0
-			},
-			"text": "Full provider atlas. The four Card controls on Material select the region drawn on the mesh and in its shadow. The narrowest entire frond, matched to the long date-palm strip. Only the Godot resource is exported.",
-			"title": "date-palm-frond-cutout  /  Poly Haven  /  fern_02",
-			"type": "comment"
-		},
-		{
 			"name": "Albedo",
 			"node_position": {
 				"x": 0.0,

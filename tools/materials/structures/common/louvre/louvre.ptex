@@ -200,29 +200,6 @@
 			},
 			"seed_int": 0,
 			"type": "normal_map2"
-		},
-		{
-			"color": {
-				"a": 1.0,
-				"b": 0.0,
-				"g": 0.0,
-				"r": 0.0,
-				"type": "Color"
-			},
-			"name": "About",
-			"node_position": {
-				"x": -700.0,
-				"y": -240.0
-			},
-			"parameters": {},
-			"seed_int": 0,
-			"size": {
-				"x": 300.0,
-				"y": 200.0
-			},
-			"text": "Horizontal louvre slats for walls and plant cages: two per repeat, each sloping back from its lip into the dark gap behind the next one. Lit from above the slat tops catch the light and the gaps stay black. Tint it with the model's colour. For pressed tank vents use vent-slots.",
-			"title": "Louvre",
-			"type": "comment"
 		}
 	],
 	"parameters": {},

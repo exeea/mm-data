@@ -843,28 +843,6 @@
       },
       "seed": 0,
       "seed_locked": true
-    },
-    {
-      "name": "About",
-      "type": "comment",
-      "node_position": {
-        "x": -600,
-        "y": -400
-      },
-      "size": {
-        "x": 900,
-        "y": 200
-      },
-      "parameters": {},
-      "title": "Gem crystal",
-      "color": {
-        "type": "Color",
-        "r": 0.2,
-        "g": 0.25,
-        "b": 0.3,
-        "a": 1
-      },
-      "text": "Shared gem crystal (scenery): the mineral deposits' crystals. Near-white and glossy with shattered-glass inclusions (cookbook gl03_shattered_crystal); each model colours it with its vertex colours (the deposits: emerald at the base through teal to violet at the tips), so keep the albedo near white. Not metallic, roughness 0.12, translucent (SSS 0.5), a little depth. Export: File > Export material > Godot > Godot 4 Standard into data/models/board/textures/scenery, then Reload assets in the game's Tuning panel."
     }
   ],
   "parameters": {},

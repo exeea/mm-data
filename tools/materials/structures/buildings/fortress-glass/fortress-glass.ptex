@@ -123,29 +123,6 @@
 			"type": "uniform_greyscale"
 		},
 		{
-			"color": {
-				"a": 1.0,
-				"b": 0.0,
-				"g": 0.0,
-				"r": 0.0,
-				"type": "Color"
-			},
-			"name": "About",
-			"node_position": {
-				"x": -650.0,
-				"y": -360.0
-			},
-			"parameters": {},
-			"seed_int": 0,
-			"size": {
-				"x": 300.0,
-				"y": 200.0
-			},
-			"text": "The light fortress's armoured glazing (connected kits fortress_light_a, tools/buildings): deep teal and glossy, as the art coloured it. 512 px. Export: File > Export material > Godot > Godot 4 Standard into data/models/board/textures/structures/buildings (or tools/materials/export.py), then Reload assets in the game's Tuning panel.",
-			"title": "Fortress glass",
-			"type": "comment"
-		},
-		{
 			"name": "NightWindowSource",
 			"node_position": {
 				"x": 800.0,

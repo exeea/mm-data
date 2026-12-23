@@ -82,29 +82,6 @@
 	},
 	"nodes": [
 		{
-			"color": {
-				"a": 1.0,
-				"b": 0.300000011920929,
-				"g": 0.25,
-				"r": 0.200000002980232,
-				"type": "Color"
-			},
-			"name": "About",
-			"node_position": {
-				"x": 0.0,
-				"y": -320.0
-			},
-			"parameters": {},
-			"seed": -320.0,
-			"size": {
-				"x": 900.0,
-				"y": 200.0
-			},
-			"text": "The light fortress's dark poured concrete walls (generated kit fortress_light/fortress_light_a, its storeys): the fortress concrete's hand-made texture multiplied by the tone of the art's far facade (FacadeTone, DarkWall), rough, not metallic, flat. Maps from sources/ (albedo, orm, normal), 512 px. The ...PNG8 groups only store exact file values; leave them. Export: File > Export material > Godot > Godot 4 Standard into data/models/board/textures/structures/buildings (or tools/materials/export.py), then Reload assets in the game's Tuning panel.",
-			"title": "Fortress wall",
-			"type": "comment"
-		},
-		{
 			"export_paths": {},
 			"name": "Material",
 			"node_position": {

@@ -34,29 +34,6 @@
 	},
 	"nodes": [
 		{
-			"color": {
-				"a": 1.0,
-				"b": 0.259999990463257,
-				"g": 0.259999990463257,
-				"r": 0.129999995231628,
-				"type": "Color"
-			},
-			"name": "Source",
-			"node_position": {
-				"x": 0.0,
-				"y": -310.0
-			},
-			"parameters": {},
-			"seed_int": 0,
-			"size": {
-				"x": 900.0,
-				"y": 185.0
-			},
-			"text": "Original provider maps. Brushed alloy on the six swept vanes, circular shroud, hub and recessed grille in the roof UV square. The board shader reads the controls on Material in mesh UV space. The preview shows the original finish. Export only the resource.",
-			"title": "fan  /  ambientCG  /  Metal011",
-			"type": "comment"
-		},
-		{
 			"name": "Albedo",
 			"node_position": {
 				"x": 0.0,

@@ -1020,50 +1020,6 @@
 				"x": 1631.070435,
 				"y": 180.062714
 			}
-		},
-		{
-			"name": "comment_2",
-			"type": "comment",
-			"parameters": {},
-			"node_position": {
-				"x": -23.438354,
-				"y": 291.820435
-			},
-			"title": "Comment",
-			"color": {
-				"type": "Color",
-				"r": 1,
-				"g": 0.5,
-				"b": 0,
-				"a": 1
-			},
-			"text": "Select pattern here!",
-			"size": {
-				"x": 201,
-				"y": 54
-			}
-		},
-		{
-			"name": "About",
-			"type": "comment",
-			"node_position": {
-				"x": -480,
-				"y": 160
-			},
-			"title": "Aluminium diamond plate",
-			"color": {
-				"type": "Color",
-				"r": 1,
-				"g": 0.5,
-				"b": 0,
-				"a": 1
-			},
-			"size": {
-				"x": 420,
-				"y": 120
-			},
-			"parameters": {},
-			"text": "Shared aluminium diamond plate (structures/common): the civilian walls' decks, and the light walls' tinted darker. The steel diamond-plate project with a bright aluminium plate, lighter grime and a smoother finish; the pattern is the same. Pattern: pick the lug shape at the switch; 5 x 5 cells per repeat, each two lugs."
 		}
 	],
 	"connections": [

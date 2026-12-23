@@ -5,28 +5,6 @@
   "parameters": {},
   "nodes": [
     {
-      "name": "About",
-      "type": "comment",
-      "parameters": {},
-      "node_position": {
-        "x": 0,
-        "y": -250
-      },
-      "size": {
-        "x": 900,
-        "y": 166
-      },
-      "title": "About this material",
-      "text": "Classic mode texture from sources/pigment.png, 128 px. Pigment adjusts hue, saturation and value; the defaults keep the artwork as it is. Classic and Enhanced textures stay separate. Export: File > Export material > Godot > Godot 4 Standard into data/models/board/textures/terrain/classic, then Reload assets in the game's Tuning panel.",
-      "color": {
-        "type": "Color",
-        "r": 0.18,
-        "g": 0.23,
-        "b": 0.28,
-        "a": 1
-      }
-    },
-    {
       "name": "PigmentSource",
       "type": "image",
       "node_position": {

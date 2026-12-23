@@ -1592,28 +1592,6 @@
 			},
 			"seed": 0,
 			"seed_locked": true
-		},
-		{
-			"name": "About",
-			"type": "comment",
-			"node_position": {
-				"x": 2700.779296875,
-				"y": -379.4810009002686
-			},
-			"size": {
-				"x": 900,
-				"y": 200
-			},
-			"parameters": {},
-			"title": "Chain-link fence",
-			"text": "Shared chain-link fence (structures/common): the civilian walls' fence panels, a cutout (alpha) with its rails and posts; one repeat is one panel. Based on urban_wire_fence. Roughness never drops below 0.361 (RoughnessFloor); no depth, as parallax would smear the cutout. Export: File > Export material > Godot > Godot 4 Standard into data/models/board/textures/structures/common (or tools/materials/export.py), then Reload assets in the game's Tuning panel.",
-			"color": {
-				"type": "Color",
-				"r": 0.2,
-				"g": 0.25,
-				"b": 0.3,
-				"a": 1
-			}
 		}
 	],
 	"parameters": {},

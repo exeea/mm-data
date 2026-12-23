@@ -166,29 +166,6 @@
 	},
 	"nodes": [
 		{
-			"color": {
-				"a": 1.0,
-				"b": 0.180000007152557,
-				"g": 0.259999990463257,
-				"r": 0.180000007152557,
-				"type": "Color"
-			},
-			"name": "About",
-			"node_position": {
-				"x": 0.0,
-				"y": -400.0
-			},
-			"parameters": {},
-			"seed": -400.0,
-			"size": {
-				"x": 900.0,
-				"y": 190.0
-			},
-			"text": "Procedural apple epidermis. The spherical field closes around the UV seam: red blush, fine longitudinal striation, pale lenticels and a yellow-green ground colour. SurfaceResponse exposes waxy roughness and shallow pore relief. The existing PNG8 groups retain the exact exported codes. Use with the rounded, stemmed fruit in build_orchards.py; one UV repeat is one apple.",
-			"title": "About this material",
-			"type": "comment"
-		},
-		{
 			"name": "Source",
 			"node_position": {
 				"x": 0.0,

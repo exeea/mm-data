@@ -58,29 +58,6 @@
 	},
 	"nodes": [
 		{
-			"color": {
-				"a": 1.0,
-				"b": 0.259999990463257,
-				"g": 0.259999990463257,
-				"r": 0.129999995231628,
-				"type": "Color"
-			},
-			"name": "Source",
-			"node_position": {
-				"x": 0.0,
-				"y": -310.0
-			},
-			"parameters": {},
-			"seed_int": 0,
-			"size": {
-				"x": 900.0,
-				"y": 185.0
-			},
-			"text": "Ochre organic ridges follow the original caps, pods and stem UVs. The lip, gills and pores glow with their own strengths. The stem remains dark. Adjust the glow colour and energy on Material. The game also pulses the light. Original Maps writes only the resource.",
-			"title": "fungus-atlas  /  ambientCG  /  Ground084",
-			"type": "comment"
-		},
-		{
 			"name": "Albedo",
 			"node_position": {
 				"x": 0.0,

@@ -340,21 +340,6 @@
   },
   "nodes": [
     {
-      "name": "About",
-      "type": "comment",
-      "parameters": {},
-      "node_position": {
-        "x": -1200,
-        "y": -900
-      },
-      "size": {
-        "x": 900,
-        "y": 160
-      },
-      "title": "About this material",
-      "text": "Shared cast iron: dark, pitted and rust-flecked bare iron (the user's cast/wrought iron graph), for heavy castings and fittings. Models set the ground one repeat covers by their UVs. Export: File > Export material > Godot > Godot 4 Standard into data/models/board/textures/structures/common, then Reload assets in the Tuning panel."
-    },
-    {
       "export_paths": {},
       "name": "Material",
       "node_position": {
@@ -1146,98 +1131,6 @@
       "type": "uniform_greyscale"
     },
     {
-      "color": {
-        "a": 1.0,
-        "b": 0.0,
-        "g": 0.0,
-        "r": 0.0,
-        "type": "Color"
-      },
-      "name": "comment",
-      "node_position": {
-        "x": -1202.0,
-        "y": -612.0
-      },
-      "parameters": {},
-      "seed_int": 0,
-      "size": {
-        "x": 1702.0,
-        "y": 678.0
-      },
-      "text": "ambie",
-      "title": "Height Map",
-      "type": "comment"
-    },
-    {
-      "color": {
-        "a": 1.0,
-        "b": 0.0,
-        "g": 0.0,
-        "r": 0.0,
-        "type": "Color"
-      },
-      "name": "comment_2",
-      "node_position": {
-        "x": -1082.0,
-        "y": 168.0
-      },
-      "parameters": {},
-      "seed_int": 0,
-      "size": {
-        "x": 2880.0,
-        "y": 580.0
-      },
-      "text": "",
-      "title": "Albedo",
-      "type": "comment"
-    },
-    {
-      "color": {
-        "a": 1.0,
-        "b": 0.0,
-        "g": 0.0,
-        "r": 0.0,
-        "type": "Color"
-      },
-      "name": "comment_3",
-      "node_position": {
-        "x": 1080.0,
-        "y": 800.0
-      },
-      "parameters": {},
-      "seed_int": 0,
-      "size": {
-        "x": 940.0,
-        "y": 400.0
-      },
-      "text": "",
-      "title": "Roughness",
-      "type": "comment"
-    },
-    {
-      "color": {
-        "a": 1.0,
-        "b": 0.0,
-        "g": 0.0,
-        "r": 0.0,
-        "type": "Color"
-      },
-      "name": "comment_4",
-      "node_position": {
-        "x": 1100.0,
-        "y": 1220.0
-      },
-      "parameters": {},
-      "seed_int": 0,
-      "size": {
-        "x": 542.0,
-        "y": 365.0
-      },
-      "text": "",
-      "title": "Metallic",
-      "type": "comment"
-    },
-    {
       "name": "brightness_contrast_3",
       "node_position": {
         "x": 1680.0,
@@ -1309,21 +1202,6 @@
         "saturation": 0.4,
         "value": 1
       }
-    },
-    {
-      "name": "Note",
-      "type": "comment",
-      "parameters": {},
-      "node_position": {
-        "x": 1600,
-        "y": -450
-      },
-      "size": {
-        "x": 400,
-        "y": 120
-      },
-      "title": "Board level",
-      "text": "The original albedo is near black and blue for Blender; a metal that dark draws black on the board. These two lift it to dark neutral iron."
     }
   ],
   "parameters": {},

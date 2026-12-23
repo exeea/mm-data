@@ -115,29 +115,6 @@
 			},
 			"seed_int": 0,
 			"type": "uniform_greyscale"
-		},
-		{
-			"color": {
-				"a": 1.0,
-				"b": 0.0,
-				"g": 0.0,
-				"r": 0.0,
-				"type": "Color"
-			},
-			"name": "About",
-			"node_position": {
-				"x": -650.0,
-				"y": -360.0
-			},
-			"parameters": {},
-			"seed_int": 0,
-			"size": {
-				"x": 300.0,
-				"y": 200.0
-			},
-			"text": "The light fortress's steel (connected kits fortress_light_a, tools/buildings): dark grey-green painted steel of its window frames, bars and door leaves, as the art coloured it, lightly mottled. 512 px. Export: File > Export material > Godot > Godot 4 Standard into data/models/board/textures/structures/buildings (or tools/materials/export.py), then Reload assets in the game's Tuning panel.",
-			"title": "Fortress steel",
-			"type": "comment"
 		}
 	],
 	"parameters": {},

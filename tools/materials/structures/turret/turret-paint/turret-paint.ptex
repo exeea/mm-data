@@ -263,29 +263,6 @@
 					"type": "fbm2"
 				},
 				{
-					"color": {
-						"a": 1.0,
-						"b": 0.0,
-						"g": 0.0,
-						"r": 0.0,
-						"type": "Color"
-					},
-					"name": "comment_2",
-					"node_position": {
-						"x": -3060.0,
-						"y": -1200.0
-					},
-					"parameters": {},
-					"seed_int": 0,
-					"size": {
-						"x": 2520.0,
-						"y": 1020.0
-					},
-					"text": "",
-					"title": "Color",
-					"type": "comment"
-				},
-				{
 					"name": "fbm2_3",
 					"node_position": {
 						"x": -1820.0,
@@ -573,29 +550,6 @@
 					"widgets": []
 				},
 				{
-					"color": {
-						"a": 1.0,
-						"b": 0.0,
-						"g": 0.0,
-						"r": 0.0,
-						"type": "Color"
-					},
-					"name": "comment_3",
-					"node_position": {
-						"x": -1640.0,
-						"y": 640.0
-					},
-					"parameters": {},
-					"seed_int": 0,
-					"size": {
-						"x": 1100.0,
-						"y": 340.0
-					},
-					"text": "",
-					"title": "Bumps",
-					"type": "comment"
-				},
-				{
 					"generic_size": 1,
 					"name": "tonality_2",
 					"node_position": {
@@ -687,29 +641,6 @@
 					},
 					"seed_int": 0,
 					"type": "normal_map2"
-				},
-				{
-					"color": {
-						"a": 1.0,
-						"b": 0.0,
-						"g": 0.0,
-						"r": 1.0,
-						"type": "Color"
-					},
-					"name": "comment_4",
-					"node_position": {
-						"x": -820.0,
-						"y": -1260.0
-					},
-					"parameters": {},
-					"seed_int": 0,
-					"size": {
-						"x": 260.0,
-						"y": 20.0
-					},
-					"text": "",
-					"title": "Steel pattern covers 4 meters",
-					"type": "comment"
 				},
 				{
 					"name": "uniform_2",

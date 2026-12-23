@@ -70,29 +70,6 @@
 	},
 	"nodes": [
 		{
-			"color": {
-				"a": 1.0,
-				"b": 0.300000011920929,
-				"g": 0.25,
-				"r": 0.200000002980232,
-				"type": "Color"
-			},
-			"name": "About",
-			"node_position": {
-				"x": 0.0,
-				"y": -320.0
-			},
-			"parameters": {},
-			"seed": -320.0,
-			"size": {
-				"x": 900.0,
-				"y": 200.0
-			},
-			"text": "Pale khaki-grey riveted steel deck plating over a lunar habitat's roof and parapet caps: plates of several sizes, hatches, a vent grille, a hazard-striped edge, dust in the seams. The habitat lays it on the board's axes, a hexside's width across by half a hex up. Maps from sources/ (albedo, orm, normal), 512 px, from a photographic study (an industrial colony's steel, as on the printed lunar map). The ...PNG8 groups only store exact file values; leave them. Export: File > Export material > Godot > Godot 4 Standard into data/models/board/textures/structures/lunar (or tools/materials/export.py), then Reload assets in the game's Tuning panel.",
-			"title": "Lunar habitat roof",
-			"type": "comment"
-		},
-		{
 			"export_paths": {},
 			"name": "Material",
 			"node_position": {

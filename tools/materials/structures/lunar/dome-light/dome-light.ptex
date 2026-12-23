@@ -22,29 +22,6 @@
 	},
 	"nodes": [
 		{
-			"color": {
-				"a": 1.0,
-				"b": 0.0,
-				"g": 0.0,
-				"r": 0.0,
-				"type": "Color"
-			},
-			"name": "About",
-			"node_position": {
-				"x": 0.0,
-				"y": -300.0
-			},
-			"parameters": {},
-			"seed": -300.0,
-			"size": {
-				"x": 800.0,
-				"y": 200.0
-			},
-			"text": "Lunar dome reference finish. Imagegen plate study supplies the albedo; the editable PanelFinish shader supplies coordinated seams, fastener relief, roughness and AO. Export stock Godot/Godot 4 Standard to a fresh prefix. Deck: 2x2 plates per 9 model units; cladding: 4 bays x 2 storeys per 36 units; trim: V along the member; window: one bounded pane. Roof equipment remains editor-authored.",
-			"title": "dome-light",
-			"type": "comment"
-		},
-		{
 			"name": "PanelFinish",
 			"node_position": {
 				"x": 0.0,

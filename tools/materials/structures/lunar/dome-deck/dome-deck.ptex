@@ -40,29 +40,6 @@
 	},
 	"nodes": [
 		{
-			"color": {
-				"a": 1.0,
-				"b": 0.0,
-				"g": 0.0,
-				"r": 0.0,
-				"type": "Color"
-			},
-			"name": "About",
-			"node_position": {
-				"x": 0.0,
-				"y": -300.0
-			},
-			"parameters": {},
-			"seed": -300.0,
-			"size": {
-				"x": 800.0,
-				"y": 200.0
-			},
-			"text": "Lunar deck: two18-unit coarse panels per36 model units, each with four fine subdivisions. Square X-slotted connectors; shallow seams and join relief share the normal field. Fine grid is albedo-only. Export512x512 maximum. No rooftop equipment.",
-			"title": "dome-deck",
-			"type": "comment"
-		},
-		{
 			"name": "PanelFinish",
 			"node_position": {
 				"x": 0.0,

@@ -52,29 +52,6 @@
 	},
 	"nodes": [
 		{
-			"color": {
-				"a": 1.0,
-				"b": 0.259999990463257,
-				"g": 0.259999990463257,
-				"r": 0.129999995231628,
-				"type": "Color"
-			},
-			"name": "Source",
-			"node_position": {
-				"x": 0.0,
-				"y": -310.0
-			},
-			"parameters": {},
-			"seed_int": 0,
-			"size": {
-				"x": 900.0,
-				"y": 185.0
-			},
-			"text": "Full provider atlas. The four Card controls on Material select the region drawn on the mesh and in its shadow. A whole five-leaf whorl with a warm desert tint. Only the Godot resource is exported.",
-			"title": "creosote-cutout  /  Poly Haven  /  pachira_aquatica_01",
-			"type": "comment"
-		},
-		{
 			"name": "Albedo",
 			"node_position": {
 				"x": 0.0,

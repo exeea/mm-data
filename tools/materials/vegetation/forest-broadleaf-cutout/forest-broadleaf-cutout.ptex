@@ -46,29 +46,6 @@
 	},
 	"nodes": [
 		{
-			"color": {
-				"a": 1.0,
-				"b": 0.259999990463257,
-				"g": 0.259999990463257,
-				"r": 0.129999995231628,
-				"type": "Color"
-			},
-			"name": "Source",
-			"node_position": {
-				"x": 0.0,
-				"y": -310.0
-			},
-			"parameters": {},
-			"seed_int": 0,
-			"size": {
-				"x": 900.0,
-				"y": 185.0
-			},
-			"text": "The four Card controls on Material set the mesh UV offset and scale. A complete compound leaf with the petiole anchored at the foot of the branch. Only the Godot resource is exported. The three alpha cutoffs preserve the silhouette as branch cards thin out across mesh levels.",
-			"title": "forest-broadleaf-cutout  /  ambientCG  /  Leaf003",
-			"type": "comment"
-		},
-		{
 			"name": "Albedo",
 			"node_position": {
 				"x": 0.0,

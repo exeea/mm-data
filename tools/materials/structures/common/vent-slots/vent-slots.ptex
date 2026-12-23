@@ -15,7 +15,6 @@
     {"from": "occlusion", "from_port": 0, "to": "Material", "to_port": 5}
   ],
   "label": "vent-slots",
-  "longdesc": "Shared vent slots (structures/common): pressed louvre slots, two across and eight down per repeat, each with a dark opening along its lower edge. A model maps one repeat onto one vent, offset by half a slot cell (the slots are centred on the cell edges). Near-white: models tint it with their vertex colours.",
   "name": "vent-slots",
   "node_position": {"x": 0, "y": 0},
   "nodes": [

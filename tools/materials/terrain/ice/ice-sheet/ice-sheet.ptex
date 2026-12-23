@@ -286,29 +286,6 @@
 	},
 	"nodes": [
 		{
-			"color": {
-				"a": 1.0,
-				"b": 0.259999990463257,
-				"g": 0.259999990463257,
-				"r": 0.129999995231628,
-				"type": "Color"
-			},
-			"name": "Source",
-			"node_position": {
-				"x": 0.0,
-				"y": -310.0
-			},
-			"parameters": {},
-			"seed_int": 0,
-			"size": {
-				"x": 900.0,
-				"y": 185.0
-			},
-			"text": "Original provider maps. Fractured ice. Displacement locates fissures and pigment drives scattering. The original image-independent floes, joints and snow remain. Adjust the Material controls and export with Godot 4 Original Maps. MegaMek evaluates the additional shader controls when loading. The lit preview shows the base finish.",
-			"title": "ice-sheet  /  ambientCG  /  Ice002",
-			"type": "comment"
-		},
-		{
 			"name": "Albedo",
 			"node_position": {
 				"x": 0.0,
@@ -1171,29 +1148,6 @@
 			},
 			"seed_int": 0,
 			"type": "tones_step"
-		},
-		{
-			"color": {
-				"a": 1.0,
-				"b": 0.259999990463257,
-				"g": 0.259999990463257,
-				"r": 0.129999995231628,
-				"type": "Color"
-			},
-			"name": "FloesInfo",
-			"node_position": {
-				"x": 0.0,
-				"y": 1890.0
-			},
-			"parameters": {},
-			"seed_int": 0,
-			"size": {
-				"x": 900.0,
-				"y": 185.0
-			},
-			"text": "Original procedural field for the shipped ice-sheet_floes.png. FloeMap holds the independent joints, snow and shard channels. This branch is retained for inspection. Exporting this project writes only the resource.",
-			"title": "Ice floes",
-			"type": "comment"
 		}
 	],
 	"parameters": {},

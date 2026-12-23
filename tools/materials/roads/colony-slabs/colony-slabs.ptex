@@ -46,29 +46,6 @@
 	},
 	"nodes": [
 		{
-			"color": {
-				"a": 1.0,
-				"b": 0.259999990463257,
-				"g": 0.259999990463257,
-				"r": 0.129999995231628,
-				"type": "Color"
-			},
-			"name": "Source",
-			"node_position": {
-				"x": 0.0,
-				"y": -310.0
-			},
-			"parameters": {},
-			"seed_int": 0,
-			"size": {
-				"x": 900.0,
-				"y": 185.0
-			},
-			"text": "Original provider maps. Light precast concrete at the original 10.8 m pitch. Edge rails, crossed inlay and the four luminous guide studs follow the existing curved road phase. The board shader reads the controls on Material in mesh UV space. The preview shows the original finish. Export only the resource.",
-			"title": "colony-slabs  /  ambientCG  /  Concrete046",
-			"type": "comment"
-		},
-		{
 			"name": "Albedo",
 			"node_position": {
 				"x": 0.0,
