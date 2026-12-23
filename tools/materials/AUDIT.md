@@ -5,15 +5,25 @@ Use the paired `UI_ambientcg` checkouts. The initial review compares the UI revi
 welded mushroom cups, frozen-shore correction and snowline fix. The snowline regression
 views keep their earlier UI control to show the change.
 
-The later UI court update (`mm-data 1999342f60` and `megamek dd980f986b`) replaces four
-court decals with two 3D models. They share procedural acrylic and netting. Material Maker’s
+The later UI court update (`mm-data 1999342f60` and `ff2ecedbd3`, `megamek dd980f986b`) replaces
+four court decals with two 3D models. They share procedural acrylic and netting. Material Maker’s
 native MCP removed the two imported comment nodes and validated the graphs without changing
 their controls. The models use this branch’s separate painted steel channels. Their mesh
 buffers, transforms, UVs, colours and light positions match UI.
 
+The later UI bridge update (`mm-data f700f2ae45` and `megamek 583a8b704b`) gives concrete bridges
+their own material, `bridge-concrete`, and adds the military bridge from existing ones. UI bakes
+ambientCG’s [Concrete 031](https://ambientcg.com/a/Concrete031) into 512-pixel maps. This branch binds
+the four supplied 1K maps unchanged and sets the same mean colour through the graph’s tint.
+
+The military bridge differs from UI in two materials. The scanned `timber-planks` carries old paint and
+the chips of the scanned `weathered-paint` are as wide as the bridge’s beams. Here the deck uses the bare
+boards of `bridge-planks`, [Brown Planks 03](https://polyhaven.com/a/brown_planks_03), tinted to the mean
+colour of UI’s planks. The steel uses `painted-steel`, as the trusses do.
+
 | Material list | Where the game uses it |
 | --- | --- |
-| [Common](COMMON.md) | 139 shared materials, including exposed bridge faces, plus decals, unit overlays and nine unbound structural resources |
+| [Common](COMMON.md) | 141 shared materials, including exposed bridge faces, plus decals, unit overlays and nine unbound structural resources |
 | [Enhanced](ENHANCED.md) | 80 exclusive materials including nine combat brushes, plus three unbound resources |
 | [Classic](CLASSIC.md) | 11 exclusive materials, plus the 326 original tiles and animations |
 
@@ -48,11 +58,13 @@ establishes nothing about how it was made.
 Eight new materials separate three plant cards, car glass, car reflectors, crate paint,
 demolition hessian and fine scorch detail. After the initial migration, twelve entries were folded
 into existing materials and an unreachable road shoulder was retired. The migration left 240 resources
-with 238 editable projects. The court update brings that to 242 with 240 editable projects. The other two resources are the diagnostic panel and shared container fittings.
+with 238 editable projects. The court and bridge updates bring that to 244 with 242 editable projects.
+The other two resources are the diagnostic panel and shared container fittings.
 
-The 159 migrated materials use **630 map paths, 496 distinct original PNGs and 123 supplier
-assets**. Some paths use the same file. The board texture directory grew from 294.48 to
-1,690.17 MiB of PNGs before the court update and 1,691.02 MiB with it. Images stored beside the projects fell from 286.47 to 30.50 MiB.
+The 159 migrated materials and the two for bridges use **637 map paths, 503 distinct original PNGs
+and 125 supplier assets**. Some paths use the same file. The board texture directory grew from 294.48 to
+1,690.17 MiB of PNGs before the court update, 1,691.02 MiB with it and 1,703.48 MiB with the bridge
+update. Images stored beside the projects fell from 286.47 to 30.50 MiB.
 The additional installed size is the cost of retaining the supplied files at full resolution.
 
 ### Shared materials
@@ -141,12 +153,12 @@ and 12 Python tests. The asset validator checked 144 features and 532 plant leve
 
 ## Source evidence and limits
 
-- [ambientCG](https://ambientcg.com/) contributed 60 sets. The [catalog](https://docs.ambientcg.com/api/v3/assets/)
-  describes 26 as fully procedural, 25 as photogrammetry, one as photometric stereo and eight
+- [ambientCG](https://ambientcg.com/) contributed 61 sets. The [catalog](https://docs.ambientcg.com/api/v3/assets/)
+  describes 27 as fully procedural, 25 as photogrammetry, one as photometric stereo and eight
   as approximated. For the latter, some surface channels were inferred from the colour image.
   See the [creation methods](https://docs.ambientcg.com/creation-methods/) and
   [CC0 terms](https://docs.ambientcg.com/license/).
-- [Poly Haven](https://polyhaven.com/textures) contributed 63 assets, including individual
+- [Poly Haven](https://polyhaven.com/textures) contributed 64 assets, including individual
   textures distributed with models. The register includes the credited artists. The
   [production FAQ](https://docs.polyhaven.com/en/faq) describes their photographic workflow
   and excludes generative AI. See the [CC0 terms](https://polyhaven.com/license).

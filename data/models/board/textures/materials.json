@@ -273,6 +273,8 @@
     "structures/buildings/tower-glass",
     "structures/common/aluminium-plate",
     "structures/common/barbed-wire",
+    "structures/common/bridge-concrete",
+    "structures/common/bridge-planks",
     "structures/common/cast-concrete",
     "structures/common/chain-link",
     "structures/common/chrome",

@@ -116,6 +116,28 @@
         }
       }
     },
+    "Concrete031": {
+      "title": "Concrete 031",
+      "provider": "ambientCG",
+      "source": "https://ambientcg.com/a/Concrete031",
+      "released": "2020-10-04",
+      "method": "fully procedural",
+      "download": "https://ambientcg.com/get?file=Concrete031_1K-PNG.zip",
+      "files": {
+        "Concrete031_1K-PNG_Color.png": {
+          "sha256": "f33a7ad7dabaa19806f4116a7b549ddf1199fa21c732b65c7f37590f84505c2a"
+        },
+        "Concrete031_1K-PNG_Roughness.png": {
+          "sha256": "ee43cf137d4071cdb7039f486e59aa6daac8b1e758cd6af020060c536a671805"
+        },
+        "Concrete031_1K-PNG_AmbientOcclusion.png": {
+          "sha256": "a03d83fc491c68401aa893e4bf723e4763bce018b4daa05c16be5d8a70ac4b4d"
+        },
+        "Concrete031_1K-PNG_NormalGL.png": {
+          "sha256": "41029ab1cadf449d7cab4990ffab1caed8f412244621b97f22f2482c4e652e7b"
+        }
+      }
+    },
     "Concrete041A": {
       "title": "Concrete 041 A",
       "provider": "ambientCG",
@@ -1597,6 +1619,33 @@
         "brown_mud_rocks_01_disp_1k.png": {
           "sha256": "74f59ec7f8dc5f531abc8232f18d92efd336e542df4394cbd3df9a8310b9ab69",
           "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brown_mud_rocks_01/brown_mud_rocks_01_disp_1k.png"
+        }
+      }
+    },
+    "brown_planks_03": {
+      "title": "Brown Planks 03",
+      "provider": "Poly Haven",
+      "source": "https://polyhaven.com/a/brown_planks_03",
+      "released": "2018-06-22",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "surfaceMetres": [
+        1.0,
+        1.0
+      ],
+      "files": {
+        "brown_planks_03_diff_1k.png": {
+          "sha256": "7a0c10741eee671610a271170007409be4af590bf11ab3b614cdd4cb5dc736fb",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brown_planks_03/brown_planks_03_diff_1k.png"
+        },
+        "brown_planks_03_arm_1k.png": {
+          "sha256": "c89cd1c1a0564b81370988a9694d240ef0f11e85911b7b195c40102852523dd4",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brown_planks_03/brown_planks_03_arm_1k.png"
+        },
+        "brown_planks_03_nor_gl_1k.png": {
+          "sha256": "466bfaa1b009378c6f91f4c12d38d4c691885903b55ca245c07b80143c83945f",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brown_planks_03/brown_planks_03_nor_gl_1k.png"
         }
       }
     },
@@ -3585,6 +3634,25 @@
         "normal": "concrete_layers_nor_gl_1k.png"
       }
     },
+    "structures/common/bridge-concrete": {
+      "asset": "Concrete031",
+      "reason": "Smooth cast concrete with pour joints and rain streaks for bridge arches, parapets, piers and abutments.",
+      "maps": {
+        "albedo": "Concrete031_1K-PNG_Color.png",
+        "roughness": "Concrete031_1K-PNG_Roughness.png",
+        "ao": "Concrete031_1K-PNG_AmbientOcclusion.png",
+        "normal": "Concrete031_1K-PNG_NormalGL.png"
+      }
+    },
+    "structures/common/bridge-planks": {
+      "asset": "brown_planks_03",
+      "reason": "Bare weathered boards with dark seams for the deck of the military bridge.",
+      "maps": {
+        "albedo": "brown_planks_03_diff_1k.png",
+        "orm": "brown_planks_03_arm_1k.png",
+        "normal": "brown_planks_03_nor_gl_1k.png"
+      }
+    },
     "structures/common/cast-concrete": {
       "asset": "concrete_wall_009",
       "reason": "Poured concrete with shutter marks on structural elements, tunnel linings, bridge portals and retaining walls.",
@@ -4196,7 +4264,7 @@
     },
     "terrain/surfaces/concrete-bank": {
       "asset": "concrete_wall_009",
-      "reason": "Formwork lines on exposed banks and bridge piers.",
+      "reason": "Formwork lines on exposed banks.",
       "maps": {
         "albedo": "concrete_wall_009_diff_1k.png",
         "orm": "concrete_wall_009_arm_1k.png",
