@@ -48,10 +48,10 @@ In Classic a natural bridge normally takes its top artwork from an adjoining ban
 
 | Material | Path and file | Source | What it does |
 | --- | --- | --- | --- |
-| asphalt | [roads/asphalt.tres](../../data/models/board/textures/roads/asphalt.tres) | [Poly Haven · Asphalt 01](https://polyhaven.com/a/asphalt_01) | Surfaces paved carriageways and their approaches. |
+| asphalt | [roads/asphalt.tres](../../data/models/board/textures/roads/asphalt.tres) | [ambientCG · Asphalt 015](https://ambientcg.com/a/Asphalt015) | Surfaces paved carriageways and their approaches. |
 | colony-slabs | [roads/colony-slabs.tres](../../data/models/board/textures/roads/colony-slabs.tres) | [ambientCG · Concrete 046](https://ambientcg.com/a/Concrete046) | Draws modular colony roads with joints and crossing details at the original 10.8 m pitch. |
 | dirt | [roads/dirt.tres](../../data/models/board/textures/roads/dirt.tres) | [ambientCG · Ground 088](https://ambientcg.com/a/Ground088) | Covers unpaved tracks in compacted earth. |
-| gravel | [roads/gravel.tres](../../data/models/board/textures/roads/gravel.tres) | [Poly Haven · Gravel Floor 03](https://polyhaven.com/a/gravel_floor_03) | Surfaces loose gravel roads and worn approaches. |
+| gravel | [roads/gravel.tres](../../data/models/board/textures/roads/gravel.tres) | [ambientCG · Gravel 036 S](https://ambientcg.com/a/Gravel036S) | Surfaces loose gravel roads and worn approaches. |
 | markings | [roads/markings.tres](../../data/models/board/textures/roads/markings.tres) | [Procedural · Material Maker](roads/markings/markings.ptex) | Supplies the paint for lane markings on the road mesh. |
 
 ## crystal
@@ -154,13 +154,13 @@ In Classic a natural bridge normally takes its top artwork from an adjoining ban
 | Material | Path and file | Source | What it does |
 | --- | --- | --- | --- |
 | fan | [structures/industrial/fan.tres](../../data/models/board/textures/structures/industrial/fan.tres) | [ambientCG · Metal 011](https://ambientcg.com/a/Metal011) | Finishes the vanes, hub and guard of the industrial fan. |
-| plant-pipes | [structures/industrial/plant-pipes.tres](../../data/models/board/textures/structures/industrial/plant-pipes.tres) | [ambientCG · Metal 062 B](https://ambientcg.com/a/Metal062B) | Marks pipe runs, insulation and flanges along the pipe rack. |
-| plant-process | [structures/industrial/plant-process.tres](../../data/models/board/textures/structures/industrial/plant-process.tres) | [ambientCG · Metal 062 C](https://ambientcg.com/a/Metal062C) | Surfaces process tanks and their inspection bands. |
-| plant-reactor | [structures/industrial/plant-reactor.tres](../../data/models/board/textures/structures/industrial/plant-reactor.tres) | [ambientCG · Metal Plates 014](https://ambientcg.com/a/MetalPlates014) | Shades reactor vessels, service sections and recessed seams. |
-| plant-shafts | [structures/industrial/plant-shafts.tres](../../data/models/board/textures/structures/industrial/plant-shafts.tres) | [Poly Haven · Corrugated Iron](https://polyhaven.com/a/corrugated_iron) | Defines fluted service shafts and identification bands. |
-| plant-smelter | [structures/industrial/plant-smelter.tres](../../data/models/board/textures/structures/industrial/plant-smelter.tres) | [ambientCG · Metal Plates 004](https://ambientcg.com/a/MetalPlates004) | Covers heat-exposed panels, inspection covers and expansion joints. |
-| plant-tower | [structures/industrial/plant-tower.tres](../../data/models/board/textures/structures/industrial/plant-tower.tres) | [ambientCG · Painted Metal 012](https://ambientcg.com/a/PaintedMetal012) | Clads cooling towers and highlights their weathered shoulders. |
-| plant-works | [structures/industrial/plant-works.tres](../../data/models/board/textures/structures/industrial/plant-works.tres) | [ambientCG · Metal Plates 003](https://ambientcg.com/a/MetalPlates003) | Shades the factory shell, panel fixings and safety markings. |
+| plant-pipes | [structures/industrial/plant-pipes.tres](../../data/models/board/textures/structures/industrial/plant-pipes.tres) | [Original UI · origin unverified](structures/industrial/plant-pipes/plant-pipes.ptex) | Marks pipe runs, insulation and flanges along the pipe rack. |
+| plant-process | [structures/industrial/plant-process.tres](../../data/models/board/textures/structures/industrial/plant-process.tres) | [Original UI · origin unverified](structures/industrial/plant-process/plant-process.ptex) | Surfaces process tanks and their inspection bands. |
+| plant-reactor | [structures/industrial/plant-reactor.tres](../../data/models/board/textures/structures/industrial/plant-reactor.tres) | [Original UI · origin unverified](structures/industrial/plant-reactor/plant-reactor.ptex) | Shades reactor vessels, service sections and recessed seams. |
+| plant-shafts | [structures/industrial/plant-shafts.tres](../../data/models/board/textures/structures/industrial/plant-shafts.tres) | [Original UI · origin unverified](structures/industrial/plant-shafts/plant-shafts.ptex) | Defines fluted service shafts and identification bands. |
+| plant-smelter | [structures/industrial/plant-smelter.tres](../../data/models/board/textures/structures/industrial/plant-smelter.tres) | [Original UI · origin unverified](structures/industrial/plant-smelter/plant-smelter.ptex) | Covers heat-exposed panels, inspection covers and expansion joints. |
+| plant-tower | [structures/industrial/plant-tower.tres](../../data/models/board/textures/structures/industrial/plant-tower.tres) | [Original UI · origin unverified](structures/industrial/plant-tower/plant-tower.ptex) | Clads cooling towers and highlights their weathered shoulders. |
+| plant-works | [structures/industrial/plant-works.tres](../../data/models/board/textures/structures/industrial/plant-works.tres) | [Original UI · origin unverified](structures/industrial/plant-works/plant-works.ptex) | Shades the factory shell, panel fixings and safety markings. |
 
 ## structures/lunar
 

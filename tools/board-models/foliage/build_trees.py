@@ -488,8 +488,8 @@ class Tree:
                     color = [min(1, c * damp * tone) for c, tone in zip(color, (1.12, .98, .77))]
                     u += .023 * math.sin(2 * angle + point[2] * .44)
                 if cactus_skin:
-                    # Four photographed rib crests per repeat. Near meshes carry their valleys in the silhouette;
-                    # coarse meshes leave those sub-pixel folds to the same normal map, without aliasing the radius.
+                    # The cactus material shades four ribs per repeat with their crests at (i + .5) / 4.
+                    # Only the near meshes need those valleys in the silhouette.
                     if sides >= around * 8:
                         r *= .94 + .06 * math.cos(k / sides * around * 4 * math.tau)
                     u += .125
@@ -1223,7 +1223,7 @@ class Tree:
         if not cap:
             radii[-1] *= .12
         around = self.spec['around'] if radius >= self.spec['trunk'] * .85 else 2
-        # Keep areoles legible at the board's viewing distance instead of filtering them into smooth green stripes.
+        # cactusSkin uses the same UV aspect to keep spine clusters round along the stem.
         self.tube(path, radii, sides, 1.0, around, cap, cactus_skin=True, aspect=2.71)
 
     def flower(self, tip, radius, count):

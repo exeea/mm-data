@@ -1,5 +1,27 @@
 {
   "assets": {
+    "Asphalt015": {
+      "title": "Asphalt 015",
+      "provider": "ambientCG",
+      "source": "https://ambientcg.com/a/Asphalt015",
+      "released": "2018-10-27",
+      "method": "photogrammetry",
+      "download": "https://ambientcg.com/get?file=Asphalt015_1K-PNG.zip",
+      "files": {
+        "Asphalt015_1K-PNG_Color.png": {
+          "sha256": "3755ecda16a9fef18c2d407c4bb17be29158a2986d9a862836fa7a68dadb8297"
+        },
+        "Asphalt015_1K-PNG_Roughness.png": {
+          "sha256": "49e0141704a147237cd0d840c32d5c4f1112a2584034b6995fa6f576c2cb95d8"
+        },
+        "Asphalt015_1K-PNG_NormalGL.png": {
+          "sha256": "7b99973cd680077715bf7dafe945816df99b9273e46f2f8edbb8aded0d3d2c79"
+        },
+        "Asphalt015_1K-PNG_Displacement.png": {
+          "sha256": "c463ee97142654310d5ceaf95c317ddaf15db73d17dfa7f2f35bd793a05c7322"
+        }
+      }
+    },
     "Bark004": {
       "title": "Bark 004",
       "provider": "ambientCG",
@@ -25,25 +47,25 @@
         }
       }
     },
-    "Bark005": {
-      "title": "Bark 005",
+    "Bark007": {
+      "title": "Bark 007",
       "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/Bark005",
-      "released": "2018-07-04",
+      "source": "https://ambientcg.com/a/Bark007",
+      "released": "2019-05-29",
       "method": "photogrammetry",
-      "download": "https://ambientcg.com/get?file=Bark005_1K-PNG.zip",
+      "download": "https://ambientcg.com/get?file=Bark007_1K-PNG.zip",
       "files": {
-        "Bark005_1K-PNG_Color.png": {
-          "sha256": "cdb10ad23d691511b8fb9d79ebdf5432e3d6a700a0511c4bfa0f392063e004d7"
+        "Bark007_1K-PNG_Color.png": {
+          "sha256": "21c64061b08766ebc94ec035705b67cbecf1aecdfda1657e38c3fc937a0c2bf7"
         },
-        "Bark005_1K-PNG_Roughness.png": {
-          "sha256": "12840911b910f34c7e5d5e699ef5cbbcdab321676837e5ce7f3d623c92f26cf5"
+        "Bark007_1K-PNG_Roughness.png": {
+          "sha256": "2b9d37c738306ed4b8a307c6c3f8ac76cbc55060d4ae00f4c2dfb87436c5af68"
         },
-        "Bark005_1K-PNG_AmbientOcclusion.png": {
-          "sha256": "64a961510b8a3e0506835e3dfb27ec7bf88f9a21870b13c348356729a0f38ed2"
+        "Bark007_1K-PNG_AmbientOcclusion.png": {
+          "sha256": "b7c58c0c520cf04583bdb434355ff42c443979d9e9f77dd1b1e061bfa14c58e3"
         },
-        "Bark005_1K-PNG_NormalGL.png": {
-          "sha256": "2df5c4a2207fec9d2678b39add00ed3e63bfa333fdbbdfb69ced794614cd4554"
+        "Bark007_1K-PNG_NormalGL.png": {
+          "sha256": "b25e3c0152cfcd51f92de1fef113e701da1a6be9b733317d7deaed4f6045d5a5"
         }
       }
     },
@@ -266,6 +288,31 @@
         }
       }
     },
+    "Gravel036S": {
+      "title": "Gravel 036 S",
+      "provider": "ambientCG",
+      "source": "https://ambientcg.com/a/Gravel036S",
+      "released": "2022-10-18",
+      "method": "photogrammetry",
+      "download": "https://ambientcg.com/get?file=Gravel036S_1K-PNG.zip",
+      "files": {
+        "Gravel036S_1K-PNG_Color.png": {
+          "sha256": "298b3fb5895ca50e75d29642e5897d9161c6656e98f3c361b5efdb2071d7255d"
+        },
+        "Gravel036S_1K-PNG_Roughness.png": {
+          "sha256": "064fd6c4dbcbb913e7f2d434321f74d4c771c65d00a979e8b94c336c8b047c18"
+        },
+        "Gravel036S_1K-PNG_AmbientOcclusion.png": {
+          "sha256": "78096ead72d58ecb1949642bc447a907ed01fe4dc8776c2ab8b360bca3d0bdb9"
+        },
+        "Gravel036S_1K-PNG_NormalGL.png": {
+          "sha256": "503de4d0521a090d8cf3252056c2842e43797fc831f96dc459da8a57749d554b"
+        },
+        "Gravel036S_1K-PNG_Displacement.png": {
+          "sha256": "10bbc1e03fbb1a552e6207530c9cb607e6e7f2f1e234900e0953bbfe8ba6474e"
+        }
+      }
+    },
     "Gravel040": {
       "title": "Gravel 040",
       "provider": "ambientCG",
@@ -288,35 +335,6 @@
         },
         "Gravel040_1K-PNG_Displacement.png": {
           "sha256": "3d3b20438c76569207623cf8d8be5880d4ef3fed4057188fb4a2a13ff016cd3b"
-        }
-      }
-    },
-    "Ground056": {
-      "title": "Ground 056",
-      "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/Ground056",
-      "released": "2022-10-11",
-      "method": "photogrammetry",
-      "download": "https://ambientcg.com/get?file=Ground056_1K-PNG.zip",
-      "surfaceMetres": [
-        1.6,
-        1.6
-      ],
-      "files": {
-        "Ground056_1K-PNG_Color.png": {
-          "sha256": "2c17fe713b621fb189cf115e3be096aac1d41bc3e3c7d83cebf3dedccfdbaa4d"
-        },
-        "Ground056_1K-PNG_Roughness.png": {
-          "sha256": "70c7fb3a91c28d12e5a9a754b7a2c3a32b7894acb397e0308c54a132f2c09fea"
-        },
-        "Ground056_1K-PNG_AmbientOcclusion.png": {
-          "sha256": "cf27d13a112bbafae0c02400f5ef83a5f8b3de027675d288fbcaed5c3b61a04e"
-        },
-        "Ground056_1K-PNG_NormalGL.png": {
-          "sha256": "4bf1491c58e05e192dbee968217e82bd2d5e59a3597346a1e90909a543a89916"
-        },
-        "Ground056_1K-PNG_Displacement.png": {
-          "sha256": "6a602ff249da9273d36e8c9a084095fcd57459239751ad41c9ee97ef33ee3acc"
         }
       }
     },
@@ -961,25 +979,6 @@
         }
       }
     },
-    "MetalPlates004": {
-      "title": "Metal Plates 004",
-      "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/MetalPlates004",
-      "released": "2020-08-09",
-      "method": "fully procedural",
-      "download": "https://ambientcg.com/get?file=MetalPlates004_1K-PNG.zip",
-      "files": {
-        "MetalPlates004_1K-PNG_Color.png": {
-          "sha256": "13d05f943a3eee0a31c5ec46671ab4f304d055b27fa5a9ba0237863712e58f9f"
-        },
-        "MetalPlates004_1K-PNG_Roughness.png": {
-          "sha256": "0d886e269f48910236876d4b70b5e37e7f0caae8d938327873319ffdefd0344e"
-        },
-        "MetalPlates004_1K-PNG_NormalGL.png": {
-          "sha256": "f794661abd56c7e763868a3035c643a88929c0d924554e1bff22f2bbca5ba054"
-        }
-      }
-    },
     "MetalPlates007": {
       "title": "Metal Plates 007",
       "provider": "ambientCG",
@@ -999,32 +998,6 @@
         },
         "MetalPlates007_1K-PNG_NormalGL.png": {
           "sha256": "d03d122af631f075a01c0aef1e81da2e9077dc5be0e73b9a7c62b7cb86788072"
-        }
-      }
-    },
-    "MetalPlates014": {
-      "title": "Metal Plates 014",
-      "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/MetalPlates014",
-      "released": "2021-11-21",
-      "method": "fully procedural",
-      "download": "https://ambientcg.com/get?file=MetalPlates014_1K-PNG.zip",
-      "surfaceMetres": [
-        1.6,
-        1.6
-      ],
-      "files": {
-        "MetalPlates014_1K-PNG_Color.png": {
-          "sha256": "9e781377da4c3478774c275c9e1324be307fcc7793ac7182236622495de28b58"
-        },
-        "MetalPlates014_1K-PNG_Roughness.png": {
-          "sha256": "5296ceaf0b3a168ef2507c73e9a7d4f08f8874d0ddb50aaad2722e2153fd5056"
-        },
-        "MetalPlates014_1K-PNG_AmbientOcclusion.png": {
-          "sha256": "959ae79928405c8cbfa4850479547fc8a550bae52f44ec85970c0afbcd483b7f"
-        },
-        "MetalPlates014_1K-PNG_NormalGL.png": {
-          "sha256": "b7350a090947a9ee1b3efbae2b0522ada68d6388ccd4fe7ebc425367b75fb607"
         }
       }
     },
@@ -1511,38 +1484,6 @@
         "aerial_grass_rock_disp_1k.png": {
           "sha256": "f8600ff2054d11c57d32ec5634b3b6b6ba3f5f1bc68366a981f0be1fe4736908",
           "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/aerial_grass_rock/aerial_grass_rock_disp_1k.png"
-        }
-      }
-    },
-    "asphalt_01": {
-      "title": "Asphalt 01",
-      "provider": "Poly Haven",
-      "source": "https://polyhaven.com/a/asphalt_01",
-      "released": "2022-10-04",
-      "authors": {
-        "Dario Barresi": "Processing ",
-        "Charlotte Baglioni": "Photography"
-      },
-      "surfaceMetres": [
-        2.08,
-        2.08
-      ],
-      "files": {
-        "asphalt_01_diff_1k.png": {
-          "sha256": "ee14130546f36a9e96d9286ba39643158ceabb6dfc2b31fb9f6825075bde6d18",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/asphalt_01/asphalt_01_diff_1k.png"
-        },
-        "asphalt_01_arm_1k.png": {
-          "sha256": "72fe639edef780e1f342af539342a80fd677dfff16d755316fe2845e620ad81b",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/asphalt_01/asphalt_01_arm_1k.png"
-        },
-        "asphalt_01_nor_gl_1k.png": {
-          "sha256": "347d6376e7df8b2255b2fb1d998cb57bd276dec313ddbb78b20d0ccffe364531",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/asphalt_01/asphalt_01_nor_gl_1k.png"
-        },
-        "asphalt_01_disp_1k.png": {
-          "sha256": "ed51b0849b1d0ce99ddfec933f8eb7fcf84865cf6964beea7f53b84f06c71ed4",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/asphalt_01/asphalt_01_disp_1k.png"
         }
       }
     },
@@ -2280,37 +2221,6 @@
         "grass_bermuda_01_alpha_1k.png": {
           "sha256": "e58b3052aad2f107cdd763e437f80ed8fb5a31bcc43b44023f7f767cb3d9888e",
           "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/grass_bermuda_01/grass_bermuda_01_alpha_1k.png"
-        }
-      }
-    },
-    "gravel_floor_03": {
-      "title": "Gravel Floor 03",
-      "provider": "Poly Haven",
-      "source": "https://polyhaven.com/a/gravel_floor_03",
-      "released": "2025-12-08",
-      "authors": {
-        "Charlotte Baglioni": "All"
-      },
-      "surfaceMetres": [
-        2.5,
-        2.5
-      ],
-      "files": {
-        "gravel_floor_03_diff_1k.png": {
-          "sha256": "21ce8cd52ac6f0e6513a80aa5b3c0df75e0bfb414bd5b46ebea18e228ffdc3ac",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/gravel_floor_03/gravel_floor_03_diff_1k.png"
-        },
-        "gravel_floor_03_arm_1k.png": {
-          "sha256": "93b761f94c554ffad32503bcbafdeda6ad81b89f9a25c7584cbb8deba73b4f37",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/gravel_floor_03/gravel_floor_03_arm_1k.png"
-        },
-        "gravel_floor_03_nor_gl_1k.png": {
-          "sha256": "f6b4b23125d71320a20a547bec1011ec992c3952305a10067b70bf26d19c686a",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/gravel_floor_03/gravel_floor_03_nor_gl_1k.png"
-        },
-        "gravel_floor_03_disp_1k.png": {
-          "sha256": "8bb24e94c59030baa18d388cdd4c63a785e2fe242fa77d94d7ac8da9c95de286",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/gravel_floor_03/gravel_floor_03_disp_1k.png"
         }
       }
     },
@@ -3094,6 +3004,37 @@
         }
       }
     },
+    "sand_03": {
+      "title": "Sand 03",
+      "provider": "Poly Haven",
+      "source": "https://polyhaven.com/a/sand_03",
+      "released": "2024-05-14",
+      "authors": {
+        "Charlotte Baglioni": "All"
+      },
+      "surfaceMetres": [
+        2.0,
+        2.0
+      ],
+      "files": {
+        "sand_03_diff_1k.png": {
+          "sha256": "aa61dc70a94239b4430fbeadc1bea4a3643dc83f356f82a182743984702cfbfc",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/sand_03/sand_03_diff_1k.png"
+        },
+        "sand_03_arm_1k.png": {
+          "sha256": "fda0c245e487521a42b510be2eb659a146118bf1fcd6b201f27795ee2adac5e6",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/sand_03/sand_03_arm_1k.png"
+        },
+        "sand_03_nor_gl_1k.png": {
+          "sha256": "e331299950dabb749a6fe845220d645b79a174d9c6c04e9d01dde000ae7c6609",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/sand_03/sand_03_nor_gl_1k.png"
+        },
+        "sand_03_disp_1k.png": {
+          "sha256": "6c3484227651482386651ae52fa4aa9fd4dab1ae5a26a3611056d8786598ee51",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/sand_03/sand_03_disp_1k.png"
+        }
+      }
+    },
     "sandstone_blocks_08": {
       "title": "Sandstone Blocks 08",
       "provider": "Poly Haven",
@@ -3384,13 +3325,13 @@
   },
   "materials": {
     "roads/asphalt": {
-      "asset": "asphalt_01",
-      "reason": "Dark compact asphalt with restrained aggregate and wear.",
+      "asset": "Asphalt015",
+      "reason": "Weathered asphalt with fine exposed aggregate below the painted lines and wheel wear.",
       "maps": {
-        "albedo": "asphalt_01_diff_1k.png",
-        "orm": "asphalt_01_arm_1k.png",
-        "normal": "asphalt_01_nor_gl_1k.png",
-        "heightmap": "asphalt_01_disp_1k.png"
+        "albedo": "Asphalt015_1K-PNG_Color.png",
+        "roughness": "Asphalt015_1K-PNG_Roughness.png",
+        "normal": "Asphalt015_1K-PNG_NormalGL.png",
+        "heightmap": "Asphalt015_1K-PNG_Displacement.png"
       }
     },
     "roads/colony-slabs": {
@@ -3415,13 +3356,14 @@
       }
     },
     "roads/gravel": {
-      "asset": "gravel_floor_03",
-      "reason": "Fine, pale, evenly crushed gravel with no tire tracks.",
+      "asset": "Gravel036S",
+      "reason": "Loose grey and brown aggregate separates into individual stones where pavement gives way to earth.",
       "maps": {
-        "albedo": "gravel_floor_03_diff_1k.png",
-        "orm": "gravel_floor_03_arm_1k.png",
-        "normal": "gravel_floor_03_nor_gl_1k.png",
-        "heightmap": "gravel_floor_03_disp_1k.png"
+        "albedo": "Gravel036S_1K-PNG_Color.png",
+        "roughness": "Gravel036S_1K-PNG_Roughness.png",
+        "ao": "Gravel036S_1K-PNG_AmbientOcclusion.png",
+        "normal": "Gravel036S_1K-PNG_NormalGL.png",
+        "heightmap": "Gravel036S_1K-PNG_Displacement.png"
       }
     },
     "scenery/cargo-crate": {
@@ -3984,71 +3926,6 @@
         "normal": "Metal011_1K-PNG_NormalGL.png"
       }
     },
-    "structures/industrial/plant-pipes": {
-      "asset": "Metal062B",
-      "reason": "Red steam lines, ivory insulation and dark flanges on the longitudinal pipe unwrap.",
-      "maps": {
-        "albedo": "Metal062B_1K-PNG_Color.png",
-        "roughness": "Metal062B_1K-PNG_Roughness.png",
-        "normal": "Metal062B_1K-PNG_NormalGL.png"
-      }
-    },
-    "structures/industrial/plant-process": {
-      "asset": "Metal062C",
-      "reason": "Pale weathered process tanks. Narrow red inspection bands run along the laid-out cylindrical courses.",
-      "maps": {
-        "albedo": "Metal062C_1K-PNG_Color.png",
-        "roughness": "Metal062C_1K-PNG_Roughness.png",
-        "normal": "Metal062C_1K-PNG_NormalGL.png"
-      }
-    },
-    "structures/industrial/plant-reactor": {
-      "asset": "MetalPlates014",
-      "reason": "Grey plate vessels with muted oxide-red service sections and recessed seams.",
-      "maps": {
-        "albedo": "MetalPlates014_1K-PNG_Color.png",
-        "roughness": "MetalPlates014_1K-PNG_Roughness.png",
-        "ao": "MetalPlates014_1K-PNG_AmbientOcclusion.png",
-        "normal": "MetalPlates014_1K-PNG_NormalGL.png"
-      }
-    },
-    "structures/industrial/plant-shafts": {
-      "asset": "corrugated_iron",
-      "reason": "Vertically ribbed shafts with light and oxide-red service bands.",
-      "maps": {
-        "albedo": "corrugated_iron_diff_1k.png",
-        "orm": "corrugated_iron_arm_1k.png",
-        "normal": "corrugated_iron_nor_gl_1k.png"
-      }
-    },
-    "structures/industrial/plant-smelter": {
-      "asset": "MetalPlates004",
-      "reason": "Heavy heat-darkened panels with small amber inspection covers and expansion joints.",
-      "maps": {
-        "albedo": "MetalPlates004_1K-PNG_Color.png",
-        "roughness": "MetalPlates004_1K-PNG_Roughness.png",
-        "normal": "MetalPlates004_1K-PNG_NormalGL.png"
-      }
-    },
-    "structures/industrial/plant-tower": {
-      "asset": "PaintedMetal012",
-      "reason": "Chalky white cladding, exposed steel flutes and brown rust on the shoulders of the cooling towers.",
-      "maps": {
-        "albedo": "PaintedMetal012_1K-PNG_Color.png",
-        "roughness": "PaintedMetal012_1K-PNG_Roughness.png",
-        "ao": "PaintedMetal012_1K-PNG_AmbientOcclusion.png",
-        "normal": "PaintedMetal012_1K-PNG_NormalGL.png"
-      }
-    },
-    "structures/industrial/plant-works": {
-      "asset": "MetalPlates003",
-      "reason": "Welded dark shop panels with bolts, weathered edges and safety markings.",
-      "maps": {
-        "albedo": "MetalPlates003_1K-PNG_Color.png",
-        "roughness": "MetalPlates003_1K-PNG_Roughness.png",
-        "normal": "MetalPlates003_1K-PNG_NormalGL.png"
-      }
-    },
     "structures/lunar/biodome-garden": {
       "asset": "Moss001",
       "reason": "Mixed green vegetation in four hydroponic beds. Dark service walkways, steel channels and low grow light follow the dome plan.",
@@ -4298,14 +4175,13 @@
       }
     },
     "terrain/surfaces/beach-ground": {
-      "asset": "Ground056",
-      "reason": "Coastal sand with scattered fine debris.",
+      "asset": "sand_03",
+      "reason": "Fine, wind-marked beach sand. The upper bank stays matte as the waterline darkens.",
       "maps": {
-        "albedo": "Ground056_1K-PNG_Color.png",
-        "roughness": "Ground056_1K-PNG_Roughness.png",
-        "ao": "Ground056_1K-PNG_AmbientOcclusion.png",
-        "normal": "Ground056_1K-PNG_NormalGL.png",
-        "heightmap": "Ground056_1K-PNG_Displacement.png"
+        "albedo": "sand_03_diff_1k.png",
+        "orm": "sand_03_arm_1k.png",
+        "normal": "sand_03_nor_gl_1k.png",
+        "heightmap": "sand_03_disp_1k.png"
       }
     },
     "terrain/surfaces/biome-soil": {
@@ -4781,13 +4657,13 @@
       }
     },
     "vegetation/cactus-skin": {
-      "asset": "Bark005",
-      "reason": "Smooth, slightly blemished green skin on the ribbed cactus mesh.",
+      "asset": "Bark007",
+      "reason": "A green microtexture follows the stem. Four ribs per UV repeat and staggered spine clusters track the model’s fluted outline.",
       "maps": {
-        "albedo": "Bark005_1K-PNG_Color.png",
-        "roughness": "Bark005_1K-PNG_Roughness.png",
-        "ao": "Bark005_1K-PNG_AmbientOcclusion.png",
-        "normal": "Bark005_1K-PNG_NormalGL.png"
+        "albedo": "Bark007_1K-PNG_Color.png",
+        "roughness": "Bark007_1K-PNG_Roughness.png",
+        "ao": "Bark007_1K-PNG_AmbientOcclusion.png",
+        "normal": "Bark007_1K-PNG_NormalGL.png"
       }
     },
     "vegetation/conifer-cutout": {

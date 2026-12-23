@@ -4,16 +4,17 @@
 [ext_resource path="cactus-skin_ao.png" type="Texture" id=3]
 [ext_resource path="cactus-skin_normal.png" type="Texture" id=4]
 [resource]
-albedo_color = Color(1.50999999046326, 1.6599999666214, 1.46000003814697, 1.0)
+albedo_color = Color(0.90299999713898, 0.99099999666214, 0.79000002145767, 1.0)
 albedo_texture = ExtResource( 1 )
 metallic = 0.0
-roughness = 0.88
+roughness = 0.94
 roughness_texture = ExtResource( 2 )
 roughness_texture_channel = 0
 ao_enabled = true
 ao_texture = ExtResource( 3 )
 ao_texture_channel = 0
 normal_enabled = true
-normal_scale = 0.62
+normal_scale = 0.76
 normal_texture = ExtResource( 4 )
+metadata/mmFittings = Vector4(27, 0.59, 8.0, 0.101)
 
