@@ -247,6 +247,54 @@ review only. They never supply replacement texture files.
 
 ## Verification
 
+### Enhanced terrain and mapsheets
+
+This pass compares MegaMek `5594b9a1b8` with `5e1df859d1` on the same mm-data assets
+at `211ce31450`. Both sides use the migrated maps. The newer game also includes the
+intervening UI bridge merge. The changes below are in terrain geometry, shaders and
+the print path. The earlier migration results follow separately.
+
+| Area | Visible change | Where to check |
+| --- | --- | --- |
+| Slopes | Grass rolls over one continuous bank. A lighter upper shoulder and darker foot become more distinct overhead. Both fade from the actual mesh contacts. | Alpine 2303 to 2304 and Rock Slopes and Cliffs |
+| Woods | Tree positions and crown overlap control the amount of leaf litter and remaining grass. | Alpine 1409, The Jungle 1612 |
+| Water | Bends vary between gravel bars and eroded banks. Ripples turn with the flow. Shallow and deep chemical water scatter light differently. Fitted crossings keep their bank clearances. | The Jungle 1909, Industrial Park 1 0804, Kozice Valley |
+| Snow | Wind uncovers patches of rock across the rim. Snow drifts and loose stone meet the slope without a straight line at the foot. | Tundra 2108 and Terrain Material Calibration 2302 |
+| Built ground | Slab joints run across hexes. Recessed drains and wear at walls and court edges follow the paved ground. | Industrial Park 1 and HPG Complex |
+| Magma | Solid crust forms plates of different sizes. The broken rim varies along the boundary with flowing lava. | Lava Fall 0413 and Terrain Material Calibration |
+| Print | Each label stays in its own hex even when a model spans several hexes. Interactive height placement is unchanged. | Kozice Valley 1013 shows the number, level, depth and bridge height on separate lines. |
+
+The focused run passed 729 tests in 45 suites, including slope contacts, cover, ice, banks,
+bridges, motion, lighting, print capture and labels. Spotless and the main, test and Vulkan
+Checkstyle tasks passed. A live Kozice export verified all four corners, north-up output,
+identical JPEGs during terrain replacement, cancellation and release of GPU allocations.
+
+The ten-board review includes 35 close views plus a whole view per board. Each has a
+3840 × 2400 isometric and overhead capture on each revision. Replaying a fixed frame
+gave identical colour, depth and object IDs within each build. Both revisions also have
+200 DPI colour and grayscale mapsheets from the game. These are digital proofs.
+Both Calibration reed views and the isometric shot over the Industrial Park parapet
+stayed byte-identical across revisions. The paving is visible on the overhead shot.
+
+On Rock Slopes and Cliffs, the same near-edge samples cover 210 drops in rock, grass
+and dirt. At 13:00, the upper strip had equal or lower median brightness in 29 overhead
+samples, 30 colour print samples and 33 grayscale print samples before the pass. It was
+brighter in all 210 after the pass in each view. Overhead and grayscale checks also
+passed at 07:30 and 17:30. This measures local contrast on one board. Vegetation, deep
+shadow, paper stock and printer settings can change perceived contrast.
+
+For 30 fixed 1920 × 1080 views across six boards, two runs in opposite orders sampled 300
+GPU frames each after 30 warm-up frames. The mean of the per-view medians rose from
+3.458 to 3.692 ms. The largest increase was 0.581 ms for The Jungle overhead. The
+slowest updated frame took 7.633 ms on the RTX 4070 Laptop GPU. These measurements
+exclude presentation, loading and the desktop UI.
+
+The data verification covered all 899 installed board PNGs and 244 material descriptors.
+All 637 supplied map paths matched the SHA-256 values in [the source register](originals.json).
+The customized Material Maker native MCP validated all 242 projects. No comment nodes remain.
+
+### Original migration checks
+
 The source checks covered ambientCG ZIP lengths and entries plus the Poly Haven file sizes
 and published MD5 values. Every installed supplier image matched the original by SHA-256.
 The same comparison on the Git blobs checked every new or modified tracked image. Other
