@@ -124,7 +124,8 @@ metallic across the sheet), `corrugated-painted` (opaque dielectric satin paint 
 weathering and no repeated chip pattern; fittings use separate steel),
 `container-details` (all yard LODs and individual container LOD1/LOD2, baked from the shared geometry and exported materials
 by `tools/board-models/seaport/build_container_lods.py`; its alpha separates paint tint from metal fittings),
-`chrome` (hydraulic rods and axles), `hazard-stripes`,
+`chrome` (hydraulic rods and axles), `hazard-stripes`, `court-acrylic` (a sports court's sand-filled colour coat, near
+white: the model's vertex colours are the paint), `sports-net` (knotted white cord on alpha: tennis and hoop nets),
 `safety-yellow` (heavy machinery's paint, lightly chipped: models add wear where it gathers), `diamond-plate`
 (steel diamond plate: the Solaris elevator's platform and pit), `worn-diamond-plate` (the wall decks) and
 `aluminium-plate` (no model uses it at present). The fuel tanks take `weathered-paint` (glossy off-white enamel

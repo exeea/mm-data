@@ -960,6 +960,174 @@
       "scale": 1.0
     }
   ],
+  "scenery/saxarba/SMV_Fluff/FluffSystem-02-Sport-01-TennisCourt-1-01": [
+    {
+      "asset": "scenery/sport/tennis-court",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": 0.0,
+      "scale": 1.0
+    }
+  ],
+  "scenery/saxarba/SMV_Fluff/FluffSystem-02-Sport-01-TennisCourt-1-02": [
+    {
+      "asset": "scenery/sport/tennis-court",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": -60.0,
+      "scale": 1.0
+    }
+  ],
+  "scenery/saxarba/SMV_Fluff/FluffSystem-02-Sport-01-TennisCourt-1-03": [
+    {
+      "asset": "scenery/sport/tennis-court",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": 60.0,
+      "scale": 1.0
+    }
+  ],
+  "scenery/saxarba/SMV_Fluff/FluffSystem-02-Sport-01-TennisCourt-2-01": [
+    {
+      "asset": "scenery/sport/tennis-court",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": 180.0,
+      "scale": 1.0,
+      "colours": [
+        "#315a8c",
+        "#527d5c"
+      ]
+    }
+  ],
+  "scenery/saxarba/SMV_Fluff/FluffSystem-02-Sport-01-TennisCourt-2-02": [
+    {
+      "asset": "scenery/sport/tennis-court",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": 120.0,
+      "scale": 1.0,
+      "colours": [
+        "#315a8c",
+        "#527d5c"
+      ]
+    }
+  ],
+  "scenery/saxarba/SMV_Fluff/FluffSystem-02-Sport-01-TennisCourt-2-03": [
+    {
+      "asset": "scenery/sport/tennis-court",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": -120.0,
+      "scale": 1.0,
+      "colours": [
+        "#315a8c",
+        "#527d5c"
+      ]
+    }
+  ],
+  "scenery/saxarba/SMV_Fluff/FluffSystem-02-Sport-02-BasketBallCourt-1-01": [
+    {
+      "asset": "scenery/sport/basketball-court",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": 0.0,
+      "scale": 1.0
+    }
+  ],
+  "scenery/saxarba/SMV_Fluff/FluffSystem-02-Sport-02-BasketBallCourt-1-02": [
+    {
+      "asset": "scenery/sport/basketball-court",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": -60.0,
+      "scale": 1.0
+    }
+  ],
+  "scenery/saxarba/SMV_Fluff/FluffSystem-02-Sport-02-BasketBallCourt-1-03": [
+    {
+      "asset": "scenery/sport/basketball-court",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": 60.0,
+      "scale": 1.0
+    }
+  ],
+  "scenery/saxarba/SMV_Fluff/FluffSystem-02-Sport-02-BasketBallCourt-2-01": [
+    {
+      "asset": "scenery/sport/basketball-court",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": 180.0,
+      "scale": 1.0,
+      "colours": [
+        "#315a8c",
+        "#263a5c"
+      ]
+    }
+  ],
+  "scenery/saxarba/SMV_Fluff/FluffSystem-02-Sport-02-BasketBallCourt-2-02": [
+    {
+      "asset": "scenery/sport/basketball-court",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": 120.0,
+      "scale": 1.0,
+      "colours": [
+        "#315a8c",
+        "#263a5c"
+      ]
+    }
+  ],
+  "scenery/saxarba/SMV_Fluff/FluffSystem-02-Sport-02-BasketBallCourt-2-03": [
+    {
+      "asset": "scenery/sport/basketball-court",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": -120.0,
+      "scale": 1.0,
+      "colours": [
+        "#315a8c",
+        "#263a5c"
+      ]
+    }
+  ],
   "scenery/saxarba/SMV_Fluff/FluffSystem-02-Sport-03-SwimmingPool-1-01": [
     {
       "asset": "scenery/pools/sport-1-deck",

@@ -1163,30 +1163,6 @@
       ],
       "colour": "#ffffff"
     },
-    "decal/sport/tennis-court-green": {
-      "size": [
-        33,
-        63
-      ]
-    },
-    "decal/sport/tennis-court-blue": {
-      "size": [
-        33,
-        63
-      ]
-    },
-    "decal/sport/basketball-court-green": {
-      "size": [
-        39,
-        71
-      ]
-    },
-    "decal/sport/basketball-court-blue": {
-      "size": [
-        39,
-        71
-      ]
-    },
     "decal/elevator/level-minus-10": {
       "size": [
         84,
@@ -1464,54 +1440,6 @@
     "decal/runway/runway_start_3": {
       "decal": "decal/runway/threshold",
       "rotation": -60
-    },
-    "decal/saxarba/SMV_Fluff/FluffSystem-02-Sport-01-TennisCourt-1-01": {
-      "decal": "decal/sport/tennis-court-green",
-      "rotation": 0
-    },
-    "decal/saxarba/SMV_Fluff/FluffSystem-02-Sport-01-TennisCourt-1-02": {
-      "decal": "decal/sport/tennis-court-green",
-      "rotation": -60
-    },
-    "decal/saxarba/SMV_Fluff/FluffSystem-02-Sport-01-TennisCourt-1-03": {
-      "decal": "decal/sport/tennis-court-green",
-      "rotation": 60
-    },
-    "decal/saxarba/SMV_Fluff/FluffSystem-02-Sport-01-TennisCourt-2-01": {
-      "decal": "decal/sport/tennis-court-blue",
-      "rotation": 0
-    },
-    "decal/saxarba/SMV_Fluff/FluffSystem-02-Sport-01-TennisCourt-2-02": {
-      "decal": "decal/sport/tennis-court-blue",
-      "rotation": -60
-    },
-    "decal/saxarba/SMV_Fluff/FluffSystem-02-Sport-01-TennisCourt-2-03": {
-      "decal": "decal/sport/tennis-court-blue",
-      "rotation": 60
-    },
-    "decal/saxarba/SMV_Fluff/FluffSystem-02-Sport-02-BasketBallCourt-1-01": {
-      "decal": "decal/sport/basketball-court-green",
-      "rotation": 0
-    },
-    "decal/saxarba/SMV_Fluff/FluffSystem-02-Sport-02-BasketBallCourt-1-02": {
-      "decal": "decal/sport/basketball-court-green",
-      "rotation": -60
-    },
-    "decal/saxarba/SMV_Fluff/FluffSystem-02-Sport-02-BasketBallCourt-1-03": {
-      "decal": "decal/sport/basketball-court-green",
-      "rotation": 60
-    },
-    "decal/saxarba/SMV_Fluff/FluffSystem-02-Sport-02-BasketBallCourt-2-01": {
-      "decal": "decal/sport/basketball-court-blue",
-      "rotation": 0
-    },
-    "decal/saxarba/SMV_Fluff/FluffSystem-02-Sport-02-BasketBallCourt-2-02": {
-      "decal": "decal/sport/basketball-court-blue",
-      "rotation": -60
-    },
-    "decal/saxarba/SMV_Fluff/FluffSystem-02-Sport-02-BasketBallCourt-2-03": {
-      "decal": "decal/sport/basketball-court-blue",
-      "rotation": 60
     },
     "decal/saxarba/SMV_GroundSymbols/FluffSystem-05-Symbol-01-RedCross-1-01": {
       "decal": "decal/emblems/red-cross",

@@ -40,6 +40,7 @@ Scenery meshes live in topic folders under `scenery/`, with kebab-case names:
 | `roofs/` | rooftop objects: bevel, ledge, roof grille, chimney stack, skylight, glass roof and dome, landing beacons |
 | `parks/` | bench, picnic table, garden bed, pillar, hex plaza, fountain, plaza variants, formal gardens, grandstand; `tree-cluster-1`-`5.png`, the tree-cluster stamps' thumbnails, rendered from their rows |
 | `pools/` | sport pools (deck, main and wading basins), rectangular, round and freeform pools |
+| `sport/` | tennis court (33 x 63) and basketball court (39 x 71), built by `tools/board-models/sport_courts.py`; see Sports courts |
 | `vehicles/` | four cars (`car` the saloon, `car-hatchback`, `car-wagon`, `car-minivan`; their paint is a colour slot), parking barrier, parking shelters |
 | `road/` | stop sign, three-aspect pole signal and curved mast-arm signal gantry; facing +Y with pole bases at Z=0; generated road-junction controls; `roadside-trees.png`, the roadside-trees stamp's thumbnail, rendered from its rows over its half-transparent road |
 | `construction/` | crawler crane, bulldozer, concrete debris, excavation site, concrete pipe |
@@ -93,6 +94,8 @@ are one mesh each:
 | `farm/cow` | Patches | brown, black patches |
 | `farm/pig` | Skin, Spots | pink spotted (default), pink, brown spotted |
 | `farm/bison` | Coat | dark, light |
+| `sport/tennis-court` | Court, Surround | green on brick (default); the legacy blue courts import as blue on green |
+| `sport/basketball-court` | Court, Surround, Key | green (default); the legacy blue courts import as blue on navy |
 | `pools/*` | Wall, Coping, Deck, Water | a pond (`parks/pond-1`, `-2`, `-4`) is a model of its own, in the outline of `pools/freeform`, `sport-2`, `sport-4` |
 | `seaport/yard/container`, `container-stack-2`, `container-stack-3`, `yard-truck` | Paint; Bottom, Top; Bottom, Middle, Top; Container | one mesh each, the 11 legacy container paints as presets |
 | `military/cargo-crate` | Paint | olive (default), woodland, desert, grey, navy, winter, oxide red |
@@ -210,6 +213,20 @@ embedded stencil atlas.
 | `vehicles/parking-barrier` | `components/parking-barrier` | - |
 | `vehicles/parking-shelter` | `components/shelter` | - |
 | `vehicles/parking-shelter-no-floor` | `components/shelter-no-floor` | - |
+
+## Sports courts
+
+`tools/board-models/sport_courts.py` (run in Blender) builds both courts: a concrete-edged slab under an acrylic coat,
+to regulation plans at the hex's ground scale (72 units to 30 m), their long axis on +Y.
+
+- Lines, zones, cracks and bare patches are cut into the coat as geometry, so they stay sharp at any zoom. Its weather
+  (sun fading, worn paint, dried puddles, dirt along the edge) is vertex colour over the tiling `court-acrylic`, so it
+  never repeats. On a colour slot it only multiplies: a recoloured court keeps the same weather.
+- Lines are 10 cm wide, twice a real one: a 5 cm line vanishes at the board's zoom.
+- The middle level drops the cracks and bare patches, the far level the lines, posts and masts.
+- The legacy blue courts import half a turn on, so a blue and a green court side by side do not show the same cracks.
+- The floodlights are the file's `mmNightLights`, and their lenses' material has `mmEmission` `night`. Any placed
+  model's `mmNightLights` light the board after dusk, as a building's do.
 
 ## Maglev
 
@@ -329,7 +346,7 @@ The legacy container yard and quay crane keys are gone: their art is a container
 
 The conversion takes every legacy art token (FLUFF and GROUND_FLUFF below the server values 2000+,
 ROAD_FLUFF, WATER_FLUFF, BLDG_FLUFF), so a `.board2` holds none. A token becomes objects (these rows, or a legacy
-decal id of `decals/decals.json`: runway, landing pads, letters, courts, rails), a hex design that draws exactly
+decal id of `decals/decals.json`: runway, landing pads, letters, rails), a hex design that draws exactly
 its art (the blueprint variant whose `selectors` equal the token: `ground/blend/*` transitions at strength
 exits/6, `road/rounded`, `road/horizontal`, `woods/orchard`, `rough/obstacles`, `rough/felled-trees`),
 or nothing (the transparent wildcard `classic/tileset/blank.png`, old building artwork, quay art the fitted quay
@@ -360,7 +377,6 @@ mipmaps do not darken edges. The groups:
 | `runway/` | `centreline` (6 x 64), `threshold` (64 x 28), `number-36`, `-06`, `-12`, `-18`, `-24`, `-30`, each also with `l`, `c`, `r` (56 x 72) | redrawn from the legacy runway geometry at 8 image px per model px; designations in Noto Sans Regular (`data/fonts`, OFL); white paint at 95 % |
 | `landing-pads/` | `vtol-`, `medic-`, `aero-`, `aero-lit-` each `concrete` and `asphalt` (72 x 72); `dropship-`, `dropship-ring-` each `concrete` and `asphalt` (144 x 144); `heli-pad` (60 x 60) | one-hex pads cut 1:1 from the -01 sprites; DropShip pads stitched from their 7 pieces as the emblems; the heli pad redrawn flat |
 | `lettering/` | `letter-a` ... `letter-z`, `digit-0` ... `digit-9` (40 x 40) | the upright black sprite's shape, 4x bicubic, blurred and re-sharpened, white: the object's paint colour (`size` entry `"colour": "#ffffff"`) multiplies it |
-| `sport/` | `tennis-court-green`, `-blue` (33 x 63); `basketball-court-green`, `-blue` (39 x 71) | redrawn at 8 image px per model px, 0.75 px lines |
 | `elevator/` | `level-minus-10` ... `level-minus-1`, `level-0` ... `level-10` (665 x 576) | an up-and-down arrow and the level, painted by `tools/decals/elevator_levels.py` at 8 image px per model px in Exo 2 Bold (`data/fonts`, OFL), worn white paint at 95 %, over the elevator platform's diamond plate; rows of the elevator's rule terrain, not palette decals |
 | `geysers/` | `magma`, `magma-b`, `water`, `water-b` (512 x 512) | each geyser look's photographic study at 8 image px per model px, centred on the model's origin: opaque under the model, fading out 3-9 px beyond it; rows of the geyser's rule terrain (the hex's look), not palette decals |
 | `rail/` | `level-crossing` (16 x 27) | retained for standalone authored artwork; native crossings use the continuous road and embedded rails |
@@ -495,11 +511,11 @@ Palette rules, checked by `BoardSceneryDecodeDataTest`:
   geysers, fortifications) has no prop entry, though its GLBs stay.
 - Every decode row's mesh has a blueprint entry, so imported objects have a
   readable name.
-- Decals: 102 visible entries, all from `decals/`: the 13 full emblems
+- Decals: 98 visible entries, all from `decals/`: the 13 full emblems
   ("Emblems"), the 8 standard car parks ("Car park, straight 12", ... in
   "Ground details"), the light rubble path ("Damage and debris"), the 26 runway
-  markings and 13 landing pads ("Airfield"), 36 letters and digits ("Lettering"),
-  4 courts ("Sport and pools") and the level crossing ("Transport"). The
+  markings and 13 landing pads ("Airfield"), 36 letters and digits ("Lettering")
+  and the level crossing ("Transport"). The
   emblem pieces and one-hex variants have no entry; they only decode
   (`decals/decals.json` `legacy`). The elevator plates and the cleared-rubble
   gravel have none either: they belong to their rule terrain.
