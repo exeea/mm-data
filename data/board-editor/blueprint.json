@@ -562,7 +562,6 @@
         "road",
         "airfield",
         "industrial",
-        "sport",
         "damage"
       ]
     }
@@ -3053,6 +3052,18 @@
       "section": "parks/pools-sport"
     },
     {
+      "id": "scenery/sport/tennis-court",
+      "label": "Tennis court",
+      "kind": "prop",
+      "section": "parks/pools-sport"
+    },
+    {
+      "id": "scenery/sport/basketball-court",
+      "label": "Basketball court",
+      "kind": "prop",
+      "section": "parks/pools-sport"
+    },
+    {
       "id": "scenery/parks/pond-1",
       "label": "Kidney pond",
       "kind": "prop",
@@ -5023,46 +5034,6 @@
       "kind": "decal",
       "section": "decals/lettering",
       "family": "Letter or digit"
-    },
-    {
-      "id": "decal/sport/tennis-court-green",
-      "label": "Tennis court, green",
-      "kind": "decal",
-      "section": [
-        "parks/pools-sport",
-        "decals/sport"
-      ],
-      "family": "Sports court"
-    },
-    {
-      "id": "decal/sport/tennis-court-blue",
-      "label": "Tennis court, blue",
-      "kind": "decal",
-      "section": [
-        "parks/pools-sport",
-        "decals/sport"
-      ],
-      "family": "Sports court"
-    },
-    {
-      "id": "decal/sport/basketball-court-green",
-      "label": "Basketball court, green",
-      "kind": "decal",
-      "section": [
-        "parks/pools-sport",
-        "decals/sport"
-      ],
-      "family": "Sports court"
-    },
-    {
-      "id": "decal/sport/basketball-court-blue",
-      "label": "Basketball court, blue",
-      "kind": "decal",
-      "section": [
-        "parks/pools-sport",
-        "decals/sport"
-      ],
-      "family": "Sports court"
     },
     {
       "id": "buildings/debug/debug-authored",

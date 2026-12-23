@@ -121,6 +121,10 @@ The [damage notes](../../data/models/board/textures/terrain/damage/README.md) de
 
 ## Shared surfaces
 
+The sports courts use two procedural materials. The vertex colours tint the silica grain of
+`court-acrylic` and the open mesh of `sports-net`. The latter covers the tennis nets and
+basketball hoops. The models supply the court markings, paint wear and lamp locations.
+
 The common metals, industrial paint and corrugated finishes live in `structures/common`.
 `container-details` is the existing seaport geometry render of the procedural paint and hardware.
 The cargo crate uses its original model coordinates and a painted steel scan. The renderer applies corner

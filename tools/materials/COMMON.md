@@ -4,7 +4,7 @@
 
 These materials serve both Classic and Enhanced. The two modes share structure kits, placed objects, road paint, units and their damage overlays. A shared model can use a material even when Classic depicts the surrounding terrain with a flat tile.
 
-The tables cover **137 materials**. A separate table lists [another 9 resources with no active binding](#no-active-binding). Paths are relative to [data/models/board/textures](../../data/models/board/textures/). Each file links to the resource the game reads. Local sources link to the editable graph where one exists.
+The tables cover **139 materials**. A separate table lists [another 9 resources with no active binding](#no-active-binding). Paths are relative to [data/models/board/textures](../../data/models/board/textures/). Each file links to the resource the game reads. Local sources link to the editable graph where one exists.
 
 In Classic a natural bridge normally takes its top artwork from an adjoining bank. Its exposed sides still use the corresponding rock. A missing land tile leaves the full deck material visible. Built bridges use concrete and steel. The shared ice sheet covers frozen water in both modes. A map can place damage decals in both modes. The separate [combat brushes](ENHANCED.md#terraindamage) belong to Enhanced.
 
@@ -101,6 +101,7 @@ In Classic a natural bridge normally takes its top artwork from an adjoining ban
 | container-details | [structures/common/container-details.tres](../../data/models/board/textures/structures/common/container-details.tres) | Local render of the container fittings | Places hinges, locking bars and fittings on shipping containers. |
 | corrugated | [structures/common/corrugated.tres](../../data/models/board/textures/structures/common/corrugated.tres) | [Procedural · Material Maker](structures/common/corrugated/corrugated.ptex) | Forms ridges in unpainted corrugated metal cladding. |
 | corrugated-painted | [structures/common/corrugated-painted.tres](../../data/models/board/textures/structures/common/corrugated-painted.tres) | [Procedural · Material Maker](structures/common/corrugated-painted/corrugated-painted.ptex) | Carries paint across the ridges of corrugated panels. |
+| court-acrylic | [structures/common/court-acrylic.tres](../../data/models/board/textures/structures/common/court-acrylic.tres) | [Procedural · Material Maker](structures/common/court-acrylic/court-acrylic.ptex) | Gives tennis and basketball courts a sand-filled acrylic surface tinted by the model. |
 | diamond-plate | [structures/common/diamond-plate.tres](../../data/models/board/textures/structures/common/diamond-plate.tres) | [Procedural · Material Maker](structures/common/diamond-plate/diamond-plate.ptex) | Gives walkways and vehicle steps a raised anti-slip pattern. |
 | ferrocrete | [structures/common/ferrocrete.tres](../../data/models/board/textures/structures/common/ferrocrete.tres) | [Poly Haven · Concrete Brick Wall 001](https://polyhaven.com/a/concrete_brick_wall_001) | Forms the masonry bond of reinforced walls. |
 | grille | [structures/common/grille.tres](../../data/models/board/textures/structures/common/grille.tres) | [ambientCG · Metal Walkway 006](https://ambientcg.com/a/MetalWalkway006) | Adds a dark mesh pattern to recessed grilles. |
@@ -117,6 +118,7 @@ In Classic a natural bridge normally takes its top artwork from an adjoining ban
 | safety-yellow | [structures/common/safety-yellow.tres](../../data/models/board/textures/structures/common/safety-yellow.tres) | [ambientCG · Painted Metal 001](https://ambientcg.com/a/PaintedMetal001) | Marks machinery and safety equipment with worn yellow enamel. |
 | satin-steel | [structures/common/satin-steel.tres](../../data/models/board/textures/structures/common/satin-steel.tres) | [ambientCG · Metal 061 B](https://ambientcg.com/a/Metal061B) | Gives wall fittings and handrails a soft metallic highlight. |
 | sectional-door | [structures/common/sectional-door.tres](../../data/models/board/textures/structures/common/sectional-door.tres) | [Procedural · Material Maker](structures/common/sectional-door/sectional-door.ptex) | Divides large rolling doors into articulated sections. |
+| sports-net | [structures/common/sports-net.tres](../../data/models/board/textures/structures/common/sports-net.tres) | [Procedural · Material Maker](structures/common/sports-net/sports-net.ptex) | Defines the open weave and knots of tennis nets and basketball hoops. |
 | steel | [structures/common/steel.tres](../../data/models/board/textures/structures/common/steel.tres) | [Procedural · Material Maker](structures/common/steel/steel.ptex) | Shades bare steel framing and hardware. |
 | timber-planks | [structures/common/timber-planks.tres](../../data/models/board/textures/structures/common/timber-planks.tres) | [Poly Haven · Worn Planks](https://polyhaven.com/a/worn_planks) | Shows vertical boards and dark joints in exposed timber. |
 | timber-shingles | [structures/common/timber-shingles.tres](../../data/models/board/textures/structures/common/timber-shingles.tres) | [ambientCG · Wood Siding 013](https://ambientcg.com/a/WoodSiding013) | Covers roofs in staggered wood shakes. |
@@ -243,7 +245,7 @@ The catalog includes these resources, but the shipped models and tested boards h
 
 ## Decals and diagnostic cards
 
-The [decal registry](../../data/models/board/decals/decals.json) names 154 stamps. Three extra billboard cards check sign layouts. The stamps use their own colour and transparency. The ground chevron and the hazard stripes on objects are separate assets. Paths start in [data/models/board](../../data/models/board/).
+The [decal registry](../../data/models/board/decals/decals.json) names 150 stamps. Three extra billboard cards check sign layouts. The stamps use their own colour and transparency. The ground chevron and the hazard stripes on objects are separate assets. Paths start in [data/models/board](../../data/models/board/).
 
 <details>
 <summary>decals/billboards · 3 files</summary>
@@ -483,18 +485,6 @@ The [decal registry](../../data/models/board/decals/decals.json) names 154 stamp
 | blast-exclusion-ring | [decals/spaceport/blast-exclusion-ring.png](../../data/models/board/decals/spaceport/blast-exclusion-ring.png) | Original UI · origin unverified | Paints the blast exclusion ring at a spaceport. |
 | cargo-pad | [decals/spaceport/cargo-pad.png](../../data/models/board/decals/spaceport/cargo-pad.png) | Original UI · origin unverified | Paints the cargo pad at a spaceport. |
 | vtol-landing-pad | [decals/spaceport/vtol-landing-pad.png](../../data/models/board/decals/spaceport/vtol-landing-pad.png) | Original UI · origin unverified | Paints the vtol landing pad at a spaceport. |
-
-</details>
-
-<details>
-<summary>decals/sport · 4 files</summary>
-
-| Material | Path and file | Source | What it does |
-| --- | --- | --- | --- |
-| basketball-court-blue | [decals/sport/basketball-court-blue.png](../../data/models/board/decals/sport/basketball-court-blue.png) | Redrawn court lines | Marks the playing area for basketball court blue. |
-| basketball-court-green | [decals/sport/basketball-court-green.png](../../data/models/board/decals/sport/basketball-court-green.png) | Redrawn court lines | Marks the playing area for basketball court green. |
-| tennis-court-blue | [decals/sport/tennis-court-blue.png](../../data/models/board/decals/sport/tennis-court-blue.png) | Redrawn court lines | Marks the playing area for tennis court blue. |
-| tennis-court-green | [decals/sport/tennis-court-green.png](../../data/models/board/decals/sport/tennis-court-green.png) | Redrawn court lines | Marks the playing area for tennis court green. |
 
 </details>
 

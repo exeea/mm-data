@@ -1,0 +1,424 @@
+{
+	"connections": [
+		{
+			"from": "sand",
+			"from_port": 0,
+			"to": "sand_tone",
+			"to_port": 0
+		},
+		{
+			"from": "laps",
+			"from_port": 0,
+			"to": "lap_tone",
+			"to_port": 0
+		},
+		{
+			"from": "mottle",
+			"from_port": 0,
+			"to": "mottle_tone",
+			"to_port": 0
+		},
+		{
+			"from": "scuffs",
+			"from_port": 0,
+			"to": "scuff_tone",
+			"to_port": 0
+		},
+		{
+			"from": "sand_tone",
+			"from_port": 0,
+			"to": "tone_a",
+			"to_port": 0
+		},
+		{
+			"from": "lap_tone",
+			"from_port": 0,
+			"to": "tone_a",
+			"to_port": 1
+		},
+		{
+			"from": "mottle_tone",
+			"from_port": 0,
+			"to": "tone_b",
+			"to_port": 0
+		},
+		{
+			"from": "scuff_tone",
+			"from_port": 0,
+			"to": "tone_b",
+			"to_port": 1
+		},
+		{
+			"from": "tone_a",
+			"from_port": 0,
+			"to": "tone",
+			"to_port": 0
+		},
+		{
+			"from": "tone_b",
+			"from_port": 0,
+			"to": "tone",
+			"to_port": 1
+		},
+		{
+			"from": "sand",
+			"from_port": 0,
+			"to": "sand_rough",
+			"to_port": 0
+		},
+		{
+			"from": "scuffs",
+			"from_port": 0,
+			"to": "scuff_polish",
+			"to_port": 0
+		},
+		{
+			"from": "sand_rough",
+			"from_port": 0,
+			"to": "finish",
+			"to_port": 0
+		},
+		{
+			"from": "scuff_polish",
+			"from_port": 0,
+			"to": "finish",
+			"to_port": 1
+		},
+		{
+			"from": "sand",
+			"from_port": 0,
+			"to": "grain_normal",
+			"to_port": 0
+		},
+		{
+			"from": "sand",
+			"from_port": 0,
+			"to": "pits",
+			"to_port": 0
+		},
+		{
+			"from": "tone",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 0
+		},
+		{
+			"from": "finish",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 2
+		},
+		{
+			"from": "grain_normal",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 4
+		},
+		{
+			"from": "pits",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 5
+		}
+	],
+	"label": "Graph",
+	"longdesc": "",
+	"name": "@Node@1195",
+	"node_position": {
+		"x": 0.0,
+		"y": 0.0
+	},
+	"nodes": [
+		{
+			"export_paths": {},
+			"name": "Material",
+			"node_position": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"parameters": {
+				"albedo_color": {
+					"a": 1.0,
+					"b": 1.0,
+					"g": 1.0,
+					"r": 1.0,
+					"type": "Color"
+				},
+				"ao": 1.0,
+				"depth_scale": 0.0,
+				"emission_energy": 1.0,
+				"flags_transparent": false,
+				"metallic": 0.0,
+				"normal": 1.0,
+				"roughness": 1.0,
+				"size": 9.0,
+				"sss": 0.0
+			},
+			"seed_int": 0,
+			"type": "material"
+		},
+		{
+			"name": "sand",
+			"node_position": {
+				"x": -1700.0,
+				"y": -400.0
+			},
+			"parameters": {
+				"folds": 0.0,
+				"iterations": 4.0,
+				"noise": 1.0,
+				"offset": 0.0,
+				"persistence": 0.85,
+				"scale_x": 32.0,
+				"scale_y": 32.0
+			},
+			"seed_int": 0,
+			"type": "fbm2"
+		},
+		{
+			"name": "laps",
+			"node_position": {
+				"x": -1700.0,
+				"y": -150.0
+			},
+			"parameters": {
+				"folds": 0.0,
+				"iterations": 3.0,
+				"noise": 1.0,
+				"offset": 0.0,
+				"persistence": 0.5,
+				"scale_x": 2.0,
+				"scale_y": 24.0
+			},
+			"seed_int": 0,
+			"type": "fbm2"
+		},
+		{
+			"name": "mottle",
+			"node_position": {
+				"x": -1700.0,
+				"y": 100.0
+			},
+			"parameters": {
+				"folds": 0.0,
+				"iterations": 5.0,
+				"noise": 1.0,
+				"offset": 0.0,
+				"persistence": 0.55,
+				"scale_x": 6.0,
+				"scale_y": 6.0
+			},
+			"seed_int": 0,
+			"type": "fbm2"
+		},
+		{
+			"name": "scuffs",
+			"node_position": {
+				"x": -1700.0,
+				"y": 350.0
+			},
+			"parameters": {
+				"angle": 20.0,
+				"layers": 6.0,
+				"length": 0.12,
+				"randomness": 1.0,
+				"waviness": 0.5,
+				"width": 0.18
+			},
+			"seed_int": 0,
+			"type": "scratches"
+		},
+		{
+			"generic_size": 1,
+			"name": "sand_tone",
+			"node_position": {
+				"x": -1350.0,
+				"y": -400.0
+			},
+			"parameters": {
+				"in_max": 0.8,
+				"in_min": 0.2,
+				"out_max": 1.0,
+				"out_min": 0.84
+			},
+			"seed_int": 0,
+			"type": "tones_map"
+		},
+		{
+			"generic_size": 1,
+			"name": "lap_tone",
+			"node_position": {
+				"x": -1350.0,
+				"y": -150.0
+			},
+			"parameters": {
+				"in_max": 0.75,
+				"in_min": 0.25,
+				"out_max": 1.0,
+				"out_min": 0.95
+			},
+			"seed_int": 0,
+			"type": "tones_map"
+		},
+		{
+			"generic_size": 1,
+			"name": "mottle_tone",
+			"node_position": {
+				"x": -1350.0,
+				"y": 100.0
+			},
+			"parameters": {
+				"in_max": 0.75,
+				"in_min": 0.25,
+				"out_max": 1.0,
+				"out_min": 0.965
+			},
+			"seed_int": 0,
+			"type": "tones_map"
+		},
+		{
+			"generic_size": 1,
+			"name": "scuff_tone",
+			"node_position": {
+				"x": -1350.0,
+				"y": 350.0
+			},
+			"parameters": {
+				"in_max": 1.0,
+				"in_min": 0.0,
+				"out_max": 0.965,
+				"out_min": 1.0
+			},
+			"seed_int": 0,
+			"type": "tones_map"
+		},
+		{
+			"name": "tone_a",
+			"node_position": {
+				"x": -1050.0,
+				"y": -300.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.0,
+				"default_in2": 0.0,
+				"op": 2.0
+			},
+			"seed_int": 0,
+			"type": "math"
+		},
+		{
+			"name": "tone_b",
+			"node_position": {
+				"x": -1050.0,
+				"y": 200.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.0,
+				"default_in2": 0.0,
+				"op": 2.0
+			},
+			"seed_int": 0,
+			"type": "math"
+		},
+		{
+			"name": "tone",
+			"node_position": {
+				"x": -800.0,
+				"y": -50.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.0,
+				"default_in2": 0.0,
+				"op": 2.0
+			},
+			"seed_int": 0,
+			"type": "math"
+		},
+		{
+			"generic_size": 1,
+			"name": "sand_rough",
+			"node_position": {
+				"x": -1050.0,
+				"y": 450.0
+			},
+			"parameters": {
+				"in_max": 0.8,
+				"in_min": 0.2,
+				"out_max": 0.72,
+				"out_min": 0.9
+			},
+			"seed_int": 0,
+			"type": "tones_map"
+		},
+		{
+			"generic_size": 1,
+			"name": "scuff_polish",
+			"node_position": {
+				"x": -1050.0,
+				"y": 650.0
+			},
+			"parameters": {
+				"in_max": 1.0,
+				"in_min": 0.0,
+				"out_max": 0.9,
+				"out_min": 1.0
+			},
+			"seed_int": 0,
+			"type": "tones_map"
+		},
+		{
+			"name": "finish",
+			"node_position": {
+				"x": -800.0,
+				"y": 500.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.0,
+				"default_in2": 0.0,
+				"op": 2.0
+			},
+			"seed_int": 0,
+			"type": "math"
+		},
+		{
+			"name": "grain_normal",
+			"node_position": {
+				"x": -800.0,
+				"y": -400.0
+			},
+			"parameters": {
+				"buffer": 1.0,
+				"param2": 0.0,
+				"size": 9.0,
+				"strength": 0.05
+			},
+			"seed_int": 0,
+			"type": "normal_map2"
+		},
+		{
+			"generic_size": 1,
+			"name": "pits",
+			"node_position": {
+				"x": -800.0,
+				"y": 750.0
+			},
+			"parameters": {
+				"in_max": 0.45,
+				"in_min": 0.15,
+				"out_max": 1.0,
+				"out_min": 0.82
+			},
+			"seed_int": 0,
+			"type": "tones_map"
+		}
+	],
+	"parameters": {},
+	"project_thumbnail": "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",
+	"seed_int": 0,
+	"shortdesc": "",
+	"type": "graph"
+}

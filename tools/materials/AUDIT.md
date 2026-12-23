@@ -1,20 +1,26 @@
 # Board material audit
 
-Use the paired `UI_ambientcg` checkouts. The latest comparison uses the UI revisions
+Use the paired `UI_ambientcg` checkouts. The initial review compares the UI revisions
 `mm-data 6c1a3acfe1` and `megamek ea1266886f`. They include the riverbank slopes,
 welded mushroom cups, frozen-shore correction and snowline fix. The snowline regression
 views keep their earlier UI control to show the change.
 
+The later UI court update (`mm-data 1999342f60` and `megamek dd980f986b`) replaces four
+court decals with two 3D models. They share procedural acrylic and netting. Material Maker’s
+native MCP removed the two imported comment nodes and validated the graphs without changing
+their controls. The models use this branch’s separate painted steel channels. Their mesh
+buffers, transforms, UVs, colours and light positions match UI.
+
 | Material list | Where the game uses it |
 | --- | --- |
-| [Common](COMMON.md) | 137 shared materials, including exposed bridge faces, plus decals, unit overlays and nine unbound structural resources |
+| [Common](COMMON.md) | 139 shared materials, including exposed bridge faces, plus decals, unit overlays and nine unbound structural resources |
 | [Enhanced](ENHANCED.md) | 80 exclusive materials including nine combat brushes, plus three unbound resources |
 | [Classic](CLASSIC.md) | 11 exclusive materials, plus the 326 original tiles and animations |
 
 For either mode, read its own table together with Common. Every installed `.tres` occurs once.
 We inspected the game bindings, captured both palettes on 23 boards and exercised the bridge
 types with and without artwork from an adjacent bank. A material that the renderer allocates
-but never draws in a mode is excluded from that mode's count. Of 143 catalog materials
+but never draws in a mode is excluded from that mode's count. Of 145 catalog materials
 referenced by the model materials, only `rubble-fines` was listed without a mesh primitive.
 The Enhanced appendix records it alongside two unbound foliage resources.
 
@@ -41,12 +47,12 @@ establishes nothing about how it was made.
 
 Eight new materials separate three plant cards, car glass, car reflectors, crate paint,
 demolition hessian and fine scorch detail. After the initial migration, twelve entries were folded
-into existing materials and an unreachable road shoulder was retired. This leaves 240 resources
-with 238 editable projects. The other two resources are the diagnostic panel and shared container fittings.
+into existing materials and an unreachable road shoulder was retired. The migration left 240 resources
+with 238 editable projects. The court update brings that to 242 with 240 editable projects. The other two resources are the diagnostic panel and shared container fittings.
 
 The 159 migrated materials use **630 map paths, 496 distinct original PNGs and 123 supplier
 assets**. Some paths use the same file. The board texture directory grew from 294.48 to
-1,690.17 MiB of PNGs. Images stored beside the projects fell from 286.47 to 30.50 MiB.
+1,690.17 MiB of PNGs before the court update and 1,691.02 MiB with it. Images stored beside the projects fell from 286.47 to 30.50 MiB.
 The additional installed size is the cost of retaining the supplied files at full resolution.
 
 ### Shared materials
@@ -102,7 +108,7 @@ and 12 Python tests. The asset validator checked 144 features and 532 plant leve
 - The seven handmade building materials are `light-cornices`, `light-frames`, `light-walls`,
   `fortress-concrete`, `fortress-roof`, `fortress-wall` and `fortress-far`. The project owner
   confirmed that all of Classic is handmade. Its two edge masks also trace to `4ad98f6713`.
-- All 157 original board decal images remain, including 154 registered stamps and three
+- After UI switched to modelled courts, 153 board decal images remain, including 150 registered stamps and three
   diagnostic cards. Thirty decal origins remain unverified. The road markings graph remains
   procedural. The nine original
   [damage brushes](../../data/models/board/textures/terrain/damage/README.md) remain by
@@ -198,7 +204,7 @@ review only. They never supply replacement texture files.
   The coverage threshold accounts for the changed relief of the solid plates. The ice sheet
   reads its crack mask from displacement and keeps its procedural floe boundaries.
 - The original damage and decal art remains separate from the ground underneath. Decorative
-  shrubs and stones use the same projected alpha test as the reed beds. A rotated court or
+  shrubs and stones use the same projected alpha test as the reed beds. A rotated
   sign can clear the next hex while leaving its transparent corners open to growth.
 - [The UI snowline fix](https://github.com/exeea/megamek/commit/ea1266886f317920f50a9608cdf894ccbbd109cf)
   keeps the contributions of up to four ground types at a bank. The bed stays below the
