@@ -219,12 +219,12 @@ embedded stencil atlas.
 `tools/board-models/sport_courts.py` (run in Blender) builds both courts: a concrete-edged slab under an acrylic coat,
 to regulation plans at the hex's ground scale (72 units to 30 m), their long axis on +Y.
 
-- Lines, zones, cracks and bare patches are cut into the coat as geometry, so they stay sharp at any zoom. Its weather
+- Lines, zones and bare patches are cut into the coat as geometry, so they stay sharp at any zoom. Its weather
   (sun fading, worn paint, dried puddles, dirt along the edge) is vertex colour over the tiling `court-acrylic`, so it
   never repeats. On a colour slot it only multiplies: a recoloured court keeps the same weather.
 - Lines are 10 cm wide, twice a real one: a 5 cm line vanishes at the board's zoom.
-- The middle level drops the cracks and bare patches, the far level the lines, posts and masts.
-- The legacy blue courts import half a turn on, so a blue and a green court side by side do not show the same cracks.
+- The middle level drops the bare patches, the far level the lines, posts and masts.
+- The legacy blue courts import half a turn on, so a blue and a green court side by side do not show the same stains.
 - The floodlights are the file's `mmNightLights`, and their lenses' material has `mmEmission` `night`. Any placed
   model's `mmNightLights` light the board after dusk, as a building's do.
 
