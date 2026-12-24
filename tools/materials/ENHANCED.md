@@ -15,7 +15,7 @@ Classic can allocate some of the same floor, beach and riverbed textures while p
 | arid-debris | [terrain/surfaces/arid-debris.tres](../../data/models/board/textures/terrain/surfaces/arid-debris.tres) | [ambientCG · Rocks 025](https://ambientcg.com/a/Rocks025) | Adds loose fragments to desert rims and the foot of sandy slopes. |
 | arid-stone | [terrain/surfaces/arid-stone.tres](../../data/models/board/textures/terrain/surfaces/arid-stone.tres) | [Poly Haven · Marble Cliff 06](https://polyhaven.com/a/marble_cliff_06) | Textures individual stones scattered in arid terrain. |
 | beach-ground | [terrain/surfaces/beach-ground.tres](../../data/models/board/textures/terrain/surfaces/beach-ground.tres) | [Poly Haven · Sand 03](https://polyhaven.com/a/sand_03) | Covers the shore between the dry margin and submerged gravel. |
-| desert-cap | [terrain/surfaces/desert-cap.tres](../../data/models/board/textures/terrain/surfaces/desert-cap.tres) | [Original UI · origin unverified](terrain/surfaces/desert-cap/desert-cap.ptex) | Breaks the dry plateau rim into pale, cracked plates. |
+| desert-cap | [terrain/surfaces/desert-cap.tres](../../data/models/board/textures/terrain/surfaces/desert-cap.tres) | [Poly Haven · Mud Cracked Dry 03](https://polyhaven.com/a/mud_cracked_dry_03) | Breaks the dry plateau rim into pale, cracked plates. |
 | desert-floor | [terrain/surfaces/desert-floor.tres](../../data/models/board/textures/terrain/surfaces/desert-floor.tres) | [Poly Haven · Dry Ground Rocks](https://polyhaven.com/a/dry_ground_rocks) | Exposes stony hardpan in sunken desert terrain. Also supplies the worn hardpan layer below the desert surface. |
 | dirt-debris | [terrain/surfaces/dirt-debris.tres](../../data/models/board/textures/terrain/surfaces/dirt-debris.tres) | [ambientCG · Ground 108](https://ambientcg.com/a/Ground108) | Adds loose grit to weathered soil and river margins. |
 | dirt-floor | [terrain/surfaces/dirt-floor.tres](../../data/models/board/textures/terrain/surfaces/dirt-floor.tres) | [Poly Haven · Brown Mud Rocks 01](https://polyhaven.com/a/brown_mud_rocks_01) | Fills low dirt basins with compacted soil and pebbles. |
@@ -43,7 +43,7 @@ Classic can allocate some of the same floor, beach and riverbed textures while p
 | Material | Path and file | Source | What it does |
 | --- | --- | --- | --- |
 | lava-crust | [terrain/lava/lava-crust.tres](../../data/models/board/textures/terrain/lava/lava-crust.tres) | [Poly Haven · Mud Cracked Dry 03](https://polyhaven.com/a/mud_cracked_dry_03) | Forms solid walkable plates and the cooled banks of magma flows. The deepest fissures emit light. |
-| lava-flow | [terrain/lava/lava-flow.tres](../../data/models/board/textures/terrain/lava/lava-flow.tres) | [Original UI · origin unverified](terrain/lava/lava-flow/lava-flow.ptex) | Animates moving melt, falls and their radiance. Emission and crust coverage retain separate maps. |
+| lava-flow | [terrain/lava/lava-flow.tres](../../data/models/board/textures/terrain/lava/lava-flow.tres) | [ambientCG · Lava 005](https://ambientcg.com/a/Lava005) | Animates moving melt, falls and their radiance. The emission map also sets where the crust opens. |
 
 ## terrain/damage
 

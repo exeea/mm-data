@@ -83,7 +83,7 @@ can read the same original file. The renderer interprets each value at load or d
 
 | Project | Original input | Additional controls |
 | --- | --- | --- |
-| `terrain/lava/lava-flow` | Original UI emission and coverage maps | Independent maps drive light and exposed melt. The game animates their flow. |
+| `terrain/lava/lava-flow` | [Lava 005](https://ambientcg.com/a/Lava005) emission supplies both light and exposed melt | `emission_power`, `emission_tint` and `emission_energy` set the glow. `mask_power` sets how far the crust opens. The game animates the flow. |
 | `terrain/lava/lava-crust` | [Cracked dry mud 03](https://polyhaven.com/a/mud_cracked_dry_03) height supplies both heat and glow | `heat_height` and `emission_power` place heat in deep cracks. `glow_height` and `mask_power` soften the edge of each plate. |
 | `terrain/ice/ice-sheet` | Ice002 displacement also supplies `texture_cracks` | `crack_depth` selects fissures. The existing procedural `_floes.png` preserves shard boundaries. |
 
@@ -131,7 +131,7 @@ The cargo crate uses its original model coordinates and a painted steel scan. Th
 metal, ribs, labels and warning bands.
 
 Keep the handmade artwork in `structures/buildings` intact. These projects are `light-cornices`,
-`light-walls`, `light-frames`, `fortress-concrete`, `fortress-roof`, `fortress-wall` and `fortress-far`.
+`light-walls`, `light-frames` and `fortress-far`.
 The two light-kit distant sheets also keep their original geometry-derived images. Other migrated distant
 buildings select the visible panels of the near model with their original UVs, glazing, tint and window lights.
 See [building tools](../buildings/README-authored.md).

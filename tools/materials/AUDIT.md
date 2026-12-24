@@ -50,8 +50,8 @@ establishes nothing about how it was made.
 
 | Action on original catalog | Materials | Evidence |
 | --- | ---: | --- |
-| Change image inputs | 163 | 30 with documented generation, nine repeating floor studies, 20 unverified studies, 103 other undocumented inputs and a sandbag atlas from two views |
-| Keep original art | 82 | 33 procedural graphs, 12 Classic projects, seven handmade building materials, three geometry renders, one diagnostic resource, nine damage brushes and 17 additional requested exceptions |
+| Change image inputs | 172 | 37 with documented generation, nine repeating floor studies, 22 unverified studies, 103 other undocumented inputs and a sandbag atlas from two views |
+| Keep original art | 73 | 33 procedural graphs, 12 Classic projects, four handmade building materials, three geometry renders, one diagnostic resource, nine damage brushes and 11 additional requested exceptions |
 | Share the near materials at distance | 16 | Distant building sheets inherited pixels of mixed origin from their component materials |
 | Total | 261 | Original library |
 
@@ -61,10 +61,12 @@ into existing materials and an unreachable road shoulder was retired. The migrat
 with 238 editable projects. The court and bridge updates bring that to 244 with 242 editable projects.
 The other two resources are the diagnostic panel and shared container fittings.
 
-The 159 migrated materials and the two for bridges use **637 map paths, 503 distinct original PNGs
-and 125 supplier assets**. Some paths use the same file. The board texture directory grew from 294.48 to
-1,690.17 MiB of PNGs before the court update, 1,691.02 MiB with it and 1,703.48 MiB with the bridge
-update. Images stored beside the projects fell from 286.47 to 30.50 MiB.
+The 159 migrated materials, the two for bridges and the [nine replaced later](#later-replacements) use
+**671 map paths, 530 distinct original PNGs
+and 132 supplier assets**. Some paths use the same file. The board texture directory grew from 294.48 to
+1,690.17 MiB of PNGs before the court update, 1,691.02 MiB with it, 1,703.48 MiB with the bridge
+update and 1,816.27 MiB with the later replacements. Images stored beside the projects fell from
+286.47 to 13.22 MiB.
 The additional installed size is the cost of retaining the supplied files at full resolution.
 
 ### Shared materials
@@ -117,9 +119,9 @@ and 12 Python tests. The asset validator checked 144 features and 532 plant leve
 
 ### Retained artwork and exceptions
 
-- The seven handmade building materials are `light-cornices`, `light-frames`, `light-walls`,
-  `fortress-concrete`, `fortress-roof`, `fortress-wall` and `fortress-far`. The project owner
-  confirmed that all of Classic is handmade. Its two edge masks also trace to `4ad98f6713`.
+- The four handmade building materials are `light-cornices`, `light-frames`, `light-walls` and
+  `fortress-far`. The project owner confirmed that the Classic ridges are pixeled by hand. Sand was
+  the exception and now recolours the Mars pigment. The two edge masks also trace to `4ad98f6713`.
 - After UI switched to modelled courts, 153 board decal images remain, including 150 registered stamps and three
   diagnostic cards. Thirty decal origins remain unverified. The road markings graph remains
   procedural. The nine original
@@ -134,12 +136,7 @@ and 12 Python tests. The asset validator checked 144 features and 532 plant leve
   shafts, smelter, tower and works. Generic metal sheets placed grime and panel breaks
   across unrelated parts of the model. The seven restored projects keep the original
   image inputs, runtime maps, material settings and UVs. Their origin remains unverified.
-- The other seven requested originals are the temperate, arid, lunar and volcanic cliff
-  faces, the dry desert cap, flowing lava and hazard stripes. Their authorship remains
-  unverified. The four cliff families and the cap were compared with eight alternatives
-  each on the calibration board. The originals retained finer bedding and weathering.
-  The temperate face includes the grass and dirt cliffs. The same choice affects loose
-  rocks wherever they share the cliff material.
+- The other requested original is `hazard-stripes`. Its authorship remains unverified.
 - The painted hazard strip on the ground is a projected decal. The renderer filters
   along the long axis of its pixel footprint and weights the colour by opacity. This
   preserves the stripe edges at a shallow viewing angle without changing the decal,
@@ -151,14 +148,37 @@ and 12 Python tests. The asset validator checked 144 features and 532 plant leve
   this size. The other six distinct files returned errors. None of the seven received a
   positive or negative verdict. The eight files remain unchanged with origin marked unknown.
 
+### Later replacements
+
+The first migration kept seven terrain originals and called three fortress materials handmade. A later
+search tied seven of these ten and Classic sand to generated images. The fortress colour maps match two
+ChatGPT-tagged images inside `tools/buildings/art/fortress_light_a_52.glb`. The Classic sand matches an earlier
+full-resolution image tagged `gpt-image`. The arid and temperate cliffs had no known origin. The fungal cliff
+already used a supplier original and changed for its appearance.
+
+| Material | Now uses | What changes |
+| --- | --- | --- |
+| `temperate-cliff` | [Marble Rock 03](https://polyhaven.com/a/marble_rock_03) | Angular grey blocks with deep joints and traces of moss. The same choice affects loose rocks that share the cliff material. |
+| `arid-cliff` | [Marble Cliff 03](https://polyhaven.com/a/marble_cliff_03) | Heavy sandstone beds split by long joints. |
+| `lunar-cliff` | [Rock 026](https://ambientcg.com/a/Rock026) | Rugged pale rock with deep hollows. It is much brighter than before. |
+| `volcano-cliff` | [Marble Cliff 01](https://polyhaven.com/a/marble_cliff_01) | Upright cracked columns, tinted to cooled basalt. |
+| `fungus-cliff` | [Marble Cliff 06](https://polyhaven.com/a/marble_cliff_06) | Broken rock in the violet of the fungal ground, shared with `arid-stone`. |
+| `desert-cap` | [Mud Cracked Dry 03](https://polyhaven.com/a/mud_cracked_dry_03) | Deep open cracks. One repeat covers 24 m instead of 12. |
+| `lava-flow` | [Lava 005](https://ambientcg.com/a/Lava005) | One emission map sets the light and the exposed melt. |
+| `fortress-concrete`, `fortress-wall` | [Concrete Wall 008](https://polyhaven.com/a/concrete_wall_008) | Faint casting joints. The wall uses a darker tint. |
+| `fortress-roof` | [Worn Asphalt](https://polyhaven.com/a/worn_asphalt) | Small stones replace the faint seams. |
+| Classic `sand` | The handmade `mars` pigment | Hue, saturation and value keep the mean colour of the previous sand at 128 pixels. |
+
+The tints were set from the mean colour of the earlier maps and then adjusted on the calibration board.
+
 ## Source evidence and limits
 
-- [ambientCG](https://ambientcg.com/) contributed 61 sets. The [catalog](https://docs.ambientcg.com/api/v3/assets/)
-  describes 27 as fully procedural, 25 as photogrammetry, one as photometric stereo and eight
+- [ambientCG](https://ambientcg.com/) contributed 63 sets. The [catalog](https://docs.ambientcg.com/api/v3/assets/)
+  describes 28 as fully procedural, 26 as photogrammetry, one as photometric stereo and eight
   as approximated. For the latter, some surface channels were inferred from the colour image.
   See the [creation methods](https://docs.ambientcg.com/creation-methods/) and
   [CC0 terms](https://docs.ambientcg.com/license/).
-- [Poly Haven](https://polyhaven.com/textures) contributed 64 assets, including individual
+- [Poly Haven](https://polyhaven.com/textures) contributed 69 assets, including individual
   textures distributed with models. The register includes the credited artists. The
   [production FAQ](https://docs.polyhaven.com/en/faq) describes their photographic workflow
   and excludes generative AI. See the [CC0 terms](https://polyhaven.com/license).
@@ -169,7 +189,7 @@ here to the nearest millimetre. Model dimensions describe the object, so they ar
 For ambientCG, sizes such as [Concrete 046](https://ambientcg.com/view?id=Concrete046) refer
 to the full material, including when a prop uses only part of it.
 
-All 54 surviving spans from the original `materials.json` retain their values. The game uses the board
+Of the 54 surviving spans from the original `materials.json`, only the desert cap changed. The game uses the board
 span for its UVs. A photo can cover a different area in the field. On `dirt-floor`, for example,
 the 1.3 m scan covers 12 m of board, keeping gravel visible at play distance. The map details
 and CSV show both measurements so differences in the apparent size of features can be reviewed.
@@ -212,7 +232,7 @@ review only. They never supply replacement texture files.
 - The solid lava project uses [Cracked dry mud 03](https://polyhaven.com/a/mud_cracked_dry_03)
   as a field of cooled plates. Heat and glow read the same height image at different thresholds.
   The solid and liquid passes sample the same stationary fragments along the cooling margin,
-  including local light at night. Flowing lava keeps the UI maps, emission and moving coordinates.
+  including local light at night. Flowing lava uses Lava 005 and keeps its moving coordinates.
   The coverage threshold accounts for the changed relief of the solid plates. The ice sheet
   reads its crack mask from displacement and keeps its procedural floe boundaries.
 - The original damage and decal art remains separate from the ground underneath. Decorative

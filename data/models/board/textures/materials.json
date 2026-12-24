@@ -139,7 +139,7 @@
     },
     "terrain/surfaces/desert-cap": {
       "pixels": 1024,
-      "metres": 12.0
+      "metres": 24.0
     },
     "terrain/surfaces/ground-scorch": {
       "pixels": 512,
