@@ -174,8 +174,10 @@ The game checks the catalogue in `GpuBoardMaterialsTest`. Reload assets in the t
 road shader. U runs across the width and V follows the course. `roads/markings` generates its own fine
 grain in Material Maker. The renderer masks and tints it for lines, arrows and junctions. Edit
 `terrain/surfaces/concrete-ground` for pavement and the exposed concrete base beneath a poured road.
-Bridge sides, arches, parapets, piers and abutments use `structures/common/bridge-concrete`. Its pour
-joints lie level and its rain streaks run down. The truss colour tints `structures/common/painted-steel`.
+Bridge deck edges, parapets, arch rings and recessed spandrels use `structures/common/cast-concrete`.
+The underside uses `structures/common/bridge-concrete`. The poured finish on abutment walls and pier
+shafts shares `terrain/surfaces/concrete-bank` with the banks beside them.
+The truss colour tints `structures/common/painted-steel`.
 The military bridge that units build in play takes the same painted steel for its panels, treadways and
 pontoons, `structures/common/bridge-planks` for its deck and `hazard-stripes` at its ends. Precast retaining
 walls, tunnel linings and the bridge portal use `structures/common/cast-concrete`. The two ground portals
