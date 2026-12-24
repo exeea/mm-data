@@ -165,11 +165,13 @@ already used a supplier original and changed for its appearance.
 | `lunar-cliff` | [Rock 026](https://ambientcg.com/a/Rock026) | Rugged pale rock with deep hollows. It is much brighter than before. |
 | `volcano-cliff` | [Marble Cliff 01](https://polyhaven.com/a/marble_cliff_01) | Upright cracked columns, tinted to cooled basalt. |
 | `fungus-cliff` | [Marble Cliff 06](https://polyhaven.com/a/marble_cliff_06) | Broken rock in the violet of the fungal ground, shared with `arid-stone`. |
-| `desert-cap` | [Mud Cracked Dry 03](https://polyhaven.com/a/mud_cracked_dry_03) | Dried mud whose cracks show faintly under desert dust. One repeat covers 20 m instead of 12. |
 | `lava-flow` | [Lava 005](https://ambientcg.com/a/Lava005) | One emission map sets the light and the exposed melt. |
 | `fortress-concrete`, `fortress-wall` | [Concrete Wall 008](https://polyhaven.com/a/concrete_wall_008) | Faint casting joints. The wall uses a darker tint. |
 | `fortress-roof` | [Large Floor Tiles 02](https://polyhaven.com/a/large_floor_tiles_02) | Heavy weathered slabs with open joints in the same dark tone. |
 | Classic `sand` | The handmade `mars` pigment | Hue, saturation and value keep the mean colour of the previous sand at 128 pixels. |
+
+The generated `desert-cap` is installed again at its original 12 m span. It serves as the visual reference until a
+supplier material matches its pale slabs and sand-filled joints. The totals above still count it as replaced.
 
 The tints were set from the mean colour of the earlier maps and then adjusted on the calibration board.
 
@@ -201,7 +203,7 @@ here to the nearest millimetre. Model dimensions describe the object, so they ar
 For ambientCG, sizes such as [Concrete 046](https://ambientcg.com/view?id=Concrete046) refer
 to the full material, including when a prop uses only part of it.
 
-Of the 54 surviving spans from the original `materials.json`, only the desert cap changed. The game uses the board
+All 54 surviving spans from the original `materials.json` retain their values. The game uses the board
 span for its UVs. A photo can cover a different area in the field. On `dirt-floor`, for example,
 the 1.3 m scan covers 12 m of board, keeping gravel visible at play distance. The map details
 and CSV show both measurements so differences in the apparent size of features can be reviewed.

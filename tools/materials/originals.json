@@ -4529,16 +4529,6 @@
         "heightmap": "wood_chips_disp_1k.png"
       }
     },
-    "terrain/surfaces/desert-cap": {
-      "asset": "mud_cracked_dry_03",
-      "reason": "Sun-dried plates whose cracks show faintly under a veil of desert dust.",
-      "maps": {
-        "albedo": "mud_cracked_dry_03_diff_1k.png",
-        "orm": "mud_cracked_dry_03_arm_1k.png",
-        "normal": "mud_cracked_dry_03_nor_gl_1k.png",
-        "heightmap": "mud_cracked_dry_03_disp_1k.png"
-      }
-    },
     "terrain/surfaces/desert-floor": {
       "asset": "dry_ground_rocks",
       "reason": "Ochre dust with small embedded stones in the depressions.",
