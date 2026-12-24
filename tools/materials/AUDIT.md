@@ -269,6 +269,43 @@ review only. They never supply replacement texture files.
 
 ### Enhanced terrain and mapsheets
 
+#### Soil and stone at `dfdb23a234`
+
+The comparison holds the migrated ground maps fixed and uses the terrain from
+`2354e88c08` as its control. This pass keeps texture files, graphs, UVs and gameplay elevations unchanged.
+The camera has no effect on the choice of soil or loose stone.
+
+| Place to inspect | Result |
+| --- | --- |
+| Alpine 1811–1912 and Grasslands Open Terrain 2 | Exposed soil and turf meet at the rounded foot. No sampled bank pixel received half its colour from loose stone on either board. |
+| Rock Slopes and Cliffs | Loose stone covered 7.15% of the sampled rock banks, down from 22.20%. The dirt panel had none. The grass panel had two pixels at the join with rock. Marked and tall cliffs retain their exposed walls. |
+| Lunar BattleMat 1302–1303 | Dust lightens on the high ground. Pockets of chips cover 9.06% of the sampled inclines, down from 29.75%. Depth and hex IDs at the notch matched across all three lighting runs. |
+| Solaris Dunes of Doom 2023–2124 | Sand follows gentle banks and meets the dry shore at the same grain scale. Over 344 crossings of the join, the median brightness difference five pixels apart fell from 17.1 to 6.9 at 13:00. |
+
+The stone figures count pixels where loose material contributes at least half the final
+blend. Placed rocks are separate. At 13:00 the upper face was over three brightness
+points lighter than the lower face on 117 of the 126 one- and two-level slopes,
+previously 105. The same count rose from 110 to 119 on the colour sheet and from
+106 to 114 in grayscale. The counts use median brightness on each half of a 12 m strip
+in the centre of each edge on a scale of 0–255. At 1706–1707, the upper face was
+six points darker overhead in shadow. Its adjacent plateau was still 17 points
+lighter. Neither digital sheet had a reversed difference exceeding three points.
+
+The 14-board review covers 68 close views. Six boards also have 07:30 and 17:30
+comparisons. All 292 pairs used matching cameras at 3840 × 2400. Each frame
+replayed with identical colour, depth and picking on its own build. The 52 colour
+and grayscale pairs are 200 DPI game exports. No physical prints were tested.
+All 254 focused tests in 16 suites passed, along with Checkstyle on the changed Java files.
+
+On the RTX 4070 Laptop GPU, the comparison covered 36,000 frames across
+30 views on six boards at 3840 × 2400. Two runs reversed build order and
+sampled 300 frames per view on each build. The mean of the per-view medians
+went from 13.61 to 12.99 ms. At the Solaris shore in isometric view,
+537 of 600 frames took over 33 ms, up from 415. This was the only camera
+to exceed that threshold. The timing excludes loading and presentation.
+
+#### Earlier terrain review at `2354e88c08`
+
 The comparison uses MegaMek `5594b9a1b8` at the start of the terrain pass and
 `2354e88c08` for the updated ground. The previous review used `5e1df859d1`.
 The two additional close views of the earlier terrain use `b63d3689e4`, which
@@ -285,7 +322,7 @@ has the same terrain shaders. All views use the migrated mm-data assets from
 | Magma | Solid crust forms plates of different sizes. The broken rim varies along the boundary with flowing lava. | Lava Fall 0413 and Terrain Material Calibration |
 | Print | Each label stays in its own hex even when a model spans several hexes. Interactive height placement is unchanged. | Kozice Valley 1013 shows the number, level, depth and bridge height on separate lines. |
 
-The latest shader build passed 182 targeted tests in 12 suites covering terrain,
+That shader build passed 182 targeted tests in 12 suites covering terrain,
 planting, cameras and print. The earlier terrain pass passed 729 tests in 45 suites,
 Spotless and Checkstyle. Its live Kozice export verified all four corners, north-up
 output, identical JPEGs during terrain replacement, cancellation and release of GPU
@@ -370,7 +407,7 @@ Before the forest merges, all 16 Python tests passed on Windows. The asset valid
 levels. Game checks include full-board previews, close-ups at matched camera positions,
 material-specific probes, and repeated frames with depth and hex picking enabled.
 
-### Game checks and comparison cameras
+### Initial migration checks and comparison cameras
 
 Before the forest merges, the GPU board and decal suite ran 5,122 cases. 5,118 passed and four were skipped on
 this Windows host. Two exercise symlink handling and two require macOS or Linux window
@@ -397,7 +434,7 @@ each appeared in the expected area in both overhead and oblique views.
 
 When testing consolidation alone, all 416 calibration views matched the versions before
 sharing when replayed in the same order. Four Enhanced Rise views varied slightly at the
-end of a combined run. The review preserves their separate capture sequence.
+end of a combined run. The earlier review preserved their separate capture sequence.
 
 Exact replay means the same build at the same clock time produced identical colour, depth
 and hex IDs. The two builds can differ visually. All matched 4K and calibration views
