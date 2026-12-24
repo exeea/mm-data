@@ -1583,6 +1583,33 @@
         }
       }
     },
+    "bitumen": {
+      "title": "Bitumen",
+      "provider": "Poly Haven",
+      "source": "https://polyhaven.com/a/bitumen",
+      "released": "2024-10-03",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "surfaceMetres": [
+        20.0,
+        20.0
+      ],
+      "files": {
+        "bitumen_diff_1k.png": {
+          "sha256": "149bb7d4fadcc8219a479ae9ec6f9fa414f4f11bd702e3e99d14b7a6411c17f2",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/bitumen/bitumen_diff_1k.png"
+        },
+        "bitumen_arm_1k.png": {
+          "sha256": "233e77c13ad0f99cee80c70bc7e5f58d8ea68d28d4156dd9d9454325015af8f2",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/bitumen/bitumen_arm_1k.png"
+        },
+        "bitumen_nor_gl_1k.png": {
+          "sha256": "5e7d3b3b4af032e48f430d362f6c21995f9e6de0caea8d3fe9d6408a416e786f",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/bitumen/bitumen_nor_gl_1k.png"
+        }
+      }
+    },
     "blue_metal_plate": {
       "title": "Blue Metal Plate",
       "provider": "Poly Haven",
@@ -3508,33 +3535,6 @@
         }
       }
     },
-    "worn_asphalt": {
-      "title": "Worn Asphalt",
-      "provider": "Poly Haven",
-      "source": "https://polyhaven.com/a/worn_asphalt",
-      "released": "2025-10-02",
-      "authors": {
-        "Amal Kumar": "All"
-      },
-      "surfaceMetres": [
-        2.0,
-        2.0
-      ],
-      "files": {
-        "worn_asphalt_diff_1k.png": {
-          "sha256": "f9873069adcd5647edebb42d489fb1ca0d6bef780ec48d28fd7935138b9ec41d",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/worn_asphalt/worn_asphalt_diff_1k.png"
-        },
-        "worn_asphalt_arm_1k.png": {
-          "sha256": "cc1db8794b3bf0b6ee9ef7fe14a4bcdfd527a7d8929d1fe342c6d912dd37365a",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/worn_asphalt/worn_asphalt_arm_1k.png"
-        },
-        "worn_asphalt_nor_gl_1k.png": {
-          "sha256": "24352b64f5a6cce1ea8075be2b7ce5161b9ce6c69305fd0e3111693280c17ec4",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/worn_asphalt/worn_asphalt_nor_gl_1k.png"
-        }
-      }
-    },
     "worn_planks": {
       "title": "Worn Planks",
       "provider": "Poly Haven",
@@ -3839,12 +3839,12 @@
       }
     },
     "structures/buildings/fortress-roof": {
-      "asset": "worn_asphalt",
-      "reason": "Dark mineral roofing with small mixed aggregate.",
+      "asset": "bitumen",
+      "reason": "Rolled bitumen roofing with lapped seams.",
       "maps": {
-        "albedo": "worn_asphalt_diff_1k.png",
-        "orm": "worn_asphalt_arm_1k.png",
-        "normal": "worn_asphalt_nor_gl_1k.png"
+        "albedo": "bitumen_diff_1k.png",
+        "orm": "bitumen_arm_1k.png",
+        "normal": "bitumen_nor_gl_1k.png"
       }
     },
     "structures/buildings/fortress-wall": {

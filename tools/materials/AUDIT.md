@@ -65,7 +65,7 @@ The 159 migrated materials, the two for bridges and the [nine replaced later](#l
 **671 map paths, 530 distinct original PNGs
 and 132 supplier assets**. Some paths use the same file. The board texture directory grew from 294.48 to
 1,690.17 MiB of PNGs before the court update, 1,691.02 MiB with it, 1,703.48 MiB with the bridge
-update and 1,816.27 MiB with the later replacements. Images stored beside the projects fell from
+update and 1,813.62 MiB with the later replacements. Images stored beside the projects fell from
 286.47 to 13.22 MiB.
 The additional installed size is the cost of retaining the supplied files at full resolution.
 
@@ -166,7 +166,7 @@ already used a supplier original and changed for its appearance.
 | `desert-cap` | [Mud Cracked Dry 03](https://polyhaven.com/a/mud_cracked_dry_03) | Deep open cracks. One repeat covers 24 m instead of 12. |
 | `lava-flow` | [Lava 005](https://ambientcg.com/a/Lava005) | One emission map sets the light and the exposed melt. |
 | `fortress-concrete`, `fortress-wall` | [Concrete Wall 008](https://polyhaven.com/a/concrete_wall_008) | Faint casting joints. The wall uses a darker tint. |
-| `fortress-roof` | [Worn Asphalt](https://polyhaven.com/a/worn_asphalt) | Small stones replace the faint seams. |
+| `fortress-roof` | [Bitumen](https://polyhaven.com/a/bitumen) | Rolled roofing with lapped seams in the same dark tone. |
 | Classic `sand` | The handmade `mars` pigment | Hue, saturation and value keep the mean colour of the previous sand at 128 pixels. |
 
 The tints were set from the mean colour of the earlier maps and then adjusted on the calibration board.
