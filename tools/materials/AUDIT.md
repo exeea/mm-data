@@ -23,15 +23,15 @@ colour of UI’s planks. The steel uses `painted-steel`, as the trusses do.
 
 | Material list | Where the game uses it |
 | --- | --- |
-| [Common](COMMON.md) | 141 shared materials, including exposed bridge faces, plus decals, unit overlays and nine unbound structural resources |
+| [Common](COMMON.md) | 140 shared materials, including exposed bridge faces, plus decals, unit overlays and nine unbound structural resources |
 | [Enhanced](ENHANCED.md) | 80 exclusive materials including nine combat brushes, plus three unbound resources |
 | [Classic](CLASSIC.md) | 11 exclusive materials, plus the 326 original tiles and animations |
 
 For either mode, read its own table together with Common. Every installed `.tres` occurs once.
 We inspected the game bindings, captured both palettes on 23 boards and exercised the bridge
 types with and without artwork from an adjacent bank. A material that the renderer allocates
-but never draws in a mode is excluded from that mode's count. Of 145 catalog materials
-referenced by the model materials, only `rubble-fines` was listed without a mesh primitive.
+but never draws in a mode is excluded from that mode's count. Of the 145 catalog materials
+referenced by the models before the light fortress update, only `rubble-fines` was listed without a mesh primitive.
 The Enhanced appendix records it alongside two unbound foliage resources.
 
 [originals.json](originals.json) records the source for every migrated channel. Look up a
@@ -48,7 +48,7 @@ source studies, credits, authoring scripts and Git history. The supplied spreads
 locate evidence. An undocumented input was a replacement candidate. That designation alone
 establishes nothing about how it was made.
 
-| Action on original catalog | Materials | Evidence |
+| Initial decision on original catalog | Materials | Evidence |
 | --- | ---: | --- |
 | Change image inputs | 172 | 37 with documented generation, nine repeating floor studies, 22 unverified studies, 103 other undocumented inputs and a sandbag atlas from two views |
 | Keep original art | 73 | 33 procedural graphs, 12 Classic projects, four handmade building materials, three geometry renders, one diagnostic resource, nine damage brushes and 11 additional requested exceptions |
@@ -58,15 +58,16 @@ establishes nothing about how it was made.
 Eight new materials separate three plant cards, car glass, car reflectors, crate paint,
 demolition hessian and fine scorch detail. After the initial migration, twelve entries were folded
 into existing materials and an unreachable road shoulder was retired. The migration left 240 resources
-with 238 editable projects. The court and bridge updates bring that to 244 with 242 editable projects.
-The other two resources are the diagnostic panel and shared container fittings.
+with 238 editable projects. The courts and bridges brought that to 244. Retiring the distant
+fortress atlas leaves **243 installed materials and 241 editable projects**. The diagnostic
+panel and shared container fittings are the two resources without a graph.
 
 The 159 migrated materials, the two for bridges and the [nine replaced later](#later-replacements) use
 **671 map paths, 530 distinct original PNGs
 and 132 supplier assets**. Some paths use the same file. The board texture directory grew from 294.48 to
 1,690.17 MiB of PNGs before the court update, 1,691.02 MiB with it, 1,703.48 MiB with the bridge
-update and 1,813.62 MiB with the later replacements. Images stored beside the projects fell from
-286.47 to 13.22 MiB.
+update and 1,813.60 MiB after the fortress changes. Images stored beside the projects fell from
+286.47 to 13.20 MiB.
 The additional installed size is the cost of retaining the supplied files at full resolution.
 
 ### Shared materials
@@ -152,7 +153,8 @@ and 12 Python tests. The asset validator checked 144 features and 532 plant leve
 
 The first migration kept seven terrain originals and called three fortress materials handmade. A later
 search tied seven of these ten and Classic sand to generated images. The fortress colour maps match two
-ChatGPT-tagged images inside `tools/buildings/art/fortress_light_a_52.glb`. The Classic sand matches an earlier
+ChatGPT-tagged images embedded in `tools/buildings/art/fortress_light_a_52.glb` at `2aec33ef4d`.
+The Classic sand matches an earlier
 full-resolution image tagged `gpt-image`. The arid and temperate cliffs had no known origin. The fungal cliff
 already used a supplier original and changed for its appearance.
 
@@ -170,6 +172,13 @@ already used a supplier original and changed for its appearance.
 | Classic `sand` | The handmade `mars` pigment | Hue, saturation and value keep the mean colour of the previous sand at 128 pixels. |
 
 The tints were set from the mean colour of the earlier maps and then adjusted on the calibration board.
+
+The workshop fortress now references the installed concrete and roof files directly. The third
+image in the source model is the original artist’s distant facade strip. Its bytes, all 33 geometry
+accessors, the UVs and the transforms are unchanged. The game used a separate distant atlas,
+`fortress-light-far`, rendered from the mixed inputs. Six pieces now use the same live materials
+as the near walls. The doors, night-lit panes and stepped parapet follow the measured hull.
+The 36 near modules and the 30 other distant modules retain their original geometry and bindings.
 
 ## Source evidence and limits
 
@@ -255,7 +264,7 @@ review only. They never supply replacement texture files.
 - Another 26 buildings used distant image sheets outside the catalog. Together with the
   16 catalog entries, 42 now use visibility-selected geometry and the near bindings.
   This adds triangles at distance. The sandbag and demolition materials use distinct
-  mesh assignments. Two handmade proposal models and original crate lettering remain.
+  mesh assignments. The light building proposal and original crate lettering remain.
 - Five hangar and building proposals had broken relative links to the inspection panels.
   The URI repairs leave their 195 mesh accessors and binary chunks unchanged. The two
   HPG outline references and Classic building contact sheet are layout guides.
@@ -266,6 +275,20 @@ review only. They never supply replacement texture files.
   the board material library.
 
 ## Verification
+
+### Integrated board materials
+
+At `mm-data 7d668d31ae` and `megamek 6770b1b79e`, all 894 installed PNGs matched Git and
+the staged game data. All 671 external map bindings matched the SHA-256 values of the
+530 original files. The three mode lists cover all 243 descriptors exactly once. None of the
+241 editable board graphs contains a comment node.
+
+The seven focused building and material test classes passed all 87 tests. Twelve Python
+tests checked source files, GLB materials and distant models. The asset validator checked
+144 features and 532 plant levels. Rebuilding the distant light fortress twice gave identical
+GLB files. A three-storey hex used 1,161 triangles on its own and 816 in a straight run.
+The maximum across 64 neighbouring layouts and 12 seeds was 1,161, within the 1,200 limit.
+The room test uses the same translated two-storey building as the game regression test.
 
 ### Enhanced terrain and mapsheets
 
