@@ -22,12 +22,6 @@ the field piles scree behind it (the portal's join). The generator that first ma
 Both use one LOD0. The bridge portal has no `tunnel-wings` part; the arch, deep
 shell and lining are identical.
 
-The ground portals' headwall, cap, shell front and wing walls take `scenery/tunnel-portal`: one 1024 picture of
-weathered board-formed concrete (`tools/materials/portal_sources.py` from two ImageGen studies in its project's
-`sources/`), each face mapped into its region by `road_tunnel.py` (`photo`, regions from `sources/regions.json`),
-clamped. Its export into `data/models/board/textures/scenery` is pending (Material Maker). The bridge portal keeps the
-plain material: the photo reads darker and dirtier than the clean cast walls it is set in.
-
 The bridge portal and every lining take the shared `scenery/tunnel-concrete` material: cast concrete
 with continuous fine aggregate and pores, without panels or tie-hole patterns. Their base colour
 names its albedo (`../../textures/scenery/tunnel-concrete_albedo.png`) and its `.tres` gives the

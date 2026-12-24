@@ -6,13 +6,7 @@
 Needs numpy, scipy and Pillow. The layouts are drawn from the portal's numbers (tools/board-models/road-tunnel.md, in
 model units; a hex is 83.125 units, 30 m), 1536 x 1024 each: front.png the portal's front at 32 px a unit (the face
 light grey, the cap a lighter band, the opening black, the rest dark grey), sides.png at 25 px a unit a long wing's
-outer face along its run, the cap's top and a wing's top. ImageGen photographed weathered board-formed concrete onto
-each layout (sources/front-study.png and sides-study.png, their prompts beside them). The sources lay the studies out
-in one 1024 picture: the front with its cap on top, then the wing's face, the cap's top, the wing's top and a plain
-patch for the hidden faces; regions.json gives each region's pixel box (x0, y0, x1, y1; y down, as glTF's V), which
-tools/board-models/road_tunnel.py maps the faces to. Outside the concrete every pixel repeats its nearest concrete
-pixel two pixels in from the outline, so neither mip levels nor the normal map see the surround. The normal map is the
-height of the photo's fine light (plank joints and tie holes are dark, so low), OpenGL convention.
+outer face along its run, the cap's top and a wing's top.
 """
 import json
 import math
