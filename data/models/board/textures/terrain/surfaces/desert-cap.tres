@@ -4,7 +4,7 @@
 [ext_resource path="desert-cap_normal.png" type="Texture" id=3]
 [ext_resource path="desert-cap_heightmap.png" type="Texture" id=4]
 [resource]
-albedo_color = Color(0.98000001907349, 1.0, 1.00800001621246, 1.0)
+albedo_color = Color(1.00999999046326, 0.98000001907349, 0.92500001192093, 1.0)
 albedo_texture = ExtResource( 1 )
 metallic = 0.0
 roughness = 1.0

@@ -1168,6 +1168,31 @@
         }
       }
     },
+    "Rock023": {
+      "title": "Rock 023",
+      "provider": "ambientCG",
+      "source": "https://ambientcg.com/a/Rock023",
+      "released": "2019-09-29",
+      "method": "photogrammetry",
+      "download": "https://ambientcg.com/get?file=Rock023_1K-PNG.zip",
+      "files": {
+        "Rock023_1K-PNG_Color.png": {
+          "sha256": "075a2f7e2cebc18db09c5e2a3b076fb0d04682ad1583dd766ce4882b975a5b4d"
+        },
+        "Rock023_1K-PNG_Roughness.png": {
+          "sha256": "e9c85ea8e19ed093f7da205ddbca88bde44447d368a1604886ca14c68d8396a7"
+        },
+        "Rock023_1K-PNG_AmbientOcclusion.png": {
+          "sha256": "ca517a08699df2b17e5c70a0997105e275b494f0579acaad5ee31c1cb90aba22"
+        },
+        "Rock023_1K-PNG_NormalGL.png": {
+          "sha256": "08ca9ef7c27db075e416041479acade60d1a7f2b474b262bdb17ebc50b31bfda"
+        },
+        "Rock023_1K-PNG_Displacement.png": {
+          "sha256": "f99a26d2d474f65d6f4e102b64a16bf326ce602b9bd6aac8e5619eaaa3902175"
+        }
+      }
+    },
     "Rock026": {
       "title": "Rock 026",
       "provider": "ambientCG",
@@ -1580,33 +1605,6 @@
         "bark_willow_02_nor_gl_1k.png": {
           "sha256": "5a1c2edc3c10f6875dbf0bd35a836c3ac178f325b5f81f1ee6c4b8142e3e6c4a",
           "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/bark_willow_02/bark_willow_02_nor_gl_1k.png"
-        }
-      }
-    },
-    "bitumen": {
-      "title": "Bitumen",
-      "provider": "Poly Haven",
-      "source": "https://polyhaven.com/a/bitumen",
-      "released": "2024-10-03",
-      "authors": {
-        "Rob Tuytel": "All"
-      },
-      "surfaceMetres": [
-        20.0,
-        20.0
-      ],
-      "files": {
-        "bitumen_diff_1k.png": {
-          "sha256": "149bb7d4fadcc8219a479ae9ec6f9fa414f4f11bd702e3e99d14b7a6411c17f2",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/bitumen/bitumen_diff_1k.png"
-        },
-        "bitumen_arm_1k.png": {
-          "sha256": "233e77c13ad0f99cee80c70bc7e5f58d8ea68d28d4156dd9d9454325015af8f2",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/bitumen/bitumen_arm_1k.png"
-        },
-        "bitumen_nor_gl_1k.png": {
-          "sha256": "5e7d3b3b4af032e48f430d362f6c21995f9e6de0caea8d3fe9d6408a416e786f",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/bitumen/bitumen_nor_gl_1k.png"
         }
       }
     },
@@ -2433,6 +2431,33 @@
         }
       }
     },
+    "large_floor_tiles_02": {
+      "title": "Large Floor Tiles 02",
+      "provider": "Poly Haven",
+      "source": "https://polyhaven.com/a/large_floor_tiles_02",
+      "released": "2019-06-07",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "surfaceMetres": [
+        3.0,
+        3.0
+      ],
+      "files": {
+        "large_floor_tiles_02_diff_1k.png": {
+          "sha256": "e946e297e8512e96d5361ae6f8a9fa99bd87a4a4e023eedfdc3964f820f7d90d",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/large_floor_tiles_02/large_floor_tiles_02_diff_1k.png"
+        },
+        "large_floor_tiles_02_arm_1k.png": {
+          "sha256": "db030aa0e795186952caa27c5d4f62e8ce012ca8b28096177a6d716d074f02e2",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/large_floor_tiles_02/large_floor_tiles_02_arm_1k.png"
+        },
+        "large_floor_tiles_02_nor_gl_1k.png": {
+          "sha256": "364b7c412f265d58973f397d2664a78bbcde8c0a8a2cb9b11a547b72b14213e5",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/large_floor_tiles_02/large_floor_tiles_02_nor_gl_1k.png"
+        }
+      }
+    },
     "marble_cliff_01": {
       "title": "Marble Cliff 01",
       "provider": "Poly Haven",
@@ -2581,37 +2606,6 @@
         "marble_rock_01_disp_1k.png": {
           "sha256": "e64f48ce1ba99610fc9d0392c1eb36c4fbb303c1bc7f4e9f1575b570d6e745ce",
           "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_rock_01/marble_rock_01_disp_1k.png"
-        }
-      }
-    },
-    "marble_rock_03": {
-      "title": "Marble Rock 03",
-      "provider": "Poly Haven",
-      "source": "https://polyhaven.com/a/marble_rock_03",
-      "released": "2026-07-06",
-      "authors": {
-        "Amal Kumar": "All"
-      },
-      "surfaceMetres": [
-        1.798,
-        1.798
-      ],
-      "files": {
-        "marble_rock_03_diff_1k.png": {
-          "sha256": "80c17b566157677b88ea9c39d444bfecb6f42601633521bcf7136e5b905b6766",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_rock_03/marble_rock_03_diff_1k.png"
-        },
-        "marble_rock_03_arm_1k.png": {
-          "sha256": "9f0179c17cec5ee9b4fb4629b2b59b68c5445564e43db9e3f271586f6d336977",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_rock_03/marble_rock_03_arm_1k.png"
-        },
-        "marble_rock_03_nor_gl_1k.png": {
-          "sha256": "f68a147ae652f495a8c9a37f7b415ef6624fe077a1e5c6fb02c7f71a045440a2",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_rock_03/marble_rock_03_nor_gl_1k.png"
-        },
-        "marble_rock_03_disp_1k.png": {
-          "sha256": "c322d0e1641a6d3d7f092ffdd2e5ae3a98295212060a122eaec600da1f91a842",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_rock_03/marble_rock_03_disp_1k.png"
         }
       }
     },
@@ -3839,12 +3833,12 @@
       }
     },
     "structures/buildings/fortress-roof": {
-      "asset": "bitumen",
-      "reason": "Rolled bitumen roofing with lapped seams.",
+      "asset": "large_floor_tiles_02",
+      "reason": "Heavy weathered slabs with open joints and an even dark grain.",
       "maps": {
-        "albedo": "bitumen_diff_1k.png",
-        "orm": "bitumen_arm_1k.png",
-        "normal": "bitumen_nor_gl_1k.png"
+        "albedo": "large_floor_tiles_02_diff_1k.png",
+        "orm": "large_floor_tiles_02_arm_1k.png",
+        "normal": "large_floor_tiles_02_nor_gl_1k.png"
       }
     },
     "structures/buildings/fortress-wall": {
@@ -4537,7 +4531,7 @@
     },
     "terrain/surfaces/desert-cap": {
       "asset": "mud_cracked_dry_03",
-      "reason": "Sun-dried plates with deep open cracks along the dry plateau rim.",
+      "reason": "Sun-dried plates that stand clear of the drifted sand along the dry plateau rim.",
       "maps": {
         "albedo": "mud_cracked_dry_03_diff_1k.png",
         "orm": "mud_cracked_dry_03_arm_1k.png",
@@ -4831,13 +4825,14 @@
       }
     },
     "terrain/surfaces/temperate-cliff": {
-      "asset": "marble_rock_03",
-      "reason": "Angular grey blocks split by deep joints, with traces of moss.",
+      "asset": "Rock023",
+      "reason": "Level beds of grey rock broken by upright joints.",
       "maps": {
-        "albedo": "marble_rock_03_diff_1k.png",
-        "orm": "marble_rock_03_arm_1k.png",
-        "normal": "marble_rock_03_nor_gl_1k.png",
-        "heightmap": "marble_rock_03_disp_1k.png"
+        "albedo": "Rock023_1K-PNG_Color.png",
+        "roughness": "Rock023_1K-PNG_Roughness.png",
+        "ao": "Rock023_1K-PNG_AmbientOcclusion.png",
+        "normal": "Rock023_1K-PNG_NormalGL.png",
+        "heightmap": "Rock023_1K-PNG_Displacement.png"
       }
     },
     "terrain/surfaces/temperate-debris": {

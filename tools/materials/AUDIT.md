@@ -63,10 +63,10 @@ fortress atlas leaves **243 installed materials and 241 editable projects**. The
 panel and shared container fittings are the two resources without a graph.
 
 The 159 migrated materials, the two for bridges and the [nine replaced later](#later-replacements) use
-**671 map paths, 530 distinct original PNGs
+**672 map paths, 531 distinct original PNGs
 and 132 supplier assets**. Some paths use the same file. The board texture directory grew from 294.48 to
 1,690.17 MiB of PNGs before the court update, 1,691.02 MiB with it, 1,703.48 MiB with the bridge
-update and 1,813.60 MiB after the fortress changes. Images stored beside the projects fell from
+update and 1,807.87 MiB after the fortress changes. Images stored beside the projects fell from
 286.47 to 13.20 MiB.
 The additional installed size is the cost of retaining the supplied files at full resolution.
 
@@ -160,15 +160,15 @@ already used a supplier original and changed for its appearance.
 
 | Material | Now uses | What changes |
 | --- | --- | --- |
-| `temperate-cliff` | [Marble Rock 03](https://polyhaven.com/a/marble_rock_03) | Angular grey blocks with deep joints and traces of moss. The same choice affects loose rocks that share the cliff material. |
+| `temperate-cliff` | [Rock 023](https://ambientcg.com/a/Rock023) | Level beds of grey rock broken by upright joints. The same choice affects loose rocks that share the cliff material. |
 | `arid-cliff` | [Marble Cliff 03](https://polyhaven.com/a/marble_cliff_03) | Heavy sandstone beds split by long joints. |
 | `lunar-cliff` | [Rock 026](https://ambientcg.com/a/Rock026) | Rugged pale rock with deep hollows. It is much brighter than before. |
 | `volcano-cliff` | [Marble Cliff 01](https://polyhaven.com/a/marble_cliff_01) | Upright cracked columns, tinted to cooled basalt. |
 | `fungus-cliff` | [Marble Cliff 06](https://polyhaven.com/a/marble_cliff_06) | Broken rock in the violet of the fungal ground, shared with `arid-stone`. |
-| `desert-cap` | [Mud Cracked Dry 03](https://polyhaven.com/a/mud_cracked_dry_03) | Deep open cracks. One repeat covers 24 m instead of 12. |
+| `desert-cap` | [Mud Cracked Dry 03](https://polyhaven.com/a/mud_cracked_dry_03) | Whole plates with deep open cracks. One repeat covers 20 m instead of 12. |
 | `lava-flow` | [Lava 005](https://ambientcg.com/a/Lava005) | One emission map sets the light and the exposed melt. |
 | `fortress-concrete`, `fortress-wall` | [Concrete Wall 008](https://polyhaven.com/a/concrete_wall_008) | Faint casting joints. The wall uses a darker tint. |
-| `fortress-roof` | [Bitumen](https://polyhaven.com/a/bitumen) | Rolled roofing with lapped seams in the same dark tone. |
+| `fortress-roof` | [Large Floor Tiles 02](https://polyhaven.com/a/large_floor_tiles_02) | Heavy weathered slabs with open joints in the same dark tone. |
 | Classic `sand` | The handmade `mars` pigment | Hue, saturation and value keep the mean colour of the previous sand at 128 pixels. |
 
 The tints were set from the mean colour of the earlier maps and then adjusted on the calibration board.
@@ -185,12 +185,12 @@ The 36 near modules and the 30 other distant modules retain their original geome
 
 ## Source evidence and limits
 
-- [ambientCG](https://ambientcg.com/) contributed 63 sets. The [catalog](https://docs.ambientcg.com/api/v3/assets/)
+- [ambientCG](https://ambientcg.com/) contributed 64 sets. The [catalog](https://docs.ambientcg.com/api/v3/assets/)
   describes 28 as fully procedural, 26 as photogrammetry, one as photometric stereo and eight
   as approximated. For the latter, some surface channels were inferred from the colour image.
   See the [creation methods](https://docs.ambientcg.com/creation-methods/) and
   [CC0 terms](https://docs.ambientcg.com/license/).
-- [Poly Haven](https://polyhaven.com/textures) contributed 69 assets, including individual
+- [Poly Haven](https://polyhaven.com/textures) contributed 68 assets, including individual
   textures distributed with models. The register includes the credited artists. The
   [production FAQ](https://docs.polyhaven.com/en/faq) describes their photographic workflow
   and excludes generative AI. See the [CC0 terms](https://polyhaven.com/license).
