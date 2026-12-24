@@ -34,6 +34,10 @@ def near_pieces(glb):
     # The file's materials of this level alone: a far level written before has its own.
     used = {ref['materialid'] for node in model['nodes'] for ref in node['parts']}
     model['materials'] = [m for m in model['materials'] if m['id'] in used]
+    return model, piece_triangles(model)
+
+
+def piece_triangles(model):
     mesh = model['meshes'][0]
     vertices = np.asarray(mesh['vertices'], dtype=np.float64).reshape(-1, 12)
     parts = {p['id']: np.asarray(p['indices'], dtype=np.int64).reshape(-1, 3) for p in mesh['parts']}
@@ -47,7 +51,7 @@ def near_pieces(glb):
             tri = vertices[np.concatenate(indices)]
             result[node['id'].rsplit('-lod', 1)[0]] = {'pos': tri[..., 0:3], 'nrm': tri[..., 3:6], 'col': tri[..., 6:10],
                                                        'uv': tri[..., 10:12], 'mat': np.array(materials)}
-    return model, result
+    return result
 
 
 def lights(materials):
@@ -163,8 +167,79 @@ def distant(piece, materials, pixel, bay=False, panel=False):
     return kept
 
 
+def fortress_hull(name, piece):
+    """Fit the near kit's openings to the light fortress's closed distant hull.
+
+    One hex can repeat a bay on six sides of every storey. Keep the panes and the
+    entrance on the wall section, so the interior cut still has one continuous edge.
+    """
+    prefix = 'structures/buildings/fortress-'
+    points = piece['pos']
+    width, _, height = points.max(axis=(0, 1))
+    faces, materials = [], []
+
+    def face(material, a, b, c, d):
+        faces.extend(((a, b, c), (a, c, d)))
+        materials.extend((prefix+material, prefix+material))
+
+    # Keep the front at the top coping's projection. The end pieces and the
+    # adjoining bays have to be on the same line, even above a ground plinth.
+    def panel(x0, x1, z0, z1, material='wall', y=-1.55):
+        face(material, (x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1))
+
+    if name == 'battlements-merlon':
+        # Continuous parapet and raised concrete block with an uninterrupted roof edge.
+        z, front, back = 1.75, -1.74, 2.62
+        crest = points[points[..., 2] == height, 0]
+        left, right = crest.min(), crest.max()
+        panel(0, width, 0, z, 'concrete', front)
+        panel(width, 0, .6, z, 'concrete', back)
+        face('concrete', (0, front, z), (width, front, z), (width, back, z), (0, back, z))
+        face('roof', (0, front, 0), (width, front, 0), (width, back, 0), (0, back, 0))
+        panel(left, right, z, height, 'concrete', front)
+        panel(right, left, z, height, 'concrete', back)
+        face('concrete', (left, back, z), (left, front, z), (left, front, height), (left, back, height))
+        face('concrete', (right, front, z), (right, back, z), (right, back, height), (right, front, height))
+        rim = np.array([(left, front), (right, front), (right, back), (left, back)])
+        inner = rim + np.array([[.8, .8], [-.8, .8], [-.8, -.8], [.8, -.8]])
+        for i in range(4):
+            face('concrete', (*rim[i-1], height), (*rim[i], height), (*inner[i], height), (*inner[i-1], height))
+        face('dark', *((*pt, height) for pt in inner))
+    else:
+        panel(0, width, 0, height)
+        if not name.endswith('-plain'):
+            # Separate the narrow frame from the cross-section used to measure rooms.
+            door = name.endswith('-door')
+            surface = 'steel' if door else 'glass'
+            opening = points[(piece['mat'] == prefix+surface) & (piece['nrm'][:, 0, 1] < -.99)]
+            left, _, bottom = opening.min(axis=(0, 1))
+            right, _, top = opening.max(axis=(0, 1))
+            inset = .12 if door else .24
+            middle = (left+right)*.5
+            panel(left, right, bottom, top, 'dark', -1.59)
+            panel(left+inset, middle-inset/2, bottom+inset, top-inset, surface, -1.63)
+            panel(middle+inset/2, right-inset, bottom+inset, top-inset, surface, -1.63)
+
+    pos = np.asarray(faces)
+    normal = np.cross(pos[:, 1]-pos[:, 0], pos[:, 2]-pos[:, 0])
+    normal /= np.linalg.norm(normal, axis=1, keepdims=True)
+    uv = pos[:, :, [0, 2]]
+    for i, axis in enumerate((0, 2)):
+        side = np.abs(normal[:, axis]) > .5
+        uv[side, :, i] = pos[side, :, 1]
+    materials = np.array(materials)
+    colours = np.ones((*pos.shape[:2], 4))
+    if name == 'battlements-merlon':
+        for key in set(materials):
+            colours[materials == key] = piece['col'][piece['mat'] == key].mean(axis=(0, 1))
+    return dict(pos=pos, nrm=np.repeat(normal[:, None], 3, axis=1), col=colours,
+                uv=uv/[12, -12], mat=materials)
+
+
 def far_kit(kit, folder):
     model, near = near_pieces(DATA/'models/buildings'/folder/f'{kit}-pieces.glb')
+    if kit == 'building-light':
+        return model, {k: fortress_hull(k, p) for k, p in near.items() if k.startswith('battlements-')}
     pieces = {}
     for name, piece in near.items():
         panel = not any(token in name for token in ('roof', 'vent', 'hatch', 'stack', 'seam', 'parapet', 'tank',
@@ -176,7 +251,18 @@ def far_kit(kit, folder):
 
 def write(kit, model, faces, folder='standard', out=None):
     """Write the pieces and kit layout. All image files are independent of this command."""
-    directory = (out or DATA/'models/buildings')/folder
+    source = DATA/'models/buildings'/folder
+    directory = out/folder if out else source
+    layout = {}
+    if kit == 'building-light':
+        # The default light building shares this GLB. Keep its original distant pieces,
+        # the editor layout and the measured hull. Only the battlements used the retired atlas.
+        far = read_glb(source/f'{kit}-pieces.glb', 1, linear_colors=True)
+        layout = {node['id']: node for node in far['nodes']}
+        faces = piece_triangles(far) | faces
+        used = {m['id'] for m in model['materials']}
+        used.update(material for item in faces.values() for material in item['mat'])
+        model['materials'] = [m for m in far['materials'] if m['id'] in used]
     vertices, parts, nodes, kept = [], [], [], set()
     for name, item in faces.items():
         by_material = {}
@@ -190,13 +276,19 @@ def write(kit, model, faces, folder='standard', out=None):
         for k, (key, indices) in enumerate(by_material.items()):
             parts.append({'id': f'{name}-far-{k}', 'type': 'TRIANGLES', 'indices': indices})
             refs.append({'meshpartid': f'{name}-far-{k}', 'materialid': key})
-        nodes.append({'id': name+'-lod1', 'parts': refs, 'children': []})
+        key = name+'-lod1'
+        nodes.append({**layout.get(key, {}), 'id': key, 'parts': refs, 'children': []})
     far = {'meshes': [{'attributes': ['POSITION', 'NORMAL', 'COLOR', 'TEXCOORD0'], 'vertices': vertices, 'parts': parts}],
            'nodes': nodes,
            'materials': [m for m in model['materials'] if m['id'] in kept]}
     directory.mkdir(parents=True, exist_ok=True)
     write_glb(directory/f'{kit}-pieces.glb', levels={0: model, 1: far}, linear_colors=True, extras=model.get('extras') or None)
-    spec = json.loads((DATA/'models/buildings'/folder/f'{kit}.json').read_text(encoding='utf-8'))
+    count = sum(len(p['indices'])//3 for p in parts)
+    if kit == 'building-light':
+        if out:
+            (directory/f'{kit}.json').write_bytes((source/f'{kit}.json').read_bytes())
+        return count
+    spec = json.loads((source/f'{kit}.json').read_text(encoding='utf-8'))
     for owner in [*spec['roofs'].values(), *spec['variants'], spec.get('shared', {})]:
         for runs in [owner.get('runs', [])] + [owner.get(role, []) for role in ('base', 'floor', 'top')]:
             for run in runs if isinstance(runs, list) else [runs]:
@@ -206,7 +298,7 @@ def write(kit, model, faces, folder='standard', out=None):
     # The original walls need their roof slab at all distances.
     spec.get('shared', {}).pop('hull', None)
     (directory/f'{kit}.json').write_text(kit_json.dumps(spec)+'\n', encoding='utf-8', newline='\n')
-    return sum(len(p['indices'])//3 for p in parts)
+    return count
 
 
 if __name__ == '__main__' and len(sys.argv) > 1:

@@ -191,8 +191,10 @@ The selector projects triangles from several azimuths and elevations. It keeps c
 glass, foliage, light fixtures and points that set the width and storey height. The usual roof slab
 remains active. This path does not need a distant pigment, normal or emission atlas.
 
-The light and light-fortress variants retain their existing handmade artwork, measured hulls and
-two geometry-derived sheets. Leave their original GLB and resources intact.
+For the light building, run `python tools/buildings/far_levels.py building-light`. It fits the six
+`battlements` pieces to the distant hull, keeping the paired steel doors, lit panes and stepped parapet.
+The other light building variants keep their handmade distant pieces, measured hulls and layout.
+The source model in `tools/buildings/art` links to the same concrete and roof images as the board kit.
 
 ## Kits
 
@@ -200,7 +202,7 @@ A kit's variants and roofs are those its JSON lists.
 
 | Kit | Style | Built by |
 | --- | --- | --- |
-| `standard/building-light` | bays | hand-made art in `art/building_light_00.glb` and the battlements variant from `art/fortress_light_a_52.glb`. Both retain their original distant levels. |
+| `standard/building-light` | bays | hand-made art in `art/building_light_00.glb` and the battlements variant from `art/fortress_light_a_52.glb`. Run `far_levels.py building-light` for the distant battlements. |
 | the other `standard/building-<weight>` | bays | `standard_buildings.py`; medium, heavy and hardened from `art/building_<weight>-proposal.glb`; their far level `far_levels.py` |
 | `standard/hangar-light`, `-medium`, `-heavy`, `-hard` | bays | `hangar_kits.py`, from `art/hangar_<weight>_a-proposal.glb`; their far level `far_levels.py` |
 | `standard/hangar-civilian`, `-castle-brian` | bays | `hangar_civilian_castle_brian.py`, its pieces modelled from Blender option prototypes; their far level `far_levels.py` |
