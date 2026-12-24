@@ -79,12 +79,3 @@ are not wall scar receivers.
 After editing, stage the data and reopen the board (or restart the client) to reload
 the artwork. An absent or unreadable PNG logs a warning and disables that style;
 it is not silently replaced with a different shape.
-
-## Provenance
-
-Generated with Codex's built-in ImageGen, fitted to its visible alpha bounds and
-exported at the dimensions above with premultiplied-alpha downsampling; no
-procedural shapes or painted replacement alpha masks were added. Each image's
-Material Maker project, `tools/materials/terrain/damage/<name>/<name>.ptex`, holds
-an identical copy under `sources/` and its export settings. In-game material
-conversion and filtering do not modify these source files.
