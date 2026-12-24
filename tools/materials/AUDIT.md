@@ -173,11 +173,14 @@ already used a supplier original and changed for its appearance.
 
 The tints were set from the mean colour of the earlier maps and then adjusted on the calibration board.
 
-The workshop fortress now references the installed concrete and roof files directly. The third
-image in the source model is the original artist’s distant facade strip. Its bytes, all 33 geometry
-accessors, the UVs and the transforms are unchanged. The game used a separate distant atlas,
-`fortress-light-far`, rendered from the mixed inputs. Six pieces now use the same live materials
-as the near walls. The doors, night-lit panes and stepped parapet follow the measured hull.
+The [workshop fortress](../buildings/art/fortress_light_a_52.glb) links directly to the installed
+concrete, roof, steel, dark trim and glass maps. Commit `3f9d0cbd9c` removed the obsolete distant
+model and its baked facade. The four detailed meshes retain their transforms, UVs and all 20
+geometry accessors. Their data matches `2f311c9b37` byte for byte.
+
+The game kit used a separate distant atlas, `fortress-light-far`, rendered from the mixed inputs.
+Its six distant pieces now use the same live materials as the near walls. The doors, night-lit
+panes and stepped parapet follow the measured hull.
 The 36 near modules and the 30 other distant modules retain their original geometry and bindings.
 
 ## Source evidence and limits
