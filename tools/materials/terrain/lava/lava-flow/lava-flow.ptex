@@ -52,29 +52,6 @@
 	},
 	"nodes": [
 		{
-			"color": {
-				"a": 1.0,
-				"b": 0.259999990463257,
-				"g": 0.259999990463257,
-				"r": 0.129999995231628,
-				"type": "Color"
-			},
-			"name": "Source",
-			"node_position": {
-				"x": 0.0,
-				"y": -310.0
-			},
-			"parameters": {},
-			"seed_int": 0,
-			"size": {
-				"x": 900.0,
-				"y": 185.0
-			},
-			"text": "Original provider maps. Ridges of moving melt. Independent colour and coverage curves preserve the cooling skin and let the orange emission light nearby terrain. Adjust the Material controls and export with Godot 4 Original Maps. MegaMek evaluates the additional shader controls when loading. The lit preview shows the base finish.",
-			"title": "lava-flow  /  ambientCG  /  Lava005",
-			"type": "comment"
-		},
-		{
 			"name": "Albedo",
 			"node_position": {
 				"x": 0.0,
