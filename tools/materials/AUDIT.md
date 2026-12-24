@@ -165,7 +165,7 @@ already used a supplier original and changed for its appearance.
 | `lunar-cliff` | [Rock 026](https://ambientcg.com/a/Rock026) | Rugged pale rock with deep hollows. It is much brighter than before. |
 | `volcano-cliff` | [Marble Cliff 01](https://polyhaven.com/a/marble_cliff_01) | Upright cracked columns, tinted to cooled basalt. |
 | `fungus-cliff` | [Marble Cliff 06](https://polyhaven.com/a/marble_cliff_06) | Broken rock in the violet of the fungal ground, shared with `arid-stone`. |
-| `desert-cap` | [Mud Cracked Dry 03](https://polyhaven.com/a/mud_cracked_dry_03) | Whole plates with deep open cracks. One repeat covers 20 m instead of 12. |
+| `desert-cap` | [Mud Cracked Dry 03](https://polyhaven.com/a/mud_cracked_dry_03) | Dried mud whose cracks show faintly under desert dust. One repeat covers 20 m instead of 12. |
 | `lava-flow` | [Lava 005](https://ambientcg.com/a/Lava005) | One emission map sets the light and the exposed melt. |
 | `fortress-concrete`, `fortress-wall` | [Concrete Wall 008](https://polyhaven.com/a/concrete_wall_008) | Faint casting joints. The wall uses a darker tint. |
 | `fortress-roof` | [Large Floor Tiles 02](https://polyhaven.com/a/large_floor_tiles_02) | Heavy weathered slabs with open joints in the same dark tone. |
