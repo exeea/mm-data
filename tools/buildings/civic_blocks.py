@@ -1,16 +1,15 @@
 """Civic Habitat 02, Commercial Center, Offices and Industrial Works: brutalist blocks from their sheets in references/civic-*.png.
 
 Run: blender -b --factory-startup --python civic_blocks.py -- <name> [<sheet folder>]
-Writes data/models/buildings/authored/civic-<name>.glb, and with a folder a four-view sheet laid out like the reference's.
+Writes the near level of data/models/buildings/authored/civic-<name>.glb, and with a folder a four-view sheet laid out like
+the reference's; then run: python authored_far.py civic-<name>
 Every block is a closed box with its facade laid on it, so nothing can be seen through. The sheets' window and gallery rows are
 visual detail, as on civic-habitat; gameplay floors stay 18 units apart.
 Facades are placed on a wall: (x, y, n) with n its outward axis, a running left to right seen from outside and d outward.
-Far levels keep the real pieces, less the fine ones (detail flags, then far_piece): building_lod's merging shreds sheets of glass and fins.
 """
 import json
 import math
 import random
-import re
 import sys
 from pathlib import Path
 
@@ -20,11 +19,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import authored_examples as shared
 import civic_buildings as civic
 import civic_habitat as h
+import roof_fittings as fit
 from civic_citadel import ALLOY, DARK, GLAZING
 from civic_habitat import (CAST, EDGE, FRAME, GRILLE, HANDRAIL, PAINT, PALE_GLASS, PANELS, SLATS, SOIL, STEEL, TONES, LOUVRE,
                            add, cuboid, deck, disc, door, foliage_clump, lamp, rail, round_prism, soffit, wall_quad)
 from glb_geometry import write_glb
 from utopia_buildings import sheet, tube
+from weathering import deck_grime
 
 LEVEL = 18
 STONE = TONES[0]
@@ -34,27 +35,18 @@ GROUND = .4  # The apron's top: doors and shutters stand on it.
 COPING = (.92, .91, .86)
 SHUTTER = (.72, .74, .74)
 AMBER = (.50, .42, .26)
+FRAME_DARK = (.30, .32, .32)
+YELLOW = (.85, .62, .12)
+GROOVE = (.50, .49, .46)
 AMBER_LIGHT = (1, .72, .35)
 TEAL_GLASS = (.52, .68, .64)
 PIPE = (.62, .65, .64)
 RED_LIGHT = (1, .035, .012)
-# Parts left out of the farthest level, by name.
-FINE = ('rail', 'post', 'lamp', 'mullion', 'frame', 'bracket', 'ladder', ' bar', 'joint', 'collar', 'spoke', 'hub', 'stair flight', 'half landing', 'stay',
-        'pedestal', 'vent', 'curb', 'door', 'guard', 'seam', 'bench', 'bollard', 'antenna', 'mast', ' light', 'pipe', 'head box', 'transom', 'planting', 'riser', 'sill', 'ceiling', 'floor', 'stall', 'spandrel')
-
-
-def far_piece(obj):
-    """Whether a part stays at the farthest level. A part named fine goes unless one of its faces is a surface: a coping over a whole roof is a roof."""
-    name = re.sub(r'\.\d+$', '', obj.name)
-    if 'gallery' in name and name.endswith(' window'):
-        return bool(obj.get('building_night_emission', False))
-    if not any(word in name for word in FINE):
-        return True
-    verts = obj.data.vertices
-    return any(min((verts[a].co-verts[b].co).length for a, b in face.edge_keys) >= FAR_SURFACE for face in obj.data.polygons)
-FAR_SURFACE = 3.5
 DARK_RECESS = (.42, .42, .40)
 ROOF_TONE = (.94, .93, .88)
+FELT = 'structures/buildings/light-roof'
+FELT_TONE = (1, 1, 1)
+FORMWORK = None  # The spacing of the joints down a cast wall, set by build_scene; None (for other scripts) draws none.
 
 
 # -- Facade kit ---------------------------------------------------------------------------------
@@ -80,13 +72,18 @@ def face(name, wall, a0, a1, z0, z1, du=8.0, dv=13.5, colour=STONE, off=0.0, **k
     """A concrete wall with grime at each grid vertex."""
     kw.setdefault('amount', .4)
     h.grid_wall(name, at(wall, a0, off), at(wall, a1, off), z0, z1, du, dv, colour, **kw)
+    if FORMWORK and z1-z0 > 7:
+        count = round((a1-a0)/FORMWORK)
+        for i in range(1, count):
+            a = a0+(a1-a0)*i/count
+            quad(name+' joint', wall, a-.09, a+.09, z0, z1, off+.02, CAST, GROOVE)
 
 
 def cast_band(name, wall, a0, a1, d, z0, z1, colour=STONE, du=8.0):
     """A cast upstand standing d off the wall, streaked in front and soot-dark toward its underside, with a coping."""
     face(name, wall, a0, a1, z0, z1, du, z1-z0, colour, off=d, shade=(.92, 1.02))
     on_wall(name, wall, a0, a1, 0, d, z0, z1, PANELS, colour, front=False)
-    on_wall(name+' coping', wall, a0-.02, a1+.02, -.12, d+.12, z1, z1+.25, PANELS, COPING)
+    on_wall(name+' coping', wall, a0-.02, a1+.02, -.12, d+.12, z1, z1+.25, CAST, COPING)
     xs, ys = zip(*(at(wall, a, q) for a in (a0, a1) for q in (0, d)))
     soffit(name+' soffit', min(xs), max(xs), min(ys), max(ys), z0)
 
@@ -96,15 +93,41 @@ def pane(name, wall, a0, a1, z0, z1, kind='black', lit=False, off=.06):
     quad(name, wall, a0, a1, z0, z1, off, key, colour, light=lit if lit == 'dim' else 'night' if lit else 'off')
 
 
+def surround(name, wall, a0, a1, z0, z1, depth=.9, rim=.7, sill=True):
+    """A cast frame standing off the wall round an opening, its sill proud of it: what it holds lies in its shadow."""
+    if sill:
+        on_wall(name+' sill', wall, a0-rim-.3, a1+rim+.3, 0, depth+.5, z0-rim, z0, CAST, COPING, under=True)
+    on_wall(name+' head', wall, a0-rim, a1+rim, 0, depth, z1, z1+rim, PANELS, EDGE, under=True)
+    for a in (a0-rim, a1):
+        on_wall(name+' jamb', wall, a, a+rim, 0, depth, z0, z1, PANELS, EDGE)
+
+
+def bar(name, wall, a0, a1, z0, z1, d0=.06, d1=.5):
+    """A dark steel mullion or transom standing off the glass."""
+    on_wall(name, wall, a0, a1, d0, d1, z0, z1, STEEL, FRAME_DARK, under=True)
+
+
 def ribbon(name, wall, a0, a1, z0, z1, rng, pitch=5.5, lit=.3, kind='black'):
-    """A strip window in a dark frame: one pane per bay, with mullions."""
-    quad(name+' frame', wall, a0-.5, a1+.5, z0-.5, z1+.5, .03, PANELS, (.46, .46, .44))
+    """A strip window in a cast surround: one pane per bay, between mullions, with an opening light under a transom."""
+    surround(name, wall, a0, a1, z0, z1)
     count = max(1, round((a1-a0)/pitch))
     step = (a1-a0)/count
     for i in range(count):
         pane(name, wall, a0+i*step, a0+(i+1)*step, z0, z1, kind, lit if lit == 'dim' else rng.random() < lit)
         if i:
-            quad(name+' mullion', wall, a0+i*step-.14, a0+i*step+.14, z0, z1, .1, STEEL, (.50, .52, .52), detail=True)
+            bar(name+' mullion', wall, a0+i*step-.16, a0+i*step+.16, z0, z1)
+    if z1-z0 > 5:
+        z = z0+(z1-z0)*.3
+        quad(name+' transom', wall, a0, a1, z-.1, z+.1, .3, STEEL, FRAME_DARK)
+
+
+def grating(name, wall, a0, a1, z0, z1, key=SLATS, colour=LOUVRE, pitch=9):
+    """A louvre or a grille in a cast surround, in panels between posts."""
+    quad(name, wall, a0, a1, z0, z1, .06, key, colour)
+    surround(name, wall, a0, a1, z0, z1)
+    count = max(1, round((a1-a0)/pitch))
+    for i in range(1, count):
+        bar(name+' post', wall, a0+(a1-a0)*i/count-.2, a0+(a1-a0)*i/count+.2, z0, z1)
 
 
 def louvre(name, wall, a0, a1, z0, z1):
@@ -112,16 +135,18 @@ def louvre(name, wall, a0, a1, z0, z1):
     quad(name, wall, a0, a1, z0, z1, .06, SLATS, LOUVRE)
 
 
-def shutter(name, wall, a0, a1, z1, rng):
-    """A loading door: a dark roller shutter in a recess, hazard-striped guides and an amber work light over it."""
+def shutter(name, wall, a0, a1, z1):
+    """A loading door: a dark roller shutter between steel guides, hazard-striped at their feet, its box and an amber work light over it, bollards before it."""
     quad(name, wall, a0, a1, GROUND, z1, .05, SLATS, SHUTTER)
-    on_wall(name+' head box', wall, a0, a1, 0, 1.1, z1-.6, z1+1.4, PAINT, (.42, .44, .45))
-    for a in (a0, a1-1.2):
-        quad(name+' guard', wall, a, a+1.2, GROUND, GROUND+7, .12, HAZARD, (1, 1, 1))
+    on_wall(name+' foot', wall, a0, a1, 0, .45, GROUND, GROUND+.8, STEEL, FRAME_DARK)
+    on_wall(name+' head box', wall, a0-1.2, a1+1.2, 0, 2.2, z1-.6, z1+1.8, PAINT, (.42, .44, .45), under=True)
+    for a in (a0-1.2, a1):
+        on_wall(name+' guide', wall, a, a+1.2, 0, 1.3, GROUND, z1-.6, STEEL, FRAME_DARK)
+        quad(name+' guard', wall, a, a+1.2, GROUND, GROUND+7, 1.33, HAZARD, (1, 1, 1))
+        bollard(*at(wall, a+.6, 5.5), YELLOW)
     middle = (a0+a1)/2
-    quad(name+' work light', wall, middle-6.5, middle+6.5, z1+2.2, z1+3, .15, PAINT, AMBER, light=AMBER_LIGHT)
-    x, y = at(wall, middle, 2)
-    h.fixtures.append((x, y, z1+2.6))
+    on_wall(name+' work light', wall, middle-6.5, middle+6.5, 0, 1.2, z1+2.4, z1+3.2, PAINT, AMBER, under=True, light=AMBER_LIGHT)
+    h.fixtures.append((*at(wall, middle, 2), z1+2.6))
 
 
 def double_door(name, wall, a, z=GROUND, fixture=True):
@@ -158,8 +183,26 @@ def tapered(name, yf, yr, front, rear, zf, zr, base, key=PANELS, colour=STONE, *
     add(name, key, colour, verts, [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)], **flags)
 
 
-def plant_box(name, x0, x1, y0, y1, z, height, fans, rows=1):
-    """A grey roof unit on a curb: louvred sides, fans with spokes in its top."""
+def fan(name, x, y, z, radius):
+    """A fan in a raised steel ring: blades over a dark well, a hub and a guard's bars."""
+    sides, top = 16, z+radius*.22
+    at_ring = lambda r, k, height: (x+r*math.cos(k*math.tau/sides), y+r*math.sin(k*math.tau/sides), height)
+    rings = [at_ring(r, k, height) for r, height in ((radius+.5, z), (radius+.5, top), (radius, top), (radius, z+.05)) for k in range(sides)]
+    add(name+' collar', PAINT, (.64, .66, .66), rings, [(sides*j+k, sides*j+(k+1) % sides, sides*(j+1)+(k+1) % sides, sides*(j+1)+k) for j in range(3) for k in range(sides)])
+    disc(name+' well', x, y, z+.06, radius, 'z', PAINT, (.07, .08, .08), sides)
+    low, high = z+radius*.05, z+radius*.15
+    for k in range(5):
+        a, b = k*math.tau/5, k*math.tau/5+.75
+        point = lambda r, angle, height: (x+r*math.cos(angle), y+r*math.sin(angle), height)
+        add(name+' blade', PAINT, (.34, .36, .36), [point(radius*.2, a, low), point(radius*.94, a, low), point(radius*.94, b, high), point(radius*.2, b, high)], [(0, 1, 2, 3)])
+    round_prism(name+' hub', x, y, z, high+.1, radius*.22, PAINT, (.46, .48, .48), 8)
+    for turn in (0, math.pi/2):
+        c, d, w = math.cos(turn), math.sin(turn), .13
+        add(name+' guard bar', STEEL, (.60, .62, .62), [(x+p*radius*c-q*w*d, y+p*radius*d+q*w*c, top) for p, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(0, 1, 2, 3)])
+
+
+def plant_box(name, x0, x1, y0, y1, z, height, fans, rows=1, raised=False):
+    """A grey roof unit on a curb: louvred sides, fans in its top, drawn on it or raised out of it."""
     top = z+height
     cuboid(name+' curb', x0-.8, x1+.8, y0-.8, y1+.8, z, z+.9, PANELS, EDGE, omit='b')
     cuboid(name, x0, x1, y0, y1, z+.9, top, PAINT, (.46, .47, .46), omit='bt')
@@ -173,26 +216,29 @@ def plant_box(name, x0, x1, y0, y1, z, height, fans, rows=1):
     for i in range(fans):
         for j in range(rows):
             x, y = x0+(i+.5)*width, y0+(j+.5)*depth
+            if raised:
+                fan(name+' fan', x, y, top+.02, radius-.3)
+                continue
             disc(name+' fan well', x, y, top+.04, radius, 'z', PAINT, (.07, .08, .08), 12)
             ring = lambda r, k: (x+r*math.cos(k*math.tau/12), y+r*math.sin(k*math.tau/12), top+.08)
             for k in range(12):
-                add(name+' fan collar', PAINT, (.64, .66, .66), [ring(radius, k), ring(radius+.5, k), ring(radius+.5, k+1), ring(radius, k+1)], [(0, 1, 2, 3)], detail=True)
+                add(name+' fan collar', PAINT, (.64, .66, .66), [ring(radius, k), ring(radius+.5, k), ring(radius+.5, k+1), ring(radius, k+1)], [(0, 1, 2, 3)])
             for k in range(3):
                 c, d = math.cos(k*math.pi/3+.4), math.sin(k*math.pi/3+.4)
                 w = .16
-                add(name+' fan spoke', STEEL, (.60, .62, .62), [(x-radius*c+w*d, y-radius*d-w*c, top+.07), (x+radius*c+w*d, y+radius*d-w*c, top+.07), (x+radius*c-w*d, y+radius*d+w*c, top+.07), (x-radius*c-w*d, y-radius*d+w*c, top+.07)], [(0, 1, 2, 3)], detail=True)
-            disc(name+' fan hub', x, y, top+.1, radius*.22, 'z', PAINT, (.40, .42, .42), 6, detail=True)
+                add(name+' fan spoke', STEEL, (.60, .62, .62), [(x-radius*c+w*d, y-radius*d-w*c, top+.07), (x+radius*c+w*d, y+radius*d-w*c, top+.07), (x+radius*c-w*d, y+radius*d+w*c, top+.07), (x-radius*c-w*d, y-radius*d+w*c, top+.07)], [(0, 1, 2, 3)])
+            disc(name+' fan hub', x, y, top+.1, radius*.22, 'z', PAINT, (.40, .42, .42), 6)
 
 
 def solar(name, x0, x1, y0, y1, z, cols, rows):
     cuboid(name+' frame', x0, x1, y0, y1, z, z+1, STEEL, ALLOY, omit='b')
-    deck(name, x0+.3, x1-.3, y0+.3, y1-.3, z+1.02, h.DARK_GLASS, GLAZING, light='off')
+    deck(name, x0+.3, x1-.3, y0+.3, y1-.3, z+1.05, h.DARK_GLASS, GLAZING, light='off')
     for i in range(1, cols):
         x = x0+(x1-x0)*i/cols
-        deck(name+' line', x-.08, x+.08, y0+.3, y1-.3, z+1.05, STEEL, ALLOY, detail=True)
+        deck(name+' line', x-.08, x+.08, y0+.3, y1-.3, z+1.1, STEEL, ALLOY)
     for j in range(1, rows):
         y = y0+(y1-y0)*j/rows
-        deck(name+' line', x0+.3, x1-.3, y-.08, y+.08, z+1.05, STEEL, ALLOY, detail=True)
+        deck(name+' line', x0+.3, x1-.3, y-.08, y+.08, z+1.15, STEEL, ALLOY)
 
 
 def beacon(x, y, z):
@@ -208,7 +254,7 @@ def mast(x, y, z, height):
         arm = z+height*k
         cuboid('mast arm', x-2.6, x+2.6, y-.14, y+.14, arm, arm+.28, STEEL, ALLOY)
         for side in (-2.6, 2.6):
-            cuboid('mast antenna', x+side-.2, x+side+.2, y-.2, y+.2, arm-1.8, arm+1.8, PAINT, (.72, .74, .72), detail=True)
+            cuboid('mast antenna', x+side-.2, x+side+.2, y-.2, y+.2, arm-1.8, arm+1.8, PAINT, (.72, .74, .72))
 
 
 def ladder_on(name, wall, a, z0, z1):
@@ -217,15 +263,18 @@ def ladder_on(name, wall, a, z0, z1):
         on_wall(name+' upright', wall, a+side-.09, a+side+.09, .5, .68, z0, z1+1.2, STEEL, HANDRAIL)
     z = z0+.7
     while z < z1+.5:
-        on_wall(name+' rung', wall, a-.9, a+.9, .52, .66, z-.06, z+.06, STEEL, HANDRAIL, detail=True)
+        on_wall(name+' rung', wall, a-.9, a+.9, .52, .66, z-.06, z+.06, STEEL, HANDRAIL)
         z += 1.5
 
 
 def roof_rim(name, x0, x1, y0, y1, z, height=2.4):
     """A parapet and coping round a roof, seen from both sides."""
     for side, wall, a0, a1 in (('s', (0, y0, SOUTH), x0, x1), ('e', (x1, 0, EAST), y0, y1), ('n', (0, y1, NORTH), -x1, -x0), ('w', (x0, 0, WEST), -y1, -y0)):
-        on_wall(f'{name} parapet {side}', wall, a0, a1, -1, 0, z, z+height, PANELS, EDGE, whole=True)
-        on_wall(f'{name} coping {side}', wall, a0-.1, a1+.1, -1.1, .1, z+height, z+height+.25, PANELS, COPING)
+        # The corners belong to the south and north sides: faces that overlap in one plane flicker.
+        inset = 1 if side in 'ew' else 0
+        on_wall(f'{name} parapet {side}', wall, a0+inset, a1-inset, -1, 0, z, z+height, PANELS, EDGE, whole=True)
+        inset = 1.1 if side in 'ew' else -.1
+        on_wall(f'{name} coping {side}', wall, a0+inset, a1-inset, -1.1, .1, z+height, z+height+.25, CAST, COPING)
 
 
 def block(name, x0, x1, y0, y1, z0, z1, sides='sewn', du=8.0, dv=13.5, colour=STONE, rim=2.4, foot=None):
@@ -234,7 +283,7 @@ def block(name, x0, x1, y0, y1, z0, z1, sides='sewn', du=8.0, dv=13.5, colour=ST
     for side in sides:
         wall, a0, a1 = walls[side]
         face(f'{name} {side}', wall, a0, a1, z0, z1, du, dv, colour, foot=0 if z0 == 0 else foot, top=z1)
-    deck(name+' roof', x0, x1, y0, y1, z1+.3, CAST, ROOF_TONE)
+    roof_deck(name+' roof', x0, x1, y0, y1, z1+.3)
     if rim:
         roof_rim(name, x0, x1, y0, y1, z1, rim)
     return {side: walls[side][0] for side in walls}
@@ -254,11 +303,13 @@ def fin_wall(name, wall, a0, a1, z0, z1, rng, pitch=12.8, rows=10, depth=3.6, li
     quad(name+' back', wall, a0, a1, z0, z1, .02, PANELS, (.58, .60, .58))
     for i in range(bays):
         b0, b1 = a0+i*step+1.1, a0+(i+1)*step-1.1
+        for b in ((b0+b1)/2,) if pitch < 14 else ((2*b0+b1)/3, (b0+2*b1)/3):
+            bar(name+' mullion', wall, b-.15, b+.15, z0, z1, .06, 1.2)
         for j in range(rows):
             z = z0+j*storey
             pane(name+' glass', wall, b0, b1, z+storey*.36, z+storey*.96, 'black', rng.random() < lit)
             quad(name+' spandrel', wall, b0, b1, z+storey*.04, z+storey*.36, .9, PANELS, (.58, .60, .58))
-            on_wall(name+' spandrel side', wall, b0, b1, 0, .9, z+storey*.36, z+storey*.38, PANELS, (.46, .48, .46), detail=True)
+            on_wall(name+' spandrel side', wall, b0, b1, 0, .9, z+storey*.36, z+storey*.38, PANELS, (.46, .48, .46))
     for i in range(bays+1):
         a = a0+i*step
         on_wall(name+' fin', wall, a-1.1, a+1.1, 0, depth, z0, z1, PANELS, TONES[1])
@@ -273,7 +324,7 @@ def galleries(name, wall, a0, a1, z0, rows, storey, rng, recess=7.0, lit=.3):
         z = z0+j*storey
         tone = TONES[rng.randrange(3)]
         on_wall(name+' upstand', wall, a0, a1, -1.2, 0, z-1.3, z+1.9, PANELS, tone, whole=True, under=True)
-        on_wall(name+' upstand coping', wall, a0-.02, a1+.02, -1.3, .1, z+1.9, z+2.1, PANELS, COPING)
+        on_wall(name+' upstand coping', wall, a0-.02, a1+.02, -1.3, .1, z+1.9, z+2.1, CAST, COPING)
         px, py = at(wall, a0, -.6), at(wall, a1, -.6)
         rail(name+' rail', (px[0], px[1], z+2.1), (py[0], py[1], z+2.1), 2.2, 8)
         deck(name+' floor', x0, x1, y0, y1, z, CAST, (.55, .55, .53))
@@ -307,14 +358,89 @@ def slot_windows(name, wall, a, z0, z1, width=2.4, height=5.0, gap=2.6):
 
 
 def ac_box(x, y, z, w=9.0, d=7.0, height=5.0):
-    """A small louvred roof unit."""
-    cuboid('roof unit', x-w/2, x+w/2, y-d/2, y+d/2, z, z+height, PAINT, (.46, .47, .46), omit='b')
-    quad('roof unit louvre', (x, y-d/2, SOUTH), -w/2+.5, w/2-.5, z+.7, z+height-.7, .04, SLATS, LOUVRE)
-    deck('roof unit top', x-w/2+.8, x+w/2-.8, y-d/2+.8, y+d/2-.8, z+height+.02, PAINT, (.30, .31, .31))
+    """A small louvred roof unit with one fan."""
+    plant_box('roof unit', x-w/2, x+w/2, y-d/2, y+d/2, z, height, 1, raised=True)
 
 
-def bollard(x, y):
-    round_prism('bollard', x, y, GROUND, GROUND+3, .5, STEEL, (.42, .44, .44), 6, detail=True)
+def roof_deck(name, x0, x1, y0, y1, z, drains=(), key=CAST, colour=ROOF_TONE, joint=18):
+    """A roof in bays between sealed joints, soiled along its upstands and round its drains (x, y)."""
+    nx, ny = max(2, round((x1-x0)/6)), max(2, round((y1-y0)/6))
+    verts = [(x0+(x1-x0)*i/nx, y0+(y1-y0)*j/ny, z) for j in range(ny+1) for i in range(nx+1)]
+    weights = [deck_grime(x, y, .6)-.16*math.exp(-min(x-x0, x1-x, y-y0, y1-y)/4)
+               - sum(.2*math.exp(-math.dist((x, y), drain)/6) for drain in drains) for x, y, _ in verts]
+    add(name, key, colour, verts, [(k, k+1, k+nx+2, k+nx+1) for j in range(ny) for k in range(j*(nx+1), j*(nx+1)+nx)], weights=[max(.5, w) for w in weights])
+    for i in range(1, round((x1-x0)/joint)):
+        x = x0+(x1-x0)*i/round((x1-x0)/joint)
+        deck(name+' joint', x-.13, x+.13, y0, y1, z+.04, CAST, GROOVE)
+    for j in range(1, round((y1-y0)/joint)):
+        y = y0+(y1-y0)*j/round((y1-y0)/joint)
+        deck(name+' joint', x0, x1, y-.13, y+.13, z+.04, CAST, GROOVE)
+    for x, y in drains:
+        round_prism(name+' drain', x, y, z, z+.25, 1.2, STEEL, (.20, .21, .21), 8)
+
+
+def rooflight(x, y, z, half=4.2):
+    """A hipped rooflight on a kerb: four panes between steel hips."""
+    cuboid('rooflight kerb', x-half-.8, x+half+.8, y-half-.8, y+half+.8, z, z+1.6, PANELS, EDGE, omit='b')
+    foot, top = z+1.62, z+1.62+half*.45
+    corners = [(x-half, y-half), (x+half, y-half), (x+half, y+half), (x-half, y+half)]
+    add('rooflight', PALE_GLASS, TEAL_GLASS, [(*p, foot) for p in corners]+[(x, y, top)], [(k, (k+1) % 4, 4) for k in range(4)], light='off')
+    for px, py in corners:
+        wx, wy = (py-y)/half*.13, -(px-x)/half*.13
+        add('rooflight hip', STEEL, HANDRAIL, [(px+wx, py+wy, foot+.05), (px-wx, py-wy, foot+.05), (x-wx, y-wy, top+.12), (x+wx, y+wy, top+.12)], [(0, 1, 2, 3)])
+
+
+def stand(part, x, y, z, turn=0):
+    """One of roof_fittings' pieces set down on a roof, turned by quarters."""
+    kept, h.bins = h.bins, {}
+    part(None)
+    made, h.bins = h.bins, kept
+    c, d = ((1, 0), (0, 1), (-1, 0), (0, -1))[turn]
+    for (name, key, colour, detail, light), b in made.items():
+        add(name, key, colour, [(x+px*c-py*d, y+px*d+py*c, z+pz) for px, py, pz in b['v']], b['f'], weights=b['w'], light=light)
+
+
+def vent(x, y, z, radius=.9, height=3.4):
+    """A vent pipe through the roof: a flashing, a stack and a rain cap."""
+    round_prism('vent flashing', x, y, z, z+.5, radius*1.7, STEEL, ALLOY, 8)
+    round_prism('vent stack', x, y, z+.5, z+height, radius, PAINT, (.56, .58, .58), 8)
+    round_prism('vent cap', x, y, z+height+.4, z+height+.9, radius*1.5, PAINT, (.44, .46, .46), 8)
+    disc('vent throat', x, y, z+height+.02, radius*.8, 'z', PAINT, (.07, .08, .08), 8)
+
+
+def walkway(x0, x1, y0, y1, z):
+    """A path of paving slabs laid on a roof, along its longer side."""
+    along_x = x1-x0 > y1-y0
+    length = max(x1-x0, y1-y0)
+    count = max(1, round(length/4))
+    for i in range(count):
+        a, b = length*i/count+.18, length*(i+1)/count-.18
+        box = (x0+a, x0+b, y0, y1) if along_x else (x0, x1, y0+a, y0+b)
+        cuboid('roof walkway', *box, z, z+.35, CAST, (.70, .70, .66), omit='b')
+
+
+def helipad(x, y, z, radius):
+    """A landing pad for one aircraft: a low round deck with a painted ring and H, and green lights round its edge."""
+    ring = lambda r, height, sides=32: [(x+r*math.cos(k*math.tau/sides), y+r*math.sin(k*math.tau/sides), height) for k in range(sides)]
+    around = [(k, (k+1) % 32, 32+(k+1) % 32, 32+k) for k in range(32)]
+    top = z+1.2
+    add('helipad', CAST, (.46, .47, .47), ring(radius, z)+ring(radius, top), around+[tuple(range(32, 64))])
+    white = (.86, .86, .83)
+    add('helipad ring', PAINT, white, ring(radius*.86, top+.05)+ring(radius*.80, top+.05), around)
+    for x0, x1, y0, y1 in ((-8, -5, -10, 10), (5, 8, -10, 10), (-5, 5, -1.5, 1.5)):
+        deck('helipad mark', x+x0, x+x1, y+y0, y+y1, top+.05, PAINT, white)
+    for k in range(8):
+        a = (k+.5)*math.tau/8
+        round_prism('helipad light', x+(radius-1.3)*math.cos(a), y+(radius-1.3)*math.sin(a), top, top+.6, .5, PAINT, (.20, .45, .28), 6, light=(.10, .80, .30))
+
+
+def paving(x0, x1, y0, y1, z, step=15, colour=(.86, .86, .82)):
+    """A forecourt of cast slabs: soiled bays between dark joints."""
+    roof_deck('court paving', x0, x1, y0, y1, z, colour=colour, joint=step)
+
+
+def bollard(x, y, colour=(.42, .44, .44)):
+    round_prism('bollard', x, y, GROUND, GROUND+3.2, .55, PAINT, colour, 8)
 
 
 def bend(points, radius):
@@ -338,7 +464,7 @@ def volume(name, ring, z0, z1):
 
 
 def apron(x0, x1, y0, y1):
-    deck('apron', x0, x1, y0, y1, GROUND, CAST, (.94, .94, .90))
+    paving(x0, x1, y0, y1, GROUND, 16, (.94, .94, .90))
     for wall, a0, a1 in (((0, y0, SOUTH), x0, x1), ((x1, 0, EAST), y0, y1), ((0, y1, NORTH), -x1, -x0), ((x0, 0, WEST), -y1, -y0)):
         quad('apron edge', wall, a0, a1, 0, GROUND, 0, CAST, (.56, .56, .53))
 
@@ -360,21 +486,21 @@ def industrial_works():
     face('hall east wall', east, y0, by0, 0, wall_top, 8, 13.5, foot=0, top=wall_top)
     face('hall north wall', north, -bx0, -x0, 0, wall_top, 8, 13.5, foot=0, top=wall_top)
     face('hall west wall', west, -y1, -y0, 0, wall_top, 8, 13.5, foot=0, top=wall_top)
-    deck('hall roof', x0, x1, y0, y1, roof, CAST, ROOF_TONE)
+    roof_deck('hall roof', x0, x1, y0, y1, roof, [(x, y) for x in (-28, 37) for y in (-20, 50)])
     for name, wall, a0, a1 in (('east', east, y0, by0), ('north', north, -bx0, -x0), ('west', west, -y1, -y0)):
         on_wall(f'{name} parapet', wall, a0, a1, -1.2, 0, wall_top, wall_top+2.6, PANELS, EDGE, whole=True)
-        on_wall(f'{name} parapet coping', wall, a0-.1, a1+.1, -1.3, .1, wall_top+2.6, wall_top+2.9, PANELS, COPING)
+        on_wall(f'{name} parapet coping', wall, a0-.1, a1+.1, -1.3, .1, wall_top+2.6, wall_top+2.9, CAST, COPING)
 
     # The front: a heavy beam on piers over three shutters and a staff door, between corner buttresses.
     cast_band('front beam', south, -84, 84, 3, 38, wall_top+.6, STONE)
     on_wall('front beam kerb', south, -84, 84, -1.2, 0, wall_top, wall_top+.86, PANELS, EDGE, whole=True)
     bays = ((-58, -22), (-6, 30), (46, 82))
     for name, (a0, a1) in zip('abc', bays):
-        shutter('loading shutter '+name, south, a0, a1, 31, rng)
+        shutter('loading shutter '+name, south, a0, a1, 31)
     for a0, a1 in ((-20.5, -7.5), (31.5, 44.5)):
         on_wall('front pier', south, a0, a1, 0, 4.4, 0, 38, PANELS, TONES[1])
         on_wall('front pier head', south, a0, a1, 0, 5.2, 38, wall_top+2.2, PANELS, TONES[0])
-        on_wall('front pier head coping', south, a0-.1, a1+.1, -.1, 5.3, wall_top+2.2, wall_top+2.5, PANELS, COPING)
+        on_wall('front pier head coping', south, a0-.1, a1+.1, -.1, 5.3, wall_top+2.2, wall_top+2.5, CAST, COPING)
     on_wall('staff bay pier', south, -62, -59, 0, 3, 0, 38, PANELS, TONES[1])
     double_door('staff', south, -72)
     on_wall('staff door hood', south, -79, -65, 0, 2, 11.2, 12, PANELS, EDGE, under=True)
@@ -386,7 +512,7 @@ def industrial_works():
         frustum('corner buttress', (tlo+.8 if x_low < 0 else tlo, thi-.8 if x_low > 0 else thi, y0-4.4, y0+10), (tlo+1.6 if x_low < 0 else tlo, thi-1.6 if x_low > 0 else thi, y0-3.6, y0+10), 36, 58, PANELS, TONES[1])
         frustum('corner buttress head', (tlo+1.6 if x_low < 0 else tlo, thi-1.6 if x_low > 0 else thi, y0-3.6, y0+10), (tlo-.4, thi+.4, y0-5.4, y0+10.4), 52, 58, PANELS, TONES[0])
         cuboid('corner buttress cap', tlo-.4, thi+.4, y0-5.4, y0+10.4, 58, 62, PANELS, TONES[0], omit='b')
-        cuboid('corner buttress cap coping', tlo-.5, thi+.5, y0-5.5, y0+10.5, 62, 62.3, PANELS, COPING, omit='b')
+        cuboid('corner buttress cap coping', tlo-.5, thi+.5, y0-5.5, y0+10.5, 62, 62.3, CAST, COPING, omit='b')
 
     # Three sawtooth bays. Each roof rises eastward to a ridge beam that overhangs the glass, which stands recessed on a curb between
     # two end piers. The gables' glass lies recessed behind a thick sloped frame and the pier. All of the roof glass glows together.
@@ -400,6 +526,13 @@ def industrial_works():
         glass_foot = (top+8, roof+2.6)
         body = [(a, roof), (top, ridge), (top, ridge+.8), (top+6, ridge+.8), (top+6, glass_top[1]), glass_top, glass_foot, (b, glass_foot[1]), (b, roof)]
         extrude(f'saw bay {k}', [(x-a, z) for x, z in body], (a, 0, EAST), front+frame, rear-frame, PANELS, STONE)
+        # Felt down the slope between the rims.
+        ya, yb = front+frame, rear-frame
+        cells = round((yb-ya)/8)
+        slope = [(a+(top-a)*t, ya+(yb-ya)*j/cells) for j in range(cells+1) for t in (0, .33, .67, 1)]
+        add('saw felt', FELT, FELT_TONE, [(x, y, rise(x)+.06) for x, y in slope], [(k, k+1, k+5, k+4) for j in range(cells) for k in range(4*j, 4*j+3)],
+            weights=[deck_grime(x, y)-(.12 if x == a else 0) for x, y in slope])
+        deck('saw ridge', top, top+6, front+frame, rear-frame, ridge+.86, CAST, COPING)
         # The glass and its bars, facing east and a little up.
         count = 16
         lift = .05
@@ -417,7 +550,7 @@ def industrial_works():
             rim = [(a, roof), (a, roof+.8), (high, rise(high)+.8), (high, rise(high)-1.6), (low, rise(low)-1.6), (low, roof)]
             extrude(f'gable rim {k}', [(x-a, z) for x, z in rim], (a, 0, EAST), y_lo, y_hi, PANELS, TONES[1])
             cuboid(f'gable pier {k}', top-1, b, y_lo-.3, y_hi, roof, ridge+2.2, PANELS, TONES[0], omit='b')
-            cuboid(f'gable pier cap {k}', top-1.2, b+.2, y_lo-.5, y_hi+.2, ridge+2.2, ridge+2.6, PANELS, COPING, omit='b')
+            cuboid(f'gable pier cap {k}', top-1.2, b+.2, y_lo-.5, y_hi+.2, ridge+2.2, ridge+2.6, CAST, COPING, omit='b')
             cuboid(f'gable foot {k}', low, high, y_lo, y_hi, roof, roof+.5, PANELS, EDGE, omit='b')
             bottom = roof+.5
             verts = [(low, y_in+sign*.06, bottom), (high, y_in+sign*.06, bottom), (high, y_in+sign*.06, rise(high)-1.6), (low, y_in+sign*.06, rise(low)-1.6)]
@@ -430,8 +563,9 @@ def industrial_works():
         # Rooflights and small vents on the slope.
         for c in (front+(rear-front)*.27, front+(rear-front)*.73):
             ya, yb, xa, xb = c-14, c+14, a+22, a+35
-            add(f'bay rooflight kerb {k}', PAINT, (.34, .36, .36), [(xa-.6, ya-.6, rise(xa-.6)+.1), (xb+.6, ya-.6, rise(xb+.6)+.1), (xb+.6, yb+.6, rise(xb+.6)+.1), (xa-.6, yb+.6, rise(xa-.6)+.1)], [(0, 1, 2, 3)])
-            add(f'bay rooflight {k}', GRILLE, (.34, .36, .36), [(xa, ya, rise(xa)+.2), (xb, ya, rise(xb)+.2), (xb, yb, rise(xb)+.2), (xa, yb, rise(xa)+.2)], [(0, 1, 2, 3)])
+            extrude(f'bay rooflight kerb {k}', [(x-a, rise(x)+up) for x, up in ((xa-.8, 0), (xa-.8, 1.2), (xb+.8, 1.2), (xb+.8, 0))], (a, 0, EAST), ya-.8, yb+.8, PAINT, (.56, .58, .58))
+            for (y0_, y1_), up, key, colour, light in [((ya, yb), 1.26, PALE_GLASS, TEAL_GLASS, 'dim')]+[((y-.18, y+.18), 1.32, STEEL, HANDRAIL, None) for y in (c-7, c, c+7)]:
+                add(f'bay rooflight {k}', key, colour, [(xa, y0_, rise(xa)+up), (xb, y0_, rise(xb)+up), (xb, y1_, rise(xb)+up), (xa, y1_, rise(xa)+up)], [(0, 1, 2, 3)], light=light)
         for t in (.08, .5, .92):
             y = front+(rear-front)*t
             cuboid(f'bay hood {k}', a+7, a+11, y-2, y+2, rise(a+7)-.3, rise(a+11)+1.6, PANELS, EDGE, omit='b')
@@ -439,13 +573,13 @@ def industrial_works():
     # a door at its far end, a ladder at its outer edge. The big pipes rise beyond its end.
     for a0, a1 in ((-30, -16), (6, 20)):
         frustum('east buttress', (x1, x1+8, a0-2, a1+2), (x1, x1+2.4, a0, a1), 0, 46, PANELS, TONES[1])
-        cuboid('east buttress cap', x1, x1+2.4, a0-.3, a1+.3, 46, 47.4, PANELS, COPING, omit='b')
+        cuboid('east buttress cap', x1, x1+2.4, a0-.3, a1+.3, 46, 47.4, CAST, COPING, omit='b')
     walk = 34
     walk_from, walk_to, walk_d = -60, 40, 8
     ladder_a = -52
     on_wall('east walkway', east, walk_from, walk_to, 0, walk_d, walk-.5, walk, STEEL, (.66, .68, .67), under=True)
     for a in range(walk_from+2, walk_to, 12):
-        extrude('east walkway bracket', [(0, walk-.5), (walk_d-.4, walk-.5), (0, walk-5.5)], east, a-.2, a+.2, STEEL, DARK, detail=True)
+        extrude('east walkway bracket', [(0, walk-.5), (walk_d-.4, walk-.5), (0, walk-5.5)], east, a-.2, a+.2, STEEL, DARK)
     outer = x1+walk_d-.3
     rail('east walkway rail', (outer, walk_from, walk), (outer, ladder_a-1.5, walk))
     rail('east walkway rail', (outer, ladder_a+1.5, walk), (outer, walk_to, walk))
@@ -455,12 +589,12 @@ def industrial_works():
     ladder_on('east walkway ladder', (x1+walk_d-.6, 0, EAST), ladder_a, GROUND, walk+2.4)
     for z in (12, 24):
         for side in (-.9, .9):
-            on_wall('ladder stay', east, ladder_a+side-.07, ladder_a+side+.07, 0, walk_d-.1, z, z+.14, STEEL, HANDRAIL, under=True, detail=True)
+            on_wall('ladder stay', east, ladder_a+side-.07, ladder_a+side+.07, 0, walk_d-.1, z, z+.14, STEEL, HANDRAIL, under=True)
     for a0, a1 in ((-60, -44), (-12, 2), (24, 40)):
-        louvre('east louvre', east, a0, a1, 14, 23)
+        grating('east louvre', east, a0, a1, 14, 23)
     double_door('east staff', east, -40, fixture=True)
     on_wall('electrical cabinet', east, -62, -54, 0, 2.4, GROUND, 9, PAINT, (.52, .55, .54))
-    quad('cabinet seam', east, -58.08, -57.92, GROUND, 9, 2.44, STEEL, DARK, detail=True)
+    quad('cabinet seam', east, -58.08, -57.92, GROUND, 9, 2.44, STEEL, DARK)
     for z in (6, 11):
         pipe('east main', [(x1, 26, z), (x1+7.5, 26, z), (x1+7.5, 45+(z-6)/2.5, z), (x1+7.5, 45+(z-6)/2.5, 44+z/2), (x1, 45+(z-6)/2.5, 44+z/2)], 1.7)
     for a in (32, 40):
@@ -471,9 +605,9 @@ def industrial_works():
     # West side: buttresses, louvres, a strip window and a door.
     for a0, a1 in ((-70, -56), (-24, -10), (22, 36)):
         frustum('west buttress', (x0-10, x0, -a1-3, -a0+3), (x0-2, x0, -a1, -a0), 0, 46, PANELS, TONES[1])
-        cuboid('west buttress cap', x0-2.4, x0, -a1-.3, -a0+.3, 46, 47.4, PANELS, COPING, omit='b')
+        cuboid('west buttress cap', x0-2.4, x0, -a1-.3, -a0+.3, 46, 47.4, CAST, COPING, omit='b')
     for a0, a1 in ((-98, -76), (-50, -32), (-4, 14), (42, 64)):
-        louvre('west louvre', west, a0, a1, 15, 24)
+        grating('west louvre', west, a0, a1, 15, 24)
     door('west staff', x0, -14, GROUND, WEST, fixture=True)
 
     # North side: the bays' gables over a plain wall, grilles, a door and downpipes. Corner buttress at the west end.
@@ -481,8 +615,7 @@ def industrial_works():
     frustum('corner buttress', (-104, -84, y1-6, y1+6), (-104, -84, y1-6, y1+6), 30, 58, PANELS, TONES[1])
     cuboid('corner buttress cap', -104.4, -83.6, y1-6.4, y1+6.4, 58, 62, PANELS, TONES[0], omit='b')
     for a0, a1 in ((-52, -28), (-8, 16), (34, 58)):
-        quad('north grille frame', north, a0-.5, a1+.5, 5.5, 18.5, .03, PANELS, (.40, .40, .38))
-        quad('north grille', north, a0, a1, 6, 18, .06, GRILLE, (.46, .49, .48))
+        grating('north grille', north, a0, a1, 6, 18, GRILLE, (.46, .49, .48))
     door('north staff', 20, y1, GROUND, NORTH, fixture=True)
     for x in (-40, 30):
         round_prism('downpipe', x, y1+.5, GROUND, wall_top+2, .4, PAINT, (.30, .32, .32), 6)
@@ -495,10 +628,10 @@ def industrial_works():
     face('block south wall', block_s, bx0, bx1, roof, block_top, 7, 12, top=block_top)
     face('block west wall', block_w, -by1, -y1, 0, block_top, 4, 15, foot=0, top=block_top)
     face('block west wall', block_w, -y1, -by0, roof, block_top, 7, 12, top=block_top)
-    deck('block roof', bx0, bx1, by0, by1, block_top, CAST, ROOF_TONE)
+    roof_deck('block roof', bx0, bx1, by0, by1, block_top, [(64, 116)])
     for wall, a0, a1, name in ((block_e, by0, by1, 'east'), (block_n, -bx1, -bx0, 'north'), (block_s, bx0, bx1, 'south'), (block_w, -by1, -by0, 'west')):
         on_wall(f'block {name} parapet', wall, a0, a1, -1, 0, block_top, block_top+2.2, PANELS, EDGE, whole=True)
-        on_wall(f'block {name} coping', wall, a0-.1, a1+.1, -1.1, .1, block_top+2.2, block_top+2.5, PANELS, COPING)
+        on_wall(f'block {name} coping', wall, a0-.1, a1+.1, -1.1, .1, block_top+2.2, block_top+2.5, CAST, COPING)
     for z in (34, 55, 75):
         ribbon('block east window', block_e, by0+10, by1-8, z, z+7.5, rng, pitch=6.5, kind='teal')
         ribbon('block north window', block_n, -bx1+7, -bx0-7, z, z+7.5, rng, pitch=6.5, kind='teal') if z > 34 else None
@@ -507,7 +640,7 @@ def industrial_works():
     door('block roof deck', bx0, 62, roof, WEST, fixture=True)
     door('block staff', bx1, 80, GROUND, EAST, fixture=True)
     for a0, a1 in ((by0+7, by0+21), (92, 108)):
-        louvre('block louvre', block_e, a0, a1, 3, 10)
+        grating('block louvre', block_e, a0, a1, 3, 10)
     ladder_on('block roof ladder', block_n, -bx1+4, GROUND, block_top+1.6)
     for x, y in ((bx0+2.5, by1-2.5), (bx1-2.5, by0+2.5)):
         beacon(x, y, block_top+2.5)
@@ -524,16 +657,19 @@ def industrial_works():
         for wall in walls:
             face('exhaust stack', wall, -half, half, block_top, stack_top, 4.5, 9, top=stack_top)
             quad('stack louvre', wall, -half+.8, half-.8, stack_top-5.5, stack_top-2, .05, SLATS, (.40, .41, .41))
-            on_wall('stack band', wall, -half-.3, half+.3, 0, .3, stack_top-7, stack_top-6.2, PANELS, EDGE, detail=True)
+            on_wall('stack band', wall, -half-.3, half+.3, 0, .3, stack_top-7, stack_top-6.2, PANELS, EDGE)
         cuboid('stack rim', cx-half-.4, cx+half+.4, cy-half-.4, cy+half+.4, stack_top, stack_top+1, PANELS, TONES[0], omit='b')
         deck('stack flue', cx-half+1.2, cx+half-1.2, cy-half+1.2, cy+half-1.2, stack_top+1.02, PAINT, (.08, .08, .08))
-    plant_box('block plant', 68, 100, 62, 76, block_top, 7, 2)
+    plant_box('block plant', 68, 100, 62, 76, block_top, 7, 2, raised=True)
 
     # The large pipes: from the low roof up into the block's west wall, and from the plant to the stacks.
     pipe('main duct', [(26, 108, roof+2.6), (52, 108, roof+2.6), (52, 108, 84), (bx0, 108, 84)], 2.4)
     for x in (32, 44):
         cuboid('pipe stand', x-.5, x+.5, 105.6, 110.4, roof, roof+2, STEEL, ALLOY, omit='b')
-    pipe('stack feed', [(85, 76, block_top+5), (85, 86, block_top+5), (76, 86, block_top+5), (76, 92.6, block_top+5)], 1.6)
+    for x in (76, 94):
+        cuboid('stack feed', x-2, x+2, 76, 92.6, block_top+1.6, block_top+5.4, PAINT, (.50, .52, .52), omit='fk')
+        for y in (80.5, 88):
+            cuboid('stack feed flange', x-2.3, x+2.3, y-.25, y+.25, block_top, block_top+5.7, PAINT, (.36, .38, .38), omit='b')
 
     # Structure: the hall, the bays' ridges as a thin top, and the block.
     volume('hall', civic.rect(x0+1.5, x1-1.5, y0+1.5, by0-1), 0, wall_top)
@@ -547,17 +683,20 @@ def industrial_works():
 
 def storefront(name, wall, a0, a1, rng, top=17.0, glass_d=0.0):
     """A shop window to the ground in a dark frame, lit at night, with an amber light over it."""
-    quad(name+' frame', wall, a0-.5, a1+.5, GROUND, top+.6, glass_d+.03, PANELS, (.34, .34, .33))
     count = max(1, round((a1-a0)/5.4))
     step = (a1-a0)/count
     for i in range(count):
         pane(name, wall, a0+i*step, a0+(i+1)*step, GROUND+.6, top, 'teal', rng.random() < .75, off=glass_d+.06)
         if i:
-            quad(name+' mullion', wall, a0+i*step-.12, a0+i*step+.12, GROUND+.6, top, glass_d+.1, STEEL, DARK, detail=True)
-    quad(name+' stall', wall, a0, a1, GROUND, GROUND+.6, glass_d+.08, PANELS, (.46, .46, .44))
+            bar(name+' mullion', wall, a0+i*step-.14, a0+i*step+.14, GROUND+.6, top, glass_d+.06, glass_d+.55)
+    for a in (a0-.6, a1):
+        bar(name+' frame', wall, a, a+.6, GROUND, top, glass_d, glass_d+.8)
+    bar(name+' head', wall, a0-.6, a1+.6, top, top+.7, glass_d, glass_d+.8)
+    bar(name+' stall', wall, a0, a1, GROUND, GROUND+.7, glass_d, glass_d+.7)
+    bar(name+' transom', wall, a0, a1, top-4, top-3.7, glass_d+.06, glass_d+.5)
     middle = (a0+a1)/2
     half = min(7, (a1-a0)/2-1)
-    quad(name+' light', wall, middle-half, middle+half, top+1.2, top+1.9, glass_d+.1, PAINT, AMBER, light=AMBER_LIGHT)
+    on_wall(name+' light', wall, middle-half, middle+half, glass_d, glass_d+1.1, top+1.2, top+1.9, PAINT, AMBER, under=True, light=AMBER_LIGHT)
 
 
 def advert(name, wall, a0, a1, z0, z1, d=1.6):
@@ -566,7 +705,7 @@ def advert(name, wall, a0, a1, z0, z1, d=1.6):
     quad(name, wall, a0, a1, z0, z1, d+.05, PAINT, (.13, .14, .15))
     for i in range(1, 4):
         a = a0+(a1-a0)*i/4
-        quad(name+' seam', wall, a-.06, a+.06, z0, z1, d+.08, STEEL, DARK, detail=True)
+        quad(name+' seam', wall, a-.06, a+.06, z0, z1, d+.08, STEEL, DARK)
 
 
 def commercial_center():
@@ -658,10 +797,10 @@ def commercial_center():
         low, high = xs(127, 142), xs(127, 140)
         frustum('big pier', (*low, pier_y0-2, pier_y1+2), (*high, pier_y0, pier_y1), 0, 63, PANELS, TONES[1])
         xa, xb = xs(126.4, 140.6)
-        cuboid('big pier cap', xa, xb, pier_y0-.6, pier_y1+.6, 63, 65, PANELS, COPING)
+        cuboid('big pier cap', xa, xb, pier_y0-.6, pier_y1+.6, 63, 65, CAST, COPING)
         # On the band: a low parapet with a rail and a chamfered corner, round the front field.
         ring = [(43, glass_y), (top_a-6, glass_y), (top_a, glass_y+6), (top_a, beam_y), (field_a, beam_y), (field_a, field_y), (43, field_y)]
-        add('parapet top', PANELS, COPING, up(plan(ring, parapet_z)), [tuple(range(len(ring)))])
+        add('parapet top', CAST, COPING, up(plan(ring, parapet_z)), [tuple(range(len(ring)))])
         face('front parapet', front, *span(43, top_a-6), band_top, parapet_z, 8, 8, top=parapet_z)
         slanted('front parapet', (cx+sign*(top_a-6), glass_y), (cx+sign*top_a, glass_y+6), band_top, parapet_z, 5, 8)
         face('side parapet', flank(top_a), *span(glass_y+6, beam_y), band_top, parapet_z, 8, 8, top=parapet_z)
@@ -678,13 +817,13 @@ def commercial_center():
         cuboid('beam end', xa, xb, beam_y, beam_y+6, band_top, raised_z+.3, PANELS, STONE, omit='b')
         xa, xb = xs(roof_a, top_a)
         cuboid('field rim', xa, xb, beam_y+6, pier_y1, band_top, raised_z, PANELS, STONE, omit='bfk')
-        cuboid('field rim coping', xa-.12, xb+.12, beam_y+6, pier_y1, raised_z, raised_z+.3, PANELS, COPING, omit='bfk')
+        cuboid('field rim coping', xa-.12, xb+.12, beam_y+6, pier_y1, raised_z, raised_z+.3, CAST, COPING, omit='bfk')
         x = cx+sign*(top_a+1.6)
         rail('walkway rail', (x, beam_y+6.5, band_top+.25), (x, pier_y0, band_top+.25), spacing=7)
         xa, xb = xs(roof_a, raised_a)
         cuboid('raised wall', xa, xb, pier_y1, wall_end, band_top, raised_z, PANELS, STONE, omit='b'+outer)
         face('raised wall', flank(raised_a), *span(pier_y1, wall_end), ledge_z, raised_z, 9, 9, top=raised_z)
-        cuboid('raised wall coping', xa-.12, xb+.12, pier_y1-.12, wall_end+.12, raised_z, raised_z+.3, PANELS, COPING, omit='b')
+        cuboid('raised wall coping', xa-.12, xb+.12, pier_y1-.12, wall_end+.12, raised_z, raised_z+.3, CAST, COPING, omit='b')
         xa, xb = xs(raised_a, rear_a)
         deck('ledge', xa, xb, pier_y1, wall_end, ledge_z+.3, CAST, ROOF_TONE)
         quad('ledge end', (cx+sign*(raised_a+rear_a)/2, wall_end, NORTH), -(rear_a-raised_a)/2, (rear_a-raised_a)/2, low_z, ledge_z, 0, PANELS, STONE)
@@ -692,16 +831,16 @@ def commercial_center():
         # Past the wall's end the service deck has only a parapet, above the lower rear part.
         face('upper flank', flank(raised_a), *span(wall_end, back_y), low_z, service_z, 8, 9, top=service_z)
         on_wall('upper flank parapet', flank(raised_a), *span(wall_end, back_y), -1.2, 0, service_z, service_z+2.4, PANELS, EDGE, whole=True)
-        on_wall('upper flank coping', flank(raised_a), *span(wall_end, back_y), -1.3, .1, service_z+2.4, service_z+2.65, PANELS, COPING)
+        on_wall('upper flank coping', flank(raised_a), *span(wall_end, back_y), -1.3, .1, service_z+2.4, service_z+2.65, CAST, COPING)
         # The beam and the rear wall between the levels, stopping on the wedge, with rails on them.
         xa, xb = xs(slope_at(beam_y, beam_top)-.5, roof_a)
         cuboid('beam', xa, xb, beam_y+3, beam_y+6, front_z, beam_top, PANELS, STONE, omit='b')
         cuboid('beam lintel', xa, xb, beam_y, beam_y+3, 66.5, beam_top, PANELS, STONE, omit='k')
-        cuboid('beam coping', xa, xb, beam_y-.1, beam_y+6.1, beam_top, beam_top+.3, PANELS, COPING, omit='b')
+        cuboid('beam coping', xa, xb, beam_y-.1, beam_y+6.1, beam_top, beam_top+.3, CAST, COPING, omit='b')
         rail('beam rail', (cx+sign*(slope_at(beam_y, beam_top)+1.5), beam_y+4.5, beam_top+.3), (cx+sign*(roof_a-.5), beam_y+4.5, beam_top+.3), spacing=8)
         xa, xb = xs(slope_at(rear_y, service_z+1)-.5, roof_a)
         cuboid('rear field wall', xa, xb, rear_y, rear_y+4, rear_z, service_z+1, PANELS, STONE, omit='b')
-        cuboid('rear field wall coping', xa, xb, rear_y-.1, rear_y+4.1, service_z+1, service_z+1.3, PANELS, COPING, omit='b')
+        cuboid('rear field wall coping', xa, xb, rear_y-.1, rear_y+4.1, service_z+1, service_z+1.3, CAST, COPING, omit='b')
         rail('rear field wall rail', (cx+sign*(slope_at(rear_y, service_z+1)+1.5), rear_y+2, service_z+1.3), (cx+sign*(roof_a-.5), rear_y+2, service_z+1.3), spacing=8)
 
     # The central pylon: a thin slab with the entrance in its foot and the great panel on its face. The atrium starts straight behind it.
@@ -716,7 +855,7 @@ def commercial_center():
         face('pylon flank', wall, a0, a1, 0, head, 7, 11, TONES[1], foot=0, top=head)
     face('pylon head', pylon, -30, 30, lintel, head, 8, 11, TONES[1], top=head)
     face('pylon back', (cx, glass_y, NORTH), -43, 43, band_top, head, 8, 11, TONES[1], top=head)
-    cuboid('pylon cap', cx-43.3, cx+43.3, pylon_y-.3, glass_y+.3, head, head+.6, PANELS, COPING, omit='b')
+    cuboid('pylon cap', cx-43.3, cx+43.3, pylon_y-.3, glass_y+.3, head, head+.6, CAST, COPING, omit='b')
     advert('great panel', pylon, -27, 27, 30, 60, d=1.2)
     # Behind the pylon's opening: a landing, lobby glass and doors, reached by steps and two ramps.
     landing = 4.0
@@ -770,7 +909,11 @@ def commercial_center():
             bar = [(ax, y, az+3.1), (bx, y, bz+3.1), (bx, y, bz+3.3), (ax, y, az+3.3)]
             add('ramp rail', STEEL, HANDRAIL, bar, [(0, 1, 2, 3)])
             add('ramp rail', STEEL, HANDRAIL, bar[::-1], [(0, 1, 2, 3)])
-            cuboid('ramp rail post', ax-.1, ax+.1, y-.1, y+.1, az, az+3.2, STEEL, HANDRAIL, omit='bt', detail=True)
+            cuboid('ramp rail post', ax-.1, ax+.1, y-.1, y+.1, az, az+3.2, STEEL, HANDRAIL, omit='bt')
+
+    for sign in (-1, 1):
+        for a, b in ((38, 60), (68, 90)):
+            h.planter(*sorted((cx+sign*a, cx+sign*b)), y0-31, y0-24, GROUND, 3.6, rng, density=.6)
 
     # The flanks behind the big piers: a last bay under a short canopy, a battered pier, a plant louvre high up; the delivery door on the east.
     for sign, n, name in ((1, EAST, 'east'), (-1, WEST, 'west')):
@@ -787,7 +930,7 @@ def commercial_center():
         frustum(name+' pier', (*low, 20, 40), (*high, 25, 35), 0, 52, PANELS, TONES[1])
         louvre(name+' plant louvre', wall, *span(60, 94), 34, 54)
     east, west = (cx+rear_a, 0, EAST), (cx-rear_a, 0, WEST)
-    shutter('delivery shutter', east, 50, 76, 20, rng)
+    shutter('delivery shutter', east, 50, 76, 20)
     deck('delivery bay stripes', cx+rear_a, cx+rear_a+6, 50, 76, GROUND+.03, HAZARD, (1, 1, 1))
     for y in (47.5, 78.5):
         round_prism('delivery bollard', cx+rear_a+2.4, y, GROUND, GROUND+5, .7, PAINT, (.85, .62, .12), 6)
@@ -795,39 +938,38 @@ def commercial_center():
     door('delivery staff', cx+rear_a, 84, GROUND, EAST, fixture=True)
     door('west staff', cx-rear_a, 60, GROUND, WEST, fixture=True)
     for a0, a1 in ((-100, -80), (-74, -54)):
-        louvre('west louvre', west, a0, a1, 6, 15)
+        grating('west louvre', west, a0, a1, 6, 15)
     # The rear: staff doors, a shutter, windows, piers and downpipes.
     north0 = (cx, y1, NORTH)
     face('rear wall', north0, -rear_a, rear_a, 0, low_z, 9, 11, foot=0, top=low_z)
     door('rear staff', cx-60, y1, GROUND, NORTH, fixture=True)
     door('rear staff', cx+60, y1, GROUND, NORTH, fixture=True)
-    shutter('rear shutter', north0, -18, 18, 19, rng)
+    shutter('rear shutter', north0, -18, 18, 19)
     for a0, a1 in ((-112, -76), (76, 112)):
         ribbon('rear window', north0, a0, a1, 9, 17, rng, pitch=7, lit=.2)
         ribbon('rear upper window', north0, a0, a1, 33, 43, rng, pitch=7, lit=.2)
     for a in (-46, 46):
         on_wall('rear pier', north0, a-5, a+5, 0, 3, 0, low_z, PANELS, TONES[1])
-    for x in (cx-92, cx+92):
+    for x in (cx-122, cx+122):
         round_prism('downpipe', x, y1+.5, GROUND, low_z, .5, PAINT, (.30, .32, .32), 6)
     deck('rear ledge', cx-rear_a, cx+rear_a, back_y, y1, low_z+.3, CAST, ROOF_TONE)
     face('upper north', (cx, back_y, NORTH), -raised_a, raised_a, low_z, service_z, 9, 11, top=service_z)
     on_wall('north parapet', (cx, back_y, NORTH), -raised_a, raised_a, -1.2, 0, service_z, service_z+2.4, PANELS, EDGE, whole=True)
-    on_wall('north coping', (cx, back_y, NORTH), -raised_a-.1, raised_a+.1, -1.3, .1, service_z+2.4, service_z+2.65, PANELS, COPING)
+    on_wall('north coping', (cx, back_y, NORTH), -raised_a-.1, raised_a+.1, -1.3, .1, service_z+2.4, service_z+2.65, CAST, COPING)
 
     # The roof's levels and rooflights.
-    deck('front field', cx-field_a, cx+field_a, field_y, beam_y+3, front_z+.3, CAST, ROOF_TONE)
+    roof_deck('front field', cx-field_a, cx+field_a, field_y, beam_y+3, front_z+.3, [(cx-104, -56), (cx+104, -56)])
     deck('front field', cx-43, cx+43, glass_y, field_y, front_z+.3, CAST, ROOF_TONE)
-    deck('rear field', cx-roof_a, cx+roof_a, beam_y+6, rear_y, rear_z+.3, CAST, ROOF_TONE)
-    deck('service deck', cx-raised_a, cx+raised_a, rear_y+4, back_y, service_z+.3, CAST, (.86, .85, .80))
+    roof_deck('rear field', cx-roof_a, cx+roof_a, beam_y+6, rear_y, rear_z+.3, [(cx-100, -36), (cx+100, -36), (cx-100, 50), (cx+100, 50)])
+    roof_deck('service deck', cx-raised_a, cx+raised_a, rear_y+4, back_y, service_z+.3, key=FELT, colour=FELT_TONE, joint=1000)
     for x, y, z in ((cx-74, 10, rear_z), (cx+72, -14, rear_z), (cx+82, 34, rear_z), (cx-70, -68, front_z), (cx+70, -68, front_z)):
-        cuboid('rooflight kerb', x-5, x+5, y-5, y+5, z+.1, z+1.5, PANELS, EDGE, omit='b')
-        deck('rooflight', x-4, x+4, y-4, y+4, z+1.52, PALE_GLASS, h.VOID, light='off')
+        rooflight(x, y, z+.3)
 
     # The atrium: a wedge. A monopitch trapezoid of glass rising to the rear, a thin kerb along it, and under the kerb a sloped wall falling to the roof, with stepped blocks along its foot. The glass glows as a whole.
     tapered('atrium body', a_front, a_rear, (cx-half_at(a_front), cx+half_at(a_front)), (cx-half_at(a_rear), cx+half_at(a_rear)), z_at(a_front), z_at(a_rear), front_z, PANELS, TONES[2])
     for sign in (-1, 1):
         ends = [sorted((cx+sign*half_at(y), cx+sign*kerb_at(y))) for y in (a_front, a_rear)]
-        tapered('atrium kerb', a_front, a_rear, tuple(ends[0]), tuple(ends[1]), z_at(a_front)+rise, z_at(a_rear)+rise, front_z, PANELS, COPING)
+        tapered('atrium kerb', a_front, a_rear, tuple(ends[0]), tuple(ends[1]), z_at(a_front)+rise, z_at(a_rear)+rise, front_z, CAST, COPING)
         for k in range(7):
             ya_k, yb_k = (a_front+(a_rear-a_front)*j/7 for j in (k, k+1))
             corners = [(cx+sign*kerb_at(ya_k), ya_k, z_at(ya_k)+rise), (cx+sign*frame_at(ya_k), ya_k, front_z), (cx+sign*frame_at(yb_k), yb_k, front_z), (cx+sign*kerb_at(yb_k), yb_k, z_at(yb_k)+rise)]
@@ -835,7 +977,7 @@ def commercial_center():
     top_z = z_at(a_rear)+rise
     add('atrium tail', PANELS, TONES[0], [(cx+frame_at(a_rear), a_rear, front_z), (cx-frame_at(a_rear), a_rear, front_z), (cx-kerb_at(a_rear), a_rear, top_z), (cx+kerb_at(a_rear), a_rear, top_z)], [(0, 1, 2, 3)])
     ya, yb = a_front+.2, a_rear-5.5
-    tapered('atrium rear kerb', yb, a_rear, (cx-half_at(yb), cx+half_at(yb)), (cx-half_at(a_rear), cx+half_at(a_rear)), z_at(yb)+rise, z_at(a_rear)+rise, front_z, PANELS, COPING)
+    tapered('atrium rear kerb', yb, a_rear, (cx-half_at(yb), cx+half_at(yb)), (cx-half_at(a_rear), cx+half_at(a_rear)), z_at(yb)+rise, z_at(a_rear)+rise, front_z, CAST, COPING)
     lift = .15
     add('atrium glass', PALE_GLASS, TEAL_GLASS, [(cx-half_at(ya), ya, z_at(ya)+lift), (cx+half_at(ya), ya, z_at(ya)+lift), (cx+half_at(yb), yb, z_at(yb)+lift), (cx-half_at(yb), yb, z_at(yb)+lift)], [(0, 1, 2, 3)], light='dim')
     cells_x, cells_y = 4, 7
@@ -857,15 +999,15 @@ def commercial_center():
                 foot = slope_at(y, floor)
                 lo, hi = sorted((cx+sign*(foot-1.5), cx+sign*(foot+3.5)))
                 cuboid('atrium block', lo, hi, y-2.6, y+2.6, floor, floor+3.2, PANELS, TONES[1], omit='b')
-                cuboid('atrium block cap', lo-.15, hi+.15, y-2.75, y+2.75, floor+3.2, floor+3.6, PANELS, COPING, omit='b')
+                cuboid('atrium block cap', lo-.15, hi+.15, y-2.75, y+2.75, floor+3.2, floor+3.6, CAST, COPING, omit='b')
                 if i < count-1:
                     lo, hi = sorted((cx+sign*(foot-1.5), cx+sign*(foot+2.4)))
                     cuboid('atrium ledge', lo, hi, y+2.6, y+step-2.6, floor, floor+1.8, PANELS, TONES[1], omit='b')
 
     # The service deck: two fan units, a big square duct ending in a round elbow at the atrium, a black louvred cage and the plant room with its doors, louvre, vent and mast.
     deck_z = service_z+.3
-    plant_box('fan plant', cx-96, cx-74, 84, 112, deck_z, 8, 2, rows=2)
-    plant_box('fan plant', cx-72, cx-50, 84, 112, deck_z, 8, 2, rows=2)
+    plant_box('fan plant', cx-96, cx-74, 84, 112, deck_z, 8, 2, rows=2, raised=True)
+    plant_box('fan plant', cx-72, cx-50, 84, 112, deck_z, 8, 2, rows=2, raised=True)
     cuboid('roof duct', cx-50, cx+6, 94, 104, deck_z, deck_z+9, PAINT, (.62, .64, .63), omit='b')
     for x in (cx-40, cx-20, cx):
         cuboid('roof duct collar', x-.5, x+.5, 93.7, 104.3, deck_z, deck_z+9.3, PAINT, (.48, .50, .50), omit='b')
@@ -884,16 +1026,27 @@ def commercial_center():
     for wall, a0, a1, part in walls:
         face('plant room '+part, wall, a0, a1, deck_z-.2, ridge, 7, 7, TONES[1], top=ridge)
         on_wall('plant room parapet '+part, wall, a0, a1, -1, 0, ridge, ridge+1.6, PANELS, EDGE, whole=True)
-    deck('plant room roof', rx0, rx1, ry0, notch_y, ridge+.2, CAST, ROOF_TONE)
-    deck('plant room roof', notch_x, rx1, notch_y, ry1, ridge+.2, CAST, ROOF_TONE)
+    roof_deck('plant room roof', rx0, rx1, ry0, notch_y, ridge+.2, [(rx1-5, ry0+5)])
+    roof_deck('plant room roof', notch_x, rx1, notch_y, ry1, ridge+.2)
     door('plant room', cx+88, ry0, deck_z, SOUTH, fixture=True)
     door('plant room', rx1, 84, deck_z, EAST, fixture=True)
-    louvre('plant room louvre', (0, ry0, SOUTH), rx0+3, rx0+19, deck_z+2, deck_z+15)
+    grating('plant room louvre', (0, ry0, SOUTH), rx0+3, rx0+19, deck_z+2, deck_z+15)
     round_prism('plant room vent', cx+96, 88, ridge, ridge+3, 1.5, PAINT, (.46, .47, .46), 8)
     mast(rx0+6, notch_y-6, ridge, 28)
     rail('service deck rail', (cx-122, back_y-2, deck_z), (cx+122, back_y-2, deck_z), spacing=8)
     for x in (cx-122, cx+122):
         rail('service deck rail', (x, wall_end+.5, deck_z), (x, back_y-2, deck_z), spacing=6)
+
+    # On the roof fields: machines by the walls, their pipes and a path from the service deck; the middle stays free.
+    field = rear_z+.3
+    stand(fit.duct, cx-98, 26, field, 1)
+    stand(fit.fans, cx+98, 6, field, 1)
+    stand(fit.fans, cx-98, -26, field, 1)
+    stand(fit.pipes, cx+88, 50, field)
+    for x, y in ((cx-52, 50), (cx-60, 50), (cx+56, -38), (cx+104, -72), (cx-104, -72)):
+        vent(x, y, field if y > beam_y else front_z+.3)
+    walkway(cx-114, cx-50, 72, 76, deck_z)
+    walkway(cx-46, cx-42, 64, 92, deck_z)
 
     # Structure: under every roof; the atrium's rear and the plant room make the top level.
     volume('ground storey', civic.rect(cx-120.5, cx+120.5, glass_y+1.5, y1-1.5), 0, LEVEL)
@@ -920,7 +1073,7 @@ def fire_stair(wall_x, reach, y0, y1, landings, roof_z):
         for i in range(treads):
             t = (i+.5)/treads
             y, zz = a+(b-a)*t, z+step*t
-            cuboid('stair tread', x0+.3, x0+3.1, y-.42, y+.42, zz-.12, zz, STEEL, (.50, .52, .52), detail=True)
+            cuboid('stair tread', x0+.3, x0+3.1, y-.42, y+.42, zz-.12, zz, STEEL, (.50, .52, .52))
         extrude('stair handrail', [(a, z+3.1), (b, z+step+3.1), (b, z+step+3.3), (a, z+3.3)], (0, 0, NORTH), -x0-3.3, -x0-3.1, STEEL, HANDRAIL)
         lo, hi = sorted((b, b+going*3.4))
         cuboid('stair half landing', x0, x0+3.5, lo, hi, z+step-.4, z+step, STEEL, (.60, .62, .61))
@@ -948,11 +1101,7 @@ def offices():
     roof = top+.3
     apron(-126, 124, -76, 124)
     # The court: paving, two planters, bollards and a grate.
-    deck('court paving', px0-6, wx0-.1, -74, py0, GROUND+.05, CAST, (.88, .87, .83))
-    for x in range(-110, wx0, 18):
-        deck('court joint', x-.06, x+.06, -74, py0, GROUND+.08, STEEL, (.50, .50, .48), detail=True)
-    for y in range(-68, py0, 18):
-        deck('court joint', px0-6, wx0-.1, y-.06, y+.06, GROUND+.08, STEEL, (.50, .50, .48), detail=True)
+    paving(px0-6, wx0-.1, -74, py0, GROUND+.05, 18, (.88, .87, .83))
     for x0, x1, y0, y1 in ((-96, -82, -36, -10), (-112, -78, -66, -54)):
         h.planter(x0, x1, y0, y1, GROUND, 4.2, rng, density=.55)
     for x in (2, 12, 22):
@@ -964,8 +1113,7 @@ def offices():
     south = podium['s']
     face('podium north', (0, sy0, NORTH), -sx0, -px0, 0, base, 6, 12, foot=0, top=base)
     for a0, a1 in ((-110, -84), (-74, -60), (-50, -30), (-26, -12)):
-        quad('podium grille frame', south, a0-.5, a1+.5, 3.5, 14.5, .03, PANELS, (.38, .38, .36))
-        quad('podium grille', south, a0, a1, 4, 14, .06, SLATS, LOUVRE)
+        grating('podium grille', south, a0, a1, 4, 14)
     ribbon('podium strip window', south, -110, -68, 22, 28, rng, pitch=5, lit=.2)
     ribbon('podium strip window', south, -48, -10, 22, 28, rng, pitch=5, lit=.2)
     cast_band('podium band', south, px0, -6, 1.2, 16, 19.4, STONE)
@@ -1004,22 +1152,21 @@ def offices():
         ribbon('slab north window', north, -60, 96, 18+j*12.5, 24+j*12.5, rng, pitch=8, lit=.2)
     slot_windows('slab west window', west, -82, 42, 118)
     for a0, a1 in ((-84, -60), (20, 44), (60, 84)):
-        quad('slab north grille frame', north, a0-.5, a1+.5, 3.5, 13.5, .03, PANELS, (.38, .38, .36))
-        quad('slab north grille', north, a0, a1, 4, 13, .06, GRILLE, (.46, .49, .48))
+        grating('slab north grille', north, a0, a1, 4, 13, GRILLE, (.46, .49, .48))
     door('slab north staff', 0, sy1, GROUND, NORTH, fixture=True)
-    deck('slab roof', sx0, sx1, sy0, sy1, roof, CAST, ROOF_TONE)
+    roof_deck('slab roof', sx0, sx1, sy0, sy1, roof, [(-80, 110), (60, 110)])
     for side, wall, a0, a1 in (('s', slab_south, sx0, sx1), ('n', north, -sx1, -sx0), ('w', west, -sy1, -sy0), ('e', (sx1, 0, EAST), ty1, sy1)):
         on_wall(f'slab parapet {side}', wall, a0, a1, -1.2, 0, top, top+2.4, PANELS, EDGE, whole=True)
-        on_wall(f'slab coping {side}', wall, a0-.1, a1+.1, -1.3, .1, top+2.4, top+2.65, PANELS, COPING)
+        on_wall(f'slab coping {side}', wall, a0-.1, a1+.1, -1.3, .1, top+2.4, top+2.65, CAST, COPING)
     rail('slab roof rail', (-90, sy0+2.4, roof+2.1), (sx1-2, sy0+2.4, roof+2.1), spacing=8)
     # Roof: two big fan plants, pipes, small units, a corner pedestal.
-    plant_box('roof plant', -28, 3, 72, 100, roof, 12, 2)
-    plant_box('roof plant', 8, 39, 72, 100, roof, 12, 2)
+    plant_box('roof plant', -28, 3, 72, 100, roof, 12, 2, raised=True)
+    plant_box('roof plant', 8, 39, 72, 100, roof, 12, 2, raised=True)
     ac_box(-50, 86, roof, 9, 8, 4.4)
     ac_box(56, 92, roof, 8, 7, 4.4)
     for x in (-34, 46):
         pipe('roof pipe', [(x, 70, roof+1), (x, 62, roof+1), (x+(8 if x < 0 else -8), 62, roof+1)], .7, sides=6)
-    block('roof pedestal', sx0, sx0+16, sy1-18, sy1, top, top+7, sides='sewn', du=8, dv=8, colour=TONES[1], rim=0)
+    block('roof pedestal', sx0-.3, sx0+16, sy1-18, sy1+.3, top, top+7, sides='sewn', du=8, dv=8, colour=TONES[1], rim=0)
     cuboid('pedestal vent', sx0+5, sx0+11, sy1-12, sy1-6, top+7.3, top+11, PAINT, (.46, .47, .46), omit='b')
 
     # The tower: short in plan, right behind the wing. A column of slots on each free face, a door onto the wing's roof.
@@ -1049,8 +1196,7 @@ def offices():
     door('annex staff', annex_x1, 68, GROUND, EAST, fixture=True)
     for a0, a1 in ((76, 86),):
         quad('annex grille', annex['e'], a0, a1, GROUND, 9, .05, SLATS, SHUTTER)
-    quad('annex louvre frame', annex['e'], 90, 108, 2.5, 20.5, .03, PANELS, (.38, .38, .36))
-    quad('annex louvre', annex['e'], 90.5, 107.5, 3, 20, .06, SLATS, LOUVRE)
+    grating('annex louvre', annex['e'], 90.5, 107.5, 3, 20)
     ladder_on('annex ladder', annex['n'], -112, GROUND, annex_top+2.4)
 
     # The wing: finned, on legs over a recessed ground floor, its head and sill heavy bands.
@@ -1066,10 +1212,10 @@ def offices():
         cast_band('wing head', wall, a0, a1, 4.2, wing_top-6, wing_top, STONE)
     for wall, a0, a1 in ((wing_s, wx0, wx0+4), (wing_s, wx1-4, wx1), (wing_e, wy0, wy0+4)):
         on_wall('wing corner', wall, a0, a1, 0, 4.2, wing_foot+6, wing_top-6, PANELS, TONES[0], under=True)
-    deck('wing roof', wx0, wx1, wy0, wy1, wing_top+.3, CAST, ROOF_TONE)
+    roof_deck('wing roof', wx0, wx1, wy0, wy1, wing_top+.3, [(38, -60), (100, 46)])
     for side, wall, a0, a1 in (('s', wing_s, wx0, wx1), ('e', wing_e, wy0, wy1), ('w', wing_w, -wy1, -wy0)):
         on_wall(f'wing parapet {side}', wall, a0, a1, -1, 0, wing_top, wing_top+2, PANELS, EDGE, whole=True)
-        on_wall(f'wing coping {side}', wall, a0-.1, a1+.1, -1.1, .1, wing_top+2, wing_top+2.25, PANELS, COPING)
+        on_wall(f'wing coping {side}', wall, a0-.1, a1+.1, -1.1, .1, wing_top+2, wing_top+2.25, CAST, COPING)
     rail('wing roof rail', (wx0+2, wy0+2, wing_top+2), (wx1-2, wy0+2, wing_top+2), spacing=7)
     rail('wing roof rail', (wx1-2, wy0+2, wing_top+2), (wx1-2, wy1-2, wing_top+2), spacing=7)
     for y0, y1 in ((-46, -32), (-28, -14), (-10, 4)):
@@ -1085,7 +1231,7 @@ def offices():
     for a0, a1 in ((38, 52), (58, 74), (78, 92)):
         quad('wing ground grille', recess_s, a0, a1, 4, 13, .06, SLATS, LOUVRE)
     for a0, a1, lit in ((-46, -34, False), (-16, 0, True), (24, 42, False)):
-        quad('wing ground window frame', recess_e, a0-.5, a1+.5, 5.5, 14.5, .03, PANELS, (.38, .38, .36))
+        surround('wing ground window', recess_e, a0, a1, 6, 14)
         pane('wing ground window', recess_e, a0, a1, 6, 14, 'black', lit)
     door('wing ground', wx1-9, -24, GROUND, EAST, fixture=True)
     door('wing ground', wx1-9, 12, GROUND, EAST, fixture=True)
@@ -1141,11 +1287,7 @@ def habitat2():
     rear_top, tower_top = row(8), 144
     apron(-124, 124, -78, 126)
     # The courtyard: paving, two planters and benches.
-    deck('court paving', cl, cr, -78, cy, GROUND+.05, CAST, (.80, .80, .76))
-    for x in range(cl+15, cr, 15):
-        deck('court joint', x-.07, x+.07, -78, cy, GROUND+.08, STEEL, (.64, .64, .61), detail=True)
-    for y in range(-66, cy, 15):
-        deck('court joint', cl, cr, y-.07, y+.07, GROUND+.08, STEEL, (.64, .64, .61), detail=True)
+    paving(cl, cr, -78, cy, GROUND+.05, 15, (.80, .80, .76))
     for x_a, x_b, y_a, y_b in ((-22, -2, -14, -3), (20, 30, -42, -24)):
         h.planter(x_a, x_b, y_a, y_b, GROUND, 4, rng, density=.7)
     for box in ((-30, -14, -32, -28), (-34, -18, -52, -48), (4, 20, -54, -50), (0, 16, -72, -68)):
@@ -1164,14 +1306,14 @@ def habitat2():
     face('rear east', (x1, 0, EAST), cy, y1, 0, rear_top, 7, 13.75, foot=0, top=rear_top)
     face('rear west', (xw, 0, WEST), -84, -cy, deck_z, rear_top, 7, 12, top=rear_top)
     face('rear north', rear_n, -x1, -xw, 0, rear_top, 9, 13.75, foot=0, top=rear_top)
-    deck('rear roof', xw, x1, cy-.02, y1, rear_top+.3, CAST, ROOF_TONE)
+    roof_deck('rear roof', xw, x1, cy-.02, y1, rear_top+.3, [(-70, 112), (30, 112), (110, 60)])
     roof_rim('rear roof', xw, x1, cy-.02, y1, rear_top, 2.8)
     rail('rear roof rail', (xw+2, cy+1.6, rear_top+.3), (x1-2, cy+1.6, rear_top+.3), spacing=9)
     rail('rear roof rail', (x1-2, cy+1.6, rear_top+.3), (x1-2, y1-2, rear_top+.3), spacing=9)
     rail('rear roof rail', (xw+2, y1-2, rear_top+.3), (x1-2, y1-2, rear_top+.3), spacing=9)
     roof = rear_top+.3
-    plant_box('rear long plant', -20, 18, 88, 108, roof, 8, 4)
-    plant_box('rear fan plant', 70, 108, 90, 112, roof, 6, 4, rows=2)
+    plant_box('rear long plant', -20, 18, 88, 108, roof, 8, 4, raised=True)
+    plant_box('rear fan plant', 70, 108, 90, 112, roof, 6, 4, rows=2, raised=True)
     ac_box(-44, 96, roof, 10, 12, 6)
     ac_box(36, 102, roof, 10, 8, 5)
     ac_box(54, 80, roof, 12, 10, 5)
@@ -1190,8 +1332,7 @@ def habitat2():
     face('stair tower north', (0, y1, NORTH), -tx1, -tx0, 0, tower_top, 6, 13, TONES[1], foot=0, top=tower_top)
     face('stair tower east', (tx1, 0, EAST), ty0, y1, rear_top, tower_top, 6, 9, TONES[1], top=tower_top)
     face('stair tower west foot', (tx0, 0, WEST), -y1, -ty0, 0, deck_z, 6, 13, TONES[1], foot=0)
-    quad('tower louvre frame', tower['s'], tx0+6, tx1-6, tower_top-11, tower_top-3, .03, PANELS, (.40, .40, .38))
-    quad('tower louvre', tower['s'], tx0+6.5, tx1-6.5, tower_top-10.5, tower_top-3.5, .06, SLATS, LOUVRE)
+    grating('tower louvre', tower['s'], tx0+6.5, tx1-6.5, tower_top-10.5, tower_top-3.5)
     door('tower deck', -100, ty0, deck_z+.3, SOUTH, fixture=True)
     for z in (row(6), row(7)):
         cuboid('stair landing', tx0-8, tx0, 94, 112, z-.5, z, STEEL, (.62, .64, .63))
@@ -1218,22 +1359,22 @@ def habitat2():
     face('west front', front, x0, cl, 0, front_z, 8, 13, foot=0, top=front_z)
     face('west wall', west_wall, -ty0, -y0, 0, front_z, 8, 13, foot=0, top=front_z)
     face('west wall north', (0, ty0, NORTH), -tx0, -x0, 0, front_z, 6, 13, foot=0)
-    deck('west front roof', x0, cl, y0, ty0, front_z+.3, CAST, ROOF_TONE)
+    roof_deck('west front roof', x0, cl, y0, ty0, front_z+.3)
     on_wall('west ledge kerb', front, x0, cl, -1, 0, front_z, front_z+2, PANELS, EDGE, whole=True)
-    on_wall('west ledge coping', front, x0-.1, cl+.1, -1.1, .1, front_z+2, front_z+2.25, PANELS, COPING)
+    on_wall('west ledge coping', front, x0-.1, cl+.1, -1.1, .1, front_z+2, front_z+2.25, CAST, COPING)
     on_wall('west ledge kerb', west_wall, -ty0, -y0, -1, 0, front_z, front_z+2, PANELS, EDGE, whole=True)
-    on_wall('west ledge coping', west_wall, -ty0-.1, -y0+.1, -1.1, .1, front_z+2, front_z+2.25, PANELS, COPING)
+    on_wall('west ledge coping', west_wall, -ty0-.1, -y0+.1, -1.1, .1, front_z+2, front_z+2.25, CAST, COPING)
     rail('west ledge rail', (x0+1.6, y0+1.6, front_z+.3), (-112, y0+1.6, front_z+.3), spacing=5)
     rail('west ledge rail', (x0+1.6, y0+1.6, front_z+.3), (x0+1.6, 80, front_z+.3), spacing=7)
     # The broad deck.
     dx0 = -108
     face('west deck south', (0, deck_front, SOUTH), dx0, -92, front_z, deck_z, 6, 9, top=deck_z)
     face('west deck west', (dx0, 0, WEST), -ty0, -deck_front, front_z, deck_z, 8, 9, top=deck_z)
-    deck('west deck', dx0, cl, deck_front, ty0, deck_z+.3, CAST, ROOF_TONE)
+    roof_deck('west deck', dx0, cl, deck_front, ty0, deck_z+.3, [(-50, 40)])
     on_wall('west deck kerb', (dx0, 0, WEST), -ty0, -deck_front, -1, 0, deck_z, deck_z+2, PANELS, EDGE, whole=True)
-    on_wall('west deck coping', (dx0, 0, WEST), -ty0-.1, -deck_front+.1, -1.1, .1, deck_z+2, deck_z+2.25, PANELS, COPING)
+    on_wall('west deck coping', (dx0, 0, WEST), -ty0-.1, -deck_front+.1, -1.1, .1, deck_z+2, deck_z+2.25, CAST, COPING)
     on_wall('west deck kerb', inner, deck_front, cy, -1, 0, deck_z, deck_z+2, PANELS, EDGE, whole=True)
-    on_wall('west deck coping', inner, deck_front-.1, cy+.1, -1.1, .1, deck_z+2, deck_z+2.25, PANELS, COPING)
+    on_wall('west deck coping', inner, deck_front-.1, cy+.1, -1.1, .1, deck_z+2, deck_z+2.25, CAST, COPING)
     on_wall('west deck kerb', (0, deck_front, SOUTH), dx0, -92, -1, 0, deck_z, deck_z+2, PANELS, EDGE, whole=True)
     rail('west deck rail', (dx0+1.6, deck_front+1, deck_z+.3), (dx0+1.6, ty0-1, deck_z+.3), spacing=7)
     rail('west deck rail', (dx0+1.6, deck_front+1.6, deck_z+.3), (-93, deck_front+1.6, deck_z+.3), spacing=7)
@@ -1247,7 +1388,7 @@ def habitat2():
     face('penthouse south', pent_s, pa, pb, deck_z, pent_top, 5, 9, top=pent_top)
     face('penthouse east', pent_e, pf, cy, deck_z, pent_top, 6, 9, top=pent_top)
     face('penthouse west', pent_w, -ty0, -pf, deck_z, pent_top, 6, 9, top=pent_top)
-    deck('penthouse roof', pa, pb, pf, ty0, pent_top+.3, CAST, ROOF_TONE)
+    roof_deck('penthouse roof', pa, pb, pf, ty0, pent_top+.3)
     roof_rim('penthouse', pa, pb, pf, ty0, pent_top, 1.8)
     ribbon('penthouse window', pent_s, pa+3, pb-3, deck_z+6, deck_z+13, rng, pitch=5.5, lit=.4)
     for a0, a1 in ((pf+4, pf+11), (pf+15, pf+22), (pf+26, pf+33)):
@@ -1260,9 +1401,9 @@ def habitat2():
         wall = (0, sf, SOUTH)
         face(f'west step south {k}', wall, sa, step_e, low, high, 6, high-low, top=high)
         face(f'west step west {k}', (sa, 0, WEST), -sb, -sf, low, high, 6, high-low, top=high)
-        deck(f'west step roof {k}', sa, step_e, sf, sb, high+.3, CAST, ROOF_TONE)
-        on_wall(f'west step coping {k}', wall, sa-.1, step_e+.1, -.8, .4, high, high+.9, PANELS, COPING)
-        on_wall(f'west step coping {k}', (sa, 0, WEST), -sb, -sf, -.8, .4, high, high+.9, PANELS, COPING)
+        roof_deck(f'west step roof {k}', sa, step_e, sf, sb, high+.3)
+        on_wall(f'west step coping {k}', wall, sa-.1, step_e+.1, -.8, .4, high, high+.9, CAST, COPING)
+        on_wall(f'west step coping {k}', (sa, 0, WEST), -sb, -sf, -.8, .4, high, high+.9, CAST, COPING)
         ribbon(f'west step window {k}', wall, sa+4, step_e-3, low+2.4, high-2, rng, pitch=5.5, lit=.35, kind='teal')
         face(f'west step east {k}', (step_e, 0, EAST), sf, sb, low, high, 6, high-low, top=high)
     quad('west step rear', (0, deck_front, NORTH), -step_e, 94, deck_z, deck_z+2.3, 0, PANELS, TONES[0])
@@ -1273,7 +1414,7 @@ def habitat2():
     for z in (20, 34, 48, 60):
         ribbon('west front window', front, -100, -60, z, z+7, rng, pitch=6.5, lit=.3, kind='teal')
     for a0, a1 in ((-104, -92), (-88, -68)):
-        louvre('west front louvre', front, a0, a1, 3, 10)
+        grating('west front louvre', front, a0, a1, 3, 10)
     door('west front', -110, y0, GROUND, SOUTH, fixture=True)
     door('west front', -52, y0, GROUND, SOUTH, fixture=True)
     pipe('west pipe', [(-114, y0-1.2, GROUND), (-114, y0-1.2, 30), (-106, y0-1.2, 30), (-106, y0-1.2, 44)], .9, sides=6)
@@ -1292,20 +1433,20 @@ def habitat2():
     galleries('east gallery', wall_inner, -cy+1.6, -main_y, row(0), 4, storey, rng)
     galleries('east gallery low', wall_inner, -main_y, -y0-1.6, row(0), 3, storey, rng)
     face('east main east', (x1, 0, EAST), main_y, cy, 0, row(4)+1, 8, 13.75, foot=0, top=row(4))
-    deck('east main roof', cr, x1, main_y, cy, row(4)+.3, CAST, ROOF_TONE)
+    roof_deck('east main roof', cr, x1, main_y, cy, row(4)+.3, [(50, 48), (110, 48)])
     for wall, a0, a1, name in (((x1, 0, EAST), main_y, cy, 'e'), ((cr, 0, WEST), -cy, -main_y, 'w')):
         on_wall('east main kerb '+name, wall, a0, a1, -1, 0, row(4)+1, row(4)+2.6, PANELS, EDGE, whole=True)
-        on_wall('east main coping '+name, wall, a0-.1, a1+.1, -1.1, .1, row(4)+2.6, row(4)+2.85, PANELS, COPING)
+        on_wall('east main coping '+name, wall, a0-.1, a1+.1, -1.1, .1, row(4)+2.6, row(4)+2.85, CAST, COPING)
     z_main = row(4)+.3
     solar('east solar', 70, 98, 34, 48, z_main, 5, 2)
-    plant_box('east fan plant', 66, 92, 6, 22, z_main, 6, 2)
+    plant_box('east fan plant', 66, 92, 6, 22, z_main, 6, 2, raised=True)
     ac_box(106, 34, z_main, 7, 8, 4.4)
     cuboid('east long louvre', 104, 110, -14, 16, z_main, z_main+3.4, PAINT, (.34, .35, .35), omit='b')
     rail('east roof rail', (x1-2, main_y+2, z_main+1.2), (x1-2, cy-2, z_main+1.2), spacing=8)
     east = (x1, 0, EAST)
     ribbon('east side window', east, -8, 34, 42, 49, rng, pitch=6.5, lit=.2)
     for a0, a1 in ((-14, 4), (12, 30), (36, 50)):
-        louvre('east side louvre', east, a0, a1, 5, 12)
+        grating('east side louvre', east, a0, a1, 5, 12)
     door('east side', x1, 8, GROUND, EAST, fixture=True)
     round_prism('downpipe', x1+.5, 50, GROUND, row(4)+1, .4, PAINT, (.30, .32, .32), 6)
 
@@ -1324,7 +1465,7 @@ def habitat2():
     door('east tower', 80, y0, GROUND, SOUTH, fixture=True)
     beacon(80, -45, 90.3)
     annex = block('east annex', 92, x1, y0, main_y, 0, 36, sides='se', du=6, dv=12, rim=1.6)
-    shutter('east shutter', annex['s'], 97, 111, 15, rng)
+    shutter('east shutter', annex['s'], 97, 111, 15)
     door('east annex', x1, -44, GROUND, EAST, fixture=True)
     deck('east shutter stripes', 97, 111, y0-5, y0, GROUND+.03, HAZARD, (1, 1, 1))
     face('east main south', (0, main_y, SOUTH), 92, x1, 36, row(4)+1, 6, 12, top=row(4))
@@ -1376,39 +1517,51 @@ def medical_center():
         ward_face(name+' arm south', (0, wy0, SOUTH), lo, hi, arm_top, rng)
         ward_face(name+' arm north', (0, wy1, NORTH), -hi, -lo, arm_top, rng)
         face(name+' arm end', (sign*ax1, 0, n_end), *sorted((sign*wy0, sign*wy1)), 0, arm_top, 7, 13.5, foot=0, top=arm_top)
-        deck(name+' arm roof', lo, hi, wy0, wy1, arm_top+.3, CAST, ROOF_TONE)
+        roof_deck(name+' arm roof', lo, hi, wy0, wy1, arm_top+.3, [(sign*90, cy-26), (sign*90, cy+26)])
         roof_rim(name+' arm', lo, hi, wy0, wy1, arm_top, 2.2)
         # The battered end, a skirt up to the roof band.
         tip = sign*(ax1+10)
         a, b = sorted((sign*ax1, tip))
         ta, tb = sorted((sign*ax1, sign*(ax1+2.4)))
         frustum(name+' battered end', (a, b, wy0-4, wy1+4), (ta, tb, wy0-1, wy1+1), 0, arm_top+1, PANELS, TONES[1])
-        cuboid(name+' end cap', ta, tb, wy0-1.3, wy1+1.3, arm_top+1, arm_top+2, PANELS, COPING, omit='b')
+        end = (sign*ax1, 0, n_end)
+        for a in range(-24, 25, 12):
+            c = sign*(cy+a)
+            extrude(name+' end rib', [(0, 0), (11.2, 0), (3.4, arm_top+1), (0, arm_top+1)], end, c-1.1, c+1.1, PANELS, TONES[0])
+        cuboid(name+' end cap', ta, tb, wy0-1.3, wy1+1.3, arm_top+1, arm_top+2, CAST, COPING, omit='b')
         for x_c in (sign*(half+7), sign*(ax1-6)):
             for y_c in (wy0+5, wy1-5):
-                cuboid(name+' corner pedestal', x_c-5, x_c+5, y_c-5, y_c+5, arm_top+.3, arm_top+3.4, PANELS, TONES[0], omit='b')
-        ac_box(sign*80, cy+10, arm_top+.3, 9, 8, 4.4)
-        solar(name+' solar', *sorted((sign*58, sign*76)), cy-22, cy-8, arm_top+.3, 3, 2)
-        ac_box(sign*60, cy+14, arm_top+.3, 8, 8, 4)
+                cuboid(name+' corner pedestal', x_c-5, x_c+5, y_c-5, y_c+5, arm_top+.3, arm_top+3.4, PANELS, TONES[0], omit='bt')
+                deck('corner pedestal top', x_c-5, x_c+5, y_c-5, y_c+5, arm_top+3.4, CAST, COPING)
+        if sign > 0:
+            ac_box(80, cy+10, arm_top+.3, 9, 8, 4.4)
+            solar(name+' solar', 58, 76, cy-22, cy-8, arm_top+.3, 3, 2)
+            ac_box(60, cy+14, arm_top+.3, 8, 8, 4)
+            stand(fit.pipes, 90, cy-12, arm_top+.3, 1)
+    helipad(-78, cy, arm_top+.3, 24)
     # The north arm.
     ward_face('north arm east', (half-2, 0, EAST), tower_y1, ny1, arm_top, rng)
     ward_face('north arm west', (-half+2, 0, WEST), -ny1, -tower_y1, arm_top, rng)
     n = half-2
     face('north arm end', (0, ny1, NORTH), -n, n, 0, arm_top, 7, 13.5, foot=0, top=arm_top)
-    deck('north arm roof', -n, n, tower_y1, ny1, arm_top+.3, CAST, ROOF_TONE)
+    roof_deck('north arm roof', -n, n, tower_y1, ny1, arm_top+.3, [(-n+16, ny1-5)])
     roof_rim('north arm', -n, n, tower_y1, ny1, arm_top, 2.2)
     frustum('north battered end', (-n-4, n+4, ny1, ny1+9), (-n-1, n+1, ny1, ny1+2.4), 0, arm_top+1, PANELS, TONES[1])
-    cuboid('north end cap', -n-1.3, n+1.3, ny1, ny1+2.4, arm_top+1, arm_top+2, PANELS, COPING, omit='b')
+    for a in range(-24, 25, 12):
+        extrude('north end rib', [(0, 0), (10.2, 0), (3.4, arm_top+1), (0, arm_top+1)], (0, ny1, NORTH), a-1.1, a+1.1, PANELS, TONES[0])
+    cuboid('north end cap', -n-1.3, n+1.3, ny1, ny1+2.4, arm_top+1, arm_top+2, CAST, COPING, omit='b')
     ac_box(-14, 104, arm_top+.3, 12, 8, 4.4)
+    stand(fit.fans, 0, 80, arm_top+.3)
     ac_box(20, 94, arm_top+.3, 8, 8, 4)
     for x_c in (-n+5, n-5):
-        cuboid('north corner pedestal', x_c-5, x_c+5, ny1-10, ny1, arm_top+.3, arm_top+3.4, PANELS, TONES[0], omit='b')
+        cuboid('north corner pedestal', x_c-5, x_c+5, ny1-10, ny1, arm_top+.3, arm_top+3.4, PANELS, TONES[0], omit='bt')
+        deck('corner pedestal top', x_c-5, x_c+5, ny1-10, ny1, arm_top+3.4, CAST, COPING)
 
     # The central tower: two great louvres to the south, pipes and a ladder on the east, cooling plant on top.
     tower = block('tower', -half, half, tower_y0, tower_y1, 0, tower_top, sides='sewn', du=8, dv=12, rim=2.2)
     for z in (arm_top+6, arm_top+20):
-        louvre('tower louvre', tower['s'], -28, 28, z, z+9)
-    louvre('tower east louvre', tower['e'], tower_y0+14, tower_y1-30, arm_top+14, arm_top+24)
+        grating('tower louvre', tower['s'], -28, 28, z, z+9)
+    grating('tower east louvre', tower['e'], tower_y0+14, tower_y1-30, arm_top+14, arm_top+24)
     east_t = tower['e']
     for a, r in ((tower_y1-24, 1.0), (tower_y1-19, 1.0), (tower_y1-14, .7)):
         pipe('tower riser', [(half, a, arm_top+2.5), (half+2.5, a, arm_top+2.5), (half+2.5, a, tower_top-3), (half, a, tower_top-3)], r, sides=6)
@@ -1418,8 +1571,8 @@ def medical_center():
     door('tower roof door', -half, cy-10, arm_top+.3, WEST, fixture=True)
     door('tower roof door', 14, tower_y0, front_top+.3, SOUTH, fixture=True)
     z_t = tower_top+.3
-    plant_box('cooling plant', -24, 24, cy-2, cy+22, z_t, 12, 3)
-    plant_box('cooling plant', -24, 24, cy-26, cy-3, z_t, 12, 3)
+    plant_box('cooling plant', -24, 24, cy-2, cy+22, z_t, 12, 3, raised=True)
+    plant_box('cooling plant', -24, 24, cy-26, cy-3, z_t, 12, 3, raised=True)
     for a, b in (((-30, cy-32, z_t), (30, cy-32, z_t)), ((30, cy-32, z_t), (30, cy+30, z_t)), ((-30, cy+30, z_t), (30, cy+30, z_t)), ((-30, cy-32, z_t), (-30, cy+30, z_t))):
         rail('plant rail', a, b, spacing=7)
     for x, y in ((-36, tower_y0+5), (36, tower_y0+5), (-36, tower_y1-5), (36, tower_y1-5)):
@@ -1440,10 +1593,17 @@ def medical_center():
         ta, tb = sorted((sign*sx, sign*(sx+2.4)))
         a, b = sorted((sign*sx, sign*(sx+9)))
         frustum('front battered pier', (a, b, sy0-9, sy0+8), (ta, tb, sy0-1, sy0+2), 0, front_top+1, PANELS, TONES[1])
-    deck('front roof', -sx, sx, sy0, tower_y0, front_top+.3, CAST, ROOF_TONE)
+    roof_deck('front roof', -sx, sx, sy0, tower_y0, front_top+.3, [(-28, -70), (28, -70)])
     roof_rim('front block', -sx, sx, sy0, tower_y0, front_top, 2.2)
-    for x, y in ((-18, -62), (18, -62), (-18, -32), (18, -32)):
-        cuboid('front roof vent', x-3, x+3, y-3, y+3, front_top+.3, front_top+2.4, PANELS, EDGE, omit='b')
+    for x, y in ((-16, -62), (16, -62), (-16, -34), (16, -34)):
+        rooflight(x, y, front_top+.3)
+    vent(28, -20, front_top+.3)
+    vent(24, -20, front_top+.3, .7)
+    # The forecourt's planters and benches, and its lay-by.
+    for x0, x1, y0, y1 in ((-112, -90, -76, -66), (-112, -90, -54, -44), (-76, -54, -76, -66), (-76, -54, -54, -44)):
+        h.planter(x0, x1, y0, y1, GROUND, 3.4, rng, density=.6)
+    for x in (-87, -79):
+        bench(x-1.4, x+1.4, -70, -50)
     # Landing and entrance.
     landing = 1.8
     deck('entrance landing', -sx-9, sx+9, sy0-14, sy0, landing, CAST, (.86, .86, .82))
@@ -1483,13 +1643,14 @@ def medical_center():
             bar = [(bx, y, bz+3.1), (ax, y, az+3.1), (ax, y, az+3.3), (bx, y, bz+3.3)]
             add('ramp rail', STEEL, HANDRAIL, bar, [(0, 1, 2, 3)])
             add('ramp rail', STEEL, HANDRAIL, bar[::-1], [(0, 1, 2, 3)])
-            cuboid('ramp rail post', ax-.1, ax+.1, y-.1, y+.1, az, az+3.2, STEEL, HANDRAIL, omit='bt', detail=True)
+            cuboid('ramp rail post', ax-.1, ax+.1, y-.1, y+.1, az, az+3.2, STEEL, HANDRAIL, omit='bt')
 
     # The ambulance canopy: a heavy slab on two columns beside the front block, amber lights under it, a bay door behind.
     cx0, cx1, cy0, cy1 = sx+9, 92, -69, wy0
     cuboid('ambulance canopy', cx0, cx1, cy0, cy1, 17, 21, PANELS, STONE, omit='b')
     soffit('ambulance canopy soffit', cx0, cx1, cy0, cy1, 17)
-    cuboid('ambulance canopy coping', cx0-.2, cx1+.2, cy0-.2, cy1, 21, 21.3, PANELS, COPING, omit='b')
+    roof_deck('ambulance canopy roof', cx0, cx1, cy0, cy1, 21.05, [(cx1-6, cy1-5)])
+    roof_rim('ambulance canopy', cx0, cx1, cy0, cy1, 21, .6)
     for x, y in ((cx0+5, cy0+4), (cx1-5, cy0+4)):
         cuboid('canopy column', x-3, x+3, y-3, y+3, 0, 17, PANELS, TONES[1], omit='b')
         quad('canopy column light', (x, y-3, SOUTH), -.8, .8, 5, 12, .05, PAINT, (.30, .62, .58), light=(.25, .85, .80))
@@ -1530,6 +1691,8 @@ def build_scene(name):
     h.SHIFT_Y = 0
     h.PODIUM = 0
     h.PANEL_REPEAT = 2*storey
+    global FORMWORK
+    FORMWORK = 14
     builder()
     h.flush()
     for obj in shared.volumes:
@@ -1545,13 +1708,11 @@ def build_scene(name):
 def build(name):
     full = build_scene(name)
     bpy.context.view_layer.update()
-    levels = {i: shared.export_model([obj for obj in shared.objects if i < 2 or far_piece(obj)], f'{full}-lod{i}', level=i, exact=True) for i in (0, 1, 2)}
+    near = shared.export_model(shared.objects, full+'-lod0')
     helpers = shared.export_model(shared.volumes, full, helper=True)
-    stats = {i: {'vertices': sum(len(m['vertices'])//12 for m in level['meshes']),
-                 'triangles': sum(len(p['indices'])//3 for m in level['meshes'] for p in m['parts'])} for i, level in levels.items()}
-    assert all(s['vertices'] < 65535 for s in stats.values()), stats
+    stats = shared.size(near)
     lights = [{'position': [x, z, -y], 'color': [1, .64, .29], 'power': .65, 'size': 13} for x, y, z in h.fixtures]
-    write_glb(shared.DEST/(full+'.glb'), levels=levels, groups={'building_volumes': helpers}, extras={'mmNightLights': lights})
+    write_glb(shared.DEST/(full+'.glb'), levels={0: near}, groups={'building_volumes': helpers}, extras={'mmNightLights': lights})
     print('RESULT', full, stats, 'lights', len(lights))
     return stats
 

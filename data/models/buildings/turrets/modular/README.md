@@ -2,7 +2,7 @@
 
 Six weaponless heads, two wall casemates (`head-casemate`, `-twin`), three shared mounts and 52 weapon modules.
 Each GLB contains
-`-lod0` and `-lod1` groups. Armor plates and covers are the unit `paint` role on the painted steel
+`-lod0`, `-lod1` and `-lod2` groups (the last from `python tools/buildings/far_modules.py turrets/modular/<name>`, after an export). Armor plates and covers are the unit `paint` role on the painted steel
 plate `structures/turret/turret-paint`: the player's camouflage paints them, shaded by the plate's light
 and dark over its satin metal finish; without camouflage the plate itself shows. Mechanical parts, gun
 steel and worn bevels are the board materials `structures/turret/turret-dark`, `structures/common/steel` and
@@ -10,71 +10,71 @@ steel and worn bevels are the board materials `structures/turret/turret-dark`, `
 albedo map, and the `.tres` beside it gives the finish and normal map. Draw one LOD at a time.
 The adjacent schema 2 JSON describes bounds, joints, hardpoints and effect emitters.
 
-| GLB | LOD0 triangles | LOD1 triangles |
-| --- | ---: | ---: |
-| `arrow-iv.glb` | 1,244 | 548 |
-| `artillery-heavy.glb` | 3,732 | 820 |
-| `artillery-light.glb` | 3,732 | 820 |
-| `artillery.glb` | 3,724 | 820 |
-| `atm-12.glb` | 1,708 | 724 |
-| `atm-3.glb` | 1,186 | 526 |
-| `atm-6.glb` | 1,360 | 592 |
-| `atm-9.glb` | 1,534 | 658 |
-| `autocannon-10.glb` | 3,784 | 772 |
-| `autocannon-2.glb` | 3,776 | 772 |
-| `autocannon-20.glb` | 3,420 | 772 |
-| `autocannon-5.glb` | 3,776 | 772 |
-| `autocannon-compact.glb` | 2,552 | 704 |
-| `flamer-heavy.glb` | 1,180 | 520 |
-| `flamer.glb` | 1,180 | 520 |
-| `gauss-heavy.glb` | 3,252 | 988 |
-| `gauss-light.glb` | 3,680 | 1,064 |
-| `gauss.glb` | 3,596 | 1,048 |
-| `hag-20.glb` | 3,144 | 980 |
-| `hag-30.glb` | 3,260 | 1,008 |
-| `hag-40.glb` | 2,992 | 1,008 |
-| `head-casemate-twin.glb` | 400 | 224 |
-| `head-casemate.glb` | 358 | 210 |
-| `head-center.glb` | 3,332 | 1,148 |
-| `head-mixed.glb` | 3,416 | 1,176 |
-| `head-pillar.glb` | 2,984 | 1,024 |
-| `head-pods.glb` | 3,246 | 1,106 |
-| `head-shoulder.glb` | 3,784 | 1,404 |
-| `head-twin.glb` | 3,330 | 1,134 |
-| `laser-large.glb` | 1,042 | 398 |
-| `laser-medium.glb` | 1,042 | 398 |
-| `laser-small.glb` | 1,042 | 398 |
-| `lrm-10.glb` | 1,592 | 680 |
-| `lrm-15.glb` | 1,882 | 790 |
-| `lrm-20.glb` | 2,172 | 900 |
-| `lrm-5.glb` | 1,302 | 570 |
-| `machine-gun.glb` | 716 | 388 |
-| `mml-3.glb` | 1,186 | 526 |
-| `mml-5.glb` | 1,302 | 570 |
-| `mml-7.glb` | 1,418 | 614 |
-| `mml-9.glb` | 1,534 | 658 |
-| `mortar-1.glb` | 958 | 482 |
-| `mortar-2.glb` | 1,016 | 504 |
-| `mortar-4.glb` | 1,132 | 548 |
-| `mortar-8.glb` | 1,364 | 636 |
-| `mount-arm.glb` | 684 | 172 |
-| `mount-pedestal.glb` | 328 | 144 |
-| `mount-post.glb` | 382 | 92 |
-| `mrm-10.glb` | 1,592 | 680 |
-| `mrm-20.glb` | 2,172 | 900 |
-| `mrm-30.glb` | 2,752 | 1,120 |
-| `mrm-40.glb` | 3,332 | 1,340 |
-| `plasma-cannon.glb` | 2,508 | 788 |
-| `plasma-rifle.glb` | 2,396 | 788 |
-| `ppc-heavy.glb` | 4,012 | 764 |
-| `ppc-light.glb` | 3,364 | 748 |
-| `ppc.glb` | 3,828 | 748 |
-| `rotary-2.glb` | 3,356 | 1,140 |
-| `rotary-5.glb` | 3,356 | 1,140 |
-| `srm-2.glb` | 1,128 | 504 |
-| `srm-4.glb` | 1,244 | 548 |
-| `srm-6.glb` | 1,360 | 592 |
-| `thunderbolt.glb` | 1,070 | 482 |
+| GLB | LOD0 triangles | LOD1 triangles | LOD2 triangles |
+| --- | ---: | ---: | ---: |
+| `arrow-iv.glb` | 1,244 | 548 | 118 |
+| `artillery-heavy.glb` | 3,732 | 820 | 330 |
+| `artillery-light.glb` | 3,732 | 820 | 306 |
+| `artillery.glb` | 3,724 | 820 | 312 |
+| `atm-12.glb` | 1,708 | 724 | 127 |
+| `atm-3.glb` | 1,186 | 526 | 107 |
+| `atm-6.glb` | 1,360 | 592 | 113 |
+| `atm-9.glb` | 1,534 | 658 | 123 |
+| `autocannon-10.glb` | 3,784 | 772 | 276 |
+| `autocannon-2.glb` | 3,776 | 772 | 243 |
+| `autocannon-20.glb` | 3,420 | 772 | 326 |
+| `autocannon-5.glb` | 3,776 | 772 | 257 |
+| `autocannon-compact.glb` | 2,552 | 704 | 243 |
+| `flamer-heavy.glb` | 1,180 | 520 | 121 |
+| `flamer.glb` | 1,180 | 520 | 106 |
+| `gauss-heavy.glb` | 3,252 | 988 | 364 |
+| `gauss-light.glb` | 3,680 | 1,064 | 339 |
+| `gauss.glb` | 3,596 | 1,048 | 367 |
+| `hag-20.glb` | 3,144 | 980 | 213 |
+| `hag-30.glb` | 3,260 | 1,008 | 260 |
+| `hag-40.glb` | 2,992 | 1,008 | 296 |
+| `head-casemate-twin.glb` | 400 | 224 | 113 |
+| `head-casemate.glb` | 358 | 210 | 103 |
+| `head-center.glb` | 3,332 | 1,148 | 458 |
+| `head-mixed.glb` | 3,416 | 1,176 | 468 |
+| `head-pillar.glb` | 2,984 | 1,024 | 300 |
+| `head-pods.glb` | 3,246 | 1,106 | 434 |
+| `head-shoulder.glb` | 3,784 | 1,404 | 524 |
+| `head-twin.glb` | 3,330 | 1,134 | 442 |
+| `laser-large.glb` | 1,042 | 398 | 170 |
+| `laser-medium.glb` | 1,042 | 398 | 99 |
+| `laser-small.glb` | 1,042 | 398 | 67 |
+| `lrm-10.glb` | 1,592 | 680 | 107 |
+| `lrm-15.glb` | 1,882 | 790 | 109 |
+| `lrm-20.glb` | 2,172 | 900 | 116 |
+| `lrm-5.glb` | 1,302 | 570 | 103 |
+| `machine-gun.glb` | 716 | 388 | 100 |
+| `mml-3.glb` | 1,186 | 526 | 96 |
+| `mml-5.glb` | 1,302 | 570 | 112 |
+| `mml-7.glb` | 1,418 | 614 | 121 |
+| `mml-9.glb` | 1,534 | 658 | 118 |
+| `mortar-1.glb` | 958 | 482 | 101 |
+| `mortar-2.glb` | 1,016 | 504 | 105 |
+| `mortar-4.glb` | 1,132 | 548 | 116 |
+| `mortar-8.glb` | 1,364 | 636 | 130 |
+| `mount-arm.glb` | 684 | 172 | 76 |
+| `mount-pedestal.glb` | 328 | 144 | 35 |
+| `mount-post.glb` | 382 | 92 | 38 |
+| `mrm-10.glb` | 1,592 | 680 | 101 |
+| `mrm-20.glb` | 2,172 | 900 | 110 |
+| `mrm-30.glb` | 2,752 | 1,120 | 111 |
+| `mrm-40.glb` | 3,332 | 1,340 | 116 |
+| `plasma-cannon.glb` | 2,508 | 788 | 224 |
+| `plasma-rifle.glb` | 2,396 | 788 | 214 |
+| `ppc-heavy.glb` | 4,012 | 764 | 272 |
+| `ppc-light.glb` | 3,364 | 748 | 219 |
+| `ppc.glb` | 3,828 | 748 | 190 |
+| `rotary-2.glb` | 3,356 | 1,140 | 280 |
+| `rotary-5.glb` | 3,356 | 1,140 | 329 |
+| `srm-2.glb` | 1,128 | 504 | 101 |
+| `srm-4.glb` | 1,244 | 548 | 113 |
+| `srm-6.glb` | 1,360 | 592 | 115 |
+| `thunderbolt.glb` | 1,070 | 482 | 116 |
 
 The fixed collar belongs to the head. Head mounting datum is glTF Y=0, with a 0.45-unit underside
 embed. Authoring/JSON coordinates are Z-up and +Y forward; exported glTF is Y-up and
@@ -138,6 +138,6 @@ pillar holds four arm launchers and one roof launcher; a broad head holds one la
 flank plus up to four roof launchers when no gun is on the roof. Further launchers sit 75%
 encased in front bays. The lower auxiliary mounts remain available.
 Dense batteries exceed the initial
-5,000/2,000 target. LOD2 reuses LOD1. Gun emplacements and armed advanced buildings select
+5,000/2,000 target. Gun emplacements and armed advanced buildings select
 this recipe through mekset.txt's `default_turret`; their generic model is the fallback for a
 loadout without authored profiles.

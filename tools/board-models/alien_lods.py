@@ -1,17 +1,20 @@
-"""Run in Blender: blender -b --factory-startup --python tools/board-models/alien_lods.py -- <family> [names...] (or
-exec it from the Blender MCP).
+"""Run in Blender: blender -b --factory-startup --python tools/board-models/alien_lods.py -- <family> [names...]
+[--out FOLDER]. With --out the models go to another folder for a look and the manifest stays as it is.
 
 Rebuilds the alien plants' mesh levels from their original authored meshes, the Mars corals (`mars`) and the fungal
 colonies (`fungus`): each source GLB's first level (the authored sculpt) is welded, weathered in its corner colours and
 decimated in Blender to the alien budgets below, smooth-shaded, and written to data/models/board/<family>/<name>.glb
-with its material unchanged. Run `python tools/prepare_tree_lods.py <names>` to add the fourth level.
+with its material unchanged and the camera-facing fourth level of tools/prepare_tree_lods.py.
 The fungal cliff's hanging mycelium (`RETEXTURED`) keeps its levels and takes the `mycelium`
 material, whose emission map makes it glow.
+A coral of layered rock (`STRATA`) wears a cliff's bedded stone in place of the coral's skin, its layers dipping a little.
+The cliff's cups (`FAR`) keep their two near levels; their third is collapsed from the second, all three cups standing.
 The sources are the original GLBs as committed before the grown versions replaced them, read from git (`SOURCE`), never
 the tool's own output, which is already decimated.
 """
 import json
 import math
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -24,25 +27,27 @@ import numpy
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from glb_geometry import read_glb, write_glb  # noqa: E402
+from prepare_tree_lods import billboard  # noqa: E402
 
 BOARD = ROOT / 'data/models/board'
 MANIFEST = ROOT / 'tools/board-models/manifest.json'
 # The commit whose data/models/board/<family>/<name>.glb are the authored originals.
 SOURCE = 'e5e46803e5^'
-# Triangles per mesh level: twice the trees' near budgets (the user's allowance for alien plants), then the far level
-# the trees use. prepare_tree_lods adds the fourth.
-BUDGETS = (3200, 820, 96)
+# Triangles per mesh level and family, the far level as a start. The corals are knobbed, folded and pierced sculpts:
+# at 3,200 triangles they read as crumpled paper, so their near level keeps more.
+BUDGETS = {'mars': (8000, 1200, 96), 'fungus': (3200, 820, 96)}
 # The far level takes over from the middle one at this projected diameter (TreeLod's second threshold, in pixels). Its
 # silhouette there, from above and from the board's isometric view all round, keeps at least COVERAGE of the middle
-# level's: a sculpt's thin fans and spires collapse first, so its budget grows from BUDGETS[2] by GROWTH until they stay.
-SWITCH, COVERAGE, GROWTH = 48, .92, 1.25
+# level's: a sculpt's thin fans and spires collapse first, so its budget grows by GROWTH until they stay,
+# up to LIMIT of the middle level's triangles.
+SWITCH, COVERAGE, GROWTH, LIMIT = 48, .92, 1.25, .6
 # Per family: the plants; `flare`, how far a plant opens outward as it rises (a share of its reach added per unit of
 # height, so sea fans and the lattice catch the sky and read as cover from above instead of dark upright sheets); the
 # weathering in linear light: crevices (Blender's vertex dirt on the sculpt) darken toward `crevice`, sky-facing skin
 # bleaches toward `bleach` and gathers `dust`, and the foot darkens toward `foot` at the ground over its lowest
 # FOOT units; `tints`, linear factors for the corner colours of each atlas quadrant (left/right, top/bottom of the
 # image), and `stalk`, the share of the height below which the top-left quadrant takes the second tint instead;
-# `far`, the far level's budget for plants whose colour needs more than BUDGETS[2] there (the cups' lips and bowls).
+# `far`, the far level's budget for plants whose colour needs more there (the cups' lips and bowls).
 FAMILIES = {
     'mars': dict(names=('tube-grove', 'tube-crown', 'organ-pipes', 'finger-spires', 'finger-crown', 'antler-crown',
                         'lattice-spires', 'fan-scalloped', 'fan-folded', 'plate-terraces', 'spiral-whorls',
@@ -60,8 +65,17 @@ FAMILIES = {
                    far=dict.fromkeys(('cup-chalice', 'cup-forked', 'cup-frilled', 'cup-trumpet'), 192)),
 }
 RETEXTURED = {'fungus': ('cliff-mycelium',)}
+# Wall fungi whose far level is made from their middle one, and its triangles.
+FAR = {'fungus': {'cliff-cups': 250}}
 MYCELIUM = {'id': 'mycelium', 'diffuse': [1, 1, 1], 'roughness': 1, 'metallic': 0, 'textures': [
     {'id': 'mycelium', 'type': 'DIFFUSE', 'filename': '../textures/vegetation/fungus/mycelium_albedo.png'}]}
+# The corals of layered rock: their material, the units one repeat of it covers, how far its layers dip, and the linear
+# factors that turn the grey stone into beds of pale and of rusty sandstone, about BED units thick.
+STRATA = {'mars': ('spiral-whorls',)}
+BEDS = {'id': 'coral', 'diffuse': [1, 1, 1], 'roughness': 1, 'metallic': 0, 'textures': [
+    {'id': 'coral', 'type': 'DIFFUSE', 'filename': '../textures/terrain/surfaces/temperate-cliff_albedo.png'}]}
+BEDS_REPEAT, DIP, BED = 20, .3, 2.6
+PALE, RUSTY = (1, .8, .58), (.8, .36, .19)
 FOOT = 4
 # How many model units of strand one repeat of the mycelium texture covers.
 MYCELIUM_REPEAT = 4
@@ -163,14 +177,14 @@ def decimated(data, budget):
     mesh = obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
     mesh.shade_smooth()
     colors, uvs = mesh.color_attributes['Color'], mesh.uv_layers['UV']
-    vertices, indices = [], []
+    corners, indices = {}, []
     for polygon in mesh.polygons:
         for loop_index in polygon.loop_indices:
-            loop = mesh.loops[loop_index]
-            normal = mesh.corner_normals[loop_index].vector
-            indices.append(len(vertices) // 12)
-            vertices.extend([*mesh.vertices[loop.vertex_index].co, *normal, *colors.data[loop_index].color,
-                             *uvs.data[loop_index].uv])
+            corner = (*mesh.vertices[mesh.loops[loop_index].vertex_index].co, *mesh.corner_normals[loop_index].vector,
+                      *colors.data[loop_index].color, *uvs.data[loop_index].uv)
+            # Triangles share the corners that are the same in everything, only texture and colour seams split.
+            indices.append(corners.setdefault(corner, len(corners)))
+    vertices = [value for corner in corners for value in corner]
     obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh_clear()
     bpy.data.objects.remove(obj)
     return vertices, indices
@@ -241,7 +255,16 @@ def authored(family_name, name, index=0):
         return read_glb(path, index, linear_colors=True)
 
 
-def retextured(family_name, name):
+def target(family_name, name, out):
+    """The file to write. A copy outside the board first takes over the shipped file, whose spore emitters stay."""
+    path = out / f'{family_name}/{name}.glb'
+    if out != BOARD:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(BOARD / f'{family_name}/{name}.glb', path)
+    return path
+
+
+def retextured(family_name, name, out):
     """The authored levels with their untextured mycelium as the `mycelium` material: its strands take texture
     coordinates from their position, the fibres running down the hanging strands."""
     levels = {}
@@ -256,7 +279,22 @@ def retextured(family_name, name):
                     mesh['vertices'][i * 12 + 10:i * 12 + 12] = [(x + y) / MYCELIUM_REPEAT, -z / MYCELIUM_REPEAT]
         level['materials'] = [MYCELIUM if material['id'] == 'mycelium' else material for material in level['materials']]
         levels[index] = level
-    write_glb(BOARD / f'{family_name}/{name}.glb', levels=levels, linear_colors=True, preserve_groups=('spores',))
+    write_glb(target(family_name, name, out), levels=levels, linear_colors=True, preserve_groups=('spores',))
+    return [sum(len(part['indices']) for part in levels[index]['meshes'][0]['parts']) // 3 for index in range(3)]
+
+
+def far(family_name, name, out):
+    """The shipped levels with a new third one: the second collapsed as a whole, so no cup drops out of the outline."""
+    path = target(family_name, name, out)
+    levels = {index: read_glb(path, index, linear_colors=True) for index in range(3)}
+    middle = levels[1]
+    vertices, indices = decimated(blender_mesh(middle, name), FAR[family_name][name])
+    part = {'id': f'{name}-lod2-fungus', 'type': 'TRIANGLES', 'indices': indices}
+    levels[2] = {**levels[2], 'materials': middle['materials'],
+                 'meshes': [{**middle['meshes'][0], 'vertices': vertices, 'parts': [part]}],
+                 'nodes': [{'id': f'{name}-lod2', 'parts': [{'meshpartid': part['id'],
+                                                             'materialid': middle['materials'][0]['id']}]}]}
+    write_glb(path, levels=levels, linear_colors=True, preserve_groups=('spores',))
     return [sum(len(part['indices']) for part in levels[index]['meshes'][0]['parts']) // 3 for index in range(3)]
 
 
@@ -277,35 +315,44 @@ def blend_cup_skin(vertices):
                 vertices[i:i + 3] = shared
 
 
-def build(family_name, name):
+def build(family_name, name, out):
     family = FAMILIES[family_name]
     original = authored(family_name, name)
     data = blender_mesh(original, name)
     if name in family['flare']:
         flared(data, family['flare'][name])
     weathered(data, family)
-    material = original['materials'][0]
-    levels = {}
+    layered = name in STRATA.get(family_name, ())
+    material = BEDS if layered else original['materials'][0]
+    levels, budgets = {}, BUDGETS[family_name]
     heights = original['meshes'][0]['vertices'][2::12]
     low, high = min(heights), max(heights)
-    for index, budget in enumerate((*BUDGETS[:2], family.get('far', {}).get(name, BUDGETS[2]))):
+    for index, budget in enumerate((*budgets[:2], family.get('far', {}).get(name, budgets[2]))):
         while True:
             vertices, indices = decimated(data, budget)
             # Collapse moves the roots and tips a little: every level keeps the original's ground and height exactly.
             bottom, top = min(vertices[2::12]), max(vertices[2::12])
             for i in range(2, len(vertices), 12):
                 vertices[i] = low + (vertices[i] - bottom) * (high - low) / (top - bottom)
-            if index < 2 or budget >= BUDGETS[1]:
+            if index < 2:
                 break
             middle = levels[1]['meshes'][0]
             scale = SWITCH / diagonal(middle['vertices'])
             kept = min(far / near for far, near in zip(silhouettes(vertices, indices, scale),
                                                        silhouettes(middle['vertices'], middle['parts'][0]['indices'], scale)))
-            if kept >= COVERAGE:
+            if kept >= COVERAGE or budget * GROWTH > budgets[1] * LIMIT:
                 break
             budget = int(budget * GROWTH)
         if name.startswith('cup-'):
             blend_cup_skin(vertices)
+        if layered:
+            for i in range(0, len(vertices), 12):
+                x, y, z = vertices[i:i + 3]
+                height = z - DIP * y
+                vertices[i + 10:i + 12] = [(x + y) / BEDS_REPEAT, -height / BEDS_REPEAT]
+                rust = .5 + .5 * math.sin(math.pi * height / BED + 1.5 * math.sin(height * .55))
+                for c in range(3):
+                    vertices[i + 6 + c] *= PALE[c] + (RUSTY[c] - PALE[c]) * rust
         node = f'{name}-lod{index}'
         part = f'{node}-{material["id"]}'
         levels[index] = {'id': node, 'meshes': [{'attributes': ['POSITION', 'NORMAL', 'COLOR', 'TEXCOORD0'],
@@ -314,12 +361,15 @@ def build(family_name, name):
                          'nodes': [{'id': node, 'parts': [{'meshpartid': part, 'materialid': material['id']}]}],
                          'materials': [material]}
     bpy.data.meshes.remove(data)
-    write_glb(BOARD / f'{family_name}/{name}.glb', levels=levels, linear_colors=True, preserve_groups=('spores',))
+    levels[3] = billboard(levels[2], name, read_glb(BOARD / f'{family_name}/{name}.glb', 3, linear_colors=True))
+    write_glb(target(family_name, name, out), levels=levels, linear_colors=True, preserve_groups=('spores',))
     counts = [{'node': f'{name}-lod{index}', 'triangles': len(levels[index]['meshes'][0]['parts'][0]['indices']) // 3,
-               'vertices': len(levels[index]['meshes'][0]['vertices']) // 12} for index in range(3)]
+               'vertices': len(levels[index]['meshes'][0]['vertices']) // 12} for index in range(4)]
+    if out != BOARD:
+        return [c['triangles'] for c in counts]
     manifest = json.loads(MANIFEST.read_text())
     entry = manifest.setdefault(f'{family_name}/{name}', {'mesh': f'{family_name}/{name}.glb', 'lods': []})
-    entry['lods'][:3] = counts
+    entry['lods'] = counts
     entry.update(source='tools/board-models/alien_lods.py', triangles=counts[0]['triangles'],
                  vertices=counts[0]['vertices'])
     MANIFEST.write_text(json.dumps(manifest, indent=2) + '\n')
@@ -328,7 +378,13 @@ def build(family_name, name):
 
 if __name__ == '__main__':
     arguments = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
+    out = BOARD
+    if '--out' in arguments:
+        at = arguments.index('--out')
+        out = Path(arguments[at + 1]).resolve()
+        del arguments[at:at + 2]
     family = arguments[0]
-    names = arguments[1:] or FAMILIES[family]['names'] + RETEXTURED.get(family, ())
+    names = arguments[1:] or FAMILIES[family]['names'] + RETEXTURED.get(family, ()) + tuple(FAR.get(family, ()))
     for name in names:
-        print(name, (retextured if name in RETEXTURED.get(family, ()) else build)(family, name), flush=True)
+        make = retextured if name in RETEXTURED.get(family, ()) else far if name in FAR.get(family, ()) else build
+        print(name, make(family, name, out), flush=True)

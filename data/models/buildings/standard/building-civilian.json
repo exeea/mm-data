@@ -7,26 +7,32 @@
     "bandEnd": 1.75,
     "varyBays": true,
     "base": {"margin": 1.9},
-    "floor": {"margin": 1.9}
+    "floor": {"margin": 1.9},
+    "hull": true
   },
   "roofs": {
     "felt": {
-      "material": "structures/common/roofing-felt",
-      "repeat": 24.0,
-      "inset": 0.0,
+      "material": "structures/buildings/light-roof",
+      "repeat": 36.0,
+      "inset": 0.15,
       "heights": [1.0],
       "aviationLights": false,
       "runs": [
         {
           "bays": ["eave-plain", "eave-pipe", "eave-plain"],
-          "planar": {"structures/common/clapboard": 18.0, "structures/common/painted-render": 18.0}
+          "planar": {
+            "structures/common/clapboard": 18.0,
+            "structures/common/painted-render": 18.0,
+            "structures/buildings/light-roof": 36.0
+          },
+          "under": {"piece": "felt-margin", "length": 24.0}
         }
       ]
     },
     "slab": {
-      "material": "structures/common/cast-concrete",
-      "repeat": 12.0,
-      "inset": 0.0,
+      "material": "structures/imperial/roof-pavers",
+      "repeat": 18.0,
+      "inset": 0.15,
       "heights": [0.3],
       "aviationLights": false,
       "runs": [
@@ -35,8 +41,10 @@
           "planar": {
             "structures/common/painted-render": 18.0,
             "structures/common/hollow-brick": 12.0,
-            "structures/common/cast-concrete": 12.0
-          }
+            "structures/common/cast-concrete": 12.0,
+            "structures/imperial/roof-pavers": 18.0
+          },
+          "under": {"piece": "margin", "length": 24.0}
         }
       ]
     }
@@ -47,12 +55,11 @@
       "roof": "felt",
       "floors": {"material": "structures/common/timber-planks", "repeat": 18.0, "inset": 1.0, "heights": [0.05]},
       "fittings": [
-        {"stovepipe": [[-6, 5, 0]]},
-        {"washing": [[0, -3, 0]], "stovepipe": [[9, 10, 0]]},
-        {"barrels": [[-8, -7, 0]], "roof-hatch": [[6, 6, 0]]},
-        {"stovepipe": [[5, -8, 0], [-9, 8, 0]]},
-        {"roof-hatch": [[0, 0, 0]], "washing": [[0, 9, 0]]},
-        {}
+        {"roof-shed": [[-9, 8.5, 0]], "barrels": [[-0.5, 9, 0]], "washing": [[8.5, 5, 90]]},
+        {"felt-patches": [[0, 0, 0]]},
+        {"washing": [[1, 11, 0], [1, 6.5, 0]], "roof-hatch": [[-12, 4, 0]]},
+        {"felt-patches": [[0, 0, 180]], "stovepipe": [[8, 10, 0], [11, 8.5, 0]]},
+        {"stovepipe": [[-9, 10, 0]], "roof-hatch": [[-12, 5, 0]]}
       ],
       "base": [
         {
@@ -102,12 +109,10 @@
       "roof": "slab",
       "floors": {"material": "structures/common/cast-concrete", "repeat": 12.0, "inset": 1.0, "heights": [0.05]},
       "fittings": [
-        {"water-tank": [[-7, 6, 0]]},
-        {"roof-shack": [[2, 3, 0]], "dish-mast": [[-11, -9, 0]]},
-        {"washing": [[0, -5, 0]], "water-tank": [[8, 9, 0]]},
-        {"brick-pile": [[-6, -6, 30]], "water-tank": [[7, 5, 0]]},
-        {"roof-shack": [[-4, -2, 90]], "water-tank": [[10, 10, 0]]},
-        {"dish-mast": [[6, -8, 0]], "brick-pile": [[-5, 7, 0]]}
+        {"water-tank": [[-11.5, 9, 0], [-5, 9, 0], [1.5, 9, 0]], "dish-mast": [[7, 11, 0]]},
+        {"screed-patches": [[0, 0, 0]]},
+        {"roof-shack": [[-6.5, 9, 0]], "brick-pile": [[5, 9.5, 0]], "washing": [[13.5, 0, 90]]},
+        {"screed-patches": [[0, 0, 180]], "roof-hatch": [[-12, 5, 0]]}
       ],
       "base": [
         {

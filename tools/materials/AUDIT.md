@@ -167,7 +167,7 @@ already used a supplier original and changed for its appearance.
 | `fungus-cliff` | [Marble Cliff 06](https://polyhaven.com/a/marble_cliff_06) | Broken rock in the violet of the fungal ground, shared with `arid-stone`. |
 | `lava-flow` | [Lava 005](https://ambientcg.com/a/Lava005) | One emission map sets the light and the exposed melt. |
 | `fortress-concrete`, `fortress-wall` | [Concrete Wall 008](https://polyhaven.com/a/concrete_wall_008) | Faint casting joints. The wall uses a darker tint. |
-| `fortress-roof` | [Large Floor Tiles 02](https://polyhaven.com/a/large_floor_tiles_02) | Heavy weathered slabs with open joints in the same dark tone. |
+| `fortress-roof` | [Large Floor Tiles 02](https://polyhaven.com/a/large_floor_tiles_02) | Heavy weathered slabs with open joints, sunlit concrete in tone. |
 | Classic `sand` | The handmade `mars` pigment | Hue, saturation and value keep the mean colour of the previous sand at 128 pixels. |
 
 The generated `desert-cap` is installed again at its original 12 m span. It serves as the visual reference until a

@@ -2,8 +2,11 @@
 
 A kit's writer names its roofs and builds its variants each complete on its own; layout() makes the file of them, what
 every variant shares written once under `shared`. dumps() writes it with short values on one line.
+rebased() is for a kit's pieces that lie in another folder (art/).
 """
 import json
+import os
+from pathlib import Path
 
 ROLES = ('base', 'floor', 'top', 'single')  # A variant's storeys: each a list of the runs the game picks among.
 RUN_DEFAULTS = ('planar', 'bay')  # A run's fields a kit may state once for all its runs.
@@ -58,3 +61,11 @@ def dumps(value, indent=0, column=0):
 
 def write(path, style, pieces, roofs, variants):
     path.write_text(dumps(layout(style, pieces, roofs, variants))+'\n', encoding='utf-8')
+
+
+def rebased(materials, old, new):
+    """Rewrite the materials' texture paths, relative to the folder `old`, as relative to the folder `new`."""
+    for material in materials:
+        if 'textures' in material:
+            material['textures'] = [{**texture, 'filename': Path(os.path.relpath(old/texture['filename'], new)).as_posix()}
+                                    for texture in material['textures']]

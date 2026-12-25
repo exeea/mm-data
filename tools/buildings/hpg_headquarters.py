@@ -45,7 +45,6 @@ BANK_FLOOR = (.404, .404, .388)
 # On DISH.
 PLATE = (1, 1, 1)
 PLATE_ALT = (.93, .93, .92)
-PLATE_FAR = (.86, .86, .85)
 PLATE_LOW = (.72, .72, .70)
 BACKING = (.70, .70, .68)
 # On MACHINE.
@@ -79,8 +78,6 @@ APEX_Z = 370
 BOOM_WIDTH = 19
 BOOM_DEPTH = 11
 BOOM_BAY = 24
-# Every envelope as (name, base outline, roof outline, height, wall pigment, roof pigment), for LOD2's plain masses.
-MASSES = []
 
 
 def mesh(name, verts, faces, key=CONCRETE, colour=CLADDING, detail=False, helper=False):
@@ -170,18 +167,16 @@ def envelope(name,poly,height,colour=CLADDING,parapet=True,volume_height=None,ro
     inner=inset_outline(poly,3)
     for i,(a,b) in enumerate(zip(poly,poly[1:]+poly[:1])):
         prism(name+' wall', [a,b,inner[(i+1)%len(poly)],inner[i]],0,height,CONCRETE,colour)['building_paint']=True
-    prism(name+' roof',poly,height-2,height,CONCRETE,roof)
+    prism(name+' roof',inner,height-2,height,CONCRETE,roof)
     prism('volume '+name,poly,0,height if volume_height is None else volume_height,FLAT,(.25,.8,.6),helper=True)
     if parapet:
         outline_band(name+' parapet',poly,height+2,4,4,colour=BAND)
-    MASSES.append((name,poly,poly,height,colour,roof))
 
 
 def tapered_envelope(name,base,roof,height):
     """Hollow sloped walls with matching closed gameplay geometry and flat roof."""
     if sum(a[0]*b[1]-a[1]*b[0] for a,b in zip(base,base[1:]+base[:1]))<0:
         base=list(reversed(base));roof=list(reversed(roof))
-    MASSES.append((name,base,roof,height,CLADDING,PALE_DECK))
     n=len(base);inner_base=inset_outline(base,3);inner_roof=inset_outline(roof,3)
     vertices=[(*p,z) for contour,z in ((base,0),(roof,height),(inner_base,0),(inner_roof,height)) for p in contour]
     faces=[]
@@ -190,7 +185,7 @@ def tapered_envelope(name,base,roof,height):
         faces += [(i,j,n+j,n+i),(2*n+j,2*n+i,3*n+i,3*n+j),
                   (n+i,n+j,3*n+j,3*n+i),(j,i,2*n+i,2*n+j)]
     mesh(name+' sloped walls',vertices,faces,CONCRETE,CLADDING)['building_paint']=True
-    prism(name+' flat roof',roof,height-2,height,CONCRETE,PALE_DECK)
+    prism(name+' flat roof',inner_roof,height-2,height,CONCRETE,PALE_DECK)
     helper_faces=[tuple(reversed(range(n))),tuple(range(n,n*2))]
     helper_faces += [(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]
     obj=mesh('volume '+name,[(*p,z) for contour,z in ((base,0),(roof,height)) for p in contour],helper_faces,FLAT,(.25,.8,.6),helper=True)
@@ -1051,121 +1046,18 @@ def view(name='hero',iteration='01'):
     return scene.render.filepath
 
 
-def plain_dish(sides,bands):
-    """The reflector as one smooth bowl in bands of (outer radius, pigment), with a plain back and rim."""
-    def annulus(r0,r1,dz):
-        ring=lambda r:[(r*math.cos(i*math.tau/sides),r*math.sin(i*math.tau/sides),dish_z(r)+dz) for i in range(sides)]
-        if not r0:
-            return [(0,0,dz)]+ring(r1),[(0,1+i,1+(i+1)%sides) for i in range(sides)]
-        return ring(r0)+ring(r1),[(i,sides+i,sides+(i+1)%sides,(i+1)%sides) for i in range(sides)]
-    inner=0
-    for outer,colour in bands:
-        verts,faces=annulus(inner,outer,3)
-        face=mesh('plain dish face',verts,faces,DISH,colour)
-        for polygon in face.data.polygons:polygon.use_smooth=True
-        inner=outer
-    verts,faces=[],[]
-    inner=0
-    for outer,_ in bands:
-        ring,quads=annulus(inner,outer,-6)
-        faces+=[tuple(len(verts)+i for i in reversed(f)) for f in quads]
-        verts+=ring
-        inner=outer
-    # The back's last ring meets the face's last ring around the rim.
-    back=len(verts)-sides
-    verts+=[(inner*math.cos(i*math.tau/sides),inner*math.sin(i*math.tau/sides),dish_z(inner)+3) for i in range(sides)]
-    faces+=[(back+i,back+(i+1)%sides,back+sides+(i+1)%sides,back+sides+i) for i in range(sides)]
-    back=mesh('plain dish back',verts,faces,DISH,BACKING)
-    for polygon in back.data.polygons:polygon.use_smooth=True
-
-
-def plain_antenna(strut=1,arms=True,foot=(286,80),head=38):
-    """The front of the antenna on the far levels: booms as solid beams, spike and head as single shapes on the axis.
-
-    strut scales the booms' section, so that they keep reading where a pixel is wider than they are. foot and head are
-    where each boom ends: (radius, height) and radius; without the foot and head blocks it must reach the rim and the collar.
-    """
-    for i in (1,3,5,7):
-        a=i*math.tau/8
-        beam('plain boom',polar(foot[0],a,foot[1]),polar(head,a,APEX_Z),BOOM_WIDTH*strut,BOOM_DEPTH*strut,MACHINE,SLATE_DARK)
-    for i in range(8 if arms else 0):
-        a=i*math.tau/8
-        beam('plain radial arm',polar(28,a,22),polar(297,a,dish_z(297)+10),22,10,MACHINE,SLATE)
-    cone('plain hub',0,32,46,15,MACHINE,SLATE_DARK,8)
-    cone('plain hub spike',32,151,10,2.4,STEEL,DARK,6)
-    cone('plain apex tail',APEX_Z-84,APEX_Z-36,5,19,STEEL,DARK,6)
-    cone('plain apex collar',APEX_Z-4,APEX_Z+4,33,33,MACHINE,SLATE,8)
-    cone('plain apex drum',APEX_Z-36,APEX_Z+36,19,19,STEEL,DARK,8)
-    cone('plain apex spike',APEX_Z+36,APEX_Z+154,8,2,STEEL,DARK,6)
-
-
-def lod1_parts():
-    """LOD1's authored shapes: on a grid the arches would close over their cores, and the dish's plates and lattice would shred."""
-    plain_generators()
-    start=len(shared.objects)
-    # A little darker than the plates they replace: each ring's average takes in LOD0's joints and shadow lines.
-    plain_dish(32,((86,(.64,.65,.64)),(172,(.91,.91,.91)),(209,(.69,.69,.68)),(303,PLATE_FAR)))
-    plain_antenna()
-    on_dish(shared.objects[start:])
-
-
-def plain_masses():
-    """Each building's mass as bare walls and a roof on its own outline."""
-    for name,base,roof,height,walls,top in MASSES:
-        n=len(base)
-        verts=[(*p,0) for p in base]+[(*p,height) for p in roof]
-        mesh(name+' plain walls',verts,[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],CONCRETE,walls)['building_paint']=True
-        mesh(name+' plain roof',[(*p,height) for p in roof],[tuple(range(n))],CONCRETE,top)
-
-
-def plain_generators():
-    """Each generator as a low dark block with its blue core along the top."""
-    for x,ys,z,w,d,h,bars,along,across in ((172,LARGE_GENERATORS,BANK_TOP,81,26,8,(-20,0,20),3.5,6.5),(258,SMALL_GENERATORS,5,38,13,5,(0,),14,1.5)):
-        for y in ys:
-            box('plain generator',(x,y,z+h/2),(w,d,h),MACHINE,HOUSING)
-            for dx in bars:
-                core=[(x+dx-along,y-across,z+h+.3),(x+dx+along,y-across,z+h+.3),(x+dx+along,y+across,z+h+.3),(x+dx-along,y+across,z+h+.3)]
-                shared.emissive(mesh('plain generator core',core,[(0,1,2,3)],FLAT,CYAN),REACTOR_BLUE)
-
-
-def lod2_parts():
-    """All of LOD2 but the parts it borrows: plain masses, dish and struts, no parts too small to see."""
-    plain_masses()
-    bank_floor()
-    shaft_terminal()
-    plain_generators()
-    cylinder('plain azimuth bearing',(0,0,226),(0,0,235),84,MACHINE,SLATE,8)
-    start=len(shared.objects)
-    plain_dish(16,((150,PLATE_LOW),(303,PLATE_FAR)))
-    plain_antenna(1.5,False,(292,dish_z(292)),25)
-    cone('plain rear hub',-62,-1,72,110,MACHINE,SLATE_DARK,8)
-    on_dish(shared.objects[start:])
-
-
-def named(*names):
-    return [o for o in shared.objects if o.name.split('.')[0] in names]
-
-
 def export():
+    """Write the building with its near level; authored_far.py, run after this, adds the distant ones."""
     bpy.context.view_layer.update()
-    plain_lod1,plain_lod2=shared.temporary(lod1_parts),shared.temporary(lod2_parts)
-    levels={0:shared.export_model(shared.objects,NAME+'-lod0'),
-            1:shared.together(shared.export_model([o for o in shared.objects if o.get('hpg_part')!='reflector' and o.name.split('.')[0]!='generator ring'],NAME+'-lod1',level=1),
-                       shared.export_model(plain_lod1+named('reflector perimeter fin','fin mounting saddle','boom foot block','boom head block',
-                                                            'boom foot gusset','boom foot saddle','rear hub housing','radial rear stiffener'),NAME+'-lod1-dish')),
-            2:shared.export_model(plain_lod2+named('pedestal crown flare','pedestal crown','dish mount base','dish mount fork','generator shaft',
-                                                   'generator shaft housing','secondary radar backing','secondary radar pedestal',
-                                                   'relay bearing plinth','relay angular shroud'),NAME+'-lod2')}
-    shared.discard(plain_lod1+plain_lod2)
+    near=shared.export_model(shared.objects,NAME+'-lod0')
     helpers=shared.export_model(shared.volumes,NAME,helper=True)
-    vertices=[sum(len(m['vertices'])//12 for m in lod['meshes']) for lod in levels.values()]
-    assert max(vertices)<=65535, f'Rigid renderer vertex budget exceeded: {vertices}'
-    shared.write_glb(shared.DEST/(NAME+'.glb'),levels=levels,groups={'building_volumes':helpers})
+    stats=shared.size(near)
+    shared.write_glb(shared.DEST/(NAME+'.glb'),levels={0:near},groups={'building_volumes':helpers})
     path=shared.SOURCE/(NAME+'.blend')
     # Save the live workspace too, so the visible Blender document is the HPG
     # being edited. Other user scenes remain in that workspace, untouched.
     bpy.ops.wm.save_as_mainfile(filepath=str(path),compress=True,check_existing=False)
-    return {'triangles':[sum(len(p['indices'])//3 for m in lod['meshes'] for p in m['parts']) for lod in levels.values()],'vertices':vertices,'volumes':len(shared.volumes),'bytes':(shared.DEST/(NAME+'.glb')).stat().st_size}
+    return {**stats,'volumes':len(shared.volumes),'bytes':(shared.DEST/(NAME+'.glb')).stat().st_size}
 
 
 def build():
@@ -1178,7 +1070,7 @@ def build():
         for obj in list(old.objects):
             if len(obj.users_scene)==1: bpy.data.objects.remove(obj,do_unlink=True)
         bpy.data.scenes.remove(old);scene.name=SCENE
-    shared.objects=[];shared.volumes=[];shared.materials={};shared.role='';MASSES.clear()
+    shared.objects=[];shared.volumes=[];shared.materials={};shared.role=''
     main_wing();rear_wing();pedestal();reflector()
     preview_materials();studio();bpy.context.view_layer.update();reference_setup()
     return {'objects':len(shared.objects),'volumes':len(shared.volumes)}

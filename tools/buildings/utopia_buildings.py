@@ -50,7 +50,7 @@ FIN = (.62, .63, .60)
 LOUVRE = {'back': 2.2, 'front': 1.4, 'half': .25, 'pitch': 3}
 LOUVRE_BACK = (.10, .09, .08)
 DARK_INSET = {0: 4.2, 1: 7.0, 2: 9.0}
-FAR_GREEN = (.60, .64, .37)
+FAR_GREEN = (.40, .57, .25)
 REPEAT = 54  # Units one stone texture repeat covers: its panels are 27 units, 9 m.
 
 LOD = 0
@@ -341,22 +341,23 @@ def shrub(x, y, z, size, rng, key=BUSH, tint=None, look=None):
     return tint, key, spin
 
 
-def lump(x, y, z, width, height, tint, rng, sides=7):
+def lump(x, y, z, width, height, tint, rng, sides=7, rings=((.72, 0), (1, .4), (.72, .82))):
     """An opaque green mass that gives a crown body and stands in for plants on far levels."""
     verts, faces = [], []
     spin = rng.uniform(0, math.tau)
-    for r, h in ((.72, 0), (1, .4), (.72, .82)):
+    for r, h in rings:
         for i in range(sides):
             a = spin+i*math.tau/sides
             k = rng.uniform(.88, 1.1)
             verts.append((x+width/2*r*k*math.cos(a), y+width/2*r*k*math.sin(a), z+height*h))
     verts.append((x, y, z+height))
-    for ring in range(2):
+    last = len(rings)-1
+    for ring in range(last):
         for i in range(sides):
             j = (i+1) % sides
             faces.append((ring*sides+i, ring*sides+j, (ring+1)*sides+j, (ring+1)*sides+i))
     for i in range(sides):
-        faces.append((2*sides+i, 2*sides+(i+1) % sides, 3*sides))
+        faces.append((last*sides+i, last*sides+(i+1) % sides, len(rings)*sides))
     add_mesh('planting mass', STONE, tint, verts, faces, smooth=70, stone_uv=False, uvs=[(v[0]/30, v[1]/30) for v in verts])
 
 
@@ -457,11 +458,11 @@ def far_plants():
         if middle < 1:
             continue
         middle -= 1
-        farthest += 1.7/9 if reaches else 0
+        farthest += 1.7*2/9 if reaches else 0  # Fewer, and the gaps between them take the green from the roofs.
         if LOD == 2:
             if farthest >= 1:
                 farthest -= 1
-                lump(x, y, z, s*2.1, s, FAR_GREEN, rng, sides=4)
+                lump(x, y, z, s*2.1, s, FAR_GREEN, rng, sides=4, rings=((1, 0), (.82, .7)))
             continue
         s *= 1.25
         if blocked(x, y, z, s*.7):
@@ -1649,7 +1650,7 @@ def town_tower(rng):
     glazing('crown glass high', offset(edge, -2.4), 238.5, 252.5, behind_rib, rng, bay=4.6, warm=.5, lit=True)
     rim_rows = [(offset(edge, -2.4), 252), (offset(edge, 1.2), 254), (offset(edge, 2), 258), (offset(edge, 1.2), rim_top-1.6), (offset(edge, -.6), rim_top), (offset(edge, -5), rim_top+.3),
                 (offset(edge, -9), rim_top-1.4), (offset(edge, -9.6), np.full(n, 264.0))]
-    loft('crown rim', rim_rows if LOD == 0 else [rim_rows[k] for k in (0, 2, 4, 5, 7)] if LOD == 1 else [rim_rows[k] for k in (0, 2, 5, 7)])
+    loft('crown rim', rim_rows if LOD == 0 else [rim_rows[k] for k in (0, 2, 4, 5, 7)])
     floor = 264.6
     bed = offset(edge, -9.2)
     cap('crown garden', bed, floor, TURF, TURF_TINT, stone_uv=False, uvs=[(float(q[0])/LAWN_REPEAT, float(q[1])/LAWN_REPEAT) for q in bed])

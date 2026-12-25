@@ -1,4 +1,4 @@
-"""Check the deployed road cars, including the two reduced meshes used at board scale."""
+"""Check the deployed road cars, including the three reduced meshes used at board scale."""
 import math
 from pathlib import Path
 import sys
@@ -27,10 +27,14 @@ class RoadCarTest(unittest.TestCase):
                     normals = [vertices[i+3:i+6] for i in range(0, len(vertices), 12)]
                     self.assertTrue(all(abs(math.hypot(*n)-1) < 1e-5 for n in normals))
                     length = max(p[1] for p in points) - min(p[1] for p in points)
-                    self.assertAlmostEqual(length, spec['length'], delta=.06)
+                    # Lamps, plates and bumpers may stand up to 5 cm (.13) off either end of the body.
+                    self.assertGreater(length, spec['length']-.06)
+                    self.assertLess(length, spec['length']+.26)
                     self.assertAlmostEqual(min(p[2] for p in points), 0)
                     contacts = {(x > 0, round(y, 4)) for x, y, z in points if abs(z) < 1e-6}
-                    self.assertEqual(contacts, {(side, round(y, 4)) for side in (False, True) for y, _ in spec['wheels']})
+                    # A round tyre touches the ground in one line. The farthest level's flat tyre stands on its whole length.
+                    feet = [y+r*end for y, r in spec['wheels'] for end in ((-1, 1) if lod == 3 else (0,))]
+                    self.assertEqual(contacts, {(side, round(y, 4)) for side in (False, True) for y in feet})
                     triangles = sum(len(part['indices']) for part in mesh['parts']) // 3
                     self.assertLessEqual(triangles, budget)
                     self.assertLess(triangles, previous)

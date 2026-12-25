@@ -3,7 +3,7 @@
 [ext_resource path="fortress-roof_orm.png" type="Texture" id=2]
 [ext_resource path="fortress-roof_normal.png" type="Texture" id=3]
 [resource]
-albedo_color = Color(0.40900000929832, 0.38999998569489, 0.375, 1.0)
+albedo_color = Color(0.66000002622604, 0.64499998092651, 0.625, 1.0)
 albedo_texture = ExtResource( 1 )
 metallic = 0.0
 roughness = 1.0

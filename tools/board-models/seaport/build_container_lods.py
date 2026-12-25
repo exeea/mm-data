@@ -26,6 +26,10 @@ ATLAS = 'container-details'
 PAINT = np.array([120, 59, 59]) / 255
 TILE, PAD = 256, 4
 YARD_TRIANGLE_BUDGETS = (3000, 2000, 1100)
+# The relief of `corrugated-painted`: a rib's width in its image, and the rib's section: where across it, how high.
+RIB, FOLD = .1, ((.08, 0.), (.31, 1.), (.68, 1.), (.92, 0.))
+GRIME = np.array([.74, .68, .62])
+DISTANT = .80  # What the folds' shade leaves of the paint, in linear light, where only the atlas draws them.
 # Outward U/V bases. The far mesh and bake use exactly the same projections.
 FACES = {
     '-x': ((0, -1, 0), (0, 0, 1), (-2.9, 0, 3), (13.2, 6), 0),
@@ -162,6 +166,7 @@ normal_texture = ExtResource( 3 )
 ao_enabled = true
 ao_texture = ExtResource( 2 )
 ao_texture_channel = 0
+metadata/mmPaintMask = true
 ''')
 
 
@@ -345,6 +350,42 @@ def door_seam(model):
     return mesh.model('container', model['materials'])
 
 
+def ribbed(model):
+    """The near container with its walls and roof folded as `corrugated-painted` shows them: the folds dark in between,
+    the walls grimy at their foot. The doors stay as flat as their locking gear needs them."""
+    mesh = Mesh()
+    for material, vertices, slots, triangles in primitives(model):
+        corners = vertices[triangles]
+        area = np.linalg.norm(np.cross(corners[:, 1, :3]-corners[:, 0, :3], corners[:, 2, :3]-corners[:, 0, :3]), axis=1)/2
+        panel = (area > 10) & (corners[:, 0, 4] < .5) & (material == 'containers')
+        mesh.add(material, vertices, slots, triangles[~panel])
+        for tri in corners[panel][::2]:  # Its two triangles share the corner that the fold's directions are taken from.
+            uv, normal = tri[:, 10:12], tri[0, 3:6]
+            across = np.linalg.solve(uv[1:]-uv[0], tri[1:, :10]-tri[0, :10])
+            roof = normal[2] > .5
+            lo, hi = np.minimum(uv.min(0), uv.max(0)), uv.max(0)
+            at = [(k*RIB+share*RIB, up) for k in range(int(np.floor(lo[0]/RIB)), int(np.ceil(hi[0]/RIB))) for share, up in FOLD]
+            line = [(lo[0], 0.), *((u, up) for u, up in at if lo[0]+.004 < u < hi[0]-.004), (hi[0], 0.)]
+            foot = tri[uv[:, 1].argmax(), 2] < tri[uv[:, 1].argmin(), 2]  # The image's rows run down the wall.
+            rows = lo[1]+(hi[1]-lo[1])*np.array((0, 1) if roof else (0, .8, 1) if foot else (0, .2, 1))
+            for v0, v1 in zip(rows, rows[1:]):
+                for (u0, h0), (u1, h1) in zip(line, line[1:]):
+                    quad = []
+                    for u, v, up in ((u0, v0, h0), (u1, v0, h1), (u1, v1, h1), (u0, v1, h0)):
+                        row = np.concatenate((tri[0, :10]+(np.array((u, v))-uv[0]) @ across, (u, v)))
+                        row[:3] += normal*up*(.06 if roof else .115)
+                        row[6:9] *= .60+.40*up
+                        if not roof and v == rows[-1 if foot else 0]:
+                            row[6:9] *= GRIME
+                        quad.append(row)
+                    quad = np.array(quad)
+                    face = np.cross(quad[1, :3]-quad[0, :3], quad[3, :3]-quad[0, :3])
+                    order = [[0, 1, 2], [0, 2, 3]] if face @ normal > 0 else [[0, 2, 1], [0, 3, 2]]
+                    quad[:, 3:6] = face*np.sign(face @ normal)/np.linalg.norm(face)
+                    mesh.add(material, quad, np.ones(4), np.array(order))
+    return mesh.model('container', model['materials'])
+
+
 def prop_levels(path):
     """The scenery LOD pass can skip levels and leave inactive groups in the file."""
     data = path.read_bytes()
@@ -353,76 +394,77 @@ def prop_levels(path):
     return sorted(int(document['nodes'][i]['name'].rsplit('-lod', 1)[1]) for i in roots)
 
 
-def build(output):
+def sources():
+    """The authored container's near and medium meshes, linked to the shared materials."""
     source = [read_glb(HERE / 'source/container.glb', level) for level in (0, 1)]
     for model in source:
         for material in model['materials']:
             for texture in material.get('textures', []):
                 texture['filename'] = '../../../textures/structures/common/' + Path(texture['filename']).name
-    source[0] = near_model(*source)
-    source[0] = door_seam(source[0])
-    source[1] = door_seam(source[1])
-    placements = json.loads((HERE / 'container-placements.json').read_text())
-    layouts = json.loads((ROOT / 'data/models/board/scenery/layouts.json').read_text())
-    materials = source[0]['materials'] + [{'id': 'containers-far', 'diffuse': [1, 1, 1],
-        'roughness': 1, 'metallic': 1,
+    return door_seam(near_model(*source))
+
+
+def materials_of(near):
+    return near['materials'] + [{'id': 'containers-far', 'diffuse': [1, 1, 1], 'roughness': 1, 'metallic': 1,
         'textures': [{'id': 'containers-far', 'type': 'DIFFUSE',
                       'filename': f'../../../textures/structures/common/{ATLAS}_albedo.png'}]}]
-    bake(source[0], output / 'textures/structures/common')
+
+
+def add_container(mesh, box, pieces):
+    """Put one container's `pieces` (material, vertices, triangles) where the placement `box` stands, in its paint."""
+    angle = np.radians(box['rotation'])
+    c, s = np.cos(angle), np.sin(angle)
+    rotation = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
+    for material, vertices, triangles in pieces:
+        if not len(triangles):
+            continue
+        vertices = vertices.copy()
+        vertices[:, :3] = vertices[:, :3] @ rotation.T + box['center']
+        vertices[:, 3:6] = vertices[:, 3:6] @ rotation.T
+        painted = material in ('containers', 'containers-far')
+        if painted:
+            if material == 'containers':
+                vertices[:, 6:9] = display(linear(vertices[:, 6:9]) * linear(box['colour']) / linear(PAINT))
+            else:
+                vertices[:, 6:9] = display(DISTANT*linear(box['colour']))
+        mesh.add(material, vertices, np.full(len(vertices), box['slot'] if painted else 0), triangles)
+
+
+def prop_pieces(near, box, step):
+    """A single container's pieces: the full hardware (step 0), recessed panels (1), a closed box (2)."""
+    if step:
+        return [('containers-far', *(middle_face(face) if step == 1 else far_face(face))) for face in (box['faces'] if step == 1 else FACES)]
+    pieces = [(material, vertices, triangles[visible(triangles, vertices, box['faces'])]) for material, vertices, _, triangles in primitives(ribbed(near))]
+    return pieces + ([('containers-far', *far_face('-z'))] if '-z' in box['faces'] else [])
+
+
+def build(output):
+    near = sources()
+    placements = json.loads((HERE / 'container-placements.json').read_text())
+    layouts = json.loads((ROOT / 'data/models/board/scenery/layouts.json').read_text())
+    materials = materials_of(near)
+    bake(near, output / 'textures/structures/common')
     report = {}
     for name, boxes in placements.items():
         composition = f'yard/{name}' in layouts
+        if not composition and not name.startswith('container'):
+            continue  # The machines' builder (tools/vehicle-assets/build.py) places the containers they carry.
         roofs = {tuple(box['center'][:2]): box['center'][2] for box in boxes if '+z' in box['faces']}
         path = YARD / f'{name}.glb'
         original = read_glb(path)
         levels = {}
-        for level in range(3) if composition else prop_levels(path):
-            template = original if composition or level == 0 else read_glb(path, level)
-            parts = [] if composition else list(primitives(template))
-            surfaces = {mat for mat, *_ in parts if mat.startswith('containers')}
-            if level and surfaces == {'containers'}:
-                # The smallest props have a hand-checked box per paint slot at the final switch.
-                levels[level] = template
-                continue
-            detailed = 'containers-steel' in surfaces
+        steps = range(3) if composition else prop_levels(path)
+        for level in steps:
             mesh = Mesh()
-            for material, vertices, slots, triangles in parts:
-                if not material.startswith('containers'):
-                    mesh.add(material, vertices, slots, triangles)
             for box in boxes:
-                angle = np.radians(box['rotation'])
-                c, s = np.cos(angle), np.sin(angle)
-                rotation = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
-                if detailed:
-                    # Decimating the frame opens holes at the castings. Use the intact medium shell.
-                    pieces = primitives(source[0 if level == 0 else 1])
+                if composition:
+                    angle = np.radians(box['rotation'])
+                    rotation = np.array([[np.cos(angle), -np.sin(angle), 0], [np.sin(angle), np.cos(angle), 0], [0, 0, 1]])
+                    pieces = [('containers-far', v, t) for v, t in yard_faces(box, level, rotation, roofs)]
                 else:
-                    faces = (yard_faces(box, level, rotation, roofs) if composition else
-                             (middle_face(f) if level == 1 else far_face(f) for f in box['faces']))
-                    pieces = [('containers-far', v, None, t) for v, t in faces]
-                for material, vertices, _, triangles in pieces:
-                    if detailed:
-                        triangles = triangles[visible(triangles, vertices, box['faces'])]
-                    if not len(triangles):
-                        continue
-                    vertices = vertices.copy()
-                    vertices[:, :3] = vertices[:, :3] @ rotation.T + box['center']
-                    vertices[:, 3:6] = vertices[:, 3:6] @ rotation.T
-                    painted = material in ('containers', 'containers-far')
-                    if painted:
-                        if material == 'containers':
-                            vertices[:, 6:9] = display(linear(vertices[:, 6:9]) * linear(box['colour']) / linear(PAINT))
-                        else:
-                            vertices[:, 6:9] = box['colour']
-                    slots = np.full(len(vertices), box['slot'] if painted else 0)
-                    mesh.add(material, vertices, slots, triangles)
-                if '-z' in box['faces'] and detailed:
-                    vertices, triangles = far_face('-z')
-                    vertices[:, :3] = vertices[:, :3] @ rotation.T + box['center']
-                    vertices[:, 3:6] = vertices[:, 3:6] @ rotation.T
-                    vertices[:, 6:9] = box['colour']
-                    mesh.add('containers-far', vertices, np.full(4, box['slot']), triangles)
-            levels[level] = mesh.model(name, materials if composition else template['materials'])
+                    pieces = prop_pieces(near, box, 0 if level == 0 else 2 if level == steps[-1] else 1)
+                add_container(mesh, box, pieces)
+            levels[level] = mesh.model(name, materials)
             if composition:
                 check_yard_shell(mesh, name, level)
         counts = [{'triangles': sum(len(p['indices'])//3 for p in model['meshes'][0]['parts']),

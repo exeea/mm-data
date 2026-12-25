@@ -37,19 +37,19 @@ Scenery meshes live in topic folders under `scenery/`, with kebab-case names:
 
 | Folder | Contents |
 |---|---|
-| `roofs/` | rooftop objects: bevel, ledge, roof grille, chimney stack, skylight, glass roof and dome, landing beacons |
-| `parks/` | bench, picnic table, garden bed, pillar, hex plaza, fountain, plaza variants, formal gardens, grandstand; `tree-cluster-1`-`5.png`, the tree-cluster stamps' thumbnails, rendered from their rows |
-| `pools/` | sport pools (deck, main and wading basins), rectangular, round and freeform pools |
+| `roofs/`, `colony/`, `frontier/` | rooftop objects (bevel, ledge, roof grille, chimney stack, skylights, glass roof and dome, landing beacons, dishes, tanks, generators), the lunar colony's fittings and the frontier look's accessories; all built, each level for the size it is drawn at, by `python tools/board-models/fittings/build.py [folder or folder/name ...]` from the parts in `shapes.py`. Colony fittings for a wall have their back on y = 0 |
+| `parks/` | bench, picnic table, garden bed, pillar, hex plaza, fountain, plaza variants, formal gardens, grandstand, built by `tools/board-models/parks/park_props.py`, and three ponds, by `pool_props.py` beside it; `tree-cluster-1`-`5.png`, the tree-cluster stamps' thumbnails, rendered from their rows |
+| `pools/` | sport pools (deck, main and wading basins), rectangular, round and freeform pools, built by `tools/board-models/parks/pool_props.py` |
 | `sport/` | tennis court (33 x 63) and basketball court (39 x 71), built by `tools/board-models/sport_courts.py`; see Sports courts |
-| `vehicles/` | four cars (`car` the saloon, `car-hatchback`, `car-wagon`, `car-minivan`; their paint is a colour slot), parking barrier, parking shelters |
-| `road/` | stop sign, three-aspect pole signal and curved mast-arm signal gantry; facing +Y with pole bases at Z=0; generated road-junction controls; `roadside-trees.png`, the roadside-trees stamp's thumbnail, rendered from its rows over its half-transparent road |
-| `construction/` | crawler crane, bulldozer, concrete debris, excavation site, concrete pipe |
-| `farm/` | one mesh per animal and pose: cow, pig, horse, bison, hen and rooster; coats are colour slots |
+| `vehicles/` | four cars (`car` the saloon, `car-hatchback`, `car-wagon`, `car-minivan`; their paint is a colour slot); parking barrier and parking shelters, built by `tools/board-models/parks/parking_props.py` |
+| `road/` | stop sign, three-aspect pole signal and curved mast-arm signal gantry; facing +Y with pole bases at Z=0; generated road-junction controls, all built by `tools/board-models/transport/road.py` (the tunnel portals by `road_tunnel.py`); `roadside-trees.png`, the roadside-trees stamp's thumbnail, rendered from its rows over its half-transparent road |
+| `construction/` | crawler crane, bulldozer, concrete debris, excavation site, concrete pipe; all built by `tools/vehicle-assets/build.py` (see Machines and site props) |
+| `farm/` | one mesh per animal and pose: cow, pig, horse, bison, hen and rooster; coats are colour slots; built by `tools/board-models/farm_animals.py` |
 | `seaport/yard/` | the container yard looks' ten compositions (`yard/<name>` in `layouts.json`) and the ten seaport props; all 17 container-bearing models have three LODs, with detailed individual props and budgeted yard shells using baked frames and door hardware; hidden neighbour faces are omitted |
 | `maglev/` | route marker (the only rail mesh), station platform, city and colony vehicles, the city gangway coupler; `train.png` and `colony-train.png` are the stamps' thumbnails |
 | `military/` | orbital gun, fortification (dug, and sandbags where paved), the trench of a dug-in platoon, an olive container of cargo set down on the ground |
-| `rubble/` | a collapsed building by structure type, and (`-path`) its hex cleared: the debris collected into heaps, the salvage stacked |
-| `geysers/` | Each geyser pairs a sinter or spatter finish on the raised vent with its original ground decal. The mesh supplies the rim and `GpuGeysers.vent` starts the steam and eruption. |
+| `rubble/` | a collapsed building by structure type, and (`-path`) what stays at the hex's corners when ways are cleared to its six sides; built by `tools/board-models/rubble.py` from pieces of what the structure type is made of |
+| `geysers/` | Each geyser pairs a sinter or spatter finish on the raised vent with its original ground decal. The mesh supplies the rim and `GpuGeysers.vent` starts the steam and eruption. `tools/board-models/geysers.py` builds the two magma ones: lava below a thick spatter rim, an apron that runs out in loose stones. |
 
 No mesh sits at a legacy key. A legacy key is `scenery/<2D tileset image path
 without extension>`, which the Classic tileset names for the token it stands for
@@ -110,19 +110,15 @@ vertex/slot colours, with subtle broad weathering. Their fittings use separate s
 The unpainted light walls use `corrugated`, the bare-metal finish. Both materials have the same profile, one repeat
 to 6.5 m (18 units), so their 0.65 m corrugations read at play zoom.
 
-Individual container props have formed frames, castings, hinges and locking bars at LOD0, and recessed panels with
-four rim strips per face at LOD1. Yard compositions use simpler shells at every level: top/bottom rail profiles at
+Individual container props have folded walls and roofs, formed frames, castings, hinges and locking bars at LOD0, and
+recessed panels with four rim strips per face at LOD1. Yard compositions use simpler shells at every level: top/bottom rail profiles at
 LOD0, top rails at LOD1 and flat faces at LOD2. Frames, door seams and hardware use the shared `container-details`
 albedo, normal and ORM atlas. Its alpha masks paint tint on metal fittings, not visibility. The near/middle stacked
-bodies have small physical joints; the far atlas preserves those boundaries. The single container uses 250/50/10
-triangles; heavy rows use 1868/1264/660, ultra rows 2940/1980/1020, and ultra gantry containers 2316/1560/804.
+bodies have small physical joints; the far atlas preserves those boundaries. The single container uses 592/50/12
+triangles; heavy rows use 1508/1024/540, ultra rows 2268/1532/796, and ultra gantry containers 1656/1120/584.
 Each yard container mesh is capped at 3000/2000/1100 triangles, excluding separately placed cranes/vehicles.
-All levels retain colour slots, placement and existing machinery. The props' existing screen-size LOD selection
-chooses the three levels.
-The yard's quay crane and gantries are painted steel with glazed cabs: `tools/board-models/rematerial.py` gave their
-vertex-coloured faces the board's weathered paint and glass, as it did the plain roof pieces and the maglev platform.
-The industrial vehicles and parking structures retain their face projections. The four passenger cars use
-curved body sections, modelled window frames, lamps, mirrors and wheels at close range. Their three levels
+All levels retain colour slots and placement. The props' existing screen-size LOD selection chooses the three levels.
+The four passenger cars use curved body sections, modelled window frames, lamps, mirrors and wheels at close range. Their four levels
 share the Paint slot and 19 presets. Edit [car_body.py](../../../tools/vehicle-assets/car_body.py) for the shapes
 and [car.ptex](../../../tools/materials/structures/vehicles/car/car.ptex) for the shared body finish. Rebuild the four cars
 with `python tools/vehicle-assets/build.py model car car-hatchback car-minivan car-wagon`.
@@ -132,10 +128,20 @@ the source container or exporting its underlying Material Maker materials.
 The cargo crate uses the original metal maps in `textures/scenery/cargo-crate`. The shader fits paint
 and warning bands to its faces. A library material can opt into paint selection with
 `metadata/mmPaintMask`. White vertices hold the default slot colour at a ratio of 1.
+Its two farthest levels come from its second one by `tools/board-models/military/build_cargo_crate_lods.py`.
 The `mmLabel` material draws a label. Each quad is one character place (its U's integer part), mapped to the first,
 blank cell of an 8 by 8 atlas of `RigidGlb.LABEL_CHARACTERS`, and the game writes the label's
 characters there, centred (`RigidGlb.label`): the crate's two-digit number, in worn stencils from its
 embedded stencil atlas.
+
+### Machines and site props
+
+`python tools/vehicle-assets/build.py model [name ...]` builds the machines (`machines.py`: the bulldozer, the crawler
+crane, the port's cranes and vehicles, a mobile structure's tracks and jets) and the site props (`sites.py`: the
+construction materials and the excavation, the orbital gun, the dragon's tooth and the salvage limbs) from the parts in
+`machine_shell.py`, in the shared `structures/common` materials. A machine has 3,900 to 8,500 triangles near and
+keeps its outline and its colours in 660 to 1,920 under 80 pixels and in 290 to 680 under 24. The quay crane, reach
+stacker, straddle carrier and yard truck carry the container builder's containers: build them again after it.
 
 ### Old to new
 
@@ -221,7 +227,7 @@ to regulation plans at the hex's ground scale (72 units to 30 m), their long axi
   (sun fading, worn paint, dried puddles, dirt along the edge) is vertex colour over the tiling `court-acrylic`, so it
   never repeats. On a colour slot it only multiplies: a recoloured court keeps the same weather.
 - Lines are 10 cm wide, twice a real one: a 5 cm line vanishes at the board's zoom.
-- The middle level drops the bare patches, the far level the lines, posts and masts.
+- The middle level drops the bare patches, the far level the lines, the fence's and the net's posts and the hoops' rings.
 - The legacy blue courts import half a turn on, so a blue and a green court side by side do not show the same stains.
 - The floodlights are the file's `mmNightLights`, and their lenses' material has `mmEmission` `night`. Any placed
   model's `mmNightLights` light the board after dusk, as a building's do.
@@ -267,7 +273,8 @@ lens-shaped canopy on Y columns; it is symmetric across the track, so it serves 
 canopy fascia and pylon signs are a Trim slot. The stamps (`scenery/layouts.json`): `scenery/maglev/train`
 ("City maglev": a wagon, a cab and their coupler, the legacy pair) and `scenery/maglev/colony-train` ("Colony
 maglev": cab, cargo car, tanker and heavy transport at 34 px); `train.png` and `colony-train.png` are their
-thumbnails. Placed objects draw only their near mesh (LOD0), so each piece is one mesh of 140 to 740 triangles.
+thumbnails. `tools/board-models/transport/maglev.py` builds them all, in three levels: a car has about 1,600 to
+3,300 triangles near, 270 to 710 under 80 pixels and 90 to 270 under 24.
 A platform on a fixed-level (elevated) route floats at the route's level; it has no supports of its own.
 
 The Java `BoardSceneryMaglevTest` checks the decoded rows against the sprite facts above, the palette and the
@@ -296,11 +303,15 @@ Locomotive and power car noses and the buffer stop's buffers face
 +Y; the signal faces +Y from its footing's base. Vehicles are measured over their coupler faces (a power car over
 its nose tip) and carry their own couplers, so coupled vehicles stand half their lengths apart and need no coupler
 piece. Each vehicle has two colour slots, Body and Trim, in the parked car's convention (`mmColourSlots`), with the
-same twelve livery presets; warning stripes, lamps, glass, ore and running gear are fixed colours. Placed objects
-draw only a GLB's level 0, so every vehicle is one mesh of about 650 to 1,150 triangles. Three stamps, each in its
-family's default livery with the lead nose at +Y: `scenery/rail/train` ("Freight train": locomotive, cargo wagon,
-tanker, heavy flatbed), `scenery/rail/express-train` (power car, two cars, the second power car turned 180 degrees)
-and `scenery/rail/colony-train` (colony locomotive, heavy hopper, insulated tanker, equipment carrier), with
+same twelve livery presets; warning stripes, lamps, glass, ore and running gear are fixed colours.
+`tools/board-models/transport/rail.py` builds them all, in three levels: a vehicle has about 3,700 to 6,600
+triangles near, 520 to 1,180 under 80 pixels and 140 to 420 under 24. The container wagon and the maglev's container
+car carry copies of `seaport/yard/container`: run `rail.py container-wagon` and `maglev.py colony-containers` after
+that model changes.
+
+Three stamps, each in its family's default livery with the lead nose at +Y: `scenery/rail/train` ("Freight train":
+locomotive, cargo wagon, tanker, heavy flatbed), `scenery/rail/express-train` (power car, two cars, the second
+power car turned 180 degrees) and `scenery/rail/colony-train` (colony locomotive, heavy hopper, insulated tanker, equipment carrier), with
 `train.png`, `express-train.png` and `colony-train.png` as thumbnails.
 
 The 64 legacy rail keys `scenery/hq_fluff/rail00`-`rail63` (FLUFF 10:0-63) decode to one route marker row,
@@ -497,8 +508,8 @@ Palette rules, checked by `BoardSceneryDecodeDataTest`:
 - A mesh that only imported objects use is `palette: false` and keeps its
   label (sport-pool parts, plaza ornaments, the second debris pile, the rooster
   and the other animal poses: one visible animal per species). Coats and paints
-  are colours, not entries. The five `-snow` trees that keep their
-  own GLB are `palette: false` too: a tree takes its winter form on a snow surface,
+  are colours, not entries. The five `-snow` trees with an
+  entry are `palette: false` too: a tree takes its winter form on a snow surface,
   and its Snow toggle keeps it bare.
 - No visible ID is a layouts key. Transport shows the two routes, Maglev and Rail, the crossing signal and the
   roadside-trees stamp (and the level crossing among the decals). Maglev and wagons (28) shows the station
@@ -526,48 +537,51 @@ or quay crane art the container yard look of its woods at its rotation. Imported
 bare species; the renderer draws the `-snow` form on a snow surface unless the
 object is marked `"bare": true`.
 
-For 19 species the `-snow` form is a material variant of the bare GLB, not a file:
-the six `orchard-*`, `pine`, `pine-broad`, `pine-slender`, `pine-layered`,
-`tree-broad`, `birch`, `willow-broad`, `tree-layered`, `birch-spreading`,
-`birch-young`, `tree-slender`, `tree` and `birch-tall`. Their materials' extras
+For four pines (`pine`, `pine-broad`, `pine-slender`, `pine-layered`) the `-snow`
+form is a material variant of the bare GLB, not a file. Their materials' extras
 `mmSnow` give the snow canopy material and textures, a linear factor on
 the crown's vertex colours (the snow cards drop the species' pigment) and the
 winter quad's lighting factors. The manifest points their `-snow`
 entry at the bare file (`"variant": "snow"`). The runtime builds the winter form
-from it (`RigidGlb.source`). `pine-tall`, `tree-dead`, `willow`, `tree-forked` and
-`foliage-snow` keep their own winter GLB: their snow geometry or bark differs.
+from it (`RigidGlb.source`). Every other winter form is a GLB of its own: `pine-tall-snow`,
+and the leafless broadleaf trees, orchards, bare tree and `foliage-snow` shrubs, whose
+branches carry the snow as geometry.
 
 ## Rock and scatter meshes
 
 - `rocks/block-N.glb` and `rocks/boulder-N.glb` (N = 0..7) are sixteen independently
-  editable rock variants. Each contains three root nodes named `block-N-lod0`,
-  `block-N-lod1`, `block-N-lod2` (or `boulder-N-lod0`, etc.). The library has 48
-  meshes and 1,572 triangles. Rough terrain, rims, slopes and cliffs share these files.
+  editable rock variants. Each contains four root nodes named `block-N-lod0` to
+  `block-N-lod3` (or `boulder-N-lod0`, etc.) of 422 to 644, 110, 28 to 42 and
+  20 to 28 triangles. Close up, a rock under 2.5 m takes the second (`BoardRocks`): most fallen
+  stones are a few pixels wide. Rough terrain, rims, slopes and cliffs share these files.
 - `rocks/outcrop-N.glb` (N = 0..7) are bedrock formations used by zero-gravity
-  rough and dry natural rough on exposed ridges, in the same layout (`outcrop-N-lod0` to `-lod2`; 92, 44
-  and 22 triangles).
+  rough and dry natural rough on exposed ridges, in the same layout (`outcrop-N-lod0` to `-lod3`; 466 to 606,
+  110, 44 and 22 triangles).
+- `rocks/loose.glb` holds the sixteen loose field stones the scatter stand draws, each with its splinters,
+  at two levels (678 to 1,080 and 74 to 94 triangles). `tools/board-models/rocks.py` shapes the terrain rocks and
+  `tools/board-models/loose_stones.py` these from the same beds, joints and flakes.
 - `scatter/` contains 33 independently editable GLBs: `stone-block-N.glb` and
   `stone-boulder-N.glb` (N = 0..7, eight triangles each, open base), `bush-N.glb`
-  (N = 0..7, shrub masses, 660 triangles dry and 792 green), `bush-N-levels.glb`
-  (N = 0..7, each bush's levels) and `grass.glb` (six triangles). The small scatter
-  plant is the first bush of its biome (`bush-0` dry, `bush-4` green).
+  (N = 0..7, 2,737 to 2,994 triangles), `bush-N-levels.glb` (N = 0..7, each bush's levels)
+  and `grass.glb` (six triangles). The small scatter plant is the first bush of its biome (`bush-0` dry,
+  `bush-4` green). `tools/board-models/bushes.py` grows all eight: sagebrush, thorn bush, broom and a half
+  dead shrub for dry ground, a round broadleaf shrub, a box, a hazel and a laurel for green, each with stems
+  that fork out of one root crown and leaf sprays cut from the plants' textures (`canopy-cutout`).
   Each shape's file contains only its `<shape>-lod0` root mesh (for example,
   `grass-lod0`) and that mesh's vertices. A bush's levels live in its own
-  `bush-N-levels.glb`, which `tools/board-models/scatter_lods.py` makes from
-  `bush-N.glb` (never changing it): nodes `bush-N-levels-lod0` to `-lod2` over the
-  meshes `bush-N-lod0-mesh` (lod0 as is), `-lod1-mesh` (79 triangles) and
-  `-lod2-mesh` (31 to 33). Bushes draw in the scatter stand (instanced, like trees)
+  `bush-N-levels.glb`: nodes `bush-N-levels-lod0` to `-lod2` over the
+  meshes `bush-N-lod0-mesh` (the mesh of `bush-N.glb`), `-lod1-mesh` (180 to 213 triangles) and
+  `-lod2-mesh` (52 to 73). Bushes draw in the scatter stand (instanced, like trees)
   at those levels by their size on screen, dissolving into nothing below 2 pixels.
-  The complete scatter kit has 5,942 triangles. Grass and bushes have explicit
-  back faces; green and dry grass share geometry.
+  Grass has explicit back faces; the bushes' cutouts are drawn on both sides from one face.
+  Green and dry grass share geometry.
 
 For terrain rocks, LOD0 is the most detailed version. LOD1 and LOD2 are optional;
 the loader resolves missing levels once as LOD2 -> LOD1 -> LOD0, sharing the
 existing mesh. LOD0 is required. Fallback stays within one shape and file,
 so a scatter stone can never select a larger terrain rock. Stones and grass use
-only LOD0; bushes take the three levels of their `bush-N-levels.glb`. Terrain's first two sampling bands use
-rock LOD0; subsequent bands use rock LOD1 and LOD2, preserving the established
-screen-size thresholds.
+only LOD0; bushes take the three levels of their `bush-N-levels.glb`. Terrain's nearest sampling band uses
+rock LOD0, the next one LOD1 and all others LOD2.
 
 These files are the editable mesh source, baked from the original Java shapes.
 Import/export one file in Blender as uncompressed GLB, preserving names, triangle
@@ -610,8 +624,8 @@ no rock or scatter geometry is generated in-game.
   reusable terminal and pier kits remain GLBs.
 - Each tree GLB contains `-lod0`, `-lod1`, and `-lod2` groups, with budgets
   of 1000, 300 and 96 triangles including explicit back faces (authored broadleaf,
-  volcanic, willow and birch trees 32000, 10000 and 2600; conifers 1200 on the near level; authored shrubs
-  24000, 8000 and 2200; desert shrubs 20000, 7000 and 2000; ferns 480, 240 and 96;
+  volcanic, willow and birch trees 32000, 10000 and 2600; conifers 1600 on the near level; authored shrubs
+  24000, 8000 and 2200; desert shrubs 20000, 7000 and 2000; ferns 1300, 240 and 96;
   cacti 3600, 950 and 420; apple trees 34000, 10000 and 3200;
   bare trees 12000, 1800 and 180).
   The authored trees spend more geometry on curved, tapered branches and small
@@ -621,8 +635,8 @@ no rock or scatter geometry is generated in-game.
   `-2` and `-3` variants), and the winter files `pine-tall-snow`
   and `tree-dead-snow`, are grown from each
   species' botany by `tools/board-models/foliage/build_trees.py`:
-  conifers as whorls of bent spray cards folded along their stems on a straight
-  trunk; palms as a curved trunk under a spiral of folded fronds with dead
+  conifers as whorls of bent spray cards on a straight trunk, near by shorter and
+  under overlapping sprays of needles that hang in layers; palms as a curved trunk under a spiral of folded fronds with dead
   fronds hanging beneath (`palm` a date palm, `palm-bent` a coconut palm). The additional
   `palm-compact` has an upright, compact date-palm crown; `palm-arching` has a medium crown of arching fronds
   on a gently curved trunk. Their independent parameters live in `build_trees.py`, with editable meshes in
@@ -639,8 +653,11 @@ no rock or scatter geometry is generated in-game.
   its GLB. The nineteen broadleaf, volcanic, willow and birch forms use editable branch curves and
   attached foliage in `sources/forest.blend` and `sources/forest-density.blend`, exported by `build_forest.py`.
   The latter adds mature and forked birches, an arching willow, and upright and spreading cinder crowns;
-  birches and willow also carry snow material variants. Rebuild that source with
-  `build_forest.py --source tools/board-models/foliage/sources/forest-density.blend`, then refresh the quad bounds.
+  rebuild that source with
+  `build_forest.py --source <mm-data>/tools/board-models/foliage/sources/forest-density.blend` (a full path).
+  A crown is about two dozen boughs of leaf sprays drawn together with gaps between them, not one ball. The
+  exporter also writes each species' `-snow` GLB: the same branches without leaves, fine twigs at their ends, and
+  thin strips of snow (`canopy-snow-cutout` on an opaque spot of its card) lying along the limbs and on the twigs.
   Their near sprays fold about
   the midrib. Coarser levels simplify the same branch paths and use nested spatial crown samples with
   fixed twig anchors, normals, pigmentation and crown bounds. Major limbs remain at the far mesh level.
@@ -657,7 +674,8 @@ no rock or scatter geometry is generated in-game.
   They reuse the verified Material Maker bark and photographic leaf materials, including the new cinder leaves.
   These are live level-one woods assets, separate from taller forest trees. Planted fields use `BoardFields`
   and the instanced wheat/maize in `GpuGroundCover`; the obsolete field prop and its fallback have been removed.
-  The summer and winter forms share this geometry. Their distant views use the active variant's materials.
+  The snow shrubs grow bare under thin strips of snow like the winter trees. The rocky and barren shrubs carry
+  flat, narrow, grey-green sprays (`desert-shrub-cutout`, `sagebrush-cutout`) among bare dry twigs.
   Their isolated `forest-*` Material Maker projects supply bark relief, roughness and leaf transmission.
   The six apple orchard trees use editable Blender curves in
   `tools/board-models/foliage/sources/orchards.blend`. The orchard cards read LeafSet005.
@@ -735,8 +753,8 @@ no rock or scatter geometry is generated in-game.
 - `textures/vegetation/cactus-skin` uses a tinted bark texture for fine detail on the shared cactus
   surface. The mesh supplies the ribs, vertex colour supplies basal corking, and the flower has
   an independent cutout. Ordinary, scarred, birch and palm bark have separate material controls.
-- `orchard-*.glb`: six pruned apple tree forms (their winter files are the snow
-  variant). Near foliage sprays meet real twigs at the photographed stem's
+- `orchard-*.glb`: six pruned apple tree forms, and their bare winter files
+  `orchard-*-snow.glb` with snow on the branches and the last third of the apples. Near foliage sprays meet real twigs at the photographed stem's
   U=0.5, V=0.978 endpoint. Rounded fruit and its stems share source twig anchors
   across detail levels. Overlapping sprays and normals following the whole
   crown avoid separately lit, detached-looking caps. Coarser levels retain
@@ -745,7 +763,7 @@ no rock or scatter geometry is generated in-game.
   `apple-skin` supplies the fruit's red blush, lenticels and waxy surface.
 - `tree-dead.glb` and `tree-dead-snow.glb`: opaque, tapered branch geometry, with
   weathered ends and bark grain following each limb. The snow form keeps the same
-  branching and adds snow to upward-facing surfaces. Their Material Maker
+  branching and lays caps of snow along its limbs. Their Material Maker
   `dead-wood` graph supplies the shared wood surface; they no longer use twig cards.
 - `textures/vegetation/marsh-sedge.tres` uses a plant atlas with a separate opacity channel.
   All three marsh levels use the same source. Ground peat, moss and pools use terrain materials.
@@ -854,6 +872,7 @@ python tools/board-models/foliage/build_trees.py [names...]
 blender --background --factory-startup --python tools/board-models/foliage/build_forest.py -- [forest-names...]
 blender --background --factory-startup --python tools/board-models/foliage/build_orchards.py -- [orchard-names...]
 python tools/prepare_tree_lods.py [names...]
+python tools/face_overlaps.py --fix [parts of the changed models' paths...]
 python tools/validate_board_assets.py
 ```
 
@@ -861,6 +880,10 @@ The Original Maps target writes the descriptor only. For plants, refresh the qua
 mesh geometry. `prepare_tree_lods.py` accepts plant names or manifest keys and skips crystals with a fourth
 geometry level. Pass `--out <directory>` to inspect the result without updating the installed GLB or manifest.
 The renderer refreshes distant appearances from the active materials.
+
+`face_overlaps.py` finds faces of one model that share a plane, overlap and look different, which flicker in the game.
+Run it with `--fix` after building models: it lifts the smaller face about 2 cm out of the larger one, in the GLB. Without
+arguments it checks every board and building model, in a minute or two, and fails if any flickers.
 
 `validate_board_assets.py` checks each manifest entry against its GLB: the plant levels `-lod0` to `-lod3` and
 their family-specific triangle budgets, the triangle counts (at most 500 per other model),

@@ -329,25 +329,24 @@ class Court:
 
 
 def floodlight(mesh, x, y, level):
-    """A mast at the court's side, its pair of lamps turned down on the court's middle."""
-    if level == 2:
-        return
+    """A mast at the court's side, its pair of lamps turned down on the court's middle; far off, one head for both."""
     inward = -math.copysign(1, x)
-    sides = 10 if level == 0 else 5
-    mesh.tube([(x, y, TOP), (x, y, TOP+MAST)], .15, GALVANISED, sides)
+    sides = (10, 5, 3)[level]
+    mesh.tube([(x, y, TOP), (x, y, TOP+MAST)], .15, GALVANISED, sides, cap=level < 2)
     if level == 0:
         mesh.box(STEEL, (x-.32, y-.32, TOP), (x+.32, y+.32, TOP+.08), GALVANISED)
         mesh.box(STEEL, (x-.17, y-.24, TOP+2.2), (x+.17, y+.24, TOP+3.4), (.48, .50, .51), omit='')  # The switch box.
-    mesh.tube([(x, y-1.25, TOP+MAST), (x, y+1.25, TOP+MAST)], .09, GALVANISED, sides)
+    if level < 2:
+        mesh.tube([(x, y-1.25, TOP+MAST), (x, y+1.25, TOP+MAST)], .09, GALVANISED, sides)
     lean, reach = math.radians(28), 1.05
-    for middle in (-.75, .75):
+    for middle, half in ((-.75, .5), (.75, .5)) if level < 2 else ((0, 1.25),):
         # The head: a flat tray, leaning in from its bracket, its lens underneath.
         at = lambda along, across, down: (x+inward*(along*math.cos(lean)-down*math.sin(lean)), y+middle+across,
                                           TOP+MAST+.12-along*math.sin(lean)-down*math.cos(lean))
-        spots = [at(a, b, d) for d in (.2, 0) for a, b in ((0, -.5), (reach, -.5), (reach, .5), (0, .5))]
+        spots = [at(a, b, d) for d in (.2, 0) for a, b in ((0, -half), (reach, -half), (reach, half), (0, half))]
         for face in ((4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)):
             mesh.quad(STEEL, [spots[i] for i in (face if inward > 0 else face[::-1])], (.30, .32, .33))
-        under = [at(a, b, .2) for a, b in ((0, -.5), (0, .5), (reach, .5), (reach, -.5))]
+        under = [at(a, b, .2) for a, b in ((0, -half), (0, half), (reach, half), (reach, -half))]
         mesh.quad(LENS, under if inward > 0 else under[::-1], (.80, .82, .84))
 
 
@@ -500,9 +499,9 @@ def hoop(mesh, end, level):
     at = lambda x, y, z: (x*end, y*end, TOP+z)
     post, face, basket = END+.75, END-1.2*M, END-HOOP
     rim, low, high = 3.05*UP, 2.9*UP, 3.95*UP
-    sides = 12 if level == 0 else 6
+    sides = (12, 6, 3)[level]
     steel, orange = (.20, .22, .23), (.80, .27, .07)
-    neck = [(0, post, 0), (0, post, 6.6)]+[(0, post-1.5*(1-math.cos(a)), 6.6+1.5*math.sin(a)) for a in (.4, .8, 1.2, math.pi/2)]
+    neck = [(0, post, 0), (0, post, 6.6)]+[(0, post-1.5*(1-math.cos(a)), 6.6+1.5*math.sin(a)) for a in ((.4, .8, 1.2, math.pi/2) if level < 2 else (math.pi/2,))]
     middle = (low+high)/2-.55
     neck += [(0, face+.35, middle if level else 8.1)]
     mesh.tube([at(*p) for p in neck], .2, steel, sides)

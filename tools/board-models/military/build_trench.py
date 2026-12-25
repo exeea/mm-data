@@ -2,7 +2,7 @@
 (TO:AR p.106).
 
 Run: blender -b --factory-startup --python tools/board-models/military/build_trench.py [-- <out.glb> [lod0 earth
-triangles] [lod1 earth triangles]]; it writes data/models/board/scenery/military/trench.glb by default.
+triangles] [lod1 ...] [lod2 ...]]; it writes data/models/board/scenery/military/trench.glb by default.
 Quick and temporary, where a fortified hex's strongpoint (build_fortification.py) is built to last: six holes round the
 hex centre, each dug in a hurry 1.4 m deep and roomy enough for a battle-armoured trooper or a soldier lying down, its
 earth thrown forward into a low parapet and scattered round it; no timber, no steps, no trodden floor. The holes lie
@@ -58,7 +58,7 @@ slumps = [((p[0] - o[0] * (LENGTH / 2 + .1), p[1] - o[1] * (LENGTH / 2 + .1)), D
           for _, p, o in (places[i] for i in ground.rng.choice(6, 2, replace=False))]
 ground.finish(slumps)
 obj = ground.mesh(np.zeros(gx.shape, bool))
-TARGETS = [int(t) for t in ARGS[1:]] or [3000, 1000]
+TARGETS = [int(t) for t in ARGS[1:]] or [3000, 1000, 350]
 
 
 def hole(x, y):

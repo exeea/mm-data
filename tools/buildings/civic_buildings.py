@@ -17,7 +17,6 @@ from mathutils import Matrix, Vector
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import authored_examples as shared
-import building_lod
 from hpg_headquarters import mesh, prism, box, beam, inset_outline, outline_band
 from glb_geometry import write_glb
 
@@ -31,6 +30,8 @@ LIGHT = (.86, .88, .88)
 DARK = (.27, .32, .35)
 TEAL = (.30, .40, .39)
 GOLD = (.84, .54, .22)
+ZINC = (.33, .36, .38)
+BRASS = (.80, .64, .38)
 NAME = ''
 ARENA_POWER = 3.2
 
@@ -83,6 +84,26 @@ def stairs(name, x, front_y, rear_y, width, height, count=5):
 def concrete_box(name, center, size, tint=True, colour=CREAM):
     obj=box(name,center,size,CONCRETE,colour)
     return painted(obj) if tint else obj
+
+
+def zinc_roof(name, a, b, c, d, base):
+    # Sheet metal falling from its ridge c-d to its eave a-b, with standing seams; solid down to base but for its back.
+    top=[Vector(p) for p in (a,b,c,d)]
+    mesh(name,[*top,*((p.x,p.y,base) for p in top)],[(0,1,2,3),(4,5,1,0),(5,6,2,1),(7,4,0,3)],PAINT,ZINC)
+    count=round((top[1]-top[0]).length/4)
+    for i in range(1,count):
+        beam(name+' seam',top[0].lerp(top[1],i/count),top[3].lerp(top[2],i/count),.2,.5,PAINT,ZINC)
+
+
+def zinc_fan(name, ring, apex):
+    # The same metal in folds round one point.
+    mesh(name,[*ring,apex],[(i,(i+1)%len(ring),len(ring)) for i in range(len(ring))],PAINT,ZINC)
+    for p in ring:
+        beam(name+' hip',p,apex,.35,.6,PAINT,ZINC)
+
+
+def kerb(name, outline, z, width=1):
+    outline_band(name,outline,z+.4,.9,width,-width/2,key=CONCRETE,colour=(.80,.80,.75))
 
 
 def personnel_door(name, center, horizontal=(1,0,0)):
@@ -155,9 +176,9 @@ def church_scale_details():
     maintenance_ladder((35.35,41,0),(0,1,0),1.5,30.5)
     maintenance_ladder((23.35,41,0),(0,1,0),29,38.7)
     # Recessed roof access cover and service curbs, with ordinary human dimensions.
-    box('maintenance roof hatch',(12,31,38.85),(5,7,.7),STEEL,(.43,.49,.47))
+    box('maintenance roof hatch',(12.4,31,39.6),(5,7,1.8),STEEL,(.43,.49,.47))
     for y in (28.5,33.5):
-        box('hatch hinge',(9.4,y,38.95),(.7,.8,.6),STEEL,(.63,.67,.63),True)
+        box('hatch hinge',(9.8,y,40.4),(.7,.8,.5),STEEL,(.63,.67,.63),True)
     for x in (-7.3,7.3):
         guardrail('entry handrail',(x,-72.5,.3),(x,-63,1.5),2.9)
     marking('01',(5.2,-62.25,4),size=1.2)
@@ -170,7 +191,8 @@ def arena_scale_details(rx,ry):
             a=a0+(a1-a0)*t
             p=(rx*.80*oval(a)[0],ry*.80*oval(a)[1],41.84)
             q=(rx*.97*oval(a)[0],ry*.97*oval(a)[1],40.04)
-            beam('canopy formwork joint',p,q,.10,.08,STEEL,(.57,.58,.53),True)
+            # As wide as a pixel of the near level, and little darker than the slab: a thinner line breaks into dots.
+            beam('canopy formwork joint',p,q,.95,.08,CONCRETE,(.66,.67,.61),True)
         a=(i+.5)*math.tau/12
         for z in (10,19):
             r=1.045-(z-4)*.075/19
@@ -200,6 +222,9 @@ def church():
         wall_shell('aisle wall',aisle,18)
         x0,x1=sorted((side*17,side*31))
         prism('aisle flat roof',rect(x0+.2,x1-.2,-48.8,43.8),16.8,18.15,CONCRETE,CREAM)
+        for y0,y1 in ((-48.6,-38.4),(-29.6,-13.4),(-4.6,11.6),(20.4,36.6)):
+            y0,y1=(y0,y1)[::side]
+            zinc_roof('aisle lean-to roof',(side*30,y0,18.5),(side*30,y1,18.5),(side*17.6,y1,20.4),(side*17.6,y0,20.4),18.1)
         # Four broad, stepped wall piers carry the nave canopy.
         for y in (-34,-9,16,41):
             profile=[(side*16,0),(side*35,0),(side*35,29),
@@ -208,6 +233,7 @@ def church():
             p.matrix_world=Matrix.Translation((0,y,0))@Matrix.Rotation(math.pi/2,4,'X')
             painted(p)
             concrete_box('pier footing',(side*31,y,1.4),(8.4,9,2.8),False,(.792,.804,.767))
+            concrete_box('pier coping',(side*29,y,29.3),(12.6,9.4,.6),False,(.80,.80,.75))
             painted(box('pier recessed armor',(side*35.05,y,8),( .18,4,9),PAINT,TEAL))
         # Openings are several units behind the outer piers, under deep lintels.
         for y in (-21.5,3.5,28.5):
@@ -226,6 +252,8 @@ def church():
                          (4.7,16,2.4),False)
             vertical_panel('clerestory recessed glass',rect(-7.8,7.8,0,4.4),
                            (side*17,y,27.1),u,GLASS,(.45,.52,.53),.2)
+            for offset in (-3.9,0,3.9):
+                box('clerestory mullion',(side*17.2,y+offset,29.3),(.5,.35,4.4),STEEL,DARK)
             concrete_box('clerestory lintel',(side*18,y,33.2),(5,16,3.6),False)
         for y in (-46,-34,-9,16,41):
             concrete_box('clerestory structural pier',(side*17,y,30),(3,9,8))
@@ -241,21 +269,35 @@ def church():
         for side in (-1,1):
             vertical_panel('axial spine recessed cooling',rect(-(y1-y0-3)/2,(y1-y0-3)/2,0,3.4),
                            (side*8.52,(y0+y1)/2,39),(0,side,0),GRILLE,(.43,.47,.46),.12)
-        box('spine expansion joint',(0,(y0+y1)/2,44.55),(.16,y1-y0,.10),STEEL,DARK,True)
+        for side in (-1,1):
+            a,b=(y0+.9,y1-.9)[::side]
+            zinc_roof('axial spine roof',(side*7.6,a,44.8),(side*7.6,b,44.8),(0,b,46),(0,a,46),44.4)
+        beam('axial spine ridge cap',(0,y0+.9,46.05),(0,y1-.9,46.05),.7,.3,PAINT,ZINC)
+        kerb('axial spine kerb',rect(-8.5,8.5,y0,y1),44.5,.9)
+    for side in (-1,1):
+        a,b=(-35.6,42.9)[::side]
+        zinc_roof('nave roof',(side*16,a,38.9),(side*16,b,38.9),(side*8.4,b,40.3),(side*8.4,a,40.3),38.4)
+    kerb('nave roof kerb',rect(-17,17,-47,44),38.5)
     # Rear apse keeps the original two-level envelope, finished with stepped caps.
     apse=[(-17,39),(17,39),(19,48),(14,59),(0,65),(-14,59),(-19,48)]
     # Its volume starts where the nave's ends: the apse wall slants out past the nave's line before y 44.
     helper('apse',[(-17,44),(17,44)]+apse[2:],36)
     wall_shell('apse wall',apse,36)
     prism('apse concrete roof',inset_outline(apse,.2),33.5,36.15,CONCRETE,CREAM)
-    prism('apse upper blind cap',inset_outline(apse,2.5),36,39,CONCRETE,(.943,.943,.88))
+    cap=inset_outline(apse,2.5)
+    prism('apse upper blind cap',cap,36,39,CONCRETE,(.943,.943,.88))
+    kerb('apse kerb',cap,39)
+    zinc_fan('apse roof',[(x,max(y,44.1),39.3) for x,y in inset_outline(apse,3.5)],(0,44.1,43))
     for i in (1,2,3,4,5):
         a,b=Vector(apse[i]),Vector(apse[(i+1)%len(apse)])
         t=(b-a).normalized();n=Vector((t.y,-t.x));mid=(a+b)/2
         vertical_panel('apse recessed light slot',rect(-2.6,2.6,0,13),
                        (*tuple(mid+n*.04),9),(*t,0),STEEL,DARK,.15)
-        vertical_panel('apse amber glass',rect(-.42,.42,0,10),
-                       (*tuple(mid+n*.14),10.5),(*t,0),PAINT,GOLD,.12)
+        vertical_panel('apse amber glass',rect(-1.9,1.9,0,11.4),
+                       (*tuple(mid+n*.14),9.8),(*t,0),PAINT,GOLD,.12)
+        for x0,x1,z0,z1 in ((-.13,.13,0,11.4),*((-1.9,1.9,z-.13,z+.13) for z in (2.85,5.7,8.55))):
+            vertical_panel('apse window lead',rect(x0,x1,z0,z1),(*tuple(mid+n*.26),9.8),(*t,0),STEEL,DARK,.2)
+        vertical_panel('apse window sill',rect(-3.1,3.1,-.8,0),(*tuple(mid+n*.4),9),(*t,0),CONCRETE,(.80,.80,.75),1.2)
     # No front wall across the portal: the tower has actual deep jambs and reveals.
     tower=rect(-12,12,-64,-39)
     # Inside the side walls (x 10..12): a floor reaching their outer faces flickered on them.
@@ -268,22 +310,30 @@ def church():
         concrete_box('tower outer shoulder',(side*16.5,-54,22),(5,19,44))
         concrete_box('tower shoulder infill',(side*13,-54,22),(2,19,44))
         concrete_box('tower rear pocket infill',(side*14.5,-38,46.25),(5,5,15.5),False)
-    concrete_box('tower rear wall',(0,-40,27),(24,2,54))
-    concrete_box('tower structural roof',(0,-51.5,53),(24,25,2),False)
+    concrete_box('tower rear wall',(0,-40,27),(20,2,54))
+    concrete_box('tower structural roof',(0,-51.5,53),(23.6,24.6,2),False)
     # Recessed light well has a dark back and thick concrete on either side.
     box('light well back',(0,-57.8,38),(13,.6,38),STEEL,DARK)
     for side in (-1,1):
         concrete_box('light well inner return',(side*5.4,-60.3,38),(1.3,5,37),False,(.83,.842,.792))
-    vertical_panel('tower vertical amber slot',rect(-.85,.85,0,33),(0,-58.25,21),
+    vertical_panel('tower vertical amber slot',rect(-4,4,0,33),(0,-58.25,21),
                    material=PAINT,colour=GOLD,thickness=.2)
-    for z in (27,36,45):
-        box('light well transom',(0,-58.5,z),(2.1,.4,.35),STEEL,DARK,True)
+    for x in (-4,-1.35,1.35,4):
+        box('light well mullion',(x,-58.55,37.5),(.35,.6,33),STEEL,DARK)
+    for i in range(7):
+        box('light well transom',(0,-58.5,21+5.5*i),(8,.4,.35),STEEL,DARK)
+    # Its arm spans the well from return to return.
+    box('light well cross',(0,-61.6,43),(1.3,1,18),STEEL,BRASS)
+    box('light well cross',(0,-61.6,46.6),(9.5,.9,1.3),STEEL,BRASS)
     # Crown is blind roof architecture. The only tower gameplay top remains54.
     concrete_box('tower crown lower cantilever',(0,-51.5,56),(34,32,4),False)
     concrete_box('tower crown shadow core',(2,-49.5,62),(18,20,8),False,(.654,.704,.679))
     concrete_box('tower crown upper cantilever',(2,-49.5,67.5),(26,25,3),False)
     concrete_box('tower crown rear anchor',(-11,-40,68.8),(9,8,21.6))
     concrete_box('tower crown bridge',(-2,-53,78.5),(28,25,3),False)
+    crown=rect(-16,12,-65.5,-40.5)
+    kerb('tower crown kerb',crown,79.9)
+    zinc_fan('tower crown roof',[(x,y,80.1) for x,y in inset_outline(crown,1)],(-2,-53,81.2))
     for side in (-1,1):
         vertical_panel('crown recessed aperture',rect(-7,7,0,1.2),
                        (2+side*9.05,-49.5,62),(0,side,0),PAINT,GOLD,.12)
@@ -628,46 +678,14 @@ def finish_scene():
     return {'asset':NAME,'objects':len(shared.objects),'helpers':len(shared.volumes),'bounds':bounds}
 
 
-def plain_arena():
-    """The arena's LOD2: its oval as bare surfaces from the foot to the field, portals and scoreboard as plain blocks.
-
-    The roof stands at the top of the blocks it replaces: the shadow map picks its casters' level by its own texel, and a
-    finer block above this surface would shade it.
-    """
-    roof,inner=(.984,.998,.931),(.798,.825,.771)
-    stations=[(1.03,0,None),(1,12,(CONCRETE,CREAM,True)),(.97,18,(CONCRETE,CREAM,True)),(.97,30,(PAINT,(.66,.69,.67),False)),
-              (1.03,36,(CONCRETE,CREAM,False)),(.97,42,(CONCRETE,CREAM,False)),(.8,42,(CONCRETE,roof,False)),(.64,36.2,(CONCRETE,roof,False)),(.64,18,(CONCRETE,inner,False)),
-              (.48,3,(PAINT,(.20,.24,.25),False)),(.44,1.3,(CONCRETE,(.838,.865,.811),False)),(0,1.3,(CONCRETE,(.399,.585,.505),False))]
-    around=lambda a:(69*oval(a)[0],99*oval(a)[1])
-    for verts,faces,(key,colour,tint) in building_lod.lathe(stations,20,around):
-        obj=mesh('plain arena',verts,faces,key,colour)
-        obj['building_paint']=tint
-        for face in obj.data.polygons:face.use_smooth=len(faces)>1
-    glazing=next(o for o in shared.objects if o.name.startswith('gallery narrow glazing'))
-    for verts,faces,_ in building_lod.lathe([(.975,20,None),(.975,23,True)],20,around):
-        shared.emissive(mesh('plain gallery',verts,faces,GLASS,tuple(glazing['pigment'])),tuple(glazing['building_emission']),night=bool(glazing['building_night_emission']))
-    for end in (-1,1):
-        concrete_box('plain portal',(0,end*97,11.5),(32,22,23))
-    concrete_box('plain scoreboard',(0,78,35.75),(50,25,35.5),False)
-    box('plain scoreboard display',(0,65.3,43),(38,.4,9),STEEL,(.19,.24,.24))
-
-
 def export():
+    """Write the building with its near level; authored_far.py, run after this, adds the distant ones."""
     bpy.context.view_layer.update()
-    levels={i:shared.export_model(shared.objects,NAME+'-lod'+str(i),level=i) for i in (0,1)}
-    if NAME=='civic-arena':
-        plain=shared.temporary(plain_arena)
-        levels[2]=shared.export_model(plain,NAME+'-lod2',level=2,exact=True)
-        shared.discard(plain)
-    else:
-        levels[2]=shared.export_model(shared.objects,NAME+'-lod2',level=2)
+    near=shared.export_model(shared.objects,NAME+'-lod0')
     helpers=shared.export_model(shared.volumes,NAME,helper=True)
-    stats={i:{'vertices':sum(len(m['vertices'])//12 for m in level['meshes']),
-              'triangles':sum(len(p['indices'])//3 for m in level['meshes'] for p in m['parts'])}
-           for i,level in levels.items()}
-    assert max(s['vertices'] for s in stats.values())<65535,stats
+    stats=shared.size(near)
     from civic_night_lighting import light_extras
-    write_glb(shared.DEST/(NAME+'.glb'),levels=levels,groups={'building_volumes':helpers},
+    write_glb(shared.DEST/(NAME+'.glb'),levels={0:near},groups={'building_volumes':helpers},
               extras=light_extras(bpy.context.scene))
     bpy.data.libraries.write(str(shared.SOURCE/(NAME+'.blend')),{bpy.context.scene},fake_user=True)
     return stats

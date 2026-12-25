@@ -10,30 +10,32 @@
     "bandEnd": 1.75,
     "varyBays": true,
     "fittings": [
-      {"cupola": [[0, 0, 0]]},
-      {"vent-block": [[0, 0, 0]]},
-      {"hatch": [[-7, 6, 0]], "vent-block": [[6, -6, 90]]},
-      {"cupola": [[-6, -5, 0]], "hatch": [[8, 8, 0]]},
-      {}
-    ]
+      {"cupola": [[0, 13, 0]], "hatch": [[0, -13, 0]]},
+      {"vent-block": [[-9, 11, 0], [9, 11, 0]]},
+      {"hatch": [[-11, 9, 0]], "vent-block": [[11, -8, 90]]},
+      {"cupola": [[-9, -11, 0]], "hatch": [[9, 12, 0]]},
+      {"vent-block": [[13, 0, 90]], "cupola": [[-12, 5, 0]]},
+      {"hatch": [[-9, -12, 0], [9, 12, 0]]}
+    ],
+    "hull": true
   },
   "roofs": {
     "vault": {
-      "material": "structures/buildings/fortress-concrete",
-      "repeat": 18.0,
+      "material": "structures/imperial/roof-pavers",
+      "repeat": 24.0,
       "inset": 0.0,
       "heights": [0.3],
       "aviationLights": true,
       "vault": {
         "shape": "arch",
         "rise": 9.0,
-        "segments": [6, 3],
+        "segments": [6, 3, 2],
         "gable": {"material": "structures/buildings/fortress-concrete#paint", "repeat": 18.0, "tint": "#f7f2e8"},
         "trim": {"material": "structures/buildings/fortress-concrete", "repeat": 12.0, "tint": "#e0dbd1"},
         "verge": 0.9,
         "ribPitch": 24.0,
-        "ribWidth": 2.5,
-        "ribHeight": 0.9,
+        "ribWidth": 0.0,
+        "ribHeight": 0.0,
         "tint": "#e6e0d6"
       },
       "runs": [{"bays": ["hall-eave"]}]
@@ -41,7 +43,7 @@
     "flat": {
       "material": "structures/buildings/fortress-roof",
       "repeat": 24.0,
-      "inset": 0.0,
+      "inset": 0.15,
       "heights": [0.3],
       "aviationLights": true,
       "runs": [{"bays": ["slab-plain", "slab-lamps", "slab-plain"]}]

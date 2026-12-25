@@ -2,7 +2,7 @@
 
 Editable basal stems, branch curves and attached sprays live in sources/shrubs.blend and desert-shrubs.blend.
 The forest exporter retains the same woody scaffold and nested foliage samples at every mesh level.
-Refresh the quad bounds with prepare_tree_lods.py after changing the geometry. No addon is needed.
+The snow shrubs grow bare under thin strips of snow (build_forest.WINTER_SHRUBS). No addon is needed.
 """
 import sys
 from pathlib import Path

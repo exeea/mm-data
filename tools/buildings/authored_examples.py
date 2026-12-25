@@ -413,28 +413,11 @@ def export_model(items, label, level=0, helper=False, exact=False):
     return {'meshes':meshes, 'nodes':nodes, 'materials':mats}
 
 
-def temporary(build):
-    """What build adds to the scene for far levels only, kept out of the other levels: shapes a grid would shred."""
-    start = len(objects)
-    build()
-    added = objects[start:]
-    del objects[start:]
-    bpy.context.view_layer.update()
-    return added
-
-
-def discard(items):
-    for obj in items:
-        data = obj.data
-        bpy.data.objects.remove(obj, do_unlink=True)
-        bpy.data.meshes.remove(data)
-
-
-def together(*models):
-    """One level out of models exported apart."""
-    materials = {m['id']: m for model in models for m in model['materials']}
-    return {'meshes': [m for model in models for m in model['meshes']], 'nodes': [n for model in models for n in model['nodes']],
-            'materials': list(materials.values())}
+def size(model):
+    """A level's vertices and triangles; the game's rigid renderer indexes its vertices with 16 bits."""
+    vertices = sum(len(m['vertices'])//12 for m in model['meshes'])
+    assert vertices <= 65535, f'Too many vertices for one level: {vertices}'
+    return {'vertices': vertices, 'triangles': sum(len(p['indices'])//3 for m in model['meshes'] for p in m['parts'])}
 
 
 def save_asset(name):

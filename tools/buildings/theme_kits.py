@@ -28,6 +28,7 @@ import civic_blocks as c
 import civic_buildings as cb
 import civic_habitat as h
 import kit_json
+import roof_fittings as roof
 import utopia_buildings as u
 from civic_blocks import COPING, HAZARD, SHUTTER, SOUTH, TEAL_GLASS
 from civic_citadel import GLAZING
@@ -649,8 +650,17 @@ def utopia_pergola(rng):
 def utopia_solar(rng):
     for x in (-6, 6):
         cuboid('solar post', x-.3, x+.3, -.3, .3, 0, 5, RAIL, RAIL_TINT, omit='b')
-    add('solar panel', h.DARK_GLASS, GLAZING, [(-8, -5, 4.6), (8, -5, 4.6), (8, 5, 6.6), (-8, 5, 6.6)], [(0, 1, 2, 3)], light='off')
+    add('solar panel', SOLAR, (1, 1, 1), [(-8, -5, 4.6), (8, -5, 4.6), (8, 5, 6.6), (-8, 5, 6.6)], [(0, 1, 2, 3)])
     add('solar panel back', RAIL, RAIL_TINT, [(-8, -5, 4.55), (-8, 5, 6.55), (8, 5, 6.55), (8, -5, 4.55)], [(0, 1, 2, 3)])
+
+
+def utopia_plaza(rng):
+    """A round of paving in the lawn."""
+    sides, r = 16, 8.0
+    ring = lambda q, z: [(q*math.cos(a), q*math.sin(a), z) for a in (math.tau*k/sides for k in range(sides))]
+    add('plaza edge', WHITE_STONE, STONE_TINT, ring(r+.7, 0)+ring(r+.7, .5)+ring(r, .5), [(i+k, i+(k+1) % sides, i+sides+(k+1) % sides, i+sides+k)
+                                                                                         for i in (0, sides) for k in range(sides)])
+    disc('plaza paving', 0, 0, .3, r, 'z', PANELS, (.80, .79, .74), sides)
 
 
 def utopia_bed(rng):
@@ -1118,7 +1128,7 @@ CIVIC_PIECES = {
     **kinds('parapet', civic_parapet, ('plain', 'rail', 'tall')),
     'hall-eave': civic_hall_eave,
     'fan-unit': civic_fan_unit, 'louvre-cage': civic_louvre_cage, 'plant-room': civic_plant_room, 'vent-stack': civic_vent_stack,
-    'water-tank': civic_water_tank, 'hatch': civic_hatch,
+    'water-tank': civic_water_tank, 'hatch': civic_hatch, 'duct': roof.duct, 'fans': roof.fans, 'solar': roof.solar,
 }
 
 UTOPIA_PIECES = {
@@ -1137,7 +1147,7 @@ UTOPIA_PIECES = {
     'hall-round': lambda rng: utopia_hall(rng, 'pier', length=ROUND),
     'hall-top-round': lambda rng: utopia_hall(rng, 'pier', top=True, length=ROUND),
     'base-hall-round': lambda rng: utopia_hall(rng, 'pier', base=True, length=ROUND),
-    'skylight': utopia_skylight, 'tree': utopia_tree, 'pergola': utopia_pergola, 'solar': utopia_solar, 'bed': utopia_bed,
+    'skylight': utopia_skylight, 'tree': utopia_tree, 'pergola': utopia_pergola, 'solar': utopia_solar, 'bed': utopia_bed, 'plaza': utopia_plaza,
     'pavilion': utopia_pavilion,
 }
 
@@ -1187,28 +1197,28 @@ def run(bays, planar, entrance=None, round_piece=None, joints=None, seam=None, m
 
 # A flat roof's fittings, the same for both footprints: its layouts, each a dict of piece name -> [x, y, turn].
 CIVIC_FITTINGS = [
-    {'fan-unit': [[0, 0, 0]]},
-    {'plant-room': [[-6, 4, 0]], 'vent-stack': [[11, -9, 0]]},
-    {'louvre-cage': [[5, -4, 30]], 'hatch': [[-10, 9, 0]]},
-    {'water-tank': [[-8, -5, 0]], 'fan-unit': [[9, 8, 90]]},
-    {'hatch': [[4, 6, 0]]},
-    {'vent-stack': [[0, 10, 90]], 'hatch': [[-7, -9, 0], [9, -8, 0]]},
+    {'fan-unit': [[0, 12, 0]], 'hatch': [[-12, -11.5, 0]], 'vent-stack': [[10.5, -12.5, 0]]},
+    {'plant-room': [[-6, 10, 0]], 'duct': [[6, -13, 0]], 'vent-stack': [[12, 10.5, 90]]},
+    {'louvre-cage': [[7, -10.5, 0]], 'hatch': [[-11.5, 12.5, 0]], 'solar': [[6, 9.5, 0]], 'fans': [[-14, -5, 90]]},
+    {'water-tank': [[-8.5, -10.5, 0]], 'fan-unit': [[9, 3.5, 90]], 'hatch': [[-10, 14, 0]]},
+    {'solar': [[-6.5, 9, 0]], 'fans': [[7, -13.5, 0]], 'plant-room': [[8, 8, 90]]},
+    {'vent-stack': [[0, 15, 90]], 'duct': [[-6.5, -6.5, 90]], 'louvre-cage': [[11, 2, 90]]},
 ]
 UTOPIA_FITTINGS = [
-    {'skylight': [[0, 0, 0]]},
-    {'tree': [[-7, 4, 0]], 'bed': [[8, -7, 30]]},
-    {'pergola': [[0, 0, 30]]},
-    {'solar': [[5, -4, 0]], 'tree': [[-9, 9, 0]]},
-    {'bed': [[0, 0, 90]], 'skylight': [[-2, 11, 60]]},
-    {'pavilion': [[-3, 2, 0]]},
+    {'skylight': [[0, 12, 0]], 'bed': [[-9.5, -9.5, 150]], 'tree': [[11, -8.5, 0]]},
+    {'plaza': [[0, 0, 0]], 'tree': [[-11, 8.5, 0], [11, 8.5, 0]], 'bed': [[0, -13, 0]]},
+    {'pergola': [[0, 12, 0]], 'tree': [[-11, -8.5, 0]], 'bed': [[11.5, -5, 90]]},
+    {'solar': [[6, 11, 0]], 'tree': [[-12, 6, 0]], 'bed': [[3, -14, 0]]},
+    {'plaza': [[0, 0, 0]], 'pavilion': [[-9, 10, 0]], 'tree': [[11, -8.5, 0]]},
+    {'bed': [[-14, 0, 90], [14, 0, 90]], 'skylight': [[0, 12, 0]], 'tree': [[0, -13, 0]]},
 ]
 FRONTIER_FITTINGS = [
-    {'solar': [[-5, 5, 0]], 'radome': [[8, -9, 0]]},
-    {'hvac': [[0, 0, 0]]},
-    {'solar': [[0, -6.5, 0], [0, 8, 0]]},
-    {'radome': [[-9, 7, 0]], 'hatch': [[8, -6, 0]]},
-    {'hatch': [[0, 2, 0]], 'beacon': [[10, -9, 0]]},
-    {'hvac': [[-6, -5, 90]], 'solar': [[7, 8, 0]]},
+    {'solar': [[-6, 10, 0]], 'radome': [[7, -11, 0]], 'hatch': [[-11, -10, 0]]},
+    {'hvac': [[-10, 10, 0], [10, 10, 0]], 'hatch': [[11, -10, 0]], 'beacon': [[-12, -10, 0]]},
+    {'solar': [[-11, 0, 90], [11, 0, 90]], 'beacon': [[0, 15, 0]]},
+    {'radome': [[-12, 9, 0]], 'hatch': [[10, -11, 0]], 'hvac': [[11, 7, 90]]},
+    {'hatch': [[0, 14, 0]], 'beacon': [[12, -9, 0]], 'solar': [[-7, -9, 0]]},
+    {'hvac': [[-12, -6, 90]], 'solar': [[7, 10, 0]], 'radome': [[4, -13, 0]]},
 ]
 GREENHOUSE_FITTINGS = [
     {'hvac': [[0, 0, 0]]},
@@ -1234,9 +1244,10 @@ def hall_roof(hall):
 
 
 # A roof by name: its slab, the runs its edge picks among, the vault over it if it spans its hall.
+OFF_WALL = .15  # A flat roof's slab stands this far in from the wall, not in the plane of the storey below.
 CIVIC_SLAB = {'material': CAST, 'repeat': 12.0, 'inset': 0.0, 'heights': [0.3], 'aviationLights': True}
 CIVIC_ROOFS = {
-    'flat': {**CIVIC_SLAB, 'runs': [run(['parapet-plain', 'parapet-rail', 'parapet-plain', 'parapet-tall'], CIVIC_PLANAR)]},
+    'flat': {**CIVIC_SLAB, 'material': 'structures/imperial/roof-pavers', 'repeat': 18.0, 'inset': OFF_WALL, 'runs': [run(['parapet-plain', 'parapet-rail', 'parapet-plain', 'parapet-tall'], CIVIC_PLANAR)]},
     # A thin concrete shell, in place of the flat roof with its parapets and plant.
     'vault': {**CIVIC_SLAB, 'vault': vault('arch', 9.0, (.80, .80, .77), (CAST, TONES[1]), (CAST, TONES[2]), rib=(2.4, .6)),
               'runs': [run(['hall-eave'], CIVIC_PLANAR)]},
@@ -1268,7 +1279,7 @@ ARCADES = (['arcade-arch', 'arcade-planted', 'arcade-arch', 'arcade-arch'], ['ar
 
 
 UTOPIA_ROOFS = {
-    'garden': {'material': LAWN, 'repeat': float(LAWN_REPEAT), 'inset': 0.0, 'heights': [0.3],
+    'garden': {'material': LAWN, 'repeat': float(LAWN_REPEAT), 'inset': OFF_WALL, 'heights': [0.3],
                'runs': [run(['rim-garden', 'rim-rail', 'rim-garden'], UTOPIA_PLANAR, round_piece='rim-round')]},
     # A white shell, in place of the roof garden.
     'vault': {'material': WHITE_STONE, 'repeat': float(STONE_REPEAT), 'inset': 0.0, 'heights': [0.3],
@@ -1390,10 +1401,8 @@ KITS = {
 
 # -- Export -------------------------------------------------------------------------------------------
 
-def build(kit, folder=None, painted=None):
-    """Builds a kit's pieces GLB and JSON into data/models/buildings/<folder, else the kit's name>; `painted` says which of
-    its objects take a building's tint."""
-    pieces, roofs, variants = KITS[kit]
+def models(kit, pieces, painted=None):
+    """A kit's pieces as the GLB writer's levels; `painted` says which of their objects take a building's tint."""
     shared.fresh(kit+'-pieces')
     levels = {level: {'meshes': [], 'nodes': [], 'materials': []} for level in (0, 1, 2)}
     counts = {}
@@ -1422,11 +1431,13 @@ def build(kit, folder=None, painted=None):
             if painted and painted(obj) and not obj.get('building_emission') and not obj.get('building_emission_off'):
                 obj['building_paint'] = True
         for obj in made:
-            if obj['board_material'] == LAWN:  # The authored roofs' lawn scale (utopia_buildings), seen from above.
+            # The authored roofs' lawn scale (utopia_buildings) and a flat roof's deck, seen from above.
+            repeat = {LAWN: LAWN_REPEAT, **roof.DECKS}.get(obj['board_material'])
+            if repeat:
                 layer = obj.data.uv_layers.new(name='UVMap')
                 for loop in obj.data.loops:
                     co = obj.data.vertices[loop.vertex_index].co
-                    layer.data[loop.index].uv = co.x/LAWN_REPEAT, co.y/LAWN_REPEAT
+                    layer.data[loop.index].uv = co.x/repeat, co.y/repeat
         for obj in made:
             obj['module'] = name
             if kit == 'utopia' and obj.get('building_night_emission'):
@@ -1445,12 +1456,19 @@ def build(kit, folder=None, painted=None):
             counts[name, level] = sum(len(part['indices'])//3 for part in mesh['parts'])
     if not any(obj.get('far') for obj in shared.objects):
         del levels[2]  # Without plants the second switch changes nothing: a level the GLB lacks repeats the one before.
+    for name in pieces:
+        print(f'PIECE {kit} {name:16s}', *(f'lod{level} {counts[name, level]:5d}' for level in levels))
+    return levels
+
+
+def build(kit, folder=None, painted=None):
+    """Builds a kit's pieces GLB and JSON into data/models/buildings/<folder, else the kit's name>."""
+    pieces, roofs, variants = KITS[kit]
+    levels = models(kit, pieces, painted)
     folder = DATA/'models/buildings'/(folder or kit)
     folder.mkdir(parents=True, exist_ok=True)
     write_glb(folder/f'{kit}-pieces.glb', levels=levels)
     kit_json.write(folder/f'{kit}.json', 'bays', f'{kit}-pieces.glb', roofs, variants)
-    for name in pieces:
-        print(f'PIECE {kit} {name:16s}', *(f'lod{level} {counts[name, level]:5d}' for level in levels))
     print('RESULT', kit, len(pieces), 'pieces')
 
 

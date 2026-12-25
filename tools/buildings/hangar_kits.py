@@ -13,7 +13,7 @@ far level. `alternative`: a corrugated steel shed on portal frames (light), insu
 JSON is its large doors' look (KitDoors.Style): the game cuts them into these walls where the board's author puts them.
 
 Each kit has two roofs, and either variant draws either: `vault`, a roof that spans the hall as a hangar's does (BayKit's
-vault: a low gable, a bowstring roof, a concrete arch), pale frames running on over it as ribs; and `flat`, a slab with its
+vault: a low gable, a bowstring roof, one folded of flat plates, a concrete arch), pale frames running on over it as ribs; and `flat`, a slab with its
 edge and roof fittings (the hardened one a burster slab). A hangar is vaulted unless its author chooses the flat roof.
 """
 import json
@@ -232,7 +232,7 @@ def heavy_tank(rng):
     for x in (-5, 5):
         cuboid('tank cradle', x-.5, x+.5, -3, 3, 0, 1.6, CAST, KERB, omit='b')
     v = [(x, 3.2*math.cos(a), 4.6+3.2*math.sin(a)) for x in (-8, 8) for a in (math.tau*i/10 for i in range(10))]
-    f = [(i, (i+1) % 10, 10+(i+1) % 10, 10+i)[::-1] for i in range(10)]+[tuple(range(9, -1, -1)), tuple(range(10, 20))]
+    f = [(i, (i+1) % 10, 10+(i+1) % 10, 10+i) for i in range(10)]+[tuple(range(9, -1, -1)), tuple(range(10, 20))]
     add('tank', PAINT, (.60, .62, .60), v, f)
 
 
@@ -310,16 +310,17 @@ ART = Path(__file__).resolve().parent/'art'
 # A hall's finishes: its frames' width at each end of a bay and how high they stand on its roof, (material, pigment) of
 # its walls and frames, the pigment of its frames over the roof (pale: dark ones read as rows of dark pixels there at a
 # far zoom), its roof (material, repeat, pigment, shape, rise: half a level, 9, at the most, since a unit on
-# the roof plays at its eaves' level) and its walls' repeat along them.
+# the roof plays at its eaves' level) and its walls' repeat along them; its roof's own ribs (width, height) and facets a side per
+# level where they are not its frames' and a curve's.
 HALLS = {
     'light': {'rib': 1.5, 'crown': .4, 'over': (.80, .82, .82), 'wall': (CORRUGATED, SAGE), 'frame': (MATTE, FRAME), 'roof': (TIN_ROOF, 12.0, (.80, .82, .82), 'gable', 6.0),
-              'repeat': 12.0},
+              'repeat': 12.0, 'segments': (1,)},
     'medium': {'rib': 2.0, 'crown': .5, 'over': PALE, 'wall': (SHEET, PALE), 'frame': (SHEET, (.30, .34, .38)), 'roof': (TIN_ROOF, 12.0, (.52, .54, .55), 'bow', 8.0),
                'repeat': 12.0},
-    'heavy': {'rib': 2.5, 'crown': .7, 'over': (.80, .79, .75), 'wall': (PANELS, PRECAST), 'frame': (PANELS, (.80, .79, .75)), 'roof': (TIN_ROOF, 12.0, (.40, .42, .44), 'bow', 9.0),
-              'repeat': 18.0},
-    'hard': {'rib': 2.5, 'crown': .9, 'over': (.88, .86, .82), 'wall': (BUNKER, RAW), 'frame': (BUNKER, (.88, .86, .82)), 'roof': (BUNKER, 18.0, (.90, .88, .84), 'arch', 9.0),
-             'repeat': 18.0},
+    'heavy': {'rib': 2.5, 'crown': .7, 'over': (.80, .79, .75), 'wall': (PANELS, PRECAST), 'frame': (PANELS, (.80, .79, .75)), 'roof': (TIN_ROOF, 12.0, (.40, .42, .44), 'plates', 9.0),
+              'repeat': 18.0, 'ribs': (5.4, 1.1), 'segments': (2,)},
+    'hard': {'rib': 2.5, 'crown': .9, 'over': (.88, .86, .82), 'wall': (BUNKER, RAW), 'frame': (BUNKER, (.88, .86, .82)), 'roof': ('structures/imperial/roof-pavers', 24.0, (.90, .88, .84), 'arch', 9.0),
+             'repeat': 18.0, 'ribs': (0.0, 0.0)},
 }
 
 
@@ -421,9 +422,21 @@ def hall_bay(rng, weight, kind, base):
 def hall_eave(rng, weight):
     """A hall's eave: a gutter along the wall's top under the roof's edge, in its frames' material and its roof's colour
     (the roof's edge; the frames' dark finish read as a row of dark pixels along it at a far zoom); across a gable end,
-    the tie under the gable."""
+    the tie under the gable. The heavier halls' outline from above is their own: a heavy one's frames end in buttress
+    heads that carry the roof's ribs, a hardened one's roof stands behind a notched blast parapet. Nothing of it reaches
+    lower than the gutter, over a wall's guns or doors."""
     out = .6 if weight in ('light', 'medium') else 1.0
-    cuboid('gutter', 0, W, -out, 0, -1.0, .2, HALLS[weight]['frame'][0], HALLS[weight]['roof'][2], omit='klr')
+    frame, over = HALLS[weight]['frame'][0], HALLS[weight]['over']
+    cuboid('gutter', 0, W, -out, 0, -1.0, .2, frame, HALLS[weight]['roof'][2], omit='klr')
+    if weight == 'heavy':
+        for x0, x1, side in ((0, 2.7, 'l'), (W-2.7, W, 'r')):  # Halves: the next bay's ends in the other.
+            section = [(-2.2, -1.0), (0, -1.0), (3.4, 5.6), (1.2, 5.6), (-2.2, 2.2)]
+            v = [(x, y, z) for x in (x0, x1) for y, z in section]
+            faces = [(0, 5, 9, 4)[::-1], (4, 9, 8, 3)[::-1], (3, 8, 7, 2)[::-1], (5, 6, 7, 8, 9) if side == 'l' else (4, 3, 2, 1, 0)]
+            add('buttress head', frame, over, v, faces)
+    elif weight == 'hard':
+        for x0, x1, top, hidden in ((0, 7.4, 4.4, 'bl'), (7.4, 16.6, 1.9, 'blr'), (16.6, W, 4.4, 'br')):  # The ends meet the next bay's.
+            cuboid('blast parapet', x0, x1, -1.8, 1.4, -.6, top, frame, over, omit=hidden)
 
 
 def hall_pieces(weight, kinds):
@@ -459,7 +472,7 @@ def variant(name, base, upper, roofs, roof, planar, fit, large_door, prefix='', 
         'largeDoor': large_door,
         'base': [run(['base-'+n for n in names], 'base-door') for names in base],
         'floor': [run(names) for names in upper],
-    }, {'material': roof[0], 'repeat': roof[1], 'inset': 0.0, 'heights': [0.3], 'aviationLights': True, **({'vault': vault} if vault else {}),
+    }, {'material': roof[0], 'repeat': roof[1], 'inset': 0.0 if vault else k.OFF_WALL, 'heights': [0.3], 'aviationLights': True, **({'vault': vault} if vault else {}),
         'runs': [k.run(roofs, planar)]}
 
 
@@ -470,7 +483,7 @@ def hall(weight, base, upper, large_door):
     look = HALLS[weight]
     material, repeat, pigment, shape, rise = look['roof']
     vault = k.vault(shape, rise, pigment, (look['wall'][0]+'#paint', look['wall'][1], look['repeat']), (look['frame'][0], look['over']),
-                    rib=(look['rib'], look['crown']))
+                    rib=look.get('ribs', (look['rib'], look['crown'])), segments=look.get('segments', (6, 3, 2)))
     return variant('default', base, upper, ['hall-eave'], (material, repeat), {look['wall'][0]: look['repeat']}, None, large_door,
                    prefix='hall-', inset=1.3, vault=vault)
 
@@ -498,8 +511,9 @@ KITS = {
         variant('alternative', (['plain', 'vent', 'plain', 'brace'], ['brace', 'plain', 'vent', 'plain']),
                 (['daylight', 'plain', 'daylight', 'vent'], ['plain', 'daylight', 'brace', 'daylight']), ['eave-plain', 'eave-pipe', 'eave-plain'],
                 (TIN_ROOF, 12.0), {CORRUGATED: 12.0},
-                [{'ridge-vent': [[0, 0, 0]]}, {'skylight': [[0, -6, 0], [0, 6, 0]]}, {'fan': [[-8, 6, 0]], 'skylight': [[3, -5, 0]]},
-                 {'ridge-vent': [[0, 8, 0]], 'fan': [[7, -8, 0]]}, {}],
+                [{'ridge-vent': [[0, 13, 0], [0, -13, 0]]}, {'skylight': [[0, -12, 0], [0, 12, 0]], 'fan': [[14, 0, 0]]},
+                 {'fan': [[-12, 9, 0], [-12, 2, 0]], 'skylight': [[6, -12, 0]]}, {'ridge-vent': [[-3, 13, 0]], 'fan': [[10, -10, 0]]},
+                 {'skylight': [[12, 0, 90], [-12, 0, 90]]}, {'ridge-vent': [[13, 0, 90]], 'fan': [[-11, -10, 0], [-11, 10, 0]]}],
                 k.door((DOOR, (.80, .84, .82), 12.0, True), (SHEET, FRAME), jamb=1.5, header=2.0, out=.7, depth=3.2, recess=.5, lintel=1.2,
                        panel=3.0, section=12.0, stripe=STRIPE, stripeHeight=1.4, windows=k.door_windows(3.2, 1.3, 7.3, 6.0), threshold=SILL, apron=3.0)),
     ]),
@@ -510,8 +524,9 @@ KITS = {
         variant('alternative', (['plain', 'vent', 'sign', 'plain'], ['sign', 'plain', 'plain', 'vent']),
                 (['windows', 'plain', 'windows', 'vent'], ['plain', 'windows', 'windows', 'plain']), ['fascia-plain', 'fascia-lights', 'fascia-plain'],
                 ('structures/buildings/light-roof', 18.0), {SHEET: 12.0},
-                [{'hvac': [[0, 0, 0]]}, {'skylights': [[0, 0, 0]]}, {'stack': [[-8, 7, 0]], 'skylights': [[3, -2, 90]]},
-                                             {'hvac': [[-4, 5, 90]], 'stack': [[9, -8, 0]]}, {}],
+                [{'hvac': [[2, 12, 0]], 'stack': [[-11, -10, 0]]}, {'skylights': [[0, -10, 0]], 'stack': [[-10, 11, 0]]},
+                 {'stack': [[-12, 8, 0], [-12, 1, 0]], 'skylights': [[10, 0, 90]]}, {'hvac': [[-12, 0, 90]], 'stack': [[11, -9, 0]]},
+                 {'skylights': [[0, 10, 0]], 'hvac': [[0, -12, 0]]}, {'hvac': [[12, 2, 90]], 'stack': [[-10, -11, 0]]}],
                 k.door((DOOR, (.86, .87, .86), 12.0, True), (SHEET, (.24, .26, .28)), jamb=1.8, header=2.6, out=.6, depth=3.2, recess=.7, lintel=1.8,
                        panel=3.0, section=18.0, stripe=STRIPE, stripeHeight=1.6, windows=k.door_windows(4.0, 1.5, 7.2, 6.0), threshold=SILL, apron=3.5)),
     ]),
@@ -522,8 +537,8 @@ KITS = {
         variant('alternative', (['plain', 'louvre', 'lamp', 'plain'], ['lamp', 'plain', 'plain', 'louvre']),
                 (['slits', 'plain', 'slits', 'louvre'], ['plain', 'slits', 'plain', 'slits']), ['parapet-plain', 'parapet-plain', 'parapet-tall'],
                 (DARK_ROOF, 24.0), {PANELS: 18.0},
-                [{'plant': [[0, 0, 0]]}, {'vents': [[0, 0, 0]]}, {'tank': [[0, 5, 0]], 'vents': [[0, -8, 0]]},
-                                              {'plant': [[-3, 4, 90]]}, {}],
+                [{'plant': [[0, 11, 0]], 'vents': [[0, -13, 0]]}, {'vents': [[0, 13, 0], [0, 6, 0]]}, {'tank': [[0, 12, 0]], 'vents': [[0, -13, 0]]},
+                 {'plant': [[-11, 0, 90]]}, {'tank': [[13, 0, 90]], 'vents': [[-13, 0, 90]]}, {'plant': [[0, -11, 0]], 'tank': [[0, 13, 0]]}],
                 k.door((MATTE, (.50, .53, .55)), (PANELS, (.80, .79, .75)), jamb=2.6, header=3.4, out=1.5, depth=3.4, recess=1.0, lintel=1.4,
                        panel=0.0, section=9.0, seam=(MATTE, (.26, .27, .28)), stripe=(HAZARD, (1, 1, 1), 5.0), stripeHeight=2.0, threshold=SILL, apron=4.0)),
     ]),
@@ -535,8 +550,8 @@ KITS = {
         variant('alternative', (['plain', 'rib', 'hazard', 'plain'], ['hazard', 'plain', 'rib', 'plain']),
                 (['slit', 'plain', 'rib', 'vent'], ['plain', 'slit', 'plain', 'rib']), ['slab-plain', 'slab-lamps', 'slab-plain'],
                 (DARK_ROOF, 24.0), {BUNKER: 18.0},
-                [{'cupola': [[0, 0, 0]]}, {'vent-block': [[0, 0, 0]]}, {'hatch': [[-7, 6, 0]], 'vent-block': [[6, -6, 90]]},
-                                                   {'cupola': [[-6, -5, 0]], 'hatch': [[8, 8, 0]]}, {}],
+                [{'cupola': [[0, 13, 0]], 'hatch': [[0, -13, 0]]}, {'vent-block': [[-9, 11, 0], [9, 11, 0]]}, {'hatch': [[-11, 9, 0]], 'vent-block': [[11, -8, 90]]},
+                 {'cupola': [[-9, -11, 0]], 'hatch': [[9, 12, 0]]}, {'vent-block': [[13, 0, 90]], 'cupola': [[-12, 5, 0]]}, {'hatch': [[-9, -12, 0], [9, 12, 0]]}],
                 k.door((ARMOUR, (1, 1, 1), 18.0), (BUNKER, (.90, .88, .84), 18.0), jamb=3.4, header=4.2, out=BATTER+1.2, depth=4.2, recess=1.4, lintel=1.0,
                        panel=6.0, section=10.0, seam=(YELLOW, (.75, .70, .55), 6.0), stripe=(HAZARD, (1, 1, 1), 6.0), stripeHeight=2.4,
                        threshold=SILL, apron=BATTER+1.5)),

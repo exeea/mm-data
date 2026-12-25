@@ -1,14 +1,11 @@
-"""Mobile structures (TO:AUE pp.75-82): the kit every mobile structure's body draws, and what it moves on.
+"""Mobile structures (TO:AUE pp.75-82): the kit every mobile structure's body draws.
 
-Run: blender -b --factory-startup --python mobile_structures.py   (or exec it in a running Blender: it builds in scenes
-of its own, `mobile-structure-pieces`, `mobile-tracks` and `mobile-jets`).
+Run: blender -b --factory-startup --python mobile_structures.py   (or exec it in a running Blender: it builds in a scene
+of its own, `mobile-structure-pieces`).
 Writes data/models/buildings/mobile/mobile-structure-pieces.glb and mobile-structure.json, a bays kit (GeneratedKit,
-BayKit) drawn for a mobile structure of any type and class, and two board objects the game stands under each of its
-hexes (BoardFeatures#mobile), turned to its facing (+Y the front): data/models/board/scenery/military/mobile-tracks.glb,
-a tracked one's undercarriage, its two lowest levels (a truck of two track runs in skirts, turning under a king-pin
-mount), and mobile-jets.glb, an airborne VTOL one's lift jets, one level (a ducted lift fan and three thrusters, each on
-a mount of its own). Their mounts meet the body within SAFE of the hex's middle, under it whatever its outline. A vessel
-moves on nothing drawn.
+BayKit) drawn for a mobile structure of any type and class. What it moves on, the board objects mobile-tracks and
+mobile-jets the game stands under each of its hexes, is built by tools/vehicle-assets/machines.py; a vessel moves on
+nothing drawn.
 
 The body is a vehicle's hull, not a building (after astra's concepts, 2026-11-30), its storeys' armour by role
 (PROFILES): the lowest on an undercut belly and a heavy belt with tow points and chevrons at its corners, the storeys
@@ -22,14 +19,10 @@ import math
 import sys
 from pathlib import Path
 
-import bpy
-
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import authored_examples as shared
 import civic_habitat as h
 import theme_kits as k
 from civic_habitat import add, cuboid, round_prism
-from glb_geometry import write_glb
 from theme_kits import LEVEL, W
 
 KIT = 'mobile-structure'
@@ -42,16 +35,12 @@ OLIVE = (1.0, 1.0, 1.0)  # The hull's paint as the turrets' material holds it: t
 TRIM = (.26, .28, .30)  # Rails, frames, lids: unpainted, darker than the plate.
 JOINT = (.18, .19, .20)  # The backing that shows in the plates' joints.
 DARK = (.16, .17, .18)
-GEAR = (.25, .26, .27)  # Running gear and jet steel, under the hull's shadow.
 STEEL_GREY = (.52, .54, .54)
 PALE = (.80, .80, .76)
 GROOVE = 3.0  # How deep a module's vertical edge is bevelled where it meets the next hex's (BayKit joints).
 SEAM = 9.0  # How far in from a module's walls the glacis under its roof reaches the deck.
 ROUND = 6.0  # A chamfered corner's facet piece, stretched to each facet.
 PLANAR = {PLATE: 12.0}
-MILITARY = k.DATA/'models/board/scenery/military'
-EXHAUST = (1.0, .55, .22)  # A thruster's flame, lit day and night.
-DOWNWASH = (.62, .84, 1.0)  # The lift fan's glow.
 
 
 # -- Hull ---------------------------------------------------------------------------------------------
@@ -226,16 +215,12 @@ def ring(x, y, z, r, sides, start=0.0):
     return [(x+r*math.cos(start+i*math.tau/sides), y+r*math.sin(start+i*math.tau/sides), z) for i in range(sides)]
 
 
-def frustum(name, x, y, z0, z1, r0, r1, key, colour, sides=12, cap=True, bottom=False, inward=False, start=0.0, **flags):
-    """A ring's sides from radius r0 at z0 to r1 at z1, facing out (or in); its top closed (cap), its bottom too."""
+def frustum(name, x, y, z0, z1, r0, r1, key, colour, sides=12, cap=True, start=0.0, **flags):
+    """A ring's sides from radius r0 at z0 to r1 at z1, facing out; its top closed (cap)."""
     verts = ring(x, y, z0, r0, sides, start)+ring(x, y, z1, r1, sides, start)
     faces = [(i, (i+1) % sides, (i+1) % sides+sides, i+sides) for i in range(sides)]
-    if inward:
-        faces = [tuple(reversed(f)) for f in faces]
     if cap and r1 > 0:
         faces.append(tuple(range(sides, 2*sides)))
-    if bottom and r0 > 0:
-        faces.append(tuple(reversed(range(sides))))
     add(name, key, colour, verts, faces, **flags)
 
 
@@ -422,168 +407,5 @@ def build_kit():
     k.build(KIT, folder='mobile', painted=lambda obj: obj.name.startswith('armour'))
 
 
-# -- What it moves on ---------------------------------------------------------------------------------
-
-# How far from a hex's middle what meets the body may reach, whatever the hex's outline: an Angled hex's smallest is the
-# hexagon of its noses, two thirds of the way to its sides' middles (KitOutline.NOSE), whose sides stand 20.8 from the
-# middle; toward a side's middle, its corner, there is more room (TOWARD_SIDE). The running gear below may reach past,
-# under the hull's edge, as a tank's tracks do.
-SAFE = 18.0
-TOWARD_SIDE = 16.0  # A mount's middle toward a side's middle: 3.6 round it stays 3.3 inside the nose's two walls.
-
-TRACK_X = 13.0  # Each track run's middle, east and west of the hex's.
-TRACK_HALF = 6.0  # Half a run's width.
-END_Y, END_Z, END_R = 16.0, 11.0, 11.0  # The loop's end wheels' centres and its radius: 22 high, 54 long.
-TRACK_BELT = 1.6
-ROAD_WHEELS = (-9.0, -3.0, 3.0, 9.0)
-CARRIAGE = 36.0  # Two levels: the truck, then its king-pin mount up to the body's foot.
-
-
-def loop(radius, arc):
-    """The belt's line round the loop, counter-clockwise seen from +x: the bottom run forward, up round the front."""
-    points = [(-END_Y+2*END_Y*i/10, END_Z-radius) for i in range(10)]
-    points += [(END_Y+radius*math.sin(a), END_Z-radius*math.cos(a)) for a in (math.pi*i/arc for i in range(arc))]
-    points += [(END_Y-2*END_Y*i/10, END_Z+radius) for i in range(10)]
-    points += [(-END_Y-radius*math.sin(a), END_Z+radius*math.cos(a)) for a in (math.pi*i/arc for i in range(arc))]
-    return points
-
-
-def x_cylinder(name, x0, x1, y, z, r, sides, key, colour, **flags):
-    ring_at = lambda x: [(x, y+r*math.cos(i*math.tau/sides), z+r*math.sin(i*math.tau/sides)) for i in range(sides)]
-    verts = ring_at(x0)+ring_at(x1)
-    faces = [(i, (i+1) % sides, (i+1) % sides+sides, i+sides) for i in range(sides)]
-    faces += [tuple(reversed(range(sides))), tuple(range(sides, 2*sides))]
-    add(name, key, colour, verts, faces, **flags)
-
-
-def track_run(cx, level):
-    x0, x1 = cx-TRACK_HALF, cx+TRACK_HALF
-    arc = 8 if level == 0 else 5
-    outer, inner = loop(END_R, arc), loop(END_R-TRACK_BELT, arc)
-    count = len(outer)
-    verts, faces = [], []
-    for x in (x0, x1):
-        verts += [(x, y, z) for y, z in outer]
-    for x in (x0, x1):
-        verts += [(x, y, z) for y, z in inner]
-    o0, o1, i0, i1 = 0, count, 2*count, 3*count
-    for i in range(count):
-        j = (i+1) % count
-        faces.append((o0+i, o0+j, o1+j, o1+i))  # The tread, facing out of the loop.
-        faces.append((i0+i, i1+i, i1+j, i0+j))  # Its inside, facing the wheels.
-        faces.append((o0+i, i0+i, i0+j, o0+j))  # The belt's edges.
-        faces.append((o1+i, o1+j, i1+j, i1+i))
-    add('track belt', MATTE, (.15, .15, .16), verts, faces)
-    sides = 14 if level == 0 else 8
-    wheel = (.36, .38, .33)
-    for y, r in ((-END_Y, END_R-TRACK_BELT-.2), (END_Y, END_R-TRACK_BELT-.6)):
-        x_cylinder('track end wheel', x0+.8, x1-.8, y, END_Z, r, sides, MATTE, wheel)
-    for y in ROAD_WHEELS:
-        x_cylinder('track road wheel', x0+.8, x1-.8, y, END_Z-END_R+TRACK_BELT+4.6, 4.6, sides, MATTE, wheel)
-    if level == 0:
-        a, b = (x1-.8, x1-.3) if cx > 0 else (x0+.3, x0+.8)
-        for y, r in ((-END_Y, 3.6), (END_Y, 3.2), *((y, 1.8) for y in ROAD_WHEELS)):
-            z = END_Z if abs(y) == END_Y else END_Z-END_R+TRACK_BELT+4.6
-            x_cylinder('track hub', a, b, y, z, r, 8, MATTE, DARK, detail=True)
-    # The run's frame between its wheels, so nothing shows through the loop.
-    cuboid('track frame', cx-.6, cx+.6, -END_Y, END_Y, END_Z-END_R+TRACK_BELT+2, END_Z+END_R-TRACK_BELT-1, MATTE, DARK, omit='bt')
-    # The armoured skirt over the run's outer side, down to its wheels' hubs, its ends cut back.
-    side = x1+.2 if cx > 0 else x0-1.2
-    length, top, low = END_Y+END_R, 2*END_R+1, END_Z
-    profile = [(-length+2, top), (length-2, top), (length-6, low), (-length+6, low)]
-    for x, flip in ((side, False), (side+1.0, True)):  # Its faces toward -x, then +x.
-        quad = [(x, y, z) for y, z in profile]
-        add('armour skirt', PLATE, OLIVE, quad[::-1] if flip else quad, [(0, 1, 2, 3)])
-    add('skirt edge', MATTE, TRIM, [(side, length-6, low), (side+1, length-6, low), (side+1, -length+6, low), (side, -length+6, low)],
-        [(0, 1, 2, 3)])
-
-
-def jack(foot, head, level):
-    """A hydraulic levelling jack from its foot up to its head: its barrel, then its polished rod."""
-    sides = 8 if level == 0 else 5
-    middle = tuple(foot[i]+(head[i]-foot[i])*.55 for i in range(3))
-    strut('jack barrel', foot, middle, 1.3, MATTE, GEAR, sides=sides)
-    strut('jack rod', middle, head, .65, MATTE, PALE, sides=sides)
-
-
-def build_tracks(level):
-    """A tracked structure's undercarriage under a hex, two levels: a truck of two track runs in their skirts, whose
-    bolster bears a slewing ring under the king-pin drum; four levelling jacks; the round flange that meets the body."""
-    sides = 24 if level == 0 else 10
-    for cx in (-TRACK_X, TRACK_X):
-        track_run(cx, level)
-    deck = 2*END_R+1
-    cuboid('chassis spine', -TRACK_X+TRACK_HALF+.4, TRACK_X-TRACK_HALF-.4, -END_Y, END_Y, 6, deck, MATTE, DARK, omit='b')
-    bolster = deck+2.4
-    cuboid('truck bolster', -TRACK_X-TRACK_HALF-1.2, TRACK_X+TRACK_HALF+1.2, -9, 9, deck, bolster, MATTE, GEAR, omit='b')
-    flange = CARRIAGE-2.4
-    frustum('slewing ring', 0, 0, bolster, bolster+2.2, 15.5, 15.0, MATTE, TRIM, sides=sides)
-    round_prism('king-pin drum', 0, 0, bolster+2.2, flange, 10.5, MATTE, GEAR, sides)
-    round_prism('armour mount flange', 0, 0, flange, CARRIAGE, SAFE-1, PLATE, OLIVE, sides)
-    for sx, sy in ((1, 1), (-1, 1), (-1, -1), (1, -1)):
-        jack((sx*17.5, sy*6.5, bolster), (sx*11, sy*11, flange), level)
-
-
-JET_LEVEL = 18.0
-FAN = 11.0  # The lift fan's cowl, round the hex's middle.
-THRUSTERS = 3  # Toward alternate sides' middles, a vectoring nozzle each.
-
-
-def build_jets(level):
-    """A VTOL structure's lift jets under a hex, one level: a ducted lift fan in its middle, hung from the body by its
-    gearbox's flange, and three vectoring thrusters toward alternate sides (TOWARD_SIDE), each in its gimbal on a pylon
-    and pad of its own; their flames and the fan's downwash lit."""
-    sides = 18 if level == 0 else 10
-    small = 12 if level == 0 else 8
-    # The lift fan: its cowl, its duct's inner wall and the lip between, its glow below, its fairing up to the gearbox.
-    frustum('fan cowl', 0, 0, 4.0, 11.0, FAN-.6, FAN, MATTE, GEAR, sides=sides, cap=False)
-    frustum('fan duct', 0, 0, 4.0, 11.0, FAN-1.8, FAN-1.8, MATTE, DARK, sides=sides, cap=False, inward=True)
-    outer, inner = ring(0, 0, 4.0, FAN-.6, sides), ring(0, 0, 4.0, FAN-1.8, sides)
-    add('fan lip', MATTE, TRIM, outer+inner, [(i, i+sides, (i+1) % sides+sides, (i+1) % sides) for i in range(sides)])
-    frustum('fan downwash', 0, 0, 0, 4.0, 6.0, FAN-2.0, MATTE, (1, 1, 1), sides=sides, cap=False, bottom=True, light=DOWNWASH)
-    frustum('armour fan fairing', 0, 0, 11.0, 13.6, FAN, 5.6, PLATE, OLIVE, sides=sides, cap=False)
-    round_prism('fan gearbox', 0, 0, 13.6, 16.6, 5.2, MATTE, GEAR, small)
-    round_prism('armour fan mount', 0, 0, 16.6, JET_LEVEL, 8.0, PLATE, OLIVE, small)
-    for i in range(THRUSTERS):
-        a = math.pi/2+i*math.tau/THRUSTERS
-        cx, cy = TOWARD_SIDE*math.cos(a), TOWARD_SIDE*math.sin(a)
-        frustum('thruster', cx, cy, 6.5, 11.6, 3.0, 3.4, MATTE, GEAR, sides=small)
-        frustum('nozzle', cx, cy, 5.0, 6.5, 2.5, 3.0, MATTE, DARK, sides=small, cap=False)
-        frustum('flame', cx, cy, 0, 5.0, .4, 2.3, MATTE, (1, 1, 1), sides=10 if level == 0 else 6, cap=False, light=EXHAUST)
-        round_prism('gimbal ring', cx, cy, 10.4, 11.8, 3.9, MATTE, TRIM, small)
-        round_prism('thruster pylon', cx, cy, 11.8, 16.6, 1.8, MATTE, GEAR, 8 if level == 0 else 6)
-        round_prism('armour thruster pad', cx, cy, 16.6, JET_LEVEL, 3.4, PLATE, OLIVE, small)
-        if level == 0:
-            strut('feed line', (cx*.45, cy*.45, 17.2), (cx*.86, cy*.86, 13.0), .45, MATTE, DARK, sides=6)
-
-
-def write_object(name, build):
-    """A board object: one piece at two levels of detail, in a scene of its own, its own file under scenery/military."""
-    levels = {}
-    for level in (0, 1):
-        shared.fresh(name)
-        h.bins.clear()
-        h.fixtures.clear()
-        build(level)
-        h.flush()
-        for obj in shared.objects:
-            obj['module'] = name
-        bpy.context.view_layer.update()
-        model = shared.export_model(list(shared.objects), name, level=level, exact=True)
-        model['nodes'][0]['id'] = name
-        for material in model['materials']:
-            for texture in material['textures']:
-                # Its maps lie two folders up, beside models/board's other objects.
-                texture['filename'] = texture['filename'].replace('../../board/textures/', '../../textures/')
-        levels[level] = {'meshes': model['meshes'], 'nodes': model['nodes'], 'materials': model['materials']}
-        print('PIECE', name, f'lod{level}', sum(len(p['indices'])//3 for m in model['meshes'] for p in m['parts']))
-    path = MILITARY/f'{name}.glb'
-    path.parent.mkdir(parents=True, exist_ok=True)
-    write_glb(path, levels=levels)
-    print('RESULT', path, path.stat().st_size, 'bytes')
-
-
 if __name__ == '__main__':
     build_kit()
-    write_object('mobile-tracks', build_tracks)
-    write_object('mobile-jets', build_jets)

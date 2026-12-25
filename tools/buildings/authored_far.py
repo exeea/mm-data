@@ -1,124 +1,50 @@
-"""Rebuild the two distant levels of a free-standing authored building.
+"""Rebuild the two distant levels of a free-standing authored building from its near one.
 
     python authored_far.py [heritage-cathedral ...]
 
-The first filters small hidden parts or keeps the theme's own model. The second uses
-the same visible-surface selection as the bay kits. Neither step writes texture data.
+far_simplify.py makes both out of the near level's own surfaces, materials and colours, judged by pictures of it at the
+sizes the game switches at. Neither step writes texture data. Run it after a building's script rewrites its near level, and
+after tools/face_overlaps.py --fix has parted that level's faces. The far levels come out parted.
 """
+import functools
 import json
-import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
-from functools import partial
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent/'blender/mm_materials'))
+sys.path[:0] = [str(HERE.parent/'blender/mm_materials'), str(HERE.parent)]
 import building_lod  # noqa: E402
+import face_overlaps  # noqa: E402
 import far_levels as fl  # noqa: E402
+import far_simplify  # noqa: E402
 import glb  # noqa: E402
+from tres import read_material  # noqa: E402
 
 AUTHORED = HERE.parents[1]/'data/models/buildings/authored'
 # The buildings whose far levels this makes.
-BUILDINGS = ('heritage-administrative-offices', 'heritage-cathedral', 'heritage-church', 'heritage-commercial-center',
-             'heritage-government-hall', 'heritage-medical-center', 'heritage-transit-terminal',
+BUILDINGS = ('civic-arena', 'civic-church', 'civic-citadel', 'civic-commercial-center', 'civic-habitat', 'civic-habitat2',
+             'civic-industrial-works', 'civic-medical-center', 'civic-offices', 'civic-tower', 'classic-church',
+             'frontier-cargo-terminal', 'frontier-command-comms', 'frontier-fabrication-workshop', 'frontier-hydroponics',
+             'frontier-medical-center', 'frontier-power-plant', 'frontier-trade-exchange',
+             'heritage-administrative-offices', 'heritage-cathedral', 'heritage-church', 'heritage-commercial-center',
+             'heritage-government-hall', 'heritage-medical-center', 'heritage-transit-terminal', 'hpg-headquarters',
              'imperial-administrative-offices', 'imperial-commercial-center', 'imperial-courtyard-habitat',
              'imperial-government-hall', 'imperial-industrial-works', 'imperial-medical-center', 'imperial-transit-terminal',
-             'frontier-cargo-terminal', 'frontier-command-comms', 'frontier-fabrication-workshop', 'frontier-hydroponics',
-             'frontier-medical-center', 'frontier-power-plant', 'frontier-trade-exchange', 'civic-commercial-center',
-             'civic-habitat2', 'civic-industrial-works', 'civic-medical-center', 'civic-offices')
-LEVEL_PIXELS = {1: 88.0, 2: 26.4}  # The largest size each level shows: TreeLod.PROPS and its 10 % hysteresis.
-PROPS_SIDE = 415.0  # The longest side that counts (TreeLod.PROPS_SIDE).
-# Where a camera looks at a building from at the first far level's sizes, (elevation, azimuth) in degrees: the orbit
-# camera's 10 to 90 degrees and a free-flight eye's gaze up to 10 degrees from below, every 15 degrees round.
-SIGHTS = [(e, a) for e in (-10, -5, 0, 10, 20, 35.26, 50, 65, 80) for a in range(0, 360, 15)]+[(90, 0)]
-SIGHT_SAMPLES = 4  # Depth samples a pixel along each side, at the largest size the first far level shows.
-FAINTEST = 2.0  # A piece no longer than this corner to corner, in pixels, is left out of the first far level.
-# Each building's lightest first far level that looks as its near level at the switch, measured against the near level
-# by day and by night: its own speck length (a garden under glass is specks, together an area), or THEME.
-THEME = 'theme'
-FAINTER = {'civic-commercial-center': THEME, 'civic-habitat2': 3.0, 'civic-industrial-works': 3.0,
-           'civic-medical-center': 3.0, 'civic-offices': THEME, 'frontier-cargo-terminal': 4.0,
-           'frontier-command-comms': 3.0, 'frontier-fabrication-workshop': 3.0, 'frontier-hydroponics': 0.0,
-           'frontier-medical-center': 3.0, 'frontier-power-plant': 4.0, 'frontier-trade-exchange': 4.0,
-           'heritage-church': 3.0, 'heritage-transit-terminal': THEME, 'imperial-administrative-offices': THEME,
-           'imperial-commercial-center': 3.0, 'imperial-courtyard-habitat': 3.0, 'imperial-government-hall': 3.0,
-           'imperial-industrial-works': 3.0, 'imperial-medical-center': THEME}
-
-
-def nearest(pos, chosen, hides, forward, right, up, scale, tolerance):
-    """One view's depth buffer over the triangles chosen (indices into pos, (N,3,3)), drawn by those of them that hide:
-    whether each chosen triangle is the nearest (or as near, within tolerance) at a sample or at its centroid."""
-    xy = np.stack([pos[chosen]@right, pos[chosen]@up], axis=-1)*scale
-    corner = xy.reshape(-1, 2).min(axis=0)-1
-    xy -= corner
-    width, height = np.ceil(xy.reshape(-1, 2).max(axis=0)).astype(int)+2
-    depth = pos[chosen]@forward
-    closest = np.full(width*height, np.inf)
-    hiding = np.flatnonzero(hides[chosen])
-    for t, sample, inside, w in fl.covering(xy[hiding], width, height):
-        t = hiding[t]
-        np.minimum.at(closest, sample[inside], sum(w[k]*depth[t, k, None] for k in range(3))[inside])
-    c = pos[chosen].mean(axis=1)
-    at = (np.clip(((c@up)*scale-corner[1]).astype(int), 0, height-1)*width
-          + np.clip(((c@right)*scale-corner[0]).astype(int), 0, width-1))
-    shown = c@forward <= closest[at]+tolerance
-    for t, sample, inside, w in fl.covering(xy, width, height):
-        d = sum(w[k]*depth[t, k, None] for k in range(3))
-        shown[t] |= (inside & (d <= closest[sample]+tolerance)).any(axis=1)
-    return shown
-
-
-def seen_from(pos, front, hides, both, ground, pixel, chosen):
-    """in_sight for the sights chosen."""
-    shown = np.zeros(len(pos), dtype=bool)
-    for elevation, azimuth in chosen:
-        forward, right, up = fl.frame(elevation, azimuth)
-        facing = np.flatnonzero(((front@forward < 0) | both) & ~ground)
-        shown[facing[nearest(pos, facing, hides, forward, right, up, SIGHT_SAMPLES/pixel, .02*pixel)]] = True
-    return shown
-
-
-def in_sight(near, materials, pixel):
-    """Which near triangles some sight (SIGHTS) shows, at SIGHT_SAMPLES depth samples a pixel: the nearest (or as near,
-    within a fiftieth of a pixel) at a sample or at its centroid. A face is the side its winding makes
-    (counter-clockwise), as GL culls; a double-sided material shows both. What lets the sky through (blended glass,
-    cut-out leaves) hides nothing; the underside of the ground floor shows to no eye. The sights run in parallel."""
-    pos = near['pos']
-    front = np.cross(pos[:, 1]-pos[:, 0], pos[:, 2]-pos[:, 0])
-    hides = ~np.isin(near['mat'], [m['id'] for m in materials if m.get('alphaMode') == 'BLEND' or 'alphaTest' in m])
-    both = np.isin(near['mat'], [m['id'] for m in materials if m.get('doubleSided')])
-    ground = (pos[..., 2].max(axis=1) <= pos[..., 2].min()+1e-3*pixel) & (front[:, 2] < 0)
-    workers = min(8, os.cpu_count() or 1)
-    with ProcessPoolExecutor(workers) as pool:
-        return np.logical_or.reduce(list(pool.map(partial(seen_from, pos, front, hides, both, ground, pixel),
-                                                  [SIGHTS[k::workers] for k in range(workers)])))
-
-
-def first_level(near, materials, lights, side, faintest, sights=in_sight):
-    """The first far level: the near triangles some sight shows, in their own materials ([(vertices, triangles,
-    material)] as rewrite takes them), but for specks: pieces (welded, connected triangles) no longer than `faintest`
-    pixels corner to corner, which draw a few pixels at most; what glows (a lamp, a lit window) stays whatever its size.
-    A thin piece stays when it is long: a mast a tenth of a pixel wide still draws a line where it crosses pixel
-    centres."""
-    pixel = min(side, PROPS_SIDE)/LEVEL_PIXELS[1]
-    pos = near['pos']
-    piece = building_lod.connected_pieces(pos.reshape(-1, 3), np.arange(pos.size//3).reshape(-1, 3))[::3]
-    _, piece = np.unique(piece, return_inverse=True)
-    low, high = np.full((piece.max()+1, 3), np.inf), np.full((piece.max()+1, 3), -np.inf)
-    np.minimum.at(low, piece, pos.min(axis=1))
-    np.maximum.at(high, piece, pos.max(axis=1))
-    long = (np.linalg.norm(high-low, axis=1) > faintest*pixel)[piece]
-    kept = sights(near, materials, pixel) & (long | np.isin(near['mat'], lights))
-    parts = []
-    for key in np.unique(near['mat'][kept]).tolist():
-        chosen = kept & (near['mat'] == key)
-        rows = np.concatenate([near[k][chosen] for k in ('pos', 'nrm', 'col', 'uv')], axis=-1).reshape(-1, 12)
-        vertices, triangles = np.unique(rows, axis=0, return_inverse=True)
-        parts.append((vertices, triangles.reshape(-1, 3), key))
-    return parts
+             'neo-futurist-arena')
+# The game cuts these buildings into hexes, whose width on screen picks the level (BoardIndustrial.level): the units of the
+# largest pixel each level shows at, with TreeLod.PROPS and its 10 % hysteresis.
+PIXEL = {1: 83.125/88, 2: 83.125/26.4}
+SAMPLES = {1: 1, 2: 3}  # A pixel's samples along each side.
+PICTURE = 700  # The most samples across a picture: only the HPG is too large for the rest.
+SHARE = .4  # Of the triangles of the level before,
+MOST = {1: 12000, 2: 4000}  # and no more than this for a building of up to five hexes; the HPG gets more by its size.
+CELL = {1: 1.0, 2: 1.6}  # Windows closer than this many pixels become one.
+# Lattice masts, (foot, height of a bay). Their members are a tenth of the second level's pixel and would show as loose dots.
+MASTS = {'civic-tower': (410, 6.25)}
 
 
 def rewrite(path, levels):
@@ -253,64 +179,125 @@ def near_level(path):
     return near, model['materials']
 
 
-def theme_level(path):
-    """The first far level the file holds, as its theme script wrote it, in the form rewrite takes ([(vertices, triangles,
-    material)]): each primitive with only the vertices its triangles use (the theme scripts' levels share one buffer)."""
-    doc, binary = glb.read_glb(path)
-    root = next(i for i in doc['scenes'][0]['nodes'] if doc['nodes'][i].get('name') == f'{path.stem}-lod1')
+@functools.lru_cache(None)
+def mean_colour(path):
+    """A texture's mean, linear."""
+    texels = np.asarray(Image.open(path).convert('RGB').resize((64, 64), Image.BOX), dtype=float)/255
+    return np.where(texels <= .04045, texels/12.92, ((texels+.055)/1.055)**2.4).reshape(-1, 3).mean(axis=0)
 
-    def data(index):
-        a = doc['accessors'][index]
-        view = doc['bufferViews'][a['bufferView']]
-        width = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}[a['type']]
-        dtype = {5126: '<f4', 5125: '<u4', 5123: '<u2', 5121: 'u1'}[a['componentType']]
-        assert a['componentType'] in (5125, 5123, 5121) or (a['componentType'] == 5126 and not a.get('normalized'))
-        start = view.get('byteOffset', 0)+a.get('byteOffset', 0)
-        return np.frombuffer(binary, dtype, a['count']*width, start).reshape(a['count'], width)
 
+def paint(material):
+    """A material's look for the pictures: (its mean albedo, its light), linear."""
+    key = material['id']
+    file = fl.TEXTURES/(key.split('#')[0]+'.tres')
+    source = read_material(file, fl.TEXTURES) if file.is_file() else None
+    albedo, light = np.array(material['diffuse'][:3], dtype=float), np.array(material.get('emissive', [0, 0, 0]), dtype=float)
+    if source:
+        albedo = albedo*mean_colour(source['albedo'])
+    if material.get('extras', {}).get('mmEmission') == 'off' or '#emission-off' in key:
+        light = np.zeros(3)
+    elif source and source['emission'] is not None:
+        light = (light if light.any() else np.ones(3))*mean_colour(source['emission'])
+    return albedo, light
+
+
+def parts_of(soup, materials):
+    """A soup as rewrite takes it: [(vertices, triangles, material)], corners that agree in everything shared. The materials
+    keep the near model's order: where a pane and its wall come to one depth, what is drawn last shows."""
     parts = []
-    for child in doc['nodes'][root].get('children', []):
-        node = doc['nodes'][child]
-        assert not {'translation', 'rotation', 'scale', 'matrix', 'children'} & node.keys()
-        for primitive in doc['meshes'][node['mesh']]['primitives']:
-            pos, nrm, col, uv = (data(primitive['attributes'][key]).astype(float)
-                                 for key in ('POSITION', 'NORMAL', 'COLOR_0', 'TEXCOORD_0'))
-            used, triangles = np.unique(data(primitive['indices']).ravel(), return_inverse=True)
-            # glTF is Y up.
-            vertices = np.column_stack((pos[:, 0], -pos[:, 2], pos[:, 1], nrm[:, 0], -nrm[:, 2], nrm[:, 1], col, uv))[used]
-            parts.append((vertices, triangles.reshape(-1, 3), doc['materials'][primitive['material']]['name']))
+    for key in materials:
+        chosen = soup['mat'] == key
+        if not chosen.any():
+            continue
+        rows = np.concatenate([soup[k][chosen] for k in ('pos', 'nrm', 'col', 'uv')], axis=-1).reshape(-1, 12)
+        vertices, triangles = np.unique(rows, axis=0, return_inverse=True)
+        parts.append((vertices, triangles.reshape(-1, 3), key))
     return parts
 
 
-def second_level(parts, materials):
-    triangles = np.concatenate([vertices[indices] for vertices, indices, _ in parts])
-    piece = {'pos': triangles[..., :3], 'nrm': triangles[..., 3:6],
-             'mat': np.concatenate([np.full(len(indices), key) for _, indices, key in parts])}
-    span = np.ptp(piece['pos'].reshape(-1, 3)[:, :2], axis=0).max()
-    kept = fl.distant(piece, materials, min(span, PROPS_SIDE)/LEVEL_PIXELS[2])
-    result = []
-    offset = 0
-    for vertices, indices, key in parts:
-        chosen = indices[kept[offset:offset+len(indices)]]
-        offset += len(indices)
-        if len(chosen):
-            used, new = np.unique(chosen, return_inverse=True)
-            result.append((vertices[used], new.reshape(-1, 3), key))
-    return result
+def closed_mast(soup, foot, bay):
+    """The soup with the lattice above foot as solid bays, half as wide and each in the paint most of it has. Lamps stay."""
+    height = soup['pos'][..., 2].mean(axis=1)
+    lattice = height > foot
+    lamps = lattice & np.array([building_lod.is_lit(key) for key in soup['mat']])
+    area = np.linalg.norm(far_simplify.cross(soup['pos']), axis=1)
+    out = {key: [value[~lattice | lamps]] for key, value in soup.items()}
+    for k in range(int(np.ceil((soup['pos'][..., 2].max()-foot)/bay))):
+        mine = np.flatnonzero(lattice & (soup['mat'] == 'structures/common/painted-steel') & (np.floor((height-foot)/bay) == k))
+        paints = np.unique(soup['col'][mine].mean(axis=1).round(2), axis=0, return_inverse=True)[1].ravel()
+        mine = mine[paints == np.bincount(paints, area[mine]).argmax()]
+        radius = max(1.5, .5*np.linalg.norm(soup['pos'][mine, :, :2], axis=-1).max())
+        ring = [(radius*np.cos(a), radius*np.sin(a)) for a in np.pi/2+np.arange(3)*2*np.pi/3]
+        low, high = foot+k*bay, min(foot+(k+1)*bay, soup['pos'][..., 2].max())
+        for p, q in zip(ring, ring[1:]+ring[:1]):
+            quad = np.array([(*p, low), (*q, low), (*q, high), (*p, high)])
+            normal = far_simplify.unit(np.cross(quad[1]-quad[0], quad[2]-quad[0]))
+            for corners in (quad[[0, 1, 2]], quad[[0, 2, 3]]):
+                for key, value in dict(pos=corners, nrm=np.tile(normal, (3, 1)), col=np.tile(soup['col'][mine].mean(axis=(0, 1)), (3, 1)),
+                                       uv=corners[:, 1:]/18, mat=soup['mat'][mine[0]]).items():
+                    out[key].append(np.asarray(value)[None])
+    return {key: np.concatenate(value) for key, value in out.items()}
+
+
+def part_overlaps(path, levels):
+    """Lift each far triangle that lies in the plane of a larger one and looks different, until no two compete for one depth.
+    Triangle by triangle, as the crack that leaves is a twentieth of a pixel."""
+    for _ in range(8):
+        doc, blob = face_overlaps.load(path)
+        drawn = face_overlaps.groups(path, doc)
+        lifted = False
+        for level, parts in levels.items():
+            faces = face_overlaps.Faces(doc, blob, drawn[f'lod{level}'])
+            rivals, step = {}, {}
+            for *_, i, j in faces.overlaps():
+                rivals.setdefault(i, []).append(j), rivals.setdefault(j, []).append(i)
+            first = np.cumsum([0]+[len(triangles) for _, triangles, _ in parts])
+            for k in sorted(rivals, key=lambda k: (-faces.area[k], k)):
+                step[k] = 1+max((step[r] for r in rivals[k] if r in step), default=-1)
+                if not step[k]:
+                    continue
+                part = np.searchsorted(first, faces.order[k], 'right')-1
+                vertices, triangles, key = parts[part]
+                triangle = faces.order[k]-first[part]
+                corners = vertices[triangles[triangle]]
+                x, y, z = faces.n[k]*face_overlaps.LIFT*step[k]  # glTF is Y up.
+                corners[:, :3] += x, -z, y
+                triangles[triangle] = len(vertices)+np.arange(3)
+                parts[part] = np.concatenate([vertices, corners]), triangles, key
+                lifted = True
+        if not lifted:
+            return
+        rewrite(path, levels)
 
 
 def build(stem):
     path = AUTHORED/(stem+'.glb')
     near, materials = near_level(path)
-    points = near['pos'].reshape(-1, 3)
-    side = float(max(np.ptp(points[:, 0]), np.ptp(points[:, 1])))
-    faintest = FAINTER.get(stem, FAINTEST)
-    middle = theme_level(path) if faintest == THEME else first_level(near, materials, fl.lights(materials), side, faintest)
-    levels = {1: middle, 2: second_level(middle, materials)}
+    looks = {m['id']: paint(m) for m in materials}
+    windows = {key for key in looks if building_lod.is_lit(key)}
+    clear = {m['id'] for m in materials if m.get('alphaMode') == 'BLEND'}
+    cards = {m['id'] for m in materials if 'alphaTest' in m}
+    # See-through glass stays as it is: behind it the pictures show what stands there.
+    count, levels, glass = {0: len(near['pos'])}, {}, np.isin(near['mat'], list(clear))
+    near, glass = far_simplify.take(near, ~glass), far_simplify.take(near, glass)
+    span = np.ptp(near['pos'].reshape(-1, 3), axis=0).max()
+    for level, pixel in PIXEL.items():
+        pixel = max(pixel, span/PICTURE)
+        samples = max(1, min(SAMPLES[level], int(PICTURE*pixel/span)))
+        budget = int(min(MOST[level]*max(1, span/415), SHARE*count[level-1]))
+        if level == 2 and stem in MASTS:
+            near = closed_mast(near, *MASTS[stem])
+        # At the second a window's reveal is a third of a pixel: the panes lie flush on a closed wall.
+        soup = far_simplify.far_level(near, looks, windows, cards, pixel, samples, budget-len(glass['pos']), CELL[level],
+                                      flush=level == 2)
+        soup = {key: np.concatenate([soup[key], glass[key]]) for key in soup}
+        count[level], levels[level] = len(soup['pos']), parts_of(soup, looks)
     rewrite(path, levels)
-    return {'near': len(near['pos']), **{f'lod{level}': sum(len(t) for _, t, _ in parts) for level, parts in levels.items()}}
+    part_overlaps(path, levels)
+    return stem, count
 
 
 if __name__ == '__main__':
-    for stem in sys.argv[1:] or BUILDINGS:
-        print('FAR', stem, build(stem), flush=True)
+    with ProcessPoolExecutor(3) as pool:
+        for stem, count in pool.map(build, sys.argv[1:] or BUILDINGS):
+            print('FAR', stem, *count.values(), flush=True)

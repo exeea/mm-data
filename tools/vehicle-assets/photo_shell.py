@@ -225,40 +225,27 @@ def board_material(key, depth):
         material['alphaTest'] = .5
     elif key.endswith('#glass'):
         material.update(alphaMode='BLEND', doubleSided=True)
+    elif '#emission-' in key:  # A lamp, as the buildings' exporter names it: its light, and #night when it is lit after dark.
+        material['emissive'] = [float(v) for v in key.split('#emission-')[1].split('#')[0].split('-')]
+        if key.endswith('#night'):
+            material['extras'] = {'mmEmission': 'night'}
     return material
 
 
-def carried(name, level, stride=12):
-    """The container a port machine carries, where seaport/container-placements.json puts it: its meshes, its parts,
-    its materials and the colour slot it keeps (None for a fixed colour)."""
+def carried(name, level):
+    """The containers a port machine carries, where seaport/container-placements.json puts them, as the container
+    builder draws one at this level: its meshes, its parts, its materials and the colour slot it keeps."""
     import sys
-    sys.path.insert(0, str(TOOLS))
-    from glb_geometry import read_glb
-    meshes, parts, materials, slots = [], [], [], []
+    sys.path.insert(0, str(TOOLS/'board-models/seaport'))
+    import build_container_lods as containers
     places = json.loads((TOOLS/'board-models/seaport/container-placements.json').read_text(encoding='utf-8')).get(name, ())
-    for index, place in enumerate(places):
-        container = read_glb(BOARD/'scenery/seaport/yard/container.glb', level=(0, 2, 3)[level])
-        own = container['extras']['mmColourSlots'][0]
-        base_colour = [int(own['colour'][i:i+2], 16)/255 for i in (1, 3, 5)]
-        c, s = math.cos(math.radians(place['rotation'])), math.sin(math.radians(place['rotation']))
-        for source in container['meshes']:
-            vertices = list(source['vertices'])
-            for v in range(len(vertices)//stride):
-                at = v*stride
-                x, y, nx, ny = vertices[at], vertices[at+1], vertices[at+3], vertices[at+4]
-                vertices[at], vertices[at+1], vertices[at+2] = x*c-y*s+place['center'][0], x*s+y*c+place['center'][1], vertices[at+2]+place['center'][2]
-                vertices[at+3], vertices[at+4] = nx*c-ny*s, nx*s+ny*c
-                if source['slots'][v]:
-                    for k in range(3):
-                        vertices[at+6+k] = min(1.0, vertices[at+6+k]*place['colour'][k]/base_colour[k])
-            meshes.append({'attributes': source['attributes'], 'vertices': vertices,
-                           'slots': [place['slot'] if own_slot else 0 for own_slot in source['slots']],
-                           'parts': [{**part, 'id': f"{name}-{part['id']}-{index}"} for part in source['parts']]})
-        for node in container['nodes']:
-            parts += [{'meshpartid': f"{name}-{part['meshpartid']}-{index}", 'materialid': part['materialid']} for part in node['parts']]
-        for material in container['materials']:
-            if any(part['materialid'] == material['id'] for part in parts) and material['id'] not in [m['id'] for m in materials]:
-                materials.append(material)
-        if place['slot']:
-            slots.append({'name': 'Container', 'colour': '#%02x%02x%02x' % tuple(round(255*v) for v in place['colour']), 'presets': own['presets']})
-    return meshes, parts, materials, slots
+    if not places:
+        return [], [], [], []
+    near, mesh = containers.sources(), containers.Mesh()
+    for place in places:
+        containers.add_container(mesh, place, containers.prop_pieces(near, place, level))
+    presets = containers.read_glb(BOARD/'scenery/seaport/yard/container.glb')['extras']['mmColourSlots'][0]['presets']
+    slots = [{'name': 'Container', 'colour': '#%02x%02x%02x' % tuple(round(255*v) for v in place['colour']), 'presets': presets}
+             for place in places if place['slot']]
+    model = mesh.model(name, containers.materials_of(near))
+    return model['meshes'], model['nodes'][0]['parts'], model['materials'], slots

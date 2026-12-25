@@ -10,39 +10,40 @@
     "bandEnd": 1.75,
     "varyBays": true,
     "fittings": [
-      {"vent-cowl": [[-7, 8, 0]], "hatch": [[8, -7, 0]]},
-      {"plant": [[0, 2, 0]]},
-      {"vent-cowl": [[6, 6, 90], [-8, -7, 0]]},
-      {"hatch": [[0, 0, 0]]},
-      {"plant": [[-4, -5, 90]], "vent-cowl": [[9, 9, 0]]},
-      {}
-    ]
+      {"vent-cowl": [[-9, 11, 0]], "hatch": [[9, -12, 0]]},
+      {"plant": [[0, 11, 0]], "hatch": [[0, -14, 0]]},
+      {"vent-cowl": [[12, 5, 90], [-9, -11, 0]]},
+      {"hatch": [[-10, 11, 0]], "vent-cowl": [[9, 11, 0]]},
+      {"plant": [[-11, 0, 90]], "vent-cowl": [[11, 8, 0]]},
+      {"hatch": [[-9, -12, 0], [12, 7, 0]]}
+    ],
+    "hull": true
   },
   "roofs": {
     "vault": {
-      "material": "structures/common/ferrocrete",
-      "repeat": 18.0,
+      "material": "structures/buildings/fortress-roof",
+      "repeat": 24.0,
       "inset": 0.0,
       "heights": [0.3],
       "aviationLights": true,
       "vault": {
         "shape": "arch",
         "rise": 9.0,
-        "segments": [6, 6],
+        "segments": [6, 3, 2],
         "gable": {"material": "structures/common/ferrocrete#paint", "repeat": 18.0, "tint": "#f7f5ed"},
         "trim": {"material": "structures/common/satin-steel", "repeat": 12.0, "tint": "#707885"},
         "verge": 0.9,
         "ribPitch": 24.0,
         "ribWidth": 2.2,
         "ribHeight": 0.9,
-        "tint": "#d1cfc7"
+        "tint": "#ffffff"
       },
       "runs": [{"bays": ["eave", "eave-lamps", "eave"]}]
     },
     "flat": {
       "material": "structures/buildings/fortress-roof",
       "repeat": 24.0,
-      "inset": 0.0,
+      "inset": 0.15,
       "heights": [0.3],
       "aviationLights": true,
       "runs": [{"bays": ["parapet", "parapet-lamps", "parapet"]}]

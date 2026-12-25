@@ -16,16 +16,16 @@ from mathutils import Vector
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path[:0] = [str(HERE), str(ROOT / 'tools')]
+from build_forest import APPLES, branch_paths, crown_order, enter, quad, record, welder, winter  # noqa: E402
 from build_trees import materials  # noqa: E402
-from glb_geometry import read_glb, write_glb  # noqa: E402
+from glb_geometry import write_glb  # noqa: E402
 
 BOARD = ROOT / 'data/models/board'
-MANIFEST = ROOT / 'tools/board-models/manifest.json'
 SOURCE = HERE / 'sources/orchards.blend'
 BUDGETS = (34000, 10000, 3200)
 LEAF_TINT = (.88, .96, .81)
 MATERIAL = dict(bark_role='bark', bark_maps=('albedo', 'normal', 'orm'), leaves=LEAF_TINT,
-                cutout='orchard', snow_cutout='broadleaf')
+                cutout='orchard', winter=False)
 
 
 def crown_sample(polygons, count, position=lambda p: p.center):
@@ -44,6 +44,12 @@ def crown_sample(polygons, count, position=lambda p: p.center):
         for i, point in enumerate(centres):
             distance[i] = min(distance[i], (point - centres[index]).length_squared)
     return [polygons[i] for i in sorted(chosen)]
+
+
+def crown_sprays(leaves, height):
+    """The sprays above the pruned trunk."""
+    return [p for p in leaves.polygons if p.center.z >= height * .40
+            and min(leaves.vertices[i].co.z for i in p.vertices) >= height * .34]
 
 
 def branch_splines(source, height, lod):
@@ -104,13 +110,13 @@ def branch_mesh(scene, source, height, lod):
         bpy.data.curves.remove(data)
 
 
-def apples(scene, tree, height, lod, vertex, bark):
-    """Hang rounded fruit along retained outer twigs, with the same anchors across LODs."""
+def apples(scene, tree, height, lod, vertex, bark, picked=1):
+    """Hang rounded fruit along retained outer twigs, with the same anchors across LODs; one in `picked` is left."""
     tips = [p for s in branch_splines(tree, height, 0)
             if max(p.radius for p in s.bezier_points) < .18 for p in s.bezier_points[-3:]]
     tips = [p for p in tips if height * .46 < p.co.z < height * .88
             and math.hypot(p.co.x, p.co.y) > height * .14]
-    count = 72 if scene['mm_asset'].endswith('young') else 144
+    count = (72 if scene['mm_asset'].endswith('young') else 144) // picked
     tips = crown_sample(tips, count, lambda p: p.co)
     if lod:
         tips = crown_sample(tips, count * (3 - lod) // 3, lambda p: p.co)
@@ -173,20 +179,8 @@ def model(scene, lod):
     leaves = next(obj.data for obj in scene.objects if obj.type == 'MESH')
     height = max(v.co.z for v in leaves.vertices)
     scale, width, lean = 30 / height, scene['mm_width'], scene.get('mm_lean', 0)
-    vertices, bark, canopy = [], [], []
-    # Index shared bark vertices by all attributes so the game stays within its 16-bit vertex limit.
-    unique = {}
-
-    def vertex(point, normal, color, uv):
-        normal = Vector((normal.x / width, normal.y / width, normal.z - lean * normal.x / width)).normalized()
-        value = (point.x * scale * width + point.z * scale * lean, point.y * scale * width,
-                 max(0, point.z * scale), *normal, *color, 1, *uv)
-        key = tuple(round(v, 7) for v in value)
-        if key not in unique:
-            unique[key] = len(vertices) // 12
-            vertices.extend(value)
-        return unique[key]
-
+    vertices, vertex = welder(scale, width, lean)
+    bark, canopy = [], []
     mesh = branch_mesh(scene, tree, height, lod)
     try:
         for triangle in mesh.loop_triangles:
@@ -197,8 +191,7 @@ def model(scene, lod):
                 bark.append(vertex(v.co, v.normal, (.92 * shade, .88 * shade, .8 * shade), (across * 1.5, -u * 5)))
     finally:
         bpy.data.meshes.remove(mesh)
-    polygons = [p for p in leaves.polygons if p.center.z >= height * .40
-                and min(leaves.vertices[i].co.z for i in p.vertices) >= height * .34]
+    polygons = crown_sprays(leaves, height)
     chosen = crown_sample(polygons, (len(polygons), 900, 360)[lod])
     spread = max(1, .85 * (len(polygons) / len(chosen)) ** .5) if lod else 1
     bounds = [(min(leaves.vertices[i].co[axis] for p in polygons for i in p.vertices),
@@ -224,25 +217,18 @@ def model(scene, lod):
         a, b, c, d = ids
         canopy.extend((a, b, c, a, c, d, a, c, b, a, d, c))
     fruit = apples(scene, tree, height, lod, vertex, bark)
-    assert len(vertices) // 12 <= 65535, (name, lod, len(vertices) // 12)
-    triangles = (len(bark) + len(canopy) + len(fruit)) // 3
-    assert 0 < triangles <= BUDGETS[lod], (name, lod, triangles, BUDGETS[lod])
-    asset = f'{name}-lod{lod}'
-    mats = materials('broadleaf', MATERIAL, False)
-    # The photographic spray covers less than half its card. Keep the filtered
-    # leaves visible when mipmaps average that coverage into a subpixel footprint.
-    mats[1]['alphaTest'] = .3
-    # This dense winter crown keeps its own threshold even on the last mesh and in its shadow.
-    mats[1]['extras']['mmSnow']['useGltfCutoff'] = True
-    mats.append(dict(id='fruit', diffuse=[1, 1, 1], roughness=1, metallic=0, textures=[
-        dict(id='fruit', type=role, filename=f'../textures/vegetation/apple-skin_{suffix}.png')
-        for role, suffix in [('DIFFUSE', 'albedo'), ('NORMAL', 'normal'), ('AMBIENT', 'orm')]]))
-    parts = [dict(id=role, type='TRIANGLES', indices=indices)
-             for role, indices in [('bark', bark), ('canopy', canopy), ('fruit', fruit)]]
-    return dict(id=asset, meshes=[dict(attributes=['POSITION', 'NORMAL', 'COLOR', 'TEXCOORD0'],
-                                       vertices=vertices, parts=parts)], materials=mats,
-                nodes=[dict(id=asset, parts=[dict(meshpartid=p['id'], materialid=m['id'])
-                                              for p, m in zip(parts, mats)])])
+    mats = materials('broadleaf', MATERIAL, False) + [APPLES]
+    return record(f'{name}-lod{lod}', 30, vertices, dict(bark=bark, canopy=canopy, fruit=fruit), mats, BUDGETS[lod])
+
+
+def winter_model(scene, lod):
+    """The bare tree under snow, with the last apples that nobody picked."""
+    tree = next(obj for obj in scene.objects if obj.type == 'CURVE')
+    leaves = next(obj.data for obj in scene.objects if obj.type == 'MESH')
+    height = max(v.co.z for v in leaves.vertices)
+    return winter(scene, f"{scene['mm_asset']}-snow", lod, branch_paths(branch_splines(tree, height, 0)),
+                  crown_order(crown_sprays(leaves, height)), MATERIAL, BUDGETS,
+                  lambda vertex, bark: apples(scene, tree, height, lod, vertex, bark, 3))
 
 
 def build(board=BOARD, names=None):
@@ -250,38 +236,29 @@ def build(board=BOARD, names=None):
     with bpy.data.libraries.load(str(SOURCE), link=False) as (available, loaded):
         loaded.scenes = [name for name in available.scenes if name.startswith('OrchardSource-')]
     scenes = list(loaded.scenes)
-    counts = {}
-    manifest = json.loads(MANIFEST.read_text())
+    entries, counts = {}, {}
     try:
         for scene in sorted(scenes, key=lambda s: s['mm_asset']):
             name = scene['mm_asset']
-            if names and name not in names:
+            files = {stem: form for stem, form in ((name, model), (f'{name}-snow', winter_model))
+                     if not names or names & {name, stem}}
+            if not files:
                 continue
             if bpy.context.window:
                 bpy.context.window.scene = scene
             with bpy.context.temp_override(scene=scene, view_layer=scene.view_layers[0]):
-                levels = {lod: model(scene, lod) for lod in range(3)}
-            shipped = BOARD / f'vegetation/{name}.glb'
-            if shipped.exists():
-                old = read_glb(shipped, 3)
-                old['materials'] = [mat for mat in old['materials'] if mat['id'] == 'impostor']
-                levels[3] = old
-            path = Path(board) / f'vegetation/{name}.glb'
-            path.parent.mkdir(parents=True, exist_ok=True)
-            write_glb(path, levels=levels)
-            counts[name] = [dict(node=f'{name}-lod{i}', vertices=len(m['meshes'][0]['vertices']) // 12,
-                                triangles=sum(len(p['indices']) // 3 for p in m['meshes'][0]['parts']))
-                            for i, m in levels.items() if i < 3]
-            if Path(board).resolve() == BOARD.resolve():
-                for key in (f'vegetation/{name}', f'vegetation/{name}-snow'):
-                    entry = manifest[key]
-                    stem = key.rsplit('/', 1)[-1]
-                    entry['lods'][:3] = [{**lod, 'node': f'{stem}-lod{i}'} for i, lod in enumerate(counts[name])]
-                    entry.update(source='tools/board-models/foliage/build_orchards.py',
-                                 triangles=counts[name][0]['triangles'], vertices=counts[name][0]['vertices'])
-                    entry.pop('texture', None)
+                files = {stem: {lod: form(scene, lod) for lod in range(3)} for stem, form in files.items()}
+            for stem, levels in files.items():
+                levels[3] = quad(levels[2], stem, stem != name)
+                path = Path(board) / f'vegetation/{stem}.glb'
+                path.parent.mkdir(parents=True, exist_ok=True)
+                write_glb(path, levels=levels)
+                counts[stem] = [dict(node=f'{stem}-lod{i}', vertices=len(m['meshes'][0]['vertices']) // 12,
+                                     triangles=sum(len(p['indices']) // 3 for p in m['meshes'][0]['parts']))
+                                for i, m in levels.items()]
+                entries[stem] = ('tools/board-models/foliage/build_orchards.py', counts[stem])
         if Path(board).resolve() == BOARD.resolve():
-            MANIFEST.write_text(json.dumps(manifest, indent=2) + '\n')
+            enter(entries)
         return counts
     finally:
         if previous:

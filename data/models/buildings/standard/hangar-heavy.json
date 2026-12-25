@@ -10,12 +10,14 @@
     "bandEnd": 1.75,
     "varyBays": true,
     "fittings": [
-      {"plant": [[0, 0, 0]]},
-      {"vents": [[0, 0, 0]]},
-      {"tank": [[0, 5, 0]], "vents": [[0, -8, 0]]},
-      {"plant": [[-3, 4, 90]]},
-      {}
-    ]
+      {"plant": [[0, 11, 0]], "vents": [[0, -13, 0]]},
+      {"vents": [[0, 13, 0], [0, 6, 0]]},
+      {"tank": [[0, 12, 0]], "vents": [[0, -13, 0]]},
+      {"plant": [[-11, 0, 90]]},
+      {"tank": [[13, 0, 90]], "vents": [[-13, 0, 90]]},
+      {"plant": [[0, -11, 0]], "tank": [[0, 13, 0]]}
+    ],
+    "hull": true
   },
   "roofs": {
     "vault": {
@@ -25,15 +27,15 @@
       "heights": [0.3],
       "aviationLights": true,
       "vault": {
-        "shape": "bow",
+        "shape": "plates",
         "rise": 9.0,
-        "segments": [6, 3],
+        "segments": [2],
         "gable": {"material": "structures/common/concrete-panels#paint", "repeat": 18.0, "tint": "#e6e3d9"},
         "trim": {"material": "structures/common/concrete-panels", "repeat": 12.0, "tint": "#ccc9bf"},
         "verge": 0.9,
         "ribPitch": 24.0,
-        "ribWidth": 2.5,
-        "ribHeight": 0.7,
+        "ribWidth": 5.4,
+        "ribHeight": 1.1,
         "tint": "#666b70"
       },
       "runs": [{"bays": ["hall-eave"]}]
@@ -41,7 +43,7 @@
     "flat": {
       "material": "structures/buildings/fortress-roof",
       "repeat": 24.0,
-      "inset": 0.0,
+      "inset": 0.15,
       "heights": [0.3],
       "aviationLights": true,
       "runs": [{"bays": ["parapet-plain", "parapet-plain", "parapet-tall"]}]

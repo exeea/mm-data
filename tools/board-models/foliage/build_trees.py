@@ -2,15 +2,15 @@
 and their manifest counts.
 
 Every species here is grown from its parameters, the bare tree from a branching skeleton (bare_skeleton).
-Every card face has its back; every card carries
-its crown's envelope normal (the game lights cards as proxies of the leaves around them, terrain-foliage.frag), and
+Every card face has its back, but for conifer sprays that rest on the ground or hang, whose other side is not seen. Every
+card carries its crown's envelope normal (the game lights cards as proxies of the leaves around them, terrain-foliage.frag), and
 vertex colours shade the crown dark inside and bright at its surface. Coarser levels keep the silhouette with fewer,
 wider cards. Each level is scaled to the plants' common height of 30 units, standing at the origin.
 
 Conifers: a straight, tapered trunk with a root flare and branches in whorls up the trunk, with smaller ones between,
-their reach following the crown's cone. Each branch sags, turns up at its tip and folds along the stem. Older limbs
-divide into two sprays, with an independent hanging shoot. The middle level keeps the main whorls and their
-directions, flattening each bough into one card. pine is a Norway spruce, pine-tall a
+their reach following the crown's cone. Each branch sags and turns up at its tip. The near level lays short sprays of
+needles over every bough, drooping and overlapping in layers above one short card, and clothes the upper trunk. The
+middle level keeps the main whorls and their directions, with one long card for each bough. pine is a Norway spruce, pine-tall a
 forest-grown spruce with a bare lower trunk, pine-broad a silver fir, pine-slender a subalpine fir (kept full enough
 to read as cover) and pine-layered a fir with open tiers.
 
@@ -19,10 +19,10 @@ Apple trees are exported from sources/orchards.blend by build_orchards.py. This 
 parameter-grown conifers, palms, cacti and ferns, and the bare tree.
 Woody shrubs use sources/shrubs.blend, sources/desert-shrubs.blend and build_shrubs.py.
 
-The canopy's winter form is a material variant (mmSnow): the snow cutout, with a colour scale that turns the
-species' leaf tint grey. pine-tall-snow is its species' geometry with that variant
-applied, as files of their own. Afterwards refresh the quads with python tools/prepare_tree_lods.py
-<names>. --out writes the GLBs into another board folder (its textures must resolve as ../textures from its
+A conifer's winter form is a material variant (mmSnow): the snow cutout, with a colour scale that turns the
+species' leaf tint grey. pine-tall-snow is its species' geometry with that variant applied, as a file of its own;
+tree-dead-snow carries caps of snow (snow_cap) on its limbs. Afterwards refresh the quads with python
+tools/prepare_tree_lods.py <names>. --out writes the GLBs into another board folder (its textures must resolve as ../textures from its
 vegetation folder) and leaves the manifest alone.
 """
 import json
@@ -41,7 +41,7 @@ MANIFEST = MM / 'tools/board-models/manifest.json'
 HEIGHT = 30.0
 # Each family's triangle ceilings per level, about what its full design needs (a plant fills them only so far):
 # broadleaf crowns carry twigs and side shoots on the two near levels. Shrubs and orchards set their own.
-BUDGETS = {'broadleaf': (1600, 410, 96), 'conifer': (1200, 300, 96), 'palm': (1000, 300, 96),
+BUDGETS = {'broadleaf': (1600, 410, 96), 'conifer': (1600, 300, 96), 'palm': (1500, 410, 96),
            'cactus': (1000, 300, 96)}
 # Each cutout's stem: U at its base on the bottom edge; V from the base to the tip (V runs down the image).
 STEMS = {'conifer': .55, 'broadleaf': .42}
@@ -74,11 +74,9 @@ CONIFERS = {
 # smaller shoots between tiers. From farther away a sparse spiral of wide sprays and two crossed cores
 # covers the crown even when the horizontal branches turn edge-on. The renderer projects the last mesh at load time.
 CONIFER_LEVELS = (
-    dict(spiral=0, skip=0, width=1, fold=True, sides=6, rings=7, core=3, leader=2, core_width=1.1),
-    dict(spiral=0, skip=6, width=1.1, fold=False, sides=5, rings=3, core=2, leader=1, core_width=1.6),
-    dict(spiral=.3, skip=0, width=2.1, fold=False, sides=4, rings=2, core=2, leader=1, core_width=2.1))
-# Conifer branches reaching further than this share of the crown's widest radius bend twice.
-LONG = .55
+    dict(spiral=0, skip=0, width=1, sprays=True, sides=6, rings=7, core=3, leader=2, core_width=1.1),
+    dict(spiral=0, skip=6, width=1.1, sprays=False, sides=5, rings=3, core=2, leader=1, core_width=1.6),
+    dict(spiral=.3, skip=0, width=2.1, sprays=False, sides=4, rings=2, core=2, leader=1, core_width=2.1))
 
 # Broadleaf trees: the fork's height and the crown ellipsoid's centre height, horizontal and vertical radii as shares
 # of the height; trunk radius at the foot; limbs, their angle from the vertical (degrees) and how far above their
@@ -103,14 +101,14 @@ BROADLEAF_LEVELS = (
          even=False, cover=True, reach=1),
     dict(clumps=.17, cards=1, size=2.9, twigs=0, limbs=3, limb_sides=3, twig_sides=3, segments=1, sides=4, rings=1,
          even=True, cover=True))
-# The bare tree: a grown skeleton of bleached wood (bare_skeleton), with snow added to upward-facing surfaces;
+# The bare tree: a grown skeleton of bleached wood (bare_skeleton);
 # `radius`, its crown's widest radius as a share of the height, narrow enough for several to stand in a hex; `swell`,
 # how much thicker each level draws the wood it keeps, standing in for the twigs it drops; `branches`, the far level's.
 # Woody shrub families use the editable Blender sources and shared forest exporter (build_shrubs.py).
 DRY = {
     'tree-dead': dict(source='tree-dead', budgets=(12000, 1800, 180), seed=51, radius=.5, swell=(1, 1.3, 1.8), branches=15,
                       bark_role='bark', bark_texture='dead-wood', bark_maps=('albedo', 'normal', 'orm'),
-                      bark=(.8, .78, .74), leaves=(.84, .8, .76), cutout='twig', far=.95, winter=False),
+                      bark=(.8, .78, .74), leaves=(1, 1, 1), cutout='twig', far=.95),
 }
 # Cinder trees of the volcano biome, grown like ohia lehua on lava: a gnarled, buttressed trunk whose unequal forks
 # divide at staggered heights, under a crown of rust and copper flush (bronze-olive inside). tree-volcano-crown is a
@@ -120,37 +118,39 @@ DRY = {
 # Palms: crown height, the trunk's bend (its bezier control and top offsets, shares of the height), foot and crown
 # radii, fronds and their reach (share of the height), their elevations from the youngest to the oldest (degrees), sag
 # (shares of the reach), the leaflets' fold (degrees: up in a V, or hanging below 0) and the card's width over its
-# reach, dead fronds hanging under the crown and their tint. palm is a date palm, palm-bent a coconut palm. The far
-# levels' fewer fronds are wider, to keep the crown's cover.
+# reach, dead fronds hanging under the crown and their tint, the radius of a frond's bare stalk where it leaves the
+# trunk (a share of the crown's radius) and the `root` V where the scan's leaflets begin: below it lies only its
+# hairline stem. palm is a date palm, palm-bent a coconut palm. The far levels' fewer fronds are wider, to keep the
+# crown's cover.
 PALMS = {
-    'palm': dict(seed=31, crown=.76, curve=(.054, .045), trunk=1.03, top=.76, fronds=32, reach=.48, elevations=(83, 6),
+    'palm': dict(seed=31, stalk=.27, root=.70, crown=.76, curve=(.054, .045), trunk=1.03, top=.76, fronds=32, reach=.48, elevations=(83, 6),
                  sag=(.08, .82), fold=18, width=.43, mid_spread=1.04, dead=7, dry=(1.16, .88, .57),
                  cutout='date-palm-frond', natural=True,
                  bark_role='bark-palm', bark_texture='palm-bark', bark_maps=('albedo', 'normal', 'orm'),
                  bark=(.98, .94, .87), leaves=(.901, .94, .863), winter=False),
-    'palm-bent': dict(seed=32, crown=.77, curve=(.19, .27), trunk=.71, top=.46, fronds=25, reach=.54,
+    'palm-bent': dict(seed=32, stalk=.27, root=.90, crown=.77, curve=(.19, .27), trunk=.71, top=.46, fronds=25, reach=.54,
                       elevations=(76, 3), sag=(.13, 1.02), fold=-18, width=.34, mid_spread=1.38, dead=4,
                       dry=(1.16, .9, .6), natural=True,
                       cutout='palm-frond', bark_role='bark-palm', bark_texture='palm-bark',
                       bark_maps=('albedo', 'normal', 'orm'), bark=(.98, .95, .9), leaves=(.87, .915, .807),
                       winter=False),
-    'palm-compact': dict(seed=231, crown=.79, curve=(.015, .029), trunk=.83, top=.58, fronds=27, reach=.45,
+    'palm-compact': dict(seed=231, stalk=.27, root=.70, crown=.79, curve=(.015, .029), trunk=.83, top=.58, fronds=27, reach=.45,
                          elevations=(85, 14), sag=(.07, .66), fold=22, width=.45, dead=5,
                          dry=(1.13, .90, .60), natural=True, cutout='date-palm-frond',
                          bark_role='bark-palm', bark_texture='palm-bark', bark_maps=('albedo', 'normal', 'orm'),
                          bark=(.98, .95, .89), leaves=(.872, .93, .844), winter=False),
-    'palm-arching': dict(seed=232, crown=.77, curve=(-.08, .10), trunk=.73, top=.53, fronds=29, reach=.45,
+    'palm-arching': dict(seed=232, stalk=.27, root=.90, crown=.77, curve=(-.08, .10), trunk=.73, top=.53, fronds=29, reach=.45,
                          elevations=(80, 5), sag=(.12, .94), fold=-12, width=.35, dead=4,
                          dry=(1.16, .90, .62), natural=True, cutout='palm-frond',
                          bark_role='bark-palm', bark_texture='palm-bark', bark_maps=('albedo', 'normal', 'orm'),
                          bark=(.97, .95, .89), leaves=(.879, .915, .826), winter=False),
     # The jungle's understory: a fern clump, fronds arching from a stub of rhizome. Its middle level keeps the near
     # crown at the near cards' width (`kept_crown`: level overrides), so it covers what the near level does.
-    'foliage-jungle': dict(seed=69, height=18, budgets=(480, 240, 96), crown=.03, curve=(0, 0), trunk=.35, top=.3,
-                           fronds=22, reach=.62, elevations=(80, 12), sag=(.15, .85), fold=18, width=.65, dead=2,
+    'foliage-jungle': dict(seed=69, height=18, budgets=(1300, 240, 96), crown=.03, curve=(0, 0), trunk=.35, top=.3,
+                           fronds=36, reach=.62, elevations=(84, 10), sag=(.15, .95), fold=18, width=.58, dead=4, natural=True,
                            dry=(.95, .8, .55), cutout='fern', bark_role='bark', bark_maps=('albedo', 'normal', 'orm'),
                            bark=(.4, .35, .3), leaves=(.791, .916, .678), winter=False,
-                           kept_crown={1: dict(width=1)}),
+                           kept_crown={0: dict(segments=5)}),
 }
 PALM_LEVELS = (dict(fronds=1, segments=3, fold=True, dead=1, sides=8, rings=10, width=1),
                dict(fronds=.55, segments=2, fold=False, dead=.5, sides=6, rings=4, width=1.15),
@@ -199,7 +199,8 @@ def variants(plants):
 
 
 DRY, PALMS = variants(DRY), variants(PALMS)
-PALMS['foliage-jungle-3']['cutout'] = 'fern-tall'
+# The sword fern's photograph is a yellower green than the other ferns'.
+PALMS['foliage-jungle-3'].update(cutout='fern-tall', leaves=(.66, .88, .68))
 SPECIES = {**CONIFERS, **DRY, **PALMS, **CACTI}
 
 
@@ -253,7 +254,7 @@ def materials(kind, spec, snow):
             'name': 'canopy-snow-cutout',
             'textures': {winter_roles[role]: path for role, path in plant_maps(snowy + '-snow-cutout') if role in bound},
             'colourScale': snow_scale(spec)}}
-    role = 'snow' if snow and spec.get('source') == 'tree-dead' else spec.get('bark_role', 'bark')
+    role = spec.get('bark_role', 'bark')
     texture = spec.get('bark_texture', 'forest-bark')
     bark = {'id': role, 'diffuse': [1, 1, 1], 'roughness': 1, 'metallic': 0,
             'textures': [{'id': role, 'type': kind, 'filename': path}
@@ -284,6 +285,46 @@ def dot(a, b):
 
 def cross(a, b):
     return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+
+
+def noise(*values):
+    """A repeatable value in 0..1 from a position, the same at every level."""
+    return math.sin(sum(v * k for v, k in zip(values, (127.1, 311.7, 74.7)))) * 43758.5453 % 1
+
+
+def snow_uv(p, unit=1.0):
+    """A cap of snow takes one level, opaque spot of the snowy leaf cutout for its pigment, never the leaf's outline.
+    A small step along it keeps the texture frame defined."""
+    return .801 + p[0] / unit * 2e-4, .687 + p[1] / unit * 2e-4
+
+
+def snow_cap(points, corner, indices, unit=1.0):
+    """Snow along the upper side of a branch, thick on level wood and thin or broken on steep wood. `points` are its
+    centre line with radii, `corner` adds a vertex from its place and normal, `unit` is a board unit."""
+    rows = []
+    for i, point in enumerate(points):
+        tangent = normalized(sub(points[min(i + 1, len(points) - 1)], points[max(0, i - 1)]))
+        level = max(0, min(1, (.85 - abs(tangent[2])) / .45))
+        share = level * (.7 + .5 * noise(*point[:3])) * (.35 if i == len(points) - 1 else 1)
+        across = normalized([tangent[1], -tangent[0], 0]) if tangent[0] or tangent[1] else [1, 0, 0]
+        up = cross(across, tangent)
+        up = up if up[2] > 0 else [-c for c in up]
+        # Narrower than the wood, whose dark flanks show on both sides of the snow.
+        half, radius = (point[3] * .7 + .02 * unit) * share, point[3]
+        crest = add(point, up, radius * .8 + (radius * .4 + .08 * unit) * share)
+        left, right = ((add(add(point, across, half * s), up, radius * .45), add([c * s * .7 for c in across], up, .7))
+                       for s in (-1, 1))
+        rows.append((share, (left, (crest, up), right)))
+    for (a, before), (b, after) in zip(rows, rows[1:]):
+        if max(a, b) < .12:
+            continue
+        ring = [corner(p, normalized(n)) for p, n in (*before, *after)]
+        places = [p for p, _ in (*before, *after)]
+        for quad in ((0, 1, 4, 3), (1, 2, 5, 4)):
+            i, j, k, m = quad
+            if cross(sub(places[k], places[i]), sub(places[m], places[j]))[2] < 0:
+                i, j, k, m = m, k, j, i
+            indices.extend(ring[n] for n in (i, j, k, i, k, m))
 
 
 def bezier(a, b, c, t):
@@ -379,8 +420,8 @@ def bare_skeleton(seed, radius):
 class Tree:
     """One level's geometry: interleaved vertices and the bark and canopy index lists."""
 
-    def __init__(self, kind, spec, rng):
-        self.kind, self.spec, self.rng = kind, spec, rng
+    def __init__(self, kind, spec, rng, snow=False):
+        self.kind, self.spec, self.rng, self.snow = kind, spec, rng, snow
         self.vertices, self.parts = [], {'bark': [], 'canopy': []}
         # A slight lean, or a strong one (`tilt`, an old orchard tree).
         self.lean = [rng.uniform(-.25, .25) * spec.get('tilt', 1) for _ in range(2)]
@@ -388,8 +429,8 @@ class Tree:
         # A gnarled trunk wanders about its lean (`gnarl`, units), each tree its own way.
         self.gnarl = [rng.uniform(0, math.tau) for _ in range(2)] if spec.get('gnarl') else None
         if kind == 'conifer':
-            # Forks must not advance the random stream shared by the two near levels.
-            self.shoots = random.Random(spec['seed'] * 719)
+            # The sprays must not advance the random stream shared by the two near levels.
+            self.needles = random.Random(spec['seed'] * 1291)
             self.crown_base = spec['base'] * HEIGHT
         elif kind == 'broadleaf' and not spec.get('source'):
             centre, rx, rz = spec['crown']
@@ -415,15 +456,20 @@ class Tree:
     def trunk_radius(self, z):
         foot = self.spec['trunk']
         if self.kind == 'conifer':
-            return foot * max(0.0, 1 - z / (HEIGHT * .97)) ** 1.25 * (1 + .55 * math.exp(-z / .7)) + .03
+            return foot * max(0.0, 1 - z / (HEIGHT * .97)) ** 1.6 * (1 + .55 * math.exp(-z / .7)) + .03
         return foot * (1 - .4 * min(1, z / max(self.fork, 1))) * (1 + .55 * math.exp(-z / .7))
 
-    def surface(self, grid, normals, colors, uvs):
-        """Both faces of a canopy grid of rows of points, each cell two triangles a face."""
+    def surface(self, grid, normals, colors, uvs, above=None):
+        """Both faces of a canopy grid of rows of points, or only the one on the side of `above`; each cell is two
+        triangles a face."""
         # Both faces share position, foliage normal, tint and UV. Reverse just the winding.
         ids = [[self.vertex(p, normals[i][j], colors[i][j], uvs[i][j]) for j, p in enumerate(row)]
                for i, row in enumerate(grid)]
-        for face in (1, -1):
+        faces = (1, -1)
+        if above:
+            a, b, c = grid[0][0], grid[0][1], grid[1][1]
+            faces = (1 if sum(m * n for m, n in zip(cross(sub(b, a), sub(c, a)), above)) > 0 else -1,)
+        for face in faces:
             for i in range(len(grid) - 1):
                 for j in range(len(grid[0]) - 1):
                     a, b, c, d = ids[i][j], ids[i][j + 1], ids[i + 1][j + 1], ids[i + 1][j]
@@ -460,7 +506,7 @@ class Tree:
                 a, b, c, d = ids[i][j], ids[i][j + 1], ids[i + 1][j + 1], ids[i + 1][j]
                 self.parts['bark'].extend((a, b, c, a, c, d))
 
-    def tube(self, points, radii, sides, shade, around=1, cap=0, cactus_skin=False, aspect=1.6):
+    def tube(self, points, radii, sides, shade, around=1, cap=0, cactus_skin=False, aspect=1.6, tint=(1, 1, 1)):
         """A bark tube along points, its rings turned by a parallel frame so it never twists, its texture repeating
         `around` times about it. Its last `cap` rings close it as a dome, their normals turning up the tube's end."""
         circumference = math.tau * self.spec['trunk']
@@ -479,7 +525,7 @@ class Tree:
                 angle = math.tau * k / sides
                 direction = add([c * math.cos(angle) for c in side], other, math.sin(angle))
                 normal = normalized(add([c * math.cos(tilt) for c in direction], tangent, math.sin(tilt)))
-                color = [c * shade for c in self.spec['bark']]
+                color = [c * shade * t for c, t in zip(self.spec['bark'], tint)]
                 u = k / sides * around
                 r = radius
                 if self.kind == 'palm' and self.spec.get('natural'):
@@ -557,112 +603,100 @@ class Tree:
         cone = normalized([dx / (r or 1), dy / (r or 1), slope + .25])
         return normalized([cone[0] * w, cone[1] * w, cone[2] * w + (1 - w)])
 
-    def branch(self, z, azimuth, reach, t, segments, width, fold, keep):
+    def branch(self, z, azimuth, reach, t, level, keep):
         """A bough from the trunk at height z, its relative crown depth t (0 at the top, 1 at the base)."""
         spec, rng = self.spec, self.rng
         lerp = lambda pair: pair[0] + (pair[1] - pair[0]) * t  # noqa: E731
         elevation = math.radians(lerp(spec['angles']) + rng.uniform(-6, 6))
         sag, upturn = lerp(spec['sag']) * rng.uniform(.8, 1.2), lerp(spec['upturn']) * rng.uniform(.7, 1.3)
-        droop = [math.radians(lerp((a, b)) + rng.uniform(-5, 5)) for a, b in zip(*spec['droop'])]
-        if not fold:
-            # A flat card keeps a little of the droop as a lowered stem line.
-            droop = [angle * .35 for angle in droop]
+        # The flat card keeps a little of the droop as a lowered stem line.
+        droop = [math.radians(lerp((a, b)) + rng.uniform(-5, 5)) * .35 for a, b in zip(*spec['droop'])]
         roll = math.radians(rng.uniform(-10, 10))
         mirror = rng.random() < .5
         direction = [math.cos(azimuth), math.sin(azimuth), 0]
         # The spray's narrow base passes behind the trunk, so its full width starts at the trunk.
         start = add(self.axis(z), direction, -.1 * reach)
         reach *= 1.1
-        half = reach * width * spec['width'] * .5
+        half = reach * level['width'] * spec['width'] * .5
         tint = self.tint()
         # Even a culled branch consumes the same draws so the next whorl grows in the same direction.
         if not keep:
             return
-        # The inner crown is dark: shade by the distance from the trunk and the depth in the crown.
-        inner = .66 + .1 * (1 - t)
-        # Mirror the wings, keeping the crease on the authored stem in texture space.
-        stem = STEMS['conifer']
-        edges = (0.0, 1.0) if not mirror else (1.0, 0.0)
-        rows, normals, colors, uvs = [], [], [], []
-        for i in range(segments + 1):
-            s = i / segments
+
+        def spine(s):
+            """The bough's centre line at share s of its reach: the point, its heading, its side and its upper side."""
             rise = reach * (math.tan(elevation) * s - sag * s * s + upturn * s ** 3)
-            point = add(add(start, direction, reach * s), [0, 0, rise])
             slope = math.tan(elevation) - 2 * sag * s + 3 * upturn * s * s
             tangent = normalized(add(direction, [0, 0, slope]))
             side = normalized(cross([0, 0, 1], tangent))
             up = normalized(cross(tangent, side))
             side = add([c * math.cos(roll) for c in side], up, math.sin(roll))
-            up = normalized(cross(tangent, side))
-            angle = droop[0] + (droop[1] - droop[0]) * s
-            left = add(add(point, side, half * math.cos(angle)), up, -half * math.sin(angle))
-            right = add(add(point, side, -half * math.cos(angle)), up, -half * math.sin(angle))
+            return add(add(start, direction, reach * s), [0, 0, rise]), tangent, side, normalized(cross(tangent, side))
+
+        # The inner crown is dark: shade by the distance from the trunk and the depth in the crown.
+        inner = .66 + .1 * (1 - t)
+        # Near by, sprays grow along the bough and only a short card under them is rooted on the trunk.
+        share = 1
+        if level['sprays']:
+            share = .62
+            self.sprays(spine, reach, tint, inner - .1)
+        edges = (0.0, 1.0) if not mirror else (1.0, 0.0)
+        rows, normals, colors, uvs = [], [], [], []
+        for along, v in ((0, BASE_V), (1, TIP_V)):
+            s = along * share
+            point, _, side, up = spine(s)
+            wide, angle = half * share, droop[along]
             # The lowest branches rest on the ground rather than passing through it.
-            row = [[p[0], p[1], max(p[2], .05)] for p in ([left, point, right] if fold else [left, right])]
+            row = [[p[0], p[1], max(p[2], .05)] for p in
+                   (add(add(point, side, wing * math.cos(angle)), up, -wide * math.sin(angle)) for wing in (wide, -wide))]
             rows.append(row)
             # Out along the branch its top faces the sky, so whorl tops catch the sun from above.
             normals.append([normalized(add([c * (1 - .6 * s) for c in self.cone_normal(p)], up, .6 * s))
                             for p in row])
-            shade = inner + (1 - inner) * s
             # New growth lightens the tips.
-            shade *= 1 + .15 * s ** 2
-            # The hanging side shoots are the tier's shaded underside.
-            colors.append([[c * shade * (.88 if fold and j != 1 else 1) for c in tint] for j in range(len(row))])
-            v = BASE_V + (TIP_V - BASE_V) * s
-            uvs.append([[edges[0], v], [stem, v], [edges[1], v]] if fold else [[edges[0], v], [edges[1], v]])
-        if segments > 1 and self.shoots.random() < .83:
-            self.forked_bough(rows, normals, colors, edges)
-        else:
-            self.surface(rows, normals, colors, uvs)
+            shade = (inner + (1 - inner) * s) * (1 + .15 * s ** 2)
+            colors.append([[c * shade for c in tint]] * 2)
+            uvs.append([[edge, v] for edge in edges])
+        self.surface(rows, normals, colors, uvs, [0, 0, 1] if level['sprays'] and elevation < 0 else None)
 
-    def forked_bough(self, rows, normals, colors, edges):
-        """A long bough divides into a leading spray and a smaller hanging one. Keep its outer reach."""
-        rng = self.shoots
+    def sprays(self, spine, reach, tint, inner):
+        """Needle sprays at their natural size along a bough: pairs that overlap toward its tip and hang to both
+        sides, and one that ends it."""
+        rng = self.needles
+        pairs, size = max(1, round(reach * self.density / 1.5)), self.density ** -.4
+        shoots = [(.16 + .72 * (k + .5) / pairs, turn) for k in range(pairs) for turn in (1, -1)] + [(.8, 0)]
+        for s, turn in shoots:
+            s += rng.uniform(-.03, .03)
+            angle = math.radians(62 - 30 * s + rng.uniform(-8, 8)) * turn
+            hang = math.radians(rng.uniform(8, 26)) if turn else math.radians(rng.uniform(-4, 10))
+            span = size * (max(1.4, reach * (.56 - .33 * s) * rng.uniform(.85, 1.15)) if turn else max(1.5, reach * .34))
+            # No spray reaches out past its bough, so the crown keeps its width.
+            s = max(0, min(s, 1 - span * math.cos(angle) / reach))
+            point, tangent, side, up = spine(s)
+            heading = add([c * math.cos(angle) for c in tangent], side, math.sin(angle))
+            self.spray(point, add(heading, up, -math.tan(hang)), up, span, tint,
+                       [inner + (1 - inner) * min(1, s + along * span / reach) for along in (0, 1)])
 
-        def between(a, b, t):
-            return add(a, sub(b, a), t)
-
-        # Start the leading spray on the trunk. Its tip sweeps away from the side shoot.
-        j = rng.choice((0, 2))
-        side = 2 - j
-        widths = (rng.uniform(.65, .85), rng.uniform(.14, .48), rng.uniform(.06, .42))
-
-        mid = self.stem if edges[0] == 0 else 1 - self.stem
-
-        def spine(grid):
-            lead = [[row[j], between(row[1], row[side], widths[i])] for i, row in enumerate(grid)]
-            # Keep the lower crease on the original stem even when one wing is cropped.
-            span = sub(lead[0][1], lead[0][0])
-            lead[0] = [add(grid[0][1], span, i - mid) for i in (0, 1)]
-            return lead
-
-        uvs = [[[u, v] for u in edges] for v in (BASE_V, (BASE_V + TIP_V) / 2, TIP_V)]
-        light = [[normalized(n) for n in row] for row in spine(normals)]
-        self.surface(spine(rows), light, spine(colors), uvs)
-
-        # Lay the younger shoot over the fold with its stem inside the first spray.
-        # This stretch of the stem is opaque on both the green and snowy sprays.
-        s = rng.uniform(.46, .57)
-        narrow = rng.uniform(.24, .35)
-        reach = rng.uniform(.58, .82)
-
-        def shoot(grid):
-            lead = spine(grid)
-            # surface() splits a quad from a to c. Interpolate on that triangle, since
-            # the bend and taper of the spray pull a bilinear patch away from the mesh.
-            (a, b), (d, c) = lead[:2]
-            root = add(a, sub(c, a), min(mid, s))
-            root = add(root, sub(b if mid > s else d, a), abs(mid - s))
-            fold = sub(between(grid[0][side], grid[1][side], s), between(grid[0][1], grid[1][1], s))
-            return [[add(root, fold, (i - mid) * narrow * 2) for i in (0, 1)],
-                    [between(grid[2][side], grid[2][1], reach), grid[2][side]]]
-
-        light = [[normalized(n) for n in row] for row in shoot(normals)]
-        spray = shoot(rows)
-        if min(p[2] for p in spray[0]) < .05:
-            z = between(*spray[0], mid)[2]
-            spray[0][0][2] = spray[0][1][2] = z
-        self.surface(spray, light, shoot(colors), [uvs[0], uvs[-1]])
+    def spray(self, point, heading, up, span, tint, shades):
+        """One needle spray that lies on the side of `up`, dark at its foot. One that hangs shows the camera only
+        its upper face."""
+        stem, heading = STEMS['conifer'], normalized(heading)
+        across = normalized(cross(up, heading))
+        above = normalized(cross(heading, across))
+        wide = span * .84
+        flip = self.needles.random() < .5
+        # Sprays that rest on the ground lie over one another, never in one plane.
+        floor = .05 + .5 * self.needles.random()
+        rows, normals, colors, uvs = [], [], [], []
+        # A foot below V .97 marks a spray of a bough, not one rooted on the trunk.
+        for along, v, shade in zip((0, 1), (.965, TIP_V), shades):
+            centre = add(point, heading, span * along)
+            row = [add(centre, across, wide * k) for k in ((-stem, 1 - stem) if flip else (stem - 1, stem))]
+            rows.append([[p[0], p[1], max(p[2], floor)] for p in row])
+            normals.append([normalized(add([c * .5 for c in self.cone_normal(p)], above, .7)) for p in row])
+            colors.append([[c * shade * (.8 + .2 * along) for c in tint]] * 2)
+            uvs.append([[0, v], [1, v]] if flip else [[1, v], [0, v]])
+        self.surface(rows, normals, colors, uvs, above if heading[2] < .1 else None)
 
     def upright(self, z0, z1, width, azimuth, shade):
         """A vertical card standing on the axis (the leader and the dark core), the spray pointing up."""
@@ -680,18 +714,20 @@ class Tree:
 
     def conifer(self, level, thinning):
         spec, rng = self.spec, self.rng
-        self.trunk(level['sides'], level['rings'], HEIGHT * .96, self.crown_base)
+        self.trunk(level['sides'], level['rings'], HEIGHT * .95, self.crown_base)
+        if level['sprays']:
+            # Over its budget the near crown takes fewer, larger sprays; it keeps every bough.
+            self.density, thinning = thinning, 1
         if level['spiral']:
             whorls = max(6, round(spec['whorls'] * spec['per_whorl'] * level['spiral'] * thinning))
             per_whorl, between = 1, 0
         else:
-            self.stubs(spec['stubs'], level['fold'])
+            self.stubs(spec['stubs'], level['sprays'])
             whorls = max(3, round(spec['whorls'] * thinning ** .6))
             per_whorl = max(3, round(spec['per_whorl'] * thinning ** .4))
             between = spec['between']
         leader = HEIGHT * .07
         top = HEIGHT - leader * .7
-        widest = spec['radius'] * HEIGHT
         # Internodes shorten toward the top, where the newest whorls sit.
         span = top - self.crown_base
         heights = [self.crown_base + span * (1 - (1 - k / whorls) ** 1.25) for k in range(whorls)]
@@ -703,8 +739,7 @@ class Tree:
         def grow(z, azimuth, scale, keep):
             t = (top - z) / span
             reach = (self.reach(z) * rng.uniform(.82, 1.06) + .4) * scale
-            segments = 2 if level['fold'] and reach > LONG * widest else 1
-            self.branch(z, azimuth, reach, t, segments, level['width'], level['fold'], keep)
+            self.branch(z, azimuth, reach, t, level, keep)
 
         ordinal = 0
         for k, z in enumerate(heights):
@@ -719,14 +754,22 @@ class Tree:
             # Smaller branches grow between the whorls.
             gap = (heights[k + 1] if k + 1 < whorls else top) - z
             for b in range(between):
-                grow(z + gap * rng.uniform(.35, .65), phase + rng.uniform(0, math.tau), rng.uniform(.6, .78), level['fold'])
+                grow(z + gap * rng.uniform(.35, .65), phase + rng.uniform(0, math.tau), rng.uniform(.6, .78), level['sprays'])
             tiers.append(canopy[first:])
-        # A dark core of upright cards fills the crown between the branches.
         core_start = len(canopy)
+        if level['sprays']:
+            # Short sprays clothe the trunk between the boughs, closer together where these are too small to hide it.
+            for k in range(44):
+                z = self.crown_base + span * (.06 + .92 * (k / 44) ** .8)
+                angle = phase + k * 2.39996
+                out = [math.cos(angle), math.sin(angle), 0]
+                self.spray(add(self.axis(z), out, .06), add(out, [0, 0, 1], .8), [-c * .6 for c in out[:2]] + [.8],
+                           1.7 + .17 * (top - z), self.tint(), (.6, .95))
+        # A dark core of upright cards fills the crown between the branches.
         cores = level['core']
         for k in range(cores):
             z0 = self.crown_base + span * k / max(cores, 1) * .8
-            z1 = z0 + span * .38
+            z1 = z0 + span * (.38 if cores > 2 else .55)
             for turn in (0, math.pi / 2):
                 self.upright(z0, z1, self.reach(z0) * level['core_width'], phase + k * 1.1 + turn, .64)
         leader_start = len(canopy)
@@ -1082,12 +1125,16 @@ class Tree:
                 points=curved+[points[-1]]
             tint=(.86,.83,.77) if dry else (.92,.88,.8)
             swell=self.spec.get('swell', (1, 1, 1))[index]
-            self.authored_tube([[*q[:3], q[3]*swell] for q in points], sides, tint, broken)
+            points = [[*q[:3], q[3]*swell] for q in points]
+            self.authored_tube(points, sides, tint, broken)
+            if self.snow:
+                snow_cap(points, lambda p, n: self.vertex(p, n, (1, 1, 1), snow_uv(p)), self.parts['canopy'])
 
     def frond(self, base, azimuth, elevation, reach, sag, fold, segments, folded, color, centre, wide=1.0,
-              sweep=0, twist=0, mirror=None):
+              sweep=0, twist=0, mirror=None, stalk=0):
         """One frond card from base: it leaves at `elevation` degrees and arches down by sag (a share of its reach);
-        folded, its leaflets rise from the rachis in a V (fold > 0) or hang from it (fold < 0) by fold degrees."""
+        folded, its leaflets rise from the rachis in a V (fold > 0) or hang from it (fold < 0) by fold degrees.
+        `stalk` is the radius of its solid leaf base: a card alone would leave the crown's centre see-through."""
         heading = [math.cos(azimuth), math.sin(azimuth), 0]
         side = [-heading[1], heading[0], 0]
         rise, run = math.sin(math.radians(elevation)), math.cos(math.radians(elevation))
@@ -1100,12 +1147,22 @@ class Tree:
         natural = self.spec.get('natural', False)
         # A palm's stiff leaf base gives way to a more flexible tip. Keep the same endpoints at every LOD.
         bend = .38 if natural else 0
-        for i in range(segments + 1):
-            s = i / segments
+
+        def rachis(s):
             drop = sag * s * s * (1 - bend + bend * s)
+            return add(add(add(base, heading, reach * run * s), side, reach * sweep * s * s),
+                       [0, 0, reach * (rise * s - drop)])
+
+        if stalk:
+            joints = [0, .13, .30] if folded else [0, .30]
+            # The middle level's stalk is a flat strip, facing up and down.
+            self.tube([rachis(s) for s in joints], [stalk * (1 - 2.75 * s) for s in joints], 3 if folded else 2, 1,
+                      tint=(.88, 1.03, .80))
+        for i in range(segments + 1):
+            # The lowest leaflets stand clear of the trunk.
+            s = (.09 if stalk else 0) + (.91 if stalk else 1) * i / segments
             slope = sag * s * (2 - 2 * bend + 3 * bend * s)
-            point = add(add(add(base, heading, reach * run * s), side, reach * sweep * s * s),
-                        [0, 0, reach * (rise * s - drop)])
+            point = rachis(s)
             tangent = normalized(add(add([c * run for c in heading], side, 2 * sweep * s),
                                      [0, 0, rise - slope]))
             up = normalized(cross(tangent, side))
@@ -1127,7 +1184,8 @@ class Tree:
             else:
                 normals.append([normalized(add(normalized(sub(p, centre)), [0, 0, .5])) for p in row])
                 colors.append([[c * (.8 + .2 * s) for c in color]] * len(row))
-            v = BASE_V + (TIP_V - BASE_V) * s
+            root = self.spec.get('root', BASE_V)
+            v = root + (TIP_V - root) * i / segments
             uvs.append([[edges[0], v], [stem, v], [edges[1], v]] if folded else [[edges[0], v], [edges[1], v]])
         self.surface(rows, normals, colors, uvs)
 
@@ -1148,9 +1206,9 @@ class Tree:
         if natural and level.get('collar', True):
             # Persistent leaf bases form a rough collar around the growing point.
             points[-1] = add(end, [0, 0, -1.55 * crown])
-            points.extend((add(end, [0, 0, -crown * .68]), add(end, [0, 0, crown * .57])))
-            radii[-1] = crown * 1.23
-            radii.extend((crown * 1.46, crown * .06))
+            points.extend(add(end, [0, 0, crown * z]) for z in (-.68, .45, 1.9))
+            radii[-1] = crown * 1.14
+            radii.extend((crown * 1.38, crown * .92, crown * .06))
         self.tube(points, radii, level['sides'], .99 if natural else .9, cap=1 if natural else 0,
                   aspect=.67 if natural else 1.6)
         reach = spec['reach'] * HEIGHT
@@ -1191,7 +1249,8 @@ class Tree:
                 if natural:
                     width *= 1 + .16 * math.sin(phase - k * 4.7)
                 self.frond(base, direction, elevation, length, sag, spec['fold'], segments, level['fold'],
-                           color, centre, width, sweep, twist, mirror)
+                           color, centre, width, sweep, twist, mirror,
+                           crown * spec.get('stalk', 0) if level.get('collar', True) else 0)
         # Dead fronds hang down the trunk under the crown, dry and tan.
         for k in range(round(spec['dead'] * level['dead'])):
             direction = phase + rng.uniform(0, math.tau)
@@ -1317,12 +1376,12 @@ class Tree:
             self.vertices[i + 2] = max(0.0, self.vertices[i + 2])
 
 
-def grow(kind, spec, index, thinning):
+def grow(kind, spec, index, thinning, snow):
     # Saguaros and mature palms share one seed: the same arms and fronds at every distance; so do a plant's levels
     # that keep its near crown.
     kept = spec.get('kept_crown', {}).get(index)
     shared = kind == 'cactus' or (kind == 'conifer' and index < 2) or spec.get('natural') or kept
-    tree = Tree(kind, spec, random.Random(spec['seed'] * 101 + (0 if shared else index)))
+    tree = Tree(kind, spec, random.Random(spec['seed'] * 101 + (0 if shared else index)), snow)
     if spec.get('source'):
         tree.authored(index, thinning)
     elif kind == 'conifer':
@@ -1354,13 +1413,13 @@ def model(name, index):
     spec = SPECIES[species(name)]
     # A crown over its level's budget loses branches or clumps until it fits.
     thinning = 1.0
-    tree = grow(kind, spec, index, thinning)
+    tree = grow(kind, spec, index, thinning, snow)
     budget = spec.get('budgets', BUDGETS[kind])[index]
     while sum(map(len, tree.parts.values())) // 3 > budget:
         thinning *= .95
         if thinning < .1:
             raise ValueError(f'{name}-lod{index} cannot fit {budget} triangles')
-        tree = grow(kind, spec, index, thinning)
+        tree = grow(kind, spec, index, thinning, snow)
     vertices = list(tree.vertices)
     tint = spec['leaves']
     if spec.get('winter', True):
@@ -1375,12 +1434,6 @@ def model(name, index):
             for i in set(tree.parts['canopy']):
                 for c in range(3):
                     vertices[i * 12 + 6 + c] = display(min(1.0, linear(vertices[i * 12 + 6 + c]) * scale[c]))
-    elif snow:
-        # Without a snow variant, snow lies where the plant faces the sky: on the tops of its limbs and twigs.
-        for i in {index for part in tree.parts.values() for index in part}:
-            cover = .9 * min(1, max(0, (vertices[i * 12 + 5] - .25) / .45))
-            for c in range(3):
-                vertices[i * 12 + 6 + c] += (.98 - vertices[i * 12 + 6 + c]) * cover
     asset = f'{name}-lod{index}'
     roles = [(role, material) for role, material in zip(('bark', 'canopy'), materials(kind, spec, snow))
              if tree.parts[role]]

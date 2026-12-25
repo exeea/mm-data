@@ -45,7 +45,8 @@
     "floor": {
       "round": {"piece": "corner", "length": 6.0},
       "joints": {"start": "joint-start", "end": "joint-end", "length": 2.4}
-    }
+    },
+    "hull": true
   },
   "roofs": {
     "plating": {
@@ -112,12 +113,12 @@
       "name": "habitat",
       "roof": "plating",
       "fittings": [
-        {"solar": [[-5, 5, 0]], "radome": [[8, -9, 0]]},
-        {"hvac": [[0, 0, 0]]},
-        {"solar": [[0, -6.5, 0], [0, 8, 0]]},
-        {"radome": [[-9, 7, 0]], "hatch": [[8, -6, 0]]},
-        {"hatch": [[0, 2, 0]], "beacon": [[10, -9, 0]]},
-        {"hvac": [[-6, -5, 90]], "solar": [[7, 8, 0]]}
+        {"solar": [[-6, 10, 0]], "radome": [[7, -11, 0]], "hatch": [[-11, -10, 0]]},
+        {"hvac": [[-10, 10, 0], [10, 10, 0]], "hatch": [[11, -10, 0]], "beacon": [[-12, -10, 0]]},
+        {"solar": [[-11, 0, 90], [11, 0, 90]], "beacon": [[0, 15, 0]]},
+        {"radome": [[-12, 9, 0]], "hatch": [[10, -11, 0]], "hvac": [[11, 7, 90]]},
+        {"hatch": [[0, 14, 0]], "beacon": [[12, -9, 0]], "solar": [[-7, -9, 0]]},
+        {"hvac": [[-12, -6, 90]], "solar": [[7, 10, 0]], "radome": [[4, -13, 0]]}
       ],
       "base": [
         {"bays": ["base-pair", "base-single", "base-four", "base-pair", "base-vent"], "entrance": "airlock"},
@@ -132,12 +133,12 @@
       "name": "medical",
       "roof": "plating",
       "fittings": [
-        {"solar": [[-5, 5, 0]], "radome": [[8, -9, 0]]},
-        {"hvac": [[0, 0, 0]]},
-        {"solar": [[0, -6.5, 0], [0, 8, 0]]},
-        {"radome": [[-9, 7, 0]], "hatch": [[8, -6, 0]]},
-        {"hatch": [[0, 2, 0]], "beacon": [[10, -9, 0]]},
-        {"hvac": [[-6, -5, 90]], "solar": [[7, 8, 0]]}
+        {"solar": [[-6, 10, 0]], "radome": [[7, -11, 0]], "hatch": [[-11, -10, 0]]},
+        {"hvac": [[-10, 10, 0], [10, 10, 0]], "hatch": [[11, -10, 0]], "beacon": [[-12, -10, 0]]},
+        {"solar": [[-11, 0, 90], [11, 0, 90]], "beacon": [[0, 15, 0]]},
+        {"radome": [[-12, 9, 0]], "hatch": [[10, -11, 0]], "hvac": [[11, 7, 90]]},
+        {"hatch": [[0, 14, 0]], "beacon": [[12, -9, 0]], "solar": [[-7, -9, 0]]},
+        {"hvac": [[-12, -6, 90]], "solar": [[7, 10, 0]], "radome": [[4, -13, 0]]}
       ],
       "base": [
         {"bays": ["base-med-pair", "base-med-triple", "base-med-single"], "entrance": "airlock-med"},
@@ -152,12 +153,12 @@
       "name": "industrial",
       "roof": "plating",
       "fittings": [
-        {"solar": [[-5, 5, 0]], "radome": [[8, -9, 0]]},
-        {"hvac": [[0, 0, 0]]},
-        {"solar": [[0, -6.5, 0], [0, 8, 0]]},
-        {"radome": [[-9, 7, 0]], "hatch": [[8, -6, 0]]},
-        {"hatch": [[0, 2, 0]], "beacon": [[10, -9, 0]]},
-        {"hvac": [[-6, -5, 90]], "solar": [[7, 8, 0]]}
+        {"solar": [[-6, 10, 0]], "radome": [[7, -11, 0]], "hatch": [[-11, -10, 0]]},
+        {"hvac": [[-10, 10, 0], [10, 10, 0]], "hatch": [[11, -10, 0]], "beacon": [[-12, -10, 0]]},
+        {"solar": [[-11, 0, 90], [11, 0, 90]], "beacon": [[0, 15, 0]]},
+        {"radome": [[-12, 9, 0]], "hatch": [[10, -11, 0]], "hvac": [[11, 7, 90]]},
+        {"hatch": [[0, 14, 0]], "beacon": [[12, -9, 0]], "solar": [[-7, -9, 0]]},
+        {"hvac": [[-12, -6, 90]], "solar": [[7, 10, 0]], "radome": [[4, -13, 0]]}
       ],
       "base": [
         {"bays": ["base-louvre", "base-pipes", "base-boxes"], "entrance": "rollup"},

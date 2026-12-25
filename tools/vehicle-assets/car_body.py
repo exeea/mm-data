@@ -1,4 +1,5 @@
-"""Road cars. Editable Blender Bézier profiles sampled at three board detail levels.
+"""Road cars. Editable Blender Bézier profiles sampled at three board detail levels; the fourth, a
+few pixels long, is a plain hull through the profile's knots.
 
 Each station holds the spine's (y, z) and the outboard rail's (x, y, z). The five cubic
 segments share knots at the cowl, roof header, roof end and base of the rear glass.
@@ -13,7 +14,7 @@ from photo_shell import Sheet, Shell, TREAD, WHITE
 from unit_model_geometry import add, cross, mul, normal, sub
 
 
-TRIANGLE_BUDGETS = (8300, 1500, 320)
+TRIANGLE_BUDGETS = (8300, 1500, 320, 60)
 
 CARS = {
     'car': dict(length=9.3, width=1.7843023255813955, sill=0.43960084033613445,
@@ -84,6 +85,8 @@ GLASS = (PANE, WHITE)
 PRIVACY = (PANE, (.72, .82, .88))
 LENS = ('structures/vehicles/car-reflector', WHITE)
 SMOKED = ('structures/common/reflective-glass', (.95, .60, .59))
+RUBY = (SMOKED[0], (1., .12, .10))  # The tail lamps' glass: dark and deep beside any paint, a red one too.
+GLOW = (STEEL, (.64, .04, .025))  # The reflectors in it.
 
 
 def projection(car):
@@ -127,6 +130,9 @@ class Car(Shell):
         self.lod = lod
         self.posts = {'car': (.58,), 'car-wagon': (.34, 2.45), 'car-hatchback': (.28,),
                       'car-minivan': (-.32, 2.36)}[name]
+        if lod == 3:
+            self.hull()
+            return
         self.top()
         if self.near:
             self.interior()
@@ -135,6 +141,34 @@ class Car(Shell):
             self.fascia(side)
             for y, radius in self.axles:
                 self.tyre(side, y, radius)
+
+    def hull(self):
+        """The car at a few pixels: its roof line in flat panes, its flanks, dark glass and wheels."""
+        knots = [self.controls[i] for i in range(0, 16, 3)]
+        rails = [(x, y, (z+high)/2) for _, high, x, y, z in knots]
+        middle = (0, 0, self.controls[8][1]/2)
+
+        def pane(view, corners, dark=False):
+            if dark:
+                centre = [sum(c[i] for c in corners)/len(corners) for i in range(3)]
+                facing = cross(sub(corners[1], corners[0]), sub(corners[2], corners[0]))
+                outward = sum(n*(c-m) for n, c, m in zip(facing, centre, middle)) > 0
+                self.flat(SMOKED[0] if dark == 'glass' else STEEL, corners if outward else corners[::-1], SMOKED[1] if dark == 'glass' else (.10, .10, .11))
+            else:
+                self.project(view, corners, middle)
+
+        for part, (a, b) in enumerate(zip(rails, rails[1:])):
+            pane('top', [a, (-a[0], *a[1:]), (-b[0], *b[1:]), b], 'glass' if part in (1, 3) else False)
+        for y, (x, _, z), view in ((-self.end, rails[0], 'front'), (self.end, rails[-1], 'rear')):
+            pane(view, [(-self.half*.9, y, self.sill), (self.half*.9, y, self.sill), (x, y, z), (-x, y, z)])
+        for side in (-1, 1):
+            at = [(side*x, y, z) for x, y, z in rails]
+            foot = [(side*self.half, y, self.sill) for y in (-self.end*.97, self.end*.97)]
+            pane('side', [foot[0], foot[1], at[5], at[4], at[1], at[0]])
+            pane('side', [at[1], at[4], at[3], at[2]], 'glass')
+            for y, radius in self.axles:
+                x = side*(self.half+.01)
+                pane('side', [(x, y-radius, 0), (x, y+radius, 0), (x, y+radius*.8, radius*1.8), (x, y-radius*.8, radius*1.8)], 'tyre')
 
     def grid(self, rows, finish, *, reverse=False, view='side', uv=None, closed=False, occlusion=None,
              round_ends=False):
@@ -278,6 +312,9 @@ class Car(Shell):
             self.grid(rows, glazing if part in (1, 3) else roof if part == 2 else self.body, view='top')
             if self.near:
                 self.trim(part, steps)
+            elif part == 2 and not self.far and (self.wagon or self.van):  # The roof rails' glint.
+                for side in (-1, 1):
+                    self.grid([[self.skin(part, t, side*(.87+q), .06) for q in (-.035, .03)] for t in steps[1:-1]], BRIGHT, reverse=side < 0, view='top')
             if part == 0:
                 self.belt.extend(self.cabin(t, 0.) for t in self.window(0.)[0][:-1])
         self.belt.append(self.controls[-1][2:])
@@ -309,7 +346,7 @@ class Car(Shell):
         if part in (0, 2, 4):
             for side in (-1, 1):
                 seam = .77 if part != 2 else .87
-                strip(side*seam-.006, side*seam+.006, .006, BLACK)
+                strip(side*seam-.006, side*seam+.006, .024, BLACK)
         if part == 2 and (self.wagon or self.van):
             for side in (-1, 1):
                 rails = []
@@ -329,12 +366,12 @@ class Car(Shell):
                     t = .16-.05*i/5
                     if part == 3:
                         t = 1-t
-                    rows.append([self.skin(part, t+q, u, .024) for q in (-.008, .008)])
+                    rows.append([self.skin(part, t+q, u, .03) for q in (-.008, .008)])
                 self.grid(rows, SEAL, view='top', reverse=True)
                 base_t = .038 if part == 1 else .955
                 mid_t = .137 if part == 1 else .863
                 base = hi if part == 1 else lo
-                arm = [[self.skin(part, h, u+q, .032) for q in (-.012, .012)]
+                arm = [[self.skin(part, h, u+q, .055) for q in (-.012, .012)]
                        for h, u in ((base_t, base), (mid_t, .5*(lo+hi)))]
                 self.grid(arm, BLACK, view='top', reverse=part == 3)
         if part == 3 and (self.wagon or self.hatch or self.van):
@@ -484,7 +521,7 @@ class Car(Shell):
                 strip(.56, .48, .82, SEAL, .036)
                 if not self.far:
                     strip(.56, .09, .25, SEAL, .035)
-                    strip(.55, .67, .70, BRIGHT, .046)
+                    strip(.55, .67, .70, BRIGHT, .06)
         elif self.near:
             strip(.51, .775, .82, BRIGHT, .056, .031)
             strip(.78, .022, .144, BLACK, .03)
@@ -498,9 +535,9 @@ class Car(Shell):
                 b = rows[1][2]
                 c = rows[2][1 if side < 0 else -2]
                 d = rows[2][2]
-                lamp = [[add(interpolate(p, q, t), (0., sign*.012, 0.)) for t in (0., .39)]
+                lamp = [[add(interpolate(p, q, t), (0., sign*.03, 0.)) for t in (0., .39)]
                         for p, q in ((a, b), (interpolate(a, c, .52), interpolate(b, d, .49)))]
-                self.grid(lamp, BRIGHT if sign < 0 else (STEEL, (.98, .07, .04)), reverse=side != sign, view=face)
+                self.grid(lamp, BRIGHT if sign < 0 else RUBY, reverse=side != sign, view=face)
                 continue
             if sign < 0:
                 # The taller van carries a deeper, squarer lens. The compact's
@@ -512,12 +549,13 @@ class Car(Shell):
             else:
                 tip = (.979, .556, .841) if self.van else (.987, .634, .887 if self.hatch else .84)
                 lamp = [(.405, .565, .72), (.59, .53, .73), (.77, .549, .754), (.89, .556, .79), tip]
-                lens = (STEEL, (.98, .07, .04))
+                lens = RUBY
             insert(lamp, SEAL, .026, side, surround=True)
-            insert([(u, a+.027, b-.018) for u, a, b in lamp], lens, .044, side)
+            low, high = (.027, .018) if sign < 0 else (.040, .032)  # The tail lamp's dark frame shows all round.
+            insert([(u, a+low, b-high) for u, a, b in lamp], lens, .052, side)
             if self.near:
-                running = LENS if sign < 0 else (STEEL, (1., .112, .045))
-                insert([(u, b-.074, b-.026) for u, _, b in lamp], running, .075, side, .017)
+                running, top, deep = (LENS, .026, .048) if sign < 0 else (GLOW, .058, .022)
+                insert([(u, b-top-deep, b-top) for u, _, b in lamp], running, .075, side, .017)
                 if sign < 0:
                     self.projector(side, .679, .704, .063, .095)
                     self.projector(side, .796, .738, .043, .069)
@@ -525,17 +563,17 @@ class Car(Shell):
                 else:
                     insert([(.43, .62, .666), (.59, .60, .652), (.7, .61, .673)], BRIGHT, .071, side, .017)
                     insert([(.716, .578, .635), (.844, .594, .656), (.895, .598, .662)], running, .087, side, .03)
-                insert([(.668, .108, .294), (.784, .115, .312), (.894, .152, .27)], SEAL, .038, side)
+                insert([(.668, .108, .294), (.784, .115, .312), (.894, .152, .27)], SEAL, .056, side)
                 insert([(.708, .163, .211), (.794, .173, .227), (.855, .184, .22)],
                        BRIGHT if sign < 0 else running, .082, side, .042)
 
         if not self.far:
             width = .30 if sign < 0 else .244
             t = .302 if sign < 0 else .435
-            strip(width+.018, t-.016, t+.15, SEAL, .033)
-            strip(width, t, t+.132, (STEEL, (1., .97, .87)), .042)
+            strip(width+.018, t-.016, t+.15, SEAL, .03)
+            strip(width, t, t+.132, (STEEL, (1., .97, .87)), .055)
             if self.near:
-                insert([(-width, t, t+.132), (-width+.036, t, t+.132)], (STEEL, (.18, .32, .54)), .047)
+                insert([(-width, t, t+.132), (-width+.036, t, t+.132)], (STEEL, (.18, .32, .54)), .08)
 
     def grille(self, bands):
         """Open bumper apertures, bevelled surrounds and recessed radiator vanes."""
@@ -562,7 +600,7 @@ class Car(Shell):
     def projector(self, side, u, t, width, height):
         angles = [tau*i/10 for i in range(11)]
         rows = [[self.bumper(-1, side*(u+width*cos(a)*r), t+height*sin(a)*r, lift) for a in angles]
-                for r, lift in ((1., .044), (.92, .076), (.68, .065), (.57, .086), (.005, .103))]
+                for r, lift in ((1., .052), (.92, .076), (.68, .065), (.57, .086), (.005, .103))]
         self.grid(rows, lambda j, i: (SEAL, LENS, BRIGHT, (STEEL, (.59, .71, .84)))[j],
                   closed=True, reverse=side < 0, view='front')
 
@@ -584,7 +622,7 @@ class Car(Shell):
         if self.far:
             self.grid([ring(width, 1.), ring(.014, 1.)], BLACK, reverse=side < 0, closed=True)
             face(.014, 1., SEAL)
-            face(0., .66, (ALLOY, (.64, .65, .65)))
+            face(-.014, .66, (ALLOY, (.64, .65, .65)))
             return
         shoulder = .945 if self.near else 1.
         tread = [(width, .95), (width-.054, 1.), (.072, 1.), (.02, shoulder)] if self.near else [(width, 1.), (.02, 1.)]
@@ -618,13 +656,13 @@ class Car(Shell):
                 for start, end, style in ((0, 2, BLACK), (1, 4, BRIGHT), (3, 5, BLACK)):
                     self.grid([row[start:end] for row in rows], style, reverse=side < 0)
             else:
-                self.grid([[point(0., r, angle+tilt+q) for q in (-arc, arc)]
+                self.grid([[point(-.01, r, angle+tilt+q) for q in (-arc, arc)]
                            for r, tilt, arc in ((.63, .105, .148), (.12, 0., .36))], BRIGHT, reverse=side < 0)
-        face(-.02, .216, BRIGHT, 2)
+        face(-.02 if self.near else -.034, .216, BRIGHT, 2)
         if self.near:
-            face(-.027, .1, BLACK, 2)
+            face(-.045, .1, BLACK, 2)
             for i in range(5):
-                origin = point(-.029, .151, tau*i/5)
+                origin = point(-.045, .151, tau*i/5)
                 bolt = [add(origin, (0., .023*cos(t), .023*sin(t))) for t in (0., pi/2, pi, 1.5*pi)]
                 self.flat(STEEL, bolt if side > 0 else bolt[::-1], BLACK[1])
 
@@ -676,18 +714,18 @@ class Car(Shell):
         post = self.posts[0]
         rear = self.axles[1][0]-self.axles[1][1]-.23
 
-        def edge(y, t, lift=.007):
+        def edge(y, t, lift=.024):
             return self.side(side, y, self.sill+(self.waist(y)[2]-self.sill)*t, lift)
 
         for y, tip in ((front, front+.035), (post, post), (rear, rear+.42)):
             seam = []
             for t in (*self.bands()[:6], .78, .82, .86, .90, .94, .968, 1.):
                 run = y+(tip-y)*t**3
-                seam.append([edge(run+delta, t, .018) for delta in (-.011, .011)])
+                seam.append([edge(run+delta, t, .026) for delta in (-.011, .011)])
             self.grid(seam, SEAL, reverse=side < 0)
 
         for y in (post-.32, post+.32 if self.van else rear-.163):
-            sockets = [[edge(y+dy, t, .022) for dy in (-.162*w, .162*w)]
+            sockets = [[edge(y+dy, t, .028) for dy in (-.162*w, .162*w)]
                        for t, w in ((.553, .71), (.597, 1.12), (.643, .74))]
             self.grid(sockets, BLACK, reverse=side < 0)
             grip = [[edge(y+dy, t, lift) for dy, lift in ((-.184, .029), (-.14, d), (.14, d), (.184, .029))]

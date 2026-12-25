@@ -1,6 +1,6 @@
 """The standard buildings as connected building kits: their pieces GLBs and kit JSONs.
 
-Run: blender -b --factory-startup --python standard_buildings.py -- [medium|heavy|hard ...]
+Run: blender -b --factory-startup --python standard_buildings.py -- [light|medium|heavy|hard|civilian|castle-brian ...]
 Writes data/models/buildings/standard/building-<weight>-pieces.glb and building-<weight>.json, for the game's bays kit
 (GeneratedKit, BayKit), as theme_kits writes the looks' (its piece frame, levels of detail and export). Then
 `python far_levels.py building-<weight>` (the system Python) selects the visible panels for the distant level.
@@ -20,9 +20,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import civic_blocks as c
 import civic_habitat as h
 import hangar_kits as hk
+import roof_fittings as roof
 import theme_kits as k
 from civic_citadel import GLAZING
-from civic_habitat import CAST, PAINT, PANELS, STEEL, add, cuboid
+from civic_habitat import CAST, PAINT, PANELS, SLATS, STEEL, add, cuboid
+from glb_geometry import write_glb
 from theme_kits import LEVEL, W
 
 MATTE = hk.MATTE
@@ -192,35 +194,89 @@ def panes(patch, rng, lit, pitch=4.4):
             cuboid('window mullion', a-.12, a+.12, y-.15, y, z0, z1, STEEL, DARK, omit='bk', detail=True)
 
 
+# What stands together on these roofs besides roof_fittings' own clusters.
+
+def tank_yard(rng):
+    """Two long tanks in their cradles on one plinth, a wall of concrete between them and the open roof."""
+    cuboid('plinth', -15.2, 15.2, 1.6, 13.4, 0, 1.0, CAST, KERB, omit='b')
+    for y in (4.9, 10.3):
+        for x in (-8, 8):
+            cuboid('tank cradle', x-.6, x+.6, y-2.1, y+2.1, 1.0, 2.6, CAST, BACK, omit='b')
+        ring = [(2.4*math.cos(a), 2.4*math.sin(a)) for a in (math.tau*(i+.5)/8 for i in range(8))]
+        verts = [(x, y+r*scale, 4.4+z*scale) for x, scale in ((-14, .55), (-12.6, 1), (12.6, 1), (14, .55)) for r, z in ring]
+        add('tank', PAINT, (.70, .72, .70), verts, [(8*k+i, 8*k+(i+1) % 8, 8*k+8+(i+1) % 8, 8*k+8+i) for k in range(3) for i in range(8)]
+            +[tuple(range(7, -1, -1)), tuple(range(24, 32))])
+    cuboid('tank valves', -1.6, 1.6, 6.4, 8.8, 1.0, 5.6, PAINT, roof.PIPE_RED, omit='b')
+    roof.stain(rng, roof.GRAVEL, 4, -3.6, 10, .66)
+    roof.walk((-12, 12, -1.8, 1.2))
+
+
+def cowl(name, x, y, z, half, slope, key, colour, height=1.8, depth=1.5):
+    """An armoured vent's cap, its sides sloped: `half` wide and `depth` times that deep."""
+    low, high = ([(x+sx*a, y+sy*b, w) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+                 for a, b, w in ((half, half*depth, z), (half-slope, half*depth-slope, z+height)))
+    add(name, key, colour, low+high, [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7), (3, 2, 1, 0)])
+
+
+def vent_yard(key, block, cap, deck):
+    """An armoured building's air: four shafts under oversailing caps on one plinth, their mains between them."""
+    def build(rng):
+        cuboid('plinth', -15.2, 15.2, 1.6, 13.4, 0, 1.0, key, block, omit='b')
+        for x in (-11, -3.6, 3.8, 11.2):
+            cuboid('vent block', x-2.6, x+2.6, 3.4, 11.6, 1.0, 4.8, SLATS, h.LOUVRE, omit='bt')
+            cowl('vent cap', x, 7.5, 4.7, 3.2, 1.3, key, cap)
+        roof.stain(rng, deck, 5, -4, 10, .66)
+        roof.vent_pipe(-11, -1.5)
+    return build
+
+
+def post(rng):
+    """A watch post: an armoured cupola on a ring of concrete, its hatch and a walk to it."""
+    h.round_prism('post ring', 0, 5.6, 0, 1.0, 8.6, BUNKER, (.84, .82, .78), 12)
+    for r0, r1, z0, z1 in ((6.2, 5.2, 1.0, 4.4),):
+        low, high = ([(r*math.cos(math.tau*i/10), 5.6+r*math.sin(math.tau*i/10), z) for i in range(10)] for r, z in ((r0, z0), (r1, z1)))
+        add('cupola', hk.ARMOUR, (1, 1, 1), low+high, [(i, (i+1) % 10, 10+(i+1) % 10, 10+i) for i in range(10)]+[tuple(range(10, 20))])
+    add('cupola slit', PAINT, (.05, .05, .05), [(-2.4, -.35, 2.0), (2.4, -.35, 2.0), (2.4, .05, 3.2), (-2.4, .05, 3.2)], [(0, 1, 2, 3)])
+    cuboid('hatch kerb', -13, -8.6, -8.6, -4.2, 0, 1.2, BUNKER, (.84, .82, .78), omit='b')
+    h.deck('hatch lid', -12.6, -9, -8.2, -4.6, 1.3, hk.ARMOUR, (1, 1, 1))
+    roof.walk((-1.5, 1.5, -14, -3.4))
+    roof.drain(rng, roof.ASPHALT, 9, -8, 5)
+
+
 LOOKS = {
     'medium': {
-        'part': medium_part, 'lit': .3, 'depth': 1.25, 'over': 2.0, 'roof': ('structures/buildings/light-roof', 18.0), 'planar': {WHITE: 18.0, CAST: 12.0},
+        'part': medium_part, 'lit': .3, 'depth': 1.25, 'over': 2.0, 'roof': (roof.ASPHALT, 1.25, 2.9), 'planar': {WHITE: 18.0, CAST: 12.0},
         'finish': {'wall': ('wall panel', WHITE, (.95, .94, .90)), 'groove': ('wall groove', WHITE, (.74, .74, .71)),
                    'slab': ('slab edge', CAST, (.86, .86, .83)), 'canopy': ('canopy', MATTE, DARK), 'kerb': ('kerb', CAST, KERB),
                    'back': ('back', CAST, BACK), 'door': ('door leaf', PAINT, LEAF)},
-        'fittings': (hk.MEDIUM, [{'hvac': [[0, 0, 0]]}, {'skylights': [[0, 0, 0]]}, {'stack': [[-8, 7, 0]], 'skylights': [[3, -2, 90]]},
-                                  {'hvac': [[-4, 5, 90]], 'stack': [[9, -8, 0]]}, {}]),
+        'fittings': ({'yard': roof.yard(roof.ASPHALT, screen=(SLATS, (.80, .82, .80))), 'field': roof.solar_field,
+                      'house': roof.house(WHITE, (.95, .94, .90), KERB, roof.ASPHALT), **roof.quiet(roof.ASPHALT, roof.GRAVEL)},
+                     roof.layouts('yard', 'section', 'field', 'drains', 'house')),
         'entrance': 'bay0',
         'base': (['bay1', 'bay5', 'bay4', 'bay2', 'bay1', 'bay3'], ['bay4', 'bay3', 'bay1', 'bay5', 'bay2', 'bay4']),
         'floor': ['bay0', 'bay1', 'bay2', 'bay3', 'bay4', 'bay5', 'bay6'],
     },
     'heavy': {
-        'part': heavy_part, 'lit': .3, 'depth': 2.0, 'over': 1.7, 'roof': (hk.DARK_ROOF, 24.0), 'planar': {PANELS: 18.0, CAST: 12.0},
+        'part': heavy_part, 'lit': .3, 'depth': 2.0, 'over': 1.7, 'roof': (roof.GRAVEL, 1.25, 0), 'planar': {PANELS: 18.0, CAST: 12.0},
         'finish': {'wall': ('wall', PANELS, (.90, .89, .85)), 'pier': ('wall pier', PANELS, (.99, .97, .92)),
                    'band': ('band', CAST, (.86, .85, .81)), 'slab': ('cornice', CAST, (.90, .89, .85)),
                    'spandrel': ('spandrel', PAINT, (.26, .27, .27)), 'reveal': ('reveal', PANELS, (.72, .71, .68)),
                    'canopy': ('canopy', MATTE, DARK), 'kerb': ('kerb', CAST, KERB), 'back': ('back', CAST, BACK)},
-        'fittings': (hk.HEAVY, [{'plant': [[0, 0, 0]]}, {'vents': [[0, 0, 0]]}, {'tank': [[0, 5, 0]], 'vents': [[0, -8, 0]]}, {'plant': [[-3, 4, 90]]}, {}]),
+        'fittings': ({'yard': roof.yard(roof.GRAVEL, unit=(.50, .53, .52), big=True), 'tanks': tank_yard,
+                      'house': roof.house(PANELS, (.90, .89, .85), KERB, roof.GRAVEL), **roof.quiet(roof.GRAVEL, roof.ASPHALT)},
+                     roof.layouts('yard', 'section', 'tanks', 'drains', 'house')),
         'entrance': 'bay0',
         'base': (['bay1', 'bay5', 'bay2', 'bay4', 'bay3', 'bay2'], ['bay2', 'bay4', 'bay1', 'bay5', 'bay2', 'bay3']),
         'floor': ['bay0', 'bay1', 'bay2', 'bay3', 'bay4', 'bay5'],
     },
     'hard': {
-        'part': hard_part, 'lit': .25, 'depth': 4.0, 'over': 3.26, 'roof': (hk.DARK_ROOF, 24.0), 'planar': {BUNKER: 18.0, CAST: 12.0},
+        'part': hard_part, 'lit': .25, 'depth': 4.0, 'over': 3.26, 'roof': (roof.ASPHALT, 2.07, 0), 'planar': {BUNKER: 18.0, CAST: 12.0},
         'finish': {'wall': ('wall', BUNKER, hk.RAW), 'buttress': ('wall buttress', BUNKER, (.90, .88, .84)),
                    'slab': ('slab edge', BUNKER, (.84, .82, .78)), 'reveal': ('reveal', BUNKER, (.70, .69, .66)),
                    'kerb': ('kerb', CAST, KERB), 'back': ('back', CAST, BACK)},
-        'fittings': (hk.HARD, [{'vent-block': [[0, 0, 0]]}, {'hatch': [[-7, 6, 0]], 'vent-block': [[6, -6, 90]]}, {'hatch': [[8, 8, 0]]}, {}]),
+        'fittings': ({'vents': vent_yard(BUNKER, (.84, .82, .78), (.90, .88, .84), roof.ASPHALT), 'post': post,
+                      'house': roof.house(BUNKER, hk.RAW, (.84, .82, .78), roof.ASPHALT), **roof.quiet(roof.ASPHALT, CAST, .62)},
+                     roof.layouts('vents', 'section', 'post', 'drains', 'house')),
         'entrance': 'bay3',
         'base': (['bay1', 'bay5', 'bay4', 'bay2', 'bay1', 'bay0'], ['bay4', 'bay0', 'bay1', 'bay5', 'bay2', 'bay4']),
         'floor': ['bay0', 'bay1', 'bay2', 'bay3', 'bay4', 'bay5'],
@@ -276,10 +332,16 @@ def storeys(bays, count=4):
     return [order.sample(pool, len(bays)+i % 2) for i in range(count)]
 
 
+def edged(run, margin='margin', planar={roof.PAVERS: 12.0, **roof.DECKS}):
+    """A flat roof's run with its margin laid under its edge."""
+    return {**run, 'under': {'piece': margin, 'length': W}, 'planar': {**run['planar'], **planar}}
+
+
 def pieces(weight):
     """A weight's pieces: base-bay<n>, floor-bay<n> and roof, the proposal's (its second base and floor modules repeat its
     first)."""
-    result = {'roof': lambda rng: dressed(weight, 'roof0-bay0-lod0', rng)}
+    deck, inner, walk = LOOKS[weight]['roof']
+    result = {'roof': lambda rng: dressed(weight, 'roof0-bay0-lod0', rng), 'margin': roof.margin(deck, inner, 1.0, walk=walk)}
     fittings, layouts = LOOKS[weight]['fittings']
     result.update({name: fittings[name] for layout in layouts for name in layout})
     for node in sorted(hk.proposal(f'building_{weight}-proposal')):
@@ -294,14 +356,13 @@ def pieces(weight):
 def designed(weight):
     """A designers' building as a kit: its pieces, its roof, its one variant."""
     look = LOOKS[weight]
-    material, repeat = look['roof']
-    roofs = {'flat': {'material': material, 'repeat': repeat, 'inset': 0.0, 'heights': [1.0], 'aviationLights': True,
-                      'runs': [k.run(['roof'], look['planar'])]}}
+    roofs = {'flat': {'material': look['roof'][0], 'repeat': roof.DECKS[look['roof'][0]], 'inset': k.OFF_WALL, 'heights': [1.0], 'aviationLights': True,
+                      'runs': [edged(k.run(['roof'], look['planar']))]}}
     run = lambda module, bays: k.run([f'{module}-{bay}' for bay in bays], look['planar'], f"base-{look['entrance']}" if module == 'base' else None)
     variant = {
         'name': 'default', 'roof': 'flat', 'lone': k.LONE, 'bandEnd': 1.75, 'varyBays': True, 'fittings': look['fittings'][1],
         'floors': {'material': CAST, 'repeat': 12.0, 'inset': look['depth'], 'heights': [0.05]},
-        'sidewalk': {'material': SIDEWALK, 'repeat': 12.0, 'width': 5.0, 'kerb': .25},
+        'sidewalk': {'material': SIDEWALK, 'repeat': 12.0, 'width': 5.0, 'kerb': .25}, 'solid': 'base-bay5',
         'base': [run('base', bays) for bays in look['base']], 'floor': [run('floor', bays) for bays in storeys(look['floor'])],
     }
     return pieces(weight), roofs, [variant]
@@ -311,7 +372,7 @@ def designed(weight):
 CLAP = 'structures/common/clapboard'
 PLANKS = 'structures/common/timber-planks'
 SHINGLES = 'structures/common/timber-shingles'
-FELT = 'structures/common/roofing-felt'
+FELT = 'structures/buildings/light-roof'  # Strips of roofing felt.
 RENDER = 'structures/common/painted-render'
 BRICK = 'structures/common/hollow-brick'
 TIN = hk.TIN_ROOF
@@ -321,6 +382,7 @@ TIMBER = (.86, .82, .76)
 OLD_TIMBER = (.56, .52, .48)
 RAW = (.80, .79, .76)  # A concrete frame's columns and slab edges.
 RUSTY = (.66, .64, .62)  # Tin sheet gone dull.
+PAVED = 'structures/imperial/roof-pavers'
 CLOTHES = ((.90, .90, .88), (.36, .48, .66), (.72, .26, .22), (.84, .70, .30), (.42, .58, .46))
 STOREY = LEVEL/2  # A level is two storeys of rooms.
 END = k.ROUND  # A wall-end piece's length: the kit stretches it to the room the bays leave.
@@ -483,6 +545,16 @@ def roof_hatch(rng):
     h.deck('hatch lid', -2.9, 2.9, -2.9, 2.9, 1.05, PLANKS, TIMBER)
 
 
+def roof_shed(rng):
+    """A clapboard shed over the stairs, its roof of felt."""
+    cuboid('wall shed', -4.4, 4.4, -3.6, 3.6, 0, 7.6, CLAP, PAINTED, omit='bt')
+    for side in (-1, 1):
+        add('wall shed gable', CLAP, PAINTED, [(side*4.4, -3.6, 7.6), (side*4.4, 3.6, 7.6), (side*4.4, 0, 10)], [(0, 1, 2)[::side]])
+        quad('shed roof', FELT, (1, 1, 1), *[(x*side, y*side, z) for x, y, z in ((-5, -4.2, 7.2), (5, -4.2, 7.2), (5, 0, 10.05), (-5, 0, 10.05))])
+        quad('shed roof underside', PLANKS, OLD_TIMBER, *[(x*side, y*side, z) for x, y, z in ((5, -4.2, 7.1), (-5, -4.2, 7.1), (-5, 0, 9.95), (5, 0, 9.95))])
+    quad('shed door', PLANKS, TIMBER, (-1.8, -3.68, 0), (1.8, -3.68, 0), (1.8, -3.68, 6.6), (-1.8, -3.68, 6.6))
+
+
 def barrels(rng):
     for x, y in ((-2, 0), (1.6, 1.2)):
         h.round_prism('barrel', x, y, 0, 3.4, 1.5, PLANKS, OLD_TIMBER, 10)
@@ -638,6 +710,15 @@ def roof_shack(rng):
         cuboid('roof weight', x-.6, x+.6, y-.4, y+.4, 6.9+.11*(y+5.4)-.4, 7.2+.11*(y+5.4)-.4, BRICK, (.9, .9, .9), omit='b', detail=True)
 
 
+def patches(key, tones, sheet):
+    """Where the roof was mended: lengths of its finish laid over the leaks, one of them `sheet` (material, colour)."""
+    def build(rng):
+        for (x0, x1, y0, y1), tone in zip(((-13, 1, -11, -2), (-4, 12, -5, 6), (-12, -6, 4, 13)), tones):
+            roof.lying('patch', key, (tone,)*3, x0, x1, y0, y1, roof.FLAT*(1 if x0 != -4 else 2))
+        roof.lying('patch sheet', *sheet, 4, 10, 8, 12)
+    return build
+
+
 def brick_pile(rng):
     cuboid('brick pile', -2.4, 2.4, -1.4, 1.4, 0, 2.0, BRICK, (1, 1, 1), omit='b')
     cuboid('brick pile', -2.4, .8, -1.4, 1.4, 2.0, 3.0, BRICK, (.94, .94, .94), omit='b')
@@ -658,7 +739,9 @@ def civilian():
         **{f'timber-{kind}{twin}': (lambda rng, kind=kind: timber_bay(rng, kind, False)) for kind in timber_floors for twin in ('', TWIN)},
         **{f'timber-base-{kind}': (lambda rng, kind=kind: timber_bay(rng, kind, True)) for kind in ('porch', 'pair', 'yard')},
         **{f'eave-{kind}': (lambda rng, kind=kind: timber_eave(rng, kind)) for kind in ('plain', 'pipe')},
-        'stovepipe': stovepipe, 'roof-hatch': roof_hatch, 'barrels': barrels, 'washing': washing,
+        'stovepipe': stovepipe, 'roof-hatch': roof_hatch, 'roof-shed': roof_shed, 'barrels': barrels, 'washing': washing,
+        'felt-patches': patches(FELT, (.74, .62, .8), (TIN, RUSTY)), 'screed-patches': patches(CAST, (.62, .7, .56), (TIN, RUSTY)),
+        'felt-margin': roof.margin(FELT, .6, 1.0, gutter=0, walk=0), 'margin': roof.margin(PAVED, .6, .3, walk=0),
         'timber-end': lambda rng: timber_end(rng, False), 'timber-base-end': lambda rng: timber_end(rng, True),
         'masonry-end': lambda rng: masonry_end(rng, False), 'masonry-base-end': lambda rng: masonry_end(rng, True),
         **{f'masonry-{kind}{twin}': (lambda rng, kind=kind: masonry_bay(rng, kind, False)) for kind in masonry_floors for twin in ('', TWIN)},
@@ -668,26 +751,30 @@ def civilian():
     }
     timber_planar, masonry_planar = {CLAP: 18.0, RENDER: 18.0}, {RENDER: 18.0, BRICK: 12.0, CAST: 12.0}
     roofs = {
-        'felt': {'material': FELT, 'repeat': 24.0, 'inset': 0.0, 'heights': [1.0], 'aviationLights': False,
-                 'runs': [k.run(['eave-plain', 'eave-pipe', 'eave-plain'], timber_planar)]},
-        'slab': {'material': CAST, 'repeat': 12.0, 'inset': 0.0, 'heights': [.3], 'aviationLights': False,
-                 'runs': [k.run(['parapet-low', 'parapet-wall', 'parapet-part', 'parapet-low', 'parapet-part'], masonry_planar)]},
+        'felt': {'material': FELT, 'repeat': 36.0, 'inset': k.OFF_WALL, 'heights': [1.0], 'aviationLights': False,
+                 'runs': [edged(k.run(['eave-plain', 'eave-pipe', 'eave-plain'], timber_planar), 'felt-margin', {FELT: 36.0})]},
+        'slab': {'material': PAVED, 'repeat': 18.0, 'inset': k.OFF_WALL, 'heights': [.3], 'aviationLights': False,
+                 'runs': [edged(k.run(['parapet-low', 'parapet-wall', 'parapet-part', 'parapet-low', 'parapet-part'], masonry_planar), planar={PAVED: 18.0})]},
     }
     run = lambda prefix, bays, planar, entrance=None: k.run([prefix+bay for bay in bays], planar, entrance and prefix+entrance, prefix+'end', margin=MARGIN)
     common = {'lone': k.LONE, 'bandEnd': 1.75, 'varyBays': True}
     variants = [
         {'name': 'timber', 'roof': 'felt', **common,
          'floors': {'material': PLANKS, 'repeat': 18.0, 'inset': 1.0, 'heights': [0.05]},
-         'fittings': [{'stovepipe': [[-6, 5, 0]]}, {'washing': [[0, -3, 0]], 'stovepipe': [[9, 10, 0]]}, {'barrels': [[-8, -7, 0]], 'roof-hatch': [[6, 6, 0]]},
-                      {'stovepipe': [[5, -8, 0], [-9, 8, 0]]}, {'roof-hatch': [[0, 0, 0]], 'washing': [[0, 9, 0]]}, {}],
+         'fittings': [{'roof-shed': [[-9, 8.5, 0]], 'barrels': [[-.5, 9, 0]], 'washing': [[8.5, 5, 90]]},
+                      {'felt-patches': [[0, 0, 0]]},
+                      {'washing': [[1, 11, 0], [1, 6.5, 0]], 'roof-hatch': [[-12, 4, 0]]},
+                      {'felt-patches': [[0, 0, 180]], 'stovepipe': [[8, 10, 0], [11, 8.5, 0]]},
+                      {'stovepipe': [[-9, 10, 0]], 'roof-hatch': [[-12, 5, 0]]}],
          'base': [run('timber-base-', ['pair', 'yard', 'pair', 'porch'], timber_planar, 'porch'),
                   run('timber-base-', ['yard', 'pair', 'porch', 'pair'], timber_planar, 'porch')],
          'floor': [run('timber-', bays, timber_planar) for bays in storeys(timber_floors)]},
         {'name': 'masonry', 'roof': 'slab', **common,
          'floors': {'material': CAST, 'repeat': 12.0, 'inset': 1.0, 'heights': [0.05]},
-         'fittings': [{'water-tank': [[-7, 6, 0]]}, {'roof-shack': [[2, 3, 0]], 'dish-mast': [[-11, -9, 0]]}, {'washing': [[0, -5, 0]], 'water-tank': [[8, 9, 0]]},
-                      {'brick-pile': [[-6, -6, 30]], 'water-tank': [[7, 5, 0]]}, {'roof-shack': [[-4, -2, 90]], 'water-tank': [[10, 10, 0]]},
-                      {'dish-mast': [[6, -8, 0]], 'brick-pile': [[-5, 7, 0]]}],
+         'fittings': [{'water-tank': [[-11.5, 9, 0], [-5, 9, 0], [1.5, 9, 0]], 'dish-mast': [[7, 11, 0]]},
+                      {'screed-patches': [[0, 0, 0]]},
+                      {'roof-shack': [[-6.5, 9, 0]], 'brick-pile': [[5, 9.5, 0]], 'washing': [[13.5, 0, 90]]},
+                      {'screed-patches': [[0, 0, 180]], 'roof-hatch': [[-12, 5, 0]]}],
          'base': [run('masonry-base-', ['plain', 'shop', 'render', 'door', 'plain'], masonry_planar, 'door'),
                   run('masonry-base-', ['render', 'plain', 'shop', 'plain'], masonry_planar, 'door')],
          'floor': [run('masonry-', bays, masonry_planar) for bays in storeys(masonry_floors)]},
@@ -703,6 +790,7 @@ PALE = (.97, .96, .93)
 SHADE = (.80, .79, .76)
 OUT, LEDGE, IN, GLASS = 3.0, 1.5, .5, .9  # A hood's lip stands OUT; on it a LEDGE, then a wall leaning back to IN. A hall's glass lies GLASS in.
 HOOD = 1.6  # A hood's fascia.
+BEAM = .2  # How far its edge beam lies in over its lip: the ledge on it starts behind.
 RIB = .8  # Half a steel rib, at each end of a bay.
 A, B = RIB, W-RIB
 
@@ -751,7 +839,7 @@ def terrace(z, rng, kind='strip', foot=None, gap=None):
     else:
         head = top-HOOD-.6  # The wall's top, under the hood.
         at = lambda height: back+(back+IN)*-1*height/(head-z)  # The leaning wall's y that far up it.
-        quad('ledge', CAST, (.80, .80, .77), (A, -OUT, z), (B, -OUT, z), (B, back, z), (A, back, z))
+        quad('ledge', CAST, (.80, .80, .77), (A, -OUT+BEAM, z), (B, -OUT+BEAM, z), (B, back, z), (A, back, z))
         for z0, z1 in ((0, 1.6), (head-z-.5, head-z)):
             quad('wall upstand', FERRO, PALE, (A, at(z0), z+z0), (B, at(z0), z+z0), (B, at(z1), z+z1), (A, at(z1), z+z1))
         strip(z+1.6, head-.5, rng, .45 if kind == 'shutter' else .08, y=at(1.6), lean=at(head-z-.5)-at(1.6))
@@ -763,7 +851,7 @@ def terrace(z, rng, kind='strip', foot=None, gap=None):
             quad('planter soil', k.LAWN, k.LAWN_TINT, (A, -OUT+.3, z+.4), (B, -OUT+.3, z+.4), (B, back, z+.4), (A, back, z+.4))
             k.plants(A+1.2, B-1.2, -OUT+LEDGE/2+.15, z+.4, rng, size=(1.8, 2.6), spacing=2.4)
     quad('wall hood', FERRO, SHADE, (A, -OUT, top-HOOD), (B, -OUT, top-HOOD), (B, -OUT, top-.5), (A, -OUT, top-.5))
-    cuboid('edge beam', A, B, -OUT-.15, -OUT+.2, top-.5, top, STEEL, GUNMETAL, omit='bklr')
+    cuboid('edge beam', A, B, -OUT-.15, -OUT+BEAM, top-.5, top, STEEL, GUNMETAL, omit='bklr')
     bolts([(x, top-.25) for x in (3, 7.5, 12, 16.5, 21)], -OUT-.17, .13)
 
 
@@ -869,7 +957,7 @@ def exo_end(rng, base, top=LEVEL):
 def castle_parapet(rng, kind):
     """The roof's edge: the last hood's ledge and a leaning parapet under a steel coping, the ribs standing through it."""
     back = -(OUT-LEDGE)
-    quad('ledge', CAST, (.80, .80, .77), (A, -OUT, 0), (B, -OUT, 0), (B, back, 0), (A, back, 0))
+    quad('ledge', CAST, (.80, .80, .77), (A, -OUT+BEAM, 0), (B, -OUT+BEAM, 0), (B, back, 0), (A, back, 0))
     quad('wall upstand', FERRO, PALE, (A, back, 0), (B, back, 0), (B, back+.4, 3.0), (A, back+.4, 3.0))
     cuboid('coping', A, B, back+.2, .5, 3.0, 3.4, STEEL, GUNMETAL, omit='blr')
     quad('parapet back', FERRO, SHADE, (B, .3, .2), (A, .3, .2), (A, .3, 3.0), (B, .3, 3.0))
@@ -974,26 +1062,26 @@ def exo_edge(rng, kind):
             hk.work_light(x, .9, -1.34)
 
 
-def vent_cowl(rng):
-    """An armoured vent: a ferrocrete block under a gunmetal hood."""
-    cuboid('vent block', -4, 4, -3, 3, 0, 3.0, FERRO, SHADE, omit='b')
-    add('vent cowl', STEEL, GUNMETAL, [(-4.6, -3.6, 3.0), (4.6, -3.6, 3.0), (4.6, 3.6, 3.0), (-4.6, 3.6, 3.0), (-3.2, -2.4, 4.4), (3.2, -2.4, 4.4),
-                                      (3.2, 2.4, 4.4), (-3.2, 2.4, 4.4)], [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)])
-    for wall, a0, a1 in (((0, -3, c.SOUTH), -3.2, 3.2), ((0, 3, c.NORTH), -3.2, 3.2)):
-        c.quad('vent louvre', wall, a0, a1, .7, 2.5, .05, h.SLATS, (.42, .45, .50))
+def cowl_yard(rng):
+    """Three armoured vents on one plinth, their main in front of them."""
+    cuboid('plinth', -15.2, 15.2, 1.6, 13.4, 0, 1.0, FERRO, SHADE, omit='b')
+    for x in (-10, 0, 10):
+        cuboid('vent block', x-3.6, x+3.6, 4.6, 12.0, 1.0, 4.2, h.SLATS, (.42, .45, .50), omit='bt')
+        cowl('vent cowl', x, 8.3, 4.2, 4.4, 1.6, STEEL, GUNMETAL, depth=1.03)
+    cuboid('vent main', -14, 14, 2.4, 3.8, 1.0, 2.6, STEEL, GUN_DARK, omit='b')
+    roof.stain(rng, roof.ASPHALT, -4, -4, 10, .66)
 
 
-def roof_garden(rng):
-    """A planter of ferrocrete: the terraces' planting, on the roof."""
-    cuboid('wall planter', -8, 8, -3.5, 3.5, 0, 2.0, FERRO, SHADE, omit='b')
-    quad('planter soil', k.LAWN, k.LAWN_TINT, (-7.3, -2.8, 1.8), (7.3, -2.8, 1.8), (7.3, 2.8, 1.8), (-7.3, 2.8, 1.8))
-    for y in (-1.4, 1.4):
-        k.plants(-6.5, 6.5, y, 1.8, rng, size=(2.6, 3.8), spacing=2.8)
-
-
-def armoured_hatch(rng):
-    cuboid('hatch kerb', -3, 3, -3, 3, 0, 1.2, FERRO, SHADE, omit='b')
-    h.deck('hatch lid', -2.7, 2.7, -2.7, 2.7, 1.22, STEEL, GUNMETAL)
+def garden_court(rng):
+    """The terraces' planting on the roof: planters of ferrocrete round a paved court."""
+    roof.lying('court', roof.PAVERS, (.96, .96, .95), -9.6, 9.6, -9, 8.2)
+    for x0, x1, y0, y1 in ((-14, 14, 8.4, 13.6), (-14, -9.8, -7, 8.4), (9.8, 14, -7, 8.4)):
+        roof.inside((x0, y0), (x1, y1))
+        cuboid('wall planter', x0, x1, y0, y1, 0, 2.0, FERRO, SHADE, omit='b')
+        quad('planter soil', k.LAWN, k.LAWN_TINT, (x0+.6, y0+.6, 2.1), (x1-.6, y0+.6, 2.1), (x1-.6, y1-.6, 2.1), (x0+.6, y1-.6, 2.1))
+    k.plants(-12, 12, 11, 2.0, rng, size=(2.8, 4.2), spacing=3.4)
+    for y in (-6, 5):
+        cuboid('bench', -8.4, -6.6, y-2.6, y+2.6, 0, 1.1, FERRO, PALE, omit='b')
 
 
 def castle_brian():
@@ -1009,24 +1097,24 @@ def castle_brian():
         'terrace-end': lambda rng: castle_end(rng, False), 'terrace-base-end': lambda rng: castle_end(rng, True),
         'parapet-end': lambda rng: castle_end(rng, False, 4.0),
         'frame-end': lambda rng: exo_end(rng, False), 'frame-base-end': lambda rng: exo_end(rng, True), 'edge-end': lambda rng: exo_end(rng, False, 2.4),
-        'vent-cowl': vent_cowl, 'roof-garden': roof_garden, 'hatch': armoured_hatch, 'plant': lambda rng: c.plant_box('plant', -9, 9, -5, 5, 0, 6, 2, rows=2),
+        'cowls': cowl_yard, 'court': garden_court, 'yard': roof.yard(roof.ASPHALT, unit=(.46, .49, .54), big=True),
+        'house': roof.house(FERRO, PALE, SHADE, roof.ASPHALT), **roof.quiet(roof.ASPHALT, roof.GRAVEL),
+        'margin': roof.margin(roof.ASPHALT, .5, .3),
     }
     planar = {FERRO: 18.0, CAST: 12.0}
-    slab = {'material': hk.DARK_ROOF, 'repeat': 24.0, 'inset': 0.0, 'heights': [.3], 'aviationLights': True}
-    roofs = {'parapet': {**slab, 'runs': [k.run(['parapet-plain', 'parapet-lamps', 'parapet-plain'], planar, None, 'parapet-end', margin=MARGIN)]},
-             'edge': {**slab, 'runs': [k.run(['edge-plain', 'edge-lamps', 'edge-plain'], planar, None, 'edge-end', margin=MARGIN)]}}
+    slab = {'material': roof.ASPHALT, 'repeat': roof.DECKS[roof.ASPHALT], 'inset': k.OFF_WALL, 'heights': [.3], 'aviationLights': True}
+    roofs = {'parapet': {**slab, 'runs': [edged(k.run(['parapet-plain', 'parapet-lamps', 'parapet-plain'], planar, None, 'parapet-end', margin=MARGIN))]},
+             'edge': {**slab, 'runs': [edged(k.run(['edge-plain', 'edge-lamps', 'edge-plain'], planar, None, 'edge-end', margin=MARGIN))]}}
     run = lambda prefix, bays, entrance=None: k.run([prefix+bay for bay in bays], planar, entrance and prefix+entrance, prefix+'end', margin=MARGIN)
     common = {'lone': k.LONE, 'bandEnd': 1.75, 'varyBays': True, 'floors': {'material': CAST, 'repeat': 12.0, 'inset': 3.0, 'heights': [0.05]},
               'sidewalk': {'material': SIDEWALK, 'repeat': 12.0, 'width': 5.0, 'kerb': .25}}
     variants = [
         {'name': 'terraces', 'roof': 'parapet', **common,
-         'fittings': [{'roof-garden': [[0, -6, 0]], 'vent-cowl': [[-7, 8, 0]]}, {'plant': [[0, 2, 0]]}, {'roof-garden': [[-4, 5, 90]], 'hatch': [[9, -8, 0]]},
-                      {'vent-cowl': [[6, 6, 90], [-8, -7, 0]]}, {'roof-garden': [[0, 0, 0]]}, {'hatch': [[0, 0, 0]]}],
+         'fittings': roof.layouts('court', 'section', 'cowls', 'drains', 'house'),
          'base': [run('terrace-base-', ['glacis', 'louvre', 'glacis', 'core'], 'entrance'), run('terrace-base-', ['louvre', 'glacis', 'glacis'], 'entrance')],
          'floor': [run('terrace-', [*bays, 'core'] if i % 2 else bays) for i, bays in enumerate(storeys(terraces))]},
         {'name': 'exoskeleton', 'roof': 'edge', **common,
-         'fittings': [{'vent-cowl': [[-7, 8, 0]], 'hatch': [[8, -7, 0]]}, {'plant': [[0, 2, 0]]}, {'vent-cowl': [[6, 6, 90], [-8, -7, 0]]}, {'hatch': [[0, 0, 0]]},
-                      {'plant': [[-4, -5, 90]], 'vent-cowl': [[9, 9, 0]]}, {}],
+         'fittings': roof.layouts('yard', 'section', 'cowls', 'drains'),
          'base': [run('frame-base-', ['plinth', 'brace-up', 'plinth', 'brace-down'], 'vault'), run('frame-base-', ['brace-down', 'plinth', 'brace-up', 'plinth'], 'vault')],
          'floor': [run('frame-', bays) for bays in storeys(frames)]},
     ]
@@ -1035,15 +1123,29 @@ def castle_brian():
 
 KITS = {'civilian': civilian, 'castle-brian': castle_brian}
 
+# -- Light: its walls are hand-made art (art/building_light_00.glb); this builds what stands on its roofs --------
+LIGHT_ROOF = {'margin': roof.margin(roof.GRAVEL, 0, 1.0), 'yard': roof.yard(roof.GRAVEL), 'lantern': roof.lantern,
+              'house': roof.house(RENDER, (.86, .76, .52), (.46, .45, .42), roof.GRAVEL), **roof.quiet(roof.GRAVEL, roof.ASPHALT),
+              'fortress-margin': roof.margin(roof.ASPHALT, 2.6, .65, walk=0), 'fortress-post': post,
+              'fortress-house': roof.house(BUNKER, hk.RAW, (.84, .82, .78), roof.ASPHALT),
+              'fortress-section': roof.quiet(roof.ASPHALT, roof.GRAVEL)['section']}
+
 
 def build(weight):
-    """Writes a weight's kit: a designers' building dressed, or one of the kits modelled here."""
+    """Writes a weight's kit: a designers' building dressed, or one of the kits modelled here. The light one's roof pieces
+    go to art/building_light_roof.glb, which far_levels.py puts into its kit."""
     name = f'building-{weight}'
-    k.KITS[name] = designed(weight) if weight in LOOKS else KITS[weight]()
     # Walls take a building's tint; frames, slab edges, trims, glass, doors and roofs keep theirs.
-    k.build(name, folder='standard', painted=lambda obj: obj.name.startswith('wall'))
+    painted = lambda obj: obj.name.startswith('wall')
+    if weight == 'light':
+        art, model = Path(__file__).resolve().parent/'art', k.models(name, LIGHT_ROOF, painted)[0]
+        k.kit_json.rebased(model['materials'], k.shared.DATA/'models/buildings/standard', art)  # The file opens with its textures.
+        write_glb(art/'building_light_roof.glb', levels={0: model})
+        return
+    k.KITS[name] = designed(weight) if weight in LOOKS else KITS[weight]()
+    k.build(name, folder='standard', painted=painted)
 
 
 if __name__ == '__main__' and '--' in sys.argv:
-    for weight in sys.argv[sys.argv.index('--')+1:] or [*LOOKS, *KITS]:
+    for weight in sys.argv[sys.argv.index('--')+1:] or ['light', *LOOKS, *KITS]:
         build(weight)

@@ -6,7 +6,8 @@ clock faces, stairs and planters; for the cathedral, gabled portals, blind arcad
 
 Run: blender -b --factory-startup --python heritage_buildings.py -- <name> [sheet folder]
 Writes data/models/buildings/authored/heritage-<name>.glb, front (the entrance) to -y. Where a sheet's views disagree,
-its ISO view wins. No banners or arms: the sheets' are left out.
+its ISO view wins. No banners or arms: the sheets' are left out. Then `python authored_far.py heritage-<name>` makes its
+two far levels.
 """
 import math
 import random
@@ -552,7 +553,7 @@ def government_hall():
         f.wall_ring('base', f.inset(part, -1.4), 0, base, STONE, RUSTIC)
         f.frustum('base', f.inset(part, -1.4), base, part, base, STONE, RUSTIC)
     # The stair, its cheeks and planters.
-    steps(-17, 17, -54, -26, base, 9)
+    steps(-17, 17, -54, -26, base-.06, 9)
     for side in (-1, 1):
         a, b = sorted((side*17, side*27))
         cuboid('stair cheek', a, b, -48, -26, 0, base, STONE, DRESSING, omit='b')

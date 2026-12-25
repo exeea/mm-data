@@ -3,8 +3,8 @@
 `source/container.glb` holds the editable detailed and medium container meshes, their paint slot and
 valid links to the Material Maker exports. `container-placements.json` records the existing 17 models' container
 positions, rotations, colours, slots and exposed faces. It was recovered from their original box geometry.
-Fully hidden interior containers need no geometry. The machinery remains in the deployed models and is preserved
-when rebuilding their container parts.
+Fully hidden interior containers need no geometry. The port's machines that carry containers (quay crane, reach
+stacker, straddle carrier, yard truck) take them from this builder: `tools/vehicle-assets/build.py` builds those.
 
 Run the generator from the mm-data root with Python, NumPy and Pillow.
 
@@ -13,14 +13,15 @@ python tools/board-models/seaport/build_container_lods.py
 ```
 
 Use `--output PATH` for a separate board-model directory and `--report FILE.json` for counts. The build uses the
-existing rigid GLB exporter and writes only the 17 container-bearing GLBs and four shared `container-details` maps/material.
+existing rigid GLB exporter and writes only the container, its two stacks, the ten yards and the four shared
+`container-details` maps/material. Afterwards rebuild the four machines, and the rail and maglev cars that carry copies.
 
 Individual containers, stacks and carried containers retain detailed LOD0 corner posts, rails, casting plates,
-door leaves, locking rods, handles and hinges. The posts run to the edges of the rails and castings. The build
-reads each prop's active LOD groups so it keeps the existing distance switches and the machinery at each level.
-At reduced detail, props with separate steel hardware use the intact medium mesh. Atlas panels use a recessed
-face with four rim strips at LOD1 and flat faces at LOD2. Suspended containers have a bottom quad.
-The final plain boxes on the standalone container and stacks retain their authored geometry and paint slots.
+door leaves, locking rods, handles and hinges, with walls and roof folded along the relief of `corrugated-painted`
+(`ribbed`). The posts run to the edges of the rails and castings. The build
+reads each prop's active LOD groups so it keeps the existing distance switches. The farther levels wear the atlas:
+recessed faces with four rim strips, then a closed box of 12 triangles per container, in the same paint slots.
+Suspended containers have a bottom quad.
 
 The ten yard compositions have `yard/<name>` entries in `scenery/layouts.json`. Each budget covers the complete
 yard mesh at that level.
@@ -52,5 +53,5 @@ matching reverse edge, even where the paint, UVs or normals change. Ground-facin
 Re-export `corrugated-painted` and `steel` through Material Maker first when changing those surfaces, then rebuild
 this atlas so its distant finish agrees with the near geometry. The unpainted wall material is independent.
 
-The ten compositions use LOD0 through LOD2. Some individual props skip LOD1 or include LOD3. The game reuses
+The ten compositions use LOD0 through LOD2. The container and its stacks skip LOD1. The game reuses
 the preceding mesh at a missing level. For a native render review use MegaMek's `GpuContainerYardSmokeTest`.

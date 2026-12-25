@@ -205,9 +205,9 @@ def podium():
     for side in (-1,1):
         concrete('podium side wall',(side*(half-.7),-41.5,26.25),(1.4,29,52.5),True)
         concrete('porch lower side wall',(side*(half-.7),-60.5,7),(1.4,9,14),True)
-    concrete('podium rear wall',(0,-27.7,26.25),(2*half,1.4,52.5),True)
-    concrete('podium upper recess wall',(0,-55.8,33.25),(2*half,1.4,38.5),True)
-    concrete('podium lower front wall',(0,-64.3,7),(2*half,1.4,14),True)
+    concrete('podium rear wall',(0,-27.7,26.25),(2*half-2.8,1.4,52.5),True)
+    concrete('podium upper recess wall',(0,-55.8,33.25),(2*half-2.8,1.4,38.5),True)
+    concrete('podium lower front wall',(0,-64.3,7),(2*half-2.8,1.4,14),True)
     prism('upper podium roof',upper,52.5,54,CONCRETE,EDGE)
     concrete('portal continuous lintel',(0,-64,54),(131.4,19,8))
     concrete('portal continuous sill',(0,-64,16),(131.4,19,4),False,EDGE)
@@ -370,13 +370,11 @@ def build():
 
 
 def export():
-    levels={i:shared.export_model(shared.objects,NAME+'-lod'+str(i),level=i) for i in (0,1,2)}
+    """Write the building with its near level; authored_far.py, run after this, adds the distant ones."""
+    near=shared.export_model(shared.objects,NAME+'-lod0')
     helpers=shared.export_model(shared.volumes,NAME,helper=True)
-    stats={i:{'vertices':sum(len(m['vertices'])//12 for m in level['meshes']),
-              'triangles':sum(len(p['indices'])//3 for m in level['meshes'] for p in m['parts'])}
-           for i,level in levels.items()}
-    assert all(s['vertices']<65535 for s in stats.values()),stats
-    write_glb(shared.DEST/(NAME+'.glb'),levels=levels,groups={'building_volumes':helpers})
+    stats=shared.size(near)
+    write_glb(shared.DEST/(NAME+'.glb'),levels={0:near},groups={'building_volumes':helpers})
     bpy.data.libraries.write(str(shared.SOURCE/(NAME+'.blend')),{bpy.context.scene},fake_user=True)
     return stats
 

@@ -9,7 +9,7 @@ class and weight (`TilesetScenery.genericBuilding`), a fuel tank `fuel_tanks/fue
 | `standard/` | `<class>-<weight>.json` and `<class>-<weight>-pieces.glb`: classes `building` and `hangar` (a fortress-class building draws its weight's `building` kit: the class is a rule, not a look); weights `civilian`, `light`, `medium`, `heavy`, `hard`, `castle-brian`. `gun-emplacement-<weight>.glb`: modelled kits, one hex and one level, their deck the roof's lowest surface, in the materials and tints of the wall of their weight; their core walls take the building colour and are closed from inside | see [Kits](#kits); the gun emplacements are modelled in Blender |
 | `civic/`, `utopia/`, `frontier/`, `imperial/`, `heritage/`, `lunar_habitat/` | a look's kit, `<look>.json` and `<look>-pieces.glb` | see [Kits](#kits) |
 | `fuel_tanks/` | `fuel_tank_<weight>.glb`, modelled connected kits, three levels of detail | `fuel_tanks.py [weight ...]` |
-| `mobile/` | `mobile-structure.json` and its pieces GLB: the body of every mobile structure, whatever its type and class (`BoardFeatures#mobile`). Each hex is a module: joints, seams and chamfered corners. What it moves on is a board object under each hex, turned to its facing: `board/scenery/military/mobile-tracks` (tracked, its two undercarriage levels) and `mobile-jets` (VTOL in flight, one level). A vessel has none | `mobile_structures.py` |
+| `mobile/` | `mobile-structure.json` and its pieces GLB: the body of every mobile structure, whatever its type and class (`BoardFeatures#mobile`). Each hex is a module: joints, seams and chamfered corners. What it moves on is a board object under each hex, turned to its facing: `board/scenery/military/mobile-tracks` (tracked, its two undercarriage levels) and `mobile-jets` (VTOL in flight, one level). A vessel has none | `mobile_structures.py`; the board objects `../vehicle-assets/build.py model mobile-tracks mobile-jets` |
 | `walls/` | wall kits by weight | `walls/README.md` |
 | `authored/`, `debug/` | fixed models with `building_volumes` helpers; `debug/debug-authored.glb` is a two-hex demo (a two-level wing and a four-level tower) | `README-authored.md`, `debug_authored.py` |
 | `fittings/` | `aviation-light.glb` | `aviation_light.py` |
@@ -116,7 +116,7 @@ axes only at corners inside a wider building.
 | `cornerRadius`, `cornerSegments` | round convex corners into facets, each laid with the run's `round` stretch |
 | `wallInsets` | per level of detail, where facade skins sit behind the wall line (default 0) |
 | `largeDoor` | see [Large doors](#large-doors) |
-| `hull` | its far level is a closed outer hull ([Far level](#far-level)): past the near level no roof body is laid |
+| `hull` | its far level is a closed outer hull ([Far levels](#far-levels)): past the near level no roof body is laid |
 
 A roof has the slab fields of `floors`, its own `runs`, and optionally `underlay` (a surface just under a glass roof),
 `fittings`, `aviationLights` and `vault`.
@@ -143,6 +143,9 @@ closes links.
 Roof `fittings` are a list of layouts, one drawn per hex by its place: each names pieces and where they stand
 (`{"chimney": [[x, y], [x, y, turn in degrees]]}`; `{}` a bare roof); `{"square": [...], "angled": [...]}` where the
 footprints differ. A kit without fittings or a vault has its Angled corner pieces built once and turned.
+The standard buildings' layouts are clusters (`roof_fittings.py`): one plant yard, a garden court or bare roof with its
+drains, sections of other tones and walks, so that the hexes of a wide roof differ. The game builds the whole roof with its
+edge for every layout: each costs memory for each piece, so a roof has no more than five.
 
 ### `habitat` variants
 
@@ -168,6 +171,9 @@ the `shape` of a `gable`, `bow`, `arch` or `plates`, in `segments` facets a side
   with a `verge` high band of the `trim` surface; ribs of the trim cross it every `ribPitch` (`ribWidth`,
   `ribHeight`, 0: none). The four standard hangars' ribs and verge are pale and their gutter takes the roof's colour: dark ones read as rows
   of dark pixels along the roof at a far zoom.
+- The heavier standard hangars differ in outline from above: a heavy one is folded of flat plates between broad ribs on
+  buttress heads, a hardened one an arch behind a notched parapet, a Castle Brian's has armoured blocks along its eaves.
+  All of it stands above the gutter, clear of large doors and wall mounts.
 - A variant's `vaulted` roof is drawn for a hangar-class building unless its author chooses the flat one
   (`building.appearance.roof`: `vaulted` or `flat`; editor: Roof). Other classes keep the variant's `roof`.
 
@@ -182,19 +188,28 @@ the `shape` of a `gable`, `bow`, `arch` or `plates`, in `segments` facets a side
 - A cutout (alpha mode MASK) stays alpha tested. Glass on a blending board material is BLEND: drawn blended, casting
   no sun shadow.
 
-### Far level
+### Far levels
 
-The migrated bay kits use the original panels and textures in the pieces GLB's `lod1`.
-Run `python tools/buildings/far_levels.py building-hard` after rebuilding that kit, or supply a
-folder and name such as `civic/civic`. The optional `--out <folder>` writes a separate model for inspection.
-The selector projects triangles from several azimuths and elevations. It keeps connected visible panels,
-glass, foliage, light fixtures and points that set the width and storey height. The usual roof slab
-remains active. This path does not need a distant pigment, normal or emission atlas.
+A kit draws three levels of detail: the near one, one while a hex is under 80 pixels wide and one under 24. The two far
+ones are made from the near one with its own materials, tints and lights, without any image of their own. Run
+`python tools/buildings/far_levels.py building-hard` after rebuilding that kit in Blender, or give a folder and a name as
+in `civic/civic`; `--out <folder>` writes copies for inspection.
 
-For the light building, run `python tools/buildings/far_levels.py building-light`. It fits the six
-`battlements` pieces to the distant hull, keeping the paired steel doors, lit panes and stepped parapet.
-The other light building variants keep their handmade distant pieces, measured hulls and layout.
-The source model in `tools/buildings/art` links to the same concrete and roof images as the board kit.
+- `lod1` is the near mesh without what no view shows and what is thinner than half a pixel, its corners joined while no
+  surface moves half a pixel. Lamps stay.
+- `lod2` is one flat face a wall bay, with its windows, bands and doors as at most seven areas on it, and the roofs' edges
+  and fittings reduced further.
+- Both hide the roof slab's body (`hull`), so walls and roof edges must close the building by themselves.
+- Faces of two looks in one plane flicker: the script sets them apart at all three levels (`tools/face_overlaps.py`).
+  It sees each piece alone: a flat roof's `inset` of at least .15 keeps its slab's body out of the plane of the walls under it.
+
+The light building's far walls at `lod1` are hand-made, and its battlements' are fitted to the distant hull there. The
+fittings on its roofs come from `art/building_light_roof.glb` (`standard_buildings.py light`).
+
+Walls, gun emplacements and turrets' parts are modelled in Blender: `far_modules.py` makes their missing levels the same
+way, module by module. The civilian walls' and the turrets' middle levels are modelled too, and stay. It also gives the
+heavier gun emplacements the corners of their class (`CORNERS`: round bastions, a star fort's arrowheads, towers with
+merlons) in place of the square ones Blender holds, inside the same box.
 
 ## Kits
 
@@ -202,15 +217,15 @@ A kit's variants and roofs are those its JSON lists.
 
 | Kit | Style | Built by |
 | --- | --- | --- |
-| `standard/building-light` | bays | hand-made art in `art/building_light_00.glb` and the battlements variant from `art/fortress_light_a_52.glb`. Run `far_levels.py building-light` for the distant battlements. |
-| the other `standard/building-<weight>` | bays | `standard_buildings.py`; medium, heavy and hardened from `art/building_<weight>-proposal.glb`; their far level `far_levels.py` |
-| `standard/hangar-light`, `-medium`, `-heavy`, `-hard` | bays | `hangar_kits.py`, from `art/hangar_<weight>_a-proposal.glb`; their far level `far_levels.py` |
-| `standard/hangar-civilian`, `-castle-brian` | bays | `hangar_civilian_castle_brian.py`, its pieces modelled from Blender option prototypes; their far level `far_levels.py` |
-| `civic/civic`, `utopia/utopia`, `frontier/frontier` | bays | `theme_kits.py`; their far level `far_levels.py` |
-| `imperial/imperial` | bays | `imperial_kit.py`; its far level `far_levels.py` |
-| `heritage/heritage` | bays | `heritage_kit.py`; its far level `far_levels.py` |
+| `standard/building-light` | bays | hand-made art in `art/building_light_00.glb` and the battlements variant from `art/fortress_light_a_52.glb`. The fittings on both roofs: `standard_buildings.py light`, then `far_levels.py building-light` |
+| the other `standard/building-<weight>` | bays | `standard_buildings.py`; medium, heavy and hardened from `art/building_<weight>-proposal.glb`; their far levels `far_levels.py` |
+| `standard/hangar-light`, `-medium`, `-heavy`, `-hard` | bays | `hangar_kits.py`, from `art/hangar_<weight>_a-proposal.glb`; their far levels `far_levels.py` |
+| `standard/hangar-civilian`, `-castle-brian` | bays | `hangar_civilian_castle_brian.py`, its pieces modelled from Blender option prototypes; their far levels `far_levels.py` |
+| `civic/civic`, `utopia/utopia`, `frontier/frontier` | bays | `theme_kits.py`; their far levels `far_levels.py` |
+| `imperial/imperial` | bays | `imperial_kit.py`; its far levels `far_levels.py` |
+| `heritage/heritage` | bays | `heritage_kit.py`; its far levels `far_levels.py` |
 | `lunar_habitat/lunar_habitat` | habitat | the JSON alone; its pieces GLB's far round fittings `lunar_habitat_far.py` |
-| `mobile/mobile-structure` | bays | `mobile_structures.py`; no far hull yet |
+| `mobile/mobile-structure` | bays | `mobile_structures.py`; its far levels `far_levels.py mobile/mobile-structure` |
 
 Every surface is a board material (Material Maker projects in `tools/materials/structures/`).
 
@@ -250,9 +265,8 @@ hangar-class building has no interior floors by default.
   per hex. Their surfaces are the board materials in `structures/lunar/`.
 - `multihex/lunar-equipment.glb` holds their support pieces, one node per piece and level (`<piece>-lod0`,
   `<piece>-lod1`), each on its origin with its front to +Y: `tanks`, `plant`, `airlock` and `pylon`.
-- `lunar_equipment.py` also writes the board objects of the editor's Buildings > Rooftop
-  (`board/scenery/roofs/`) and Buildings > Colony (`board/scenery/colony/`) sections; wall-mounted ones have their
-  back on y = 0.
+- The board objects of the editor's Buildings > Rooftop (`board/scenery/roofs/`) and Buildings > Colony
+  (`board/scenery/colony/`) sections are built by `tools/board-models/fittings/build.py`.
 
 ## Heavy industry
 

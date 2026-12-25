@@ -35,19 +35,19 @@ def billboard(model, name, previous=None):
     height, radius = sphere(model)
     # Preserve the authored light response and winter variants when the mesh changes. New plants
     # start with a matte finish. A winter branch is solid for the purpose of wind-driven tint.
-    # Thin individual needles cover less of a projected sample than a cluster of broad leaves.
-    needles = any('/conifer-' in t['filename'] for m in model['materials'] for t in m.get('textures', ()))
-    material = {'id': 'impostor', 'diffuse': [1, 1, 1], 'alphaTest': .2 if needles else .465}
-    leafy = any('alphaTest' in m for m in model['materials'])
+    # Thin needles and the bare twigs of a winter crown cover less of a projected sample than broad leaves.
+    thin = any('/conifer-' in t['filename'] or 'canopy-snow' in m['id']
+               for m in model['materials'] for t in m.get('textures', ()))
+    material = {'id': 'impostor', 'diffuse': [1, 1, 1], 'alphaTest': .2 if thin else .465}
+    leafy = any('alphaTest' in m and 'snow' not in m['id'] for m in model['materials'])
     light = [1, 0 if leafy else 1, 1, 0]
     if previous:
         old = next(m for m in previous['materials'] if m['id'] == 'impostor')
         material['alphaTest'] = old['alphaTest']
         light = previous['meshes'][0]['vertices'][6:10]
-        if 'extras' in old:
-            material['extras'] = old['extras']
-    elif any('mmSnow' in m.get('extras', {}) for m in model['materials']):
-        material['extras'] = {'mmSnow': {'colours': [[1, 1, 1, 0]] * 4}}
+    if any('mmSnow' in m.get('extras', {}) for m in model['materials']):
+        material['extras'] = old['extras'] if previous and 'extras' in old else {
+            'mmSnow': {'colours': [[1, 1, 1, 0]] * 4}}
     vertices = []
     # The top view occupies the first column of the last row of eight by four views.
     for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1)):

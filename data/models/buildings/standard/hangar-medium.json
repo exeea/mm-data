@@ -10,12 +10,14 @@
     "bandEnd": 1.75,
     "varyBays": true,
     "fittings": [
-      {"hvac": [[0, 0, 0]]},
-      {"skylights": [[0, 0, 0]]},
-      {"stack": [[-8, 7, 0]], "skylights": [[3, -2, 90]]},
-      {"hvac": [[-4, 5, 90]], "stack": [[9, -8, 0]]},
-      {}
-    ]
+      {"hvac": [[2, 12, 0]], "stack": [[-11, -10, 0]]},
+      {"skylights": [[0, -10, 0]], "stack": [[-10, 11, 0]]},
+      {"stack": [[-12, 8, 0], [-12, 1, 0]], "skylights": [[10, 0, 90]]},
+      {"hvac": [[-12, 0, 90]], "stack": [[11, -9, 0]]},
+      {"skylights": [[0, 10, 0]], "hvac": [[0, -12, 0]]},
+      {"hvac": [[12, 2, 90]], "stack": [[-10, -11, 0]]}
+    ],
+    "hull": true
   },
   "roofs": {
     "vault": {
@@ -27,7 +29,7 @@
       "vault": {
         "shape": "bow",
         "rise": 8.0,
-        "segments": [6, 3],
+        "segments": [6, 3, 2],
         "gable": {"material": "structures/common/painted-steel#paint", "repeat": 12.0, "tint": "#d6dbdb"},
         "trim": {"material": "structures/common/painted-steel", "repeat": 12.0, "tint": "#d6dbdb"},
         "verge": 0.9,
@@ -41,7 +43,7 @@
     "flat": {
       "material": "structures/buildings/light-roof",
       "repeat": 18.0,
-      "inset": 0.0,
+      "inset": 0.15,
       "heights": [0.3],
       "aviationLights": true,
       "runs": [{"bays": ["fascia-plain", "fascia-lights", "fascia-plain"]}]

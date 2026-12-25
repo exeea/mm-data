@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent/'buildings'))
 import authored_far  # noqa: E402
 
 BUILDINGS = authored_far.AUTHORED.parent
+UNSEEN = ('glass-', 'base-glass-')  # The frontier greenhouse's grow lights shine down, out of any camera's sight.
 
 
 class DistantMaterialsTest(unittest.TestCase):
@@ -33,7 +34,7 @@ class DistantMaterialsTest(unittest.TestCase):
             for index in near:
                 m = model['materials'][index]
                 # The fortress glass gets its night emission from the board material.
-                if (any(m.get('emissiveFactor', [])) or m.get('alphaMode') == 'BLEND'
+                if (any(m.get('emissiveFactor', [])) and not name.startswith(UNSEEN) or m.get('alphaMode') == 'BLEND'
                         or m['name'] == 'structures/buildings/fortress-glass'):
                     self.assertIn(index, far, f"{name} lost {m['name']}")
             previous += sum(model['accessors'][p['indices']]['count'] for p in source)
@@ -50,9 +51,9 @@ class DistantMaterialsTest(unittest.TestCase):
     def test_fortress_uses_the_same_materials_at_distance(self):
         self.check_levels(BUILDINGS/'standard/building-light-pieces.glb', 1, 'battlements-')
 
-    def test_open_bay_kits(self):
+    def test_bay_kits(self):
         for file in BUILDINGS.glob('*/*.json'):
             spec = json.loads(file.read_bytes())
-            if spec.get('style') == 'bays' and not spec.get('shared', {}).get('hull'):
+            if spec.get('style') == 'bays' and file.stem != 'building-light':  # Its far walls are its author's.
                 with self.subTest(kit=file.name):
                     self.check_levels(file.parent/spec['pieces'], 1)

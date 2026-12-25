@@ -10,7 +10,7 @@ The user's picks (2026-12-11, from option sheets of pieces modelled in Blender):
 the years on a timber frame); a Castle Brian hangar is a `casemate` (ferrocrete on a battered glacis between gunmetal ribs;
 the default) or an `exoskeleton` (gunmetal columns, beams and braces over ferrocrete), the gunmetal of the Castle Brian
 walls. A hangar is a hall: no storey shows rooms' windows. Each kit has two roofs, either drawn by either variant: `vault`
-(civilian a tin gable, Castle Brian a ferrocrete arch with gunmetal ribs) and `flat`.
+(civilian a tin gable, Castle Brian an armoured arch with gunmetal ribs) and `flat`.
 """
 import random  # noqa: F401  (the builders take an rng)
 import sys
@@ -312,14 +312,33 @@ def exo_bay(rng, kind, base):
     k.back_wall(W, 0, LEVEL, depth=3.0)
 
 
+def vent_cowl(rng):
+    """An armoured vent: a ferrocrete block under a gunmetal hood."""
+    cuboid('vent block', -4, 4, -3, 3, 0, 3.0, FERRO, SHADE, omit='b')
+    add('vent cowl', STEEL, GUNMETAL, [(-4.6, -3.6, 3.0), (4.6, -3.6, 3.0), (4.6, 3.6, 3.0), (-4.6, 3.6, 3.0), (-3.2, -2.4, 4.4), (3.2, -2.4, 4.4),
+                                      (3.2, 2.4, 4.4), (-3.2, 2.4, 4.4)], [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)])
+    for wall, a0, a1 in (((0, -3, c.SOUTH), -3.2, 3.2), ((0, 3, c.NORTH), -3.2, 3.2)):
+        c.quad('vent louvre', wall, a0, a1, .7, 2.5, .05, h.SLATS, (.42, .45, .50))
+
+
+def armoured_hatch(rng):
+    cuboid('hatch kerb', -3, 3, -3, 3, 0, 1.2, FERRO, SHADE, omit='b')
+    h.deck('hatch lid', -2.7, 2.7, -2.7, 2.7, 1.22, STEEL, GUNMETAL)
+
+
 def gunmetal_eave(rng, kind):
     """The roof's edge along every wall, either variant's: a gunmetal edge beam over the casemate's face and the
-    exoskeleton's columns, bolted (under a gable, the tie)."""
+    exoskeleton's columns, bolted (under a gable, the tie), and an armoured block with sloped sides astride it, which
+    sets this hall's outline apart from above."""
     cuboid('edge beam', 0, W, EDGE, .3, -1.4, .4, STEEL, GUNMETAL, omit='lr')
     cuboid('edge beam flange', 0, W, EDGE-.25, EDGE, -1.4, -1.0, STEEL, GUN_DARK, omit='klr')
-    sb.bolts([(x, -.5) for x in (4, 8, 12, 16, 20)], EDGE-.02)
+    sb.bolts([(x, -.5) for x in (4, 20)], EDGE-.02)
+    # No deeper than this: the roof would cut it to slivers over a single hex's gable.
+    foot, top = [(6, EDGE-.3), (18, EDGE-.3), (18, 3.0), (6, 3.0)], [(7.4, EDGE+.9), (16.6, EDGE+.9), (16.6, 2.4), (7.4, 2.4)]
+    add('armoured block', FERRO, PALE, [(x, y, .3) for x, y in foot]+[(x, y, 5.0) for x, y in top], [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
+    add('block lid', STEEL, GUNMETAL, [(x, y, 5.0) for x, y in top], [(0, 1, 2, 3)])
     if kind == 'lamps':
-        for x in (6, 18):
+        for x in (3, 21):
             hk.work_light(x, -2.4, EDGE-.27)
 
 
@@ -356,7 +375,7 @@ def variant(name, prefix, base, upper, planar, fittings, large_door, inset, door
 
 def roof(material, repeat, edges, planar, lights, vault=None):
     """A roof: its slab, its edge's run, its vault if it has one."""
-    return {'material': material, 'repeat': repeat, 'inset': 0.0, 'heights': [0.3], 'aviationLights': lights, **({'vault': vault} if vault else {}),
+    return {'material': material, 'repeat': repeat, 'inset': 0.0 if vault else k.OFF_WALL, 'heights': [0.3], 'aviationLights': lights, **({'vault': vault} if vault else {}),
             'runs': [k.run(edges, planar)]}
 
 
@@ -369,10 +388,11 @@ def civilian():
         'eave': lambda rng: timber_eave(rng, 'plain'), 'eave-pipe': lambda rng: timber_eave(rng, 'pipe'),
         'ridge-vent': hk.light_ridge_vent, 'skylight': hk.light_skylight, 'stovepipe': sb.stovepipe,
     }
-    fittings = [{'ridge-vent': [[0, 0, 0]]}, {'skylight': [[0, -6, 0], [0, 6, 0]]}, {'stovepipe': [[-8, 6, 0]], 'skylight': [[3, -5, 0]]},
-                {'ridge-vent': [[0, 8, 0]], 'stovepipe': [[7, -8, 0]]}, {}]
+    fittings = [{'ridge-vent': [[0, 13, 0], [0, -13, 0]]}, {'skylight': [[0, -12, 0], [0, 12, 0]]}, {'stovepipe': [[-11, 10, 0]], 'skylight': [[6, -12, 0]]},
+                {'ridge-vent': [[-3, 13, 0]], 'stovepipe': [[11, -10, 0]]}, {'skylight': [[12, 0, 90], [-12, 0, 90]]},
+                {'ridge-vent': [[13, 0, 90]], 'stovepipe': [[-12, -8, 0]]}]
     edges = ['eave', 'eave-pipe', 'eave']
-    vault = k.vault('gable', 6.0, TIN_ROOF, (PLANKS+'#paint', BOARD, BOARD_REPEAT), (PLANKS, TRIMWOOD, BOARD_REPEAT), rib=(1.0, 0.0))
+    vault = k.vault('gable', 6.0, TIN_ROOF, (PLANKS+'#paint', BOARD, BOARD_REPEAT), (PLANKS, TRIMWOOD, BOARD_REPEAT), rib=(1.0, 0.0), segments=(1,))
     roofs = {'vault': roof(TIN, 12.0, edges, barn, False, vault), 'flat': roof(sb.FELT, 24.0, edges, barn, False)}
     variants = [
         variant('barn', 'barn', (['plain', 'lean', 'plain', 'window'], ['window', 'plain', 'patched', 'lean']),
@@ -394,13 +414,13 @@ def castle_brian():
         **bays('exo', exo_bay, ('plain', 'brace-up', 'vault', 'brace-down'), ('band', 'brace-up', 'plain', 'brace-down')),
         'eave': lambda rng: gunmetal_eave(rng, 'plain'), 'eave-lamps': lambda rng: gunmetal_eave(rng, 'lamps'),
         'parapet': lambda rng: gunmetal_parapet(rng, 'plain'), 'parapet-lamps': lambda rng: gunmetal_parapet(rng, 'lamps'),
-        'vent-cowl': sb.vent_cowl, 'hatch': sb.armoured_hatch, 'plant': lambda rng: c.plant_box('plant', -9, 9, -5, 5, 0, 6, 2, rows=2),
+        'vent-cowl': vent_cowl, 'hatch': armoured_hatch, 'plant': lambda rng: c.plant_box('plant', -9, 9, -5, 5, 0, 6, 2, rows=2),
     }
-    fittings = [{'vent-cowl': [[-7, 8, 0]], 'hatch': [[8, -7, 0]]}, {'plant': [[0, 2, 0]]}, {'vent-cowl': [[6, 6, 90], [-8, -7, 0]]},
-                {'hatch': [[0, 0, 0]]}, {'plant': [[-4, -5, 90]], 'vent-cowl': [[9, 9, 0]]}, {}]
+    fittings = [{'vent-cowl': [[-9, 11, 0]], 'hatch': [[9, -12, 0]]}, {'plant': [[0, 11, 0]], 'hatch': [[0, -14, 0]]}, {'vent-cowl': [[12, 5, 90], [-9, -11, 0]]},
+                {'hatch': [[-10, 11, 0]], 'vent-cowl': [[9, 11, 0]]}, {'plant': [[-11, 0, 90]], 'vent-cowl': [[11, 8, 0]]}, {'hatch': [[-9, -12, 0], [12, 7, 0]]}]
     # The arch keeps its six facets a side far: with three its bands of light moved at the switch.
-    vault = k.vault('arch', 9.0, (.82, .81, .78), (FERRO+'#paint', PALE, 18.0), (STEEL, GUNMETAL), rib=(2.2, .9), segments=(6, 6))
-    roofs = {'vault': roof(FERRO, 18.0, ['eave', 'eave-lamps', 'eave'], planar, True, vault),
+    vault = k.vault('arch', 9.0, (1, 1, 1), (FERRO+'#paint', PALE, 18.0), (STEEL, GUNMETAL), rib=(2.2, .9), segments=(6, 3, 2))
+    roofs = {'vault': roof(hk.DARK_ROOF, 24.0, ['eave', 'eave-lamps', 'eave'], planar, True, vault),
              'flat': roof(hk.DARK_ROOF, 24.0, ['parapet', 'parapet-lamps', 'parapet'], planar, True)}
     stripe = (HAZARD, (1, 1, 1), 6.0)
     variants = [

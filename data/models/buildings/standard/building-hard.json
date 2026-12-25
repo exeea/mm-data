@@ -1,19 +1,27 @@
 {
   "style": "bays",
   "pieces": "building-hard-pieces.glb",
-  "shared": {
-    "planar": {"structures/buildings/fortress-concrete": 18.0, "structures/common/cast-concrete": 12.0},
-    "bay": 24.0,
-    "solid": "base-bay5"
-  },
+  "shared": {"bay": 24.0, "hull": true},
   "roofs": {
     "flat": {
-      "material": "structures/buildings/fortress-roof",
-      "repeat": 24.0,
-      "inset": 0.0,
+      "material": "roads/asphalt",
+      "repeat": 36.0,
+      "inset": 0.15,
       "heights": [1.0],
       "aviationLights": true,
-      "runs": [{"bays": ["roof"]}]
+      "runs": [
+        {
+          "bays": ["roof"],
+          "planar": {
+            "structures/buildings/fortress-concrete": 18.0,
+            "structures/common/cast-concrete": 12.0,
+            "structures/buildings/light-sidewalk": 12.0,
+            "roads/gravel": 30.0,
+            "roads/asphalt": 36.0
+          },
+          "under": {"piece": "margin", "length": 24.0}
+        }
+      ]
     }
   },
   "variants": [
@@ -24,25 +32,32 @@
       "bandEnd": 1.75,
       "varyBays": true,
       "fittings": [
-        {"vent-block": [[0, 0, 0]]},
-        {"hatch": [[-7, 6, 0]], "vent-block": [[6, -6, 90]]},
-        {"hatch": [[8, 8, 0]]},
-        {}
+        {"vents": [[0, 0, 0]]},
+        {"section": [[0, 0, 0]]},
+        {"post": [[0, 0, 0]]},
+        {"drains": [[0, 0, 0]]},
+        {"house": [[0, 0, 0]]}
       ],
       "floors": {"material": "structures/common/cast-concrete", "repeat": 12.0, "inset": 4.0, "heights": [0.05]},
       "sidewalk": {"material": "structures/buildings/light-sidewalk", "repeat": 12.0, "width": 5.0, "kerb": 0.25},
+      "solid": "base-bay5",
       "base": [
         {
           "bays": ["base-bay1", "base-bay5", "base-bay4", "base-bay2", "base-bay1", "base-bay0"],
+          "planar": {"structures/buildings/fortress-concrete": 18.0, "structures/common/cast-concrete": 12.0},
           "entrance": "base-bay3"
         },
         {
           "bays": ["base-bay4", "base-bay0", "base-bay1", "base-bay5", "base-bay2", "base-bay4"],
+          "planar": {"structures/buildings/fortress-concrete": 18.0, "structures/common/cast-concrete": 12.0},
           "entrance": "base-bay3"
         }
       ],
       "floor": [
-        {"bays": ["floor-bay3-b", "floor-bay1", "floor-bay1-b", "floor-bay4", "floor-bay0", "floor-bay5-b"]},
+        {
+          "bays": ["floor-bay3-b", "floor-bay1", "floor-bay1-b", "floor-bay4", "floor-bay0", "floor-bay5-b"],
+          "planar": {"structures/buildings/fortress-concrete": 18.0, "structures/common/cast-concrete": 12.0}
+        },
         {
           "bays": [
             "floor-bay2",
@@ -52,9 +67,13 @@
             "floor-bay5",
             "floor-bay5-b",
             "floor-bay0"
-          ]
+          ],
+          "planar": {"structures/buildings/fortress-concrete": 18.0, "structures/common/cast-concrete": 12.0}
         },
-        {"bays": ["floor-bay4", "floor-bay1-b", "floor-bay3", "floor-bay0-b", "floor-bay1", "floor-bay4-b"]},
+        {
+          "bays": ["floor-bay4", "floor-bay1-b", "floor-bay3", "floor-bay0-b", "floor-bay1", "floor-bay4-b"],
+          "planar": {"structures/buildings/fortress-concrete": 18.0, "structures/common/cast-concrete": 12.0}
+        },
         {
           "bays": [
             "floor-bay3-b",
@@ -64,7 +83,8 @@
             "floor-bay0-b",
             "floor-bay2",
             "floor-bay0"
-          ]
+          ],
+          "planar": {"structures/buildings/fortress-concrete": 18.0, "structures/common/cast-concrete": 12.0}
         }
       ]
     }

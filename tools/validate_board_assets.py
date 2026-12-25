@@ -24,14 +24,14 @@ for asset, entry in features.items():
             name = name.removesuffix('-levels')
         count = 3 if scatter else 4
         assert [lod['node'] for lod in entry['lods']] == [f'{name}-lod{level}' for level in range(count)], asset
-        # The alien plants (Mars corals, fungal colonies) may use twice the near budgets.
         if asset.startswith('vegetation/orchard-'):
             budgets = (34000, 10000, 3200, 12)
         elif asset.startswith('crystal/'):
-            # Sharp rigid shards: chips only near, then only the tallest shards (build_crystals.py).
-            budgets = (600, 500, 320, 220)
+            # Sharp rigid shards: bevelled only near, then only the tallest shards (build_crystals.py).
+            budgets = (800, 400, 220, 120)
         elif asset.startswith('vegetation/pine'):
-            budgets = (1200, 300, 96, 2)
+            # Overlapping sprays of needles near (build_trees.py); the far levels stay light for whole forests.
+            budgets = (1600, 300, 96, 2)
         elif asset.startswith('vegetation/cactus'):
             budgets = (3600, 950, 420, 12)
         elif asset.startswith('vegetation/tree-dead'):
@@ -41,8 +41,11 @@ for asset, entry in features.items():
         elif entry.get('source') == 'tools/board-models/foliage/build_shrubs.py':
             budgets = (24000, 8000, 2200, 12)
         elif asset.startswith(('mars/', 'fungus/')):
-            # Their far levels keep the outline the impostor shows (alien_lods.py).
-            budgets = (3200, 820, 720, 12)
+            # Their far levels keep the outline the impostor shows; the corals' folds need more near (alien_lods.py).
+            budgets = (8000, 1200, 720, 12) if asset.startswith('mars/') else (3200, 820, 720, 12)
+        elif asset.startswith('scatter/bush-'):
+            # Forking stems and small leaf sprays near, a few large sprays far (bushes.py).
+            budgets = (3000, 220, 75)
         else:
             budgets = (1600, 410, 110, 12)
         for level, lod in enumerate(entry['lods']):

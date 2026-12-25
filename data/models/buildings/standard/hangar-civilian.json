@@ -10,12 +10,14 @@
     "varyBays": true,
     "floors": {"material": "structures/common/cast-concrete", "repeat": 12.0, "inset": 1.0, "heights": [0.05]},
     "fittings": [
-      {"ridge-vent": [[0, 0, 0]]},
-      {"skylight": [[0, -6, 0], [0, 6, 0]]},
-      {"stovepipe": [[-8, 6, 0]], "skylight": [[3, -5, 0]]},
-      {"ridge-vent": [[0, 8, 0]], "stovepipe": [[7, -8, 0]]},
-      {}
-    ]
+      {"ridge-vent": [[0, 13, 0], [0, -13, 0]]},
+      {"skylight": [[0, -12, 0], [0, 12, 0]]},
+      {"stovepipe": [[-11, 10, 0]], "skylight": [[6, -12, 0]]},
+      {"ridge-vent": [[-3, 13, 0]], "stovepipe": [[11, -10, 0]]},
+      {"skylight": [[12, 0, 90], [-12, 0, 90]]},
+      {"ridge-vent": [[13, 0, 90]], "stovepipe": [[-12, -8, 0]]}
+    ],
+    "hull": true
   },
   "roofs": {
     "vault": {
@@ -27,7 +29,7 @@
       "vault": {
         "shape": "gable",
         "rise": 6.0,
-        "segments": [6, 3],
+        "segments": [1],
         "gable": {"material": "structures/common/timber-planks#paint", "repeat": 9.0, "tint": "#f0ebe0"},
         "trim": {"material": "structures/common/timber-planks", "repeat": 9.0, "tint": "#9e9485"},
         "verge": 0.9,
@@ -44,9 +46,9 @@
       ]
     },
     "flat": {
-      "material": "structures/common/roofing-felt",
+      "material": "structures/buildings/light-roof",
       "repeat": 24.0,
-      "inset": 0.0,
+      "inset": 0.15,
       "heights": [0.3],
       "aviationLights": false,
       "runs": [

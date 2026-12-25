@@ -478,9 +478,7 @@ def _wall_cells(obj, points):
 def _hidden_faces(items):
     """Cull only coincident internal caps and complete faces buried in another opaque solid.
 
-    Nothing is moved, decimated or dropped for being small. Work separately per LOD so
-    LOD0 detail cannot incorrectly conceal geometry that must remain visible in LOD1.
-    The tolerance covers float32 transforms at the mast tip (less than 0.04mm at scale).
+    Nothing is moved, decimated or dropped for being small. The tolerance covers float32 transforms at the mast tip (less than 0.04mm at scale).
     """
     epsilon=1e-4;records=[];solids=[];matches=defaultdict(list)
     opaque={key:not shared.read_material(shared.TEXTURES/(key+'.tres'),shared.TEXTURES)['transparent']
@@ -535,13 +533,12 @@ def _hidden_faces(items):
 
 
 @contextmanager
-def optimized_geometry(low=False):
+def optimized_geometry():
     """Temporary export/render meshes; keep the editable closed solids and helpers intact."""
-    items=[o for o in shared.objects if not low or not o.get('detail')]
+    items=list(shared.objects)
     hidden=_hidden_faces(items);swaps=[];visibility=[(o,o.hide_render) for o in shared.objects]
     visible=[]
     try:
-        for obj in shared.objects:obj.hide_render=low and bool(obj.get('detail'))
         for obj in items:
             removed=hidden.get(obj,set());source=obj.data
             if len(removed)==len(source.polygons):
@@ -572,40 +569,15 @@ def optimized_geometry(low=False):
         bpy.context.view_layer.update()
 
 
-def plain_mast():
-    """The lattice mast on the far levels, where each member is thinner than a pixel: solid, in the same bays, about as wide as it looks."""
-    def ring(radius):
-        return [(radius*math.cos(math.pi/2+i*math.tau/3),radius*math.sin(math.pi/2+i*math.tau/3)) for i in range(3)]
-    for bay in range(12):
-        z=MAST_BASE+bay*12.5
-        loft('plain mast',[(z,ring(.5*(6.3-bay*4.3/12))),(z+12.5,ring(.5*(6.3-(bay+1)*4.3/12)))],PAINT,RED if bay%2==0 else ALLOY)
-    loft('plain whip',[(MAST_BASE+150,ring(1.25)),(TOP,ring(.35))],PAINT,ALLOY)
-
-
-def lattice(obj):
-    family=obj.name.split('.')[0]
-    return family=='upper antenna whip' or (family.startswith('mast ') and family!='mast maintenance platform')
-
-
 def export():
+    """Write the tower with its near level; authored_far.py, run after this, adds the distant ones."""
     bpy.context.window.scene=bpy.data.scenes[SCENE]
     bpy.context.view_layer.update()
-    levels={}
-    plain=shared.temporary(plain_mast)
-    for lod in (0,1,2):
-        with optimized_geometry(low=bool(lod)) as items:
-            if lod:
-                levels[lod]=shared.together(shared.export_model([o for o in items if not lattice(o)],NAME+'-lod'+str(lod),level=lod),
-                                            shared.export_model(plain,NAME+'-lod'+str(lod)+'-mast'))
-            else:
-                levels[lod]=shared.export_model(items,NAME+'-lod0')
-    shared.discard(plain)
+    with optimized_geometry() as items:
+        near=shared.export_model(items,NAME+'-lod0')
     helpers=shared.export_model(shared.volumes,NAME,helper=True)
-    stats={lod:{'vertices':sum(len(m['vertices'])//12 for m in model['meshes']),
-                'triangles':sum(len(p['indices'])//3 for m in model['meshes'] for p in m['parts'])}
-           for lod,model in levels.items()}
-    assert all(s['vertices']<65535 for s in stats.values()),stats
-    write_glb(shared.DEST/(NAME+'.glb'),levels=levels,groups={'building_volumes':helpers})
+    stats=shared.size(near)
+    write_glb(shared.DEST/(NAME+'.glb'),levels={0:near},groups={'building_volumes':helpers})
     doc,_=glb_container.read_glb(shared.DEST/(NAME+'.glb'))
     glb_container.validate(doc,shared.DEST/(NAME+'.glb'),shared.DATA/'models')
     bpy.data.libraries.write(str(shared.SOURCE/(NAME+'.blend')),{bpy.context.scene},fake_user=True)

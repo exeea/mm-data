@@ -6,7 +6,7 @@ lacquer columns and roofed gates, stairs, stone lanterns, planters and the plant
 Run: blender -b --factory-startup --python imperial_buildings.py -- <name> [sheet folder]
 Writes data/models/buildings/authored/imperial-<name>.glb, its hexes those its volumes cover (hex centres 62.34 apart
 across, 72 along a column, odd columns 36 up; printed as HEX lines), front (the entrance) to -y. Where a sheet's views
-disagree, its ISO view wins.
+disagree, its ISO view wins. Then `python authored_far.py imperial-<name>` makes its two far levels.
 """
 import math
 import random
@@ -267,10 +267,16 @@ def roof_lantern(name, ring, z, wall=4.6, rise=3.0, lit='dim'):
 
 # -- Parts ------------------------------------------------------------------------------------------
 
-screen = partial(kb.screen, louvre=PALE_LOUVRE)
 steps = partial(kb.steps, stone=(STONE, COURSE_TONE))
 planter = partial(kb.planter, stone=(STONE, COURSE_TONE))
 boxwood = kb.boxwood
+
+
+def screen(name, ring, z, height, units):
+    """Roof plant behind a pale louvred screen: a fan unit at each (x, y, half length, half width)."""
+    kb.screen(name, ring, z, height, louvre=PALE_LOUVRE)
+    for x, y, a, b in units:
+        f.fitting(f.hvac(2*max(a, b), 2*min(a, b), height-1.2), x, y, z, 0 if a >= b else 90)
 
 
 def paving(x0, x1, y0, y1, z=.4, colour=COURSE_TONE):

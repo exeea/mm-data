@@ -643,21 +643,22 @@ PIECES = {name: finished(builder) for name, builder in {
 }.items()}
 
 PLANAR = {STONE: STONE_REPEAT, SEAMED: SEAM_REPEAT}  # Panels run on from bay to bay; seams run down the skirt.
+# Two or three things a hex, about its middle.
 FITTINGS = [
-    {'tier': [[0, 0, 0]]},
-    {'plant': [[0, 0, 0]]},
-    {'pavilion': [[0, 3, 0]], 'vent': [[2, -8, 0]]},
-    {'tier': [[0, 3, 0]], 'hatch': [[2, -8, 0]]},
-    {'monitor': [[0, 0, 0]]},
-    {'plant': [[0, 4, 0]], 'vent': [[0, -6, 0]]},
+    {'tier': [[-6, 6, 0]], 'vent': [[9, -4, 90]], 'hatch': [[-4, -9, 0]]},
+    {'plant': [[0, 8, 0]], 'monitor': [[2, -8, 0]]},
+    {'pavilion': [[-6, -4, 0]], 'vent': [[6, 10, 0], [12, 10, 0]]},
+    {'plant': [[8, -5, 90]], 'tier': [[-7, 5, 0]]},
+    {'monitor': [[0, 9, 0], [0, 0, 0]], 'hatch': [[8, -10, 0]]},
+    {'plant': [[-7, -6, 0]], 'vent': [[7, 7, 90], [7, 1, 90]], 'hatch': [[-8, 8, 0]]},
 ]
 HALL_FITTINGS = [
-    {'monitor': [[0, 0, 0]]},
-    {'vent': [[-3, 5, 0]], 'hatch': [[3, -6, 0]]},
-    {'plant': [[0, 0, 0]]},
-    {'monitor': [[0, 4, 0]], 'vent': [[0, -7, 0]]},
-    {'tier': [[0, 0, 0]]},
-    {'hatch': [[0, 0, 0]]},
+    {'monitor': [[0, 6, 0], [0, -6, 0]]},
+    {'vent': [[-9, 6, 0], [-2, 6, 0]], 'plant': [[-5, -6, 0]], 'hatch': [[6, -8, 0]]},
+    {'plant': [[0, 6, 0]], 'vent': [[8, -7, 0]]},
+    {'monitor': [[0, 8, 0]], 'vent': [[-6, -6, 0], [6, -6, 0]]},
+    {'tier': [[5, 5, 0]], 'hatch': [[-9, -7, 0]]},
+    {'hatch': [[-8, 5, 0]], 'monitor': [[4, -7, 0]]},
 ]
 # The sheets' works door: a grey sectional leaf with a row of panes and hazard marks in a red lacquer frame.
 DOOR = k.door((k.SECTIONAL, (.50, .52, .54)), (PAINT, LACQUER), jamb=2.0, header=2.6, out=1.0, depth=3.2, recess=.8, lintel=LEVEL-COURSE+1.8,

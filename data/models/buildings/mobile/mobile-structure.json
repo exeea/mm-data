@@ -1,7 +1,7 @@
 {
   "style": "bays",
   "pieces": "mobile-structure-pieces.glb",
-  "shared": {"planar": {"structures/turret/turret-paint": 12.0}, "bay": 24.0},
+  "shared": {"planar": {"structures/turret/turret-paint": 12.0}, "bay": 24.0, "hull": true},
   "roofs": {
     "deck": {
       "material": "structures/common/matte-steel",

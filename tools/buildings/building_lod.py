@@ -22,24 +22,6 @@ LIT_CELL = .25
 THIN_CELLS = .5
 
 
-def lathe(stations, segments, at):
-    """A round building's plain far shape: one (vertices, faces, finish) for each step between stations.
-
-    stations: (radius, height, finish of the step ending there), walked from the foot in to the centre so that every face
-    looks out and up; a last radius of 0 closes it with one flat face. at(angle) gives the outline's point at radius 1.
-    """
-    outline = [at(i*2*np.pi/segments) for i in range(segments)]
-    result = []
-    for (r0, z0, _), (r1, z1, finish) in zip(stations, stations[1:]):
-        ring = [(r0*x, r0*y, z0) for x, y in outline]
-        if r1:
-            quads = [(i, (i+1) % segments, (i+1) % segments+segments, i+segments) for i in range(segments)]
-            result.append((ring+[(r1*x, r1*y, z1) for x, y in outline], quads, finish))
-        else:
-            result.append((ring, [tuple(range(segments))], finish))
-    return result
-
-
 def is_lit(material):
     """Whether a material id belongs to a window or a lamp."""
     return '#emission' in material or 'glass' in material or 'dome-window' in material

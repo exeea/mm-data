@@ -4,20 +4,33 @@
   "shared": {"bay": 24.0, "hull": true},
   "roofs": {
     "flat": {
-      "material": "structures/buildings/light-roof",
-      "repeat": 12.0,
-      "inset": 0.0,
+      "material": "roads/gravel",
+      "repeat": 30.0,
+      "inset": 0.15,
       "heights": [1.0],
       "aviationLights": true,
-      "runs": [{"bays": ["roof0-bay0", "roof0-bay1", "roof0-bay2", "roof0-bay3", "roof0-bay4", "roof0-bay5"]}]
+      "runs": [
+        {
+          "bays": ["roof0-bay0", "roof0-bay1", "roof0-bay2", "roof0-bay3", "roof0-bay4", "roof0-bay5"],
+          "under": {"piece": "margin", "length": 24.0},
+          "planar": {"structures/buildings/light-sidewalk": 12.0, "roads/gravel": 30.0}
+        }
+      ]
     },
     "battlement": {
-      "material": "structures/buildings/fortress-roof",
-      "repeat": 24.0,
-      "inset": 0.0,
+      "material": "roads/asphalt",
+      "repeat": 36.0,
+      "inset": 0.15,
       "heights": [0.65],
       "aviationLights": true,
-      "runs": [{"bays": ["battlements-merlon"], "bay": 13.54}]
+      "runs": [
+        {
+          "bays": ["battlements-merlon"],
+          "bay": 13.54,
+          "under": {"piece": "fortress-margin", "length": 24.0},
+          "planar": {"roads/asphalt": 36.0}
+        }
+      ]
     }
   },
   "variants": [
@@ -27,6 +40,13 @@
       "lone": [[-20.78125, -34.25], [20.78125, -34.25], [20.78125, 34.25], [-20.78125, 34.25]],
       "bandEnd": 1.75,
       "varyBays": true,
+      "fittings": [
+        {"yard": [[0, 0, 0]]},
+        {"section": [[0, 0, 0]]},
+        {"lantern": [[0, 0, 0]]},
+        {"drains": [[0, 0, 0]]},
+        {"house": [[0, 0, 0]]}
+      ],
       "floors": {"material": "structures/buildings/light-sidewalk", "repeat": 12.0, "inset": 2.0, "heights": [0.05]},
       "sidewalk": {"material": "structures/buildings/light-sidewalk", "repeat": 12.0, "width": 4.0, "kerb": 0.3},
       "base": [
@@ -51,6 +71,11 @@
       ],
       "bandEnd": 2.25,
       "varyBays": true,
+      "fittings": [
+        {"fortress-post": [[0, 0, 0]]},
+        {"fortress-section": [[0, 0, 0]]},
+        {"fortress-house": [[0, 0, 0]]}
+      ],
       "floors": {"material": "structures/buildings/fortress-roof", "repeat": 24.0, "inset": 0.0, "heights": [0.05]},
       "base": [
         {

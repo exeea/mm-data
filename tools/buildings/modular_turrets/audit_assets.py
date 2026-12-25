@@ -34,11 +34,11 @@ def inspect(path):
         return count
 
     counts = []
-    for lod in (0, 1):
+    for lod in (0, 1, 2):
         roots = [i for i, node in enumerate(data['nodes']) if node.get('name', '').endswith(f'-lod{lod}')]
         assert len(roots) == 1, (path, lod, roots)
         counts.append(triangles(roots[0]))
-    assert counts[1] < counts[0]
+    assert counts[2] < counts[1] < counts[0]
     assert all(not material.get('doubleSided', False) for material in data.get('materials', []))
     return {'triangles': counts, 'albedoMaps': sorted(albedos), 'bytes': len(raw)}
 
@@ -47,7 +47,8 @@ def run():
     geometry = {path.stem: inspect(path) for path in sorted(ASSETS.glob('*.glb'))}
     assert len(geometry) == 63
     expected = json.loads((HERE / 'geometry.json').read_text())
-    assert all(value['triangles'] == expected[name] for name, value in geometry.items())
+    # The authored levels; the farthest is far_modules.py's.
+    assert all(value['triangles'][:2] == expected[name] for name, value in geometry.items())
     catalogue = json.loads((ROOT / 'data/models/units/modular/equipment.json').read_text())['equipment']
     covered = collections.Counter()
     for internal_name, item in catalogue.items():
@@ -57,13 +58,13 @@ def run():
             for role, asset in item['profiles'].items():
                 if role.startswith('turret'):
                     assert (ROOT / 'data/models' / asset).is_file(), (internal_name, role)
-    rows = '\n'.join(f'| `{name}.glb` | {v["triangles"][0]:,} | {v["triangles"][1]:,} |'
+    rows = '\n'.join(f'| `{name}.glb` | {" | ".join(f"{count:,}" for count in v["triangles"])} |'
                      for name, v in geometry.items())
     readme = f'''# Modular turret GLBs
 
 Six weaponless heads, two wall casemates (`head-casemate`, `-twin`), three shared mounts and 52 weapon modules.
 Each GLB contains
-`-lod0` and `-lod1` groups. Armor plates and covers are the unit `paint` role on the painted steel
+`-lod0`, `-lod1` and `-lod2` groups (the last from `python tools/buildings/far_modules.py turrets/modular/<name>`, after an export). Armor plates and covers are the unit `paint` role on the painted steel
 plate `structures/turret/turret-paint`: the player's camouflage paints them, shaded by the plate's light
 and dark over its satin metal finish; without camouflage the plate itself shows. Mechanical parts, gun
 steel and worn bevels are the board materials `structures/turret/turret-dark`, `structures/common/steel` and
@@ -71,8 +72,8 @@ steel and worn bevels are the board materials `structures/turret/turret-dark`, `
 albedo map, and the `.tres` beside it gives the finish and normal map. Draw one LOD at a time.
 The adjacent schema 2 JSON describes bounds, joints, hardpoints and effect emitters.
 
-| GLB | LOD0 triangles | LOD1 triangles |
-| --- | ---: | ---: |
+| GLB | LOD0 triangles | LOD1 triangles | LOD2 triangles |
+| --- | ---: | ---: | ---: |
 {rows}
 
 The fixed collar belongs to the head. Head mounting datum is glTF Y=0, with a 0.45-unit underside
@@ -137,7 +138,7 @@ pillar holds four arm launchers and one roof launcher; a broad head holds one la
 flank plus up to four roof launchers when no gun is on the roof. Further launchers sit 75%
 encased in front bays. The lower auxiliary mounts remain available.
 Dense batteries exceed the initial
-5,000/2,000 target. LOD2 reuses LOD1. Gun emplacements and armed advanced buildings select
+5,000/2,000 target. Gun emplacements and armed advanced buildings select
 this recipe through mekset.txt's `default_turret`; their generic model is the fallback for a
 loadout without authored profiles.
 '''

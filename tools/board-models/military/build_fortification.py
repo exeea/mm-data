@@ -1,7 +1,7 @@
 """Builds scenery/military/fortification.glb: a fortified hex's strongpoint (TO:AUE p.153), dug into its hex's ground.
 
 Run: blender -b --factory-startup --python tools/board-models/military/build_fortification.py [-- <out.glb> [lod0 earth
-triangles] [lod1 earth triangles]]; it writes data/models/board/scenery/military/fortification.glb by default.
+triangles] [lod1 ...] [lod2 ...]]; it writes data/models/board/scenery/military/fortification.glb by default.
 Built to last, where a dug-in platoon's trench (build_trench.py) is scraped out in a turn: a vehicle pit 1.8 m deep at
 the centre, which takes a vehicle at any heading, its ramp running out to the +X corner, and round it a fire trench
 2.2 m deep with five revetted fire bays whose fire steps stand 0.6 m higher and duckboards along its floor. The trench
@@ -23,7 +23,7 @@ import earthworks as ew  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 OUT = ARGS[0] if ARGS else ew.MM / 'data/models/board/scenery/military/fortification.glb'
-TARGETS = [int(t) for t in ARGS[1:]] or [6500, 2000]
+TARGETS = [int(t) for t in ARGS[1:]] or [6500, 2000, 600]
 DEPTH = 2.2  # the fire trench's floor below the ground, metres
 FIRE_STEP = 1.6  # a fire bay's step below the ground
 W = 1.5  # the fire trench's width at the floor

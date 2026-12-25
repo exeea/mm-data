@@ -12,7 +12,7 @@ Start from [debug_authored.py](debug_authored.py): a small, hollow building cove
 four-level sections. [hpg_headquarters.py](hpg_headquarters.py) is a larger fixed example with decorative machinery.
 [civic_buildings.py](civic_buildings.py) builds the brutalist `civic-church` and `civic-arena`, with an open roof
 above a closed playing court. The earlier designs remain separate catalog assets: `classic-church` and `neo-futurist-arena`,
-whose pigments, weathering and levels [restored_buildings.py](restored_buildings.py) writes from their GLBs in git.
+whose near levels [restored_buildings.py](restored_buildings.py) writes, repainted and weathered, from their GLBs in git.
 [civic_citadel.py](civic_citadel.py) builds a 14-level tower with a lower podium and annexes. Its glazed shoulder
 bays are decorative exterior geometry; the closed helpers define the occupied floors.
 [civic_habitat.py](civic_habitat.py) builds a residential block with a 12-level slab, 80m
@@ -28,10 +28,11 @@ every level comes from the same code at its own detail. Its sheet shows faces th
 The game draws a floor at every level inside `building_volume` solids, so they stay behind the glass; a solid one unit
 tall at a level's top gives a roof its hexes without adding a floor.
 [frontier_buildings.py](frontier_buildings.py) builds the seven `frontier-*` buildings from their sheets in `references/` out of
-the Frontier kit's own pieces ([theme_kits.py](theme_kits.py)): each module is a box whose outline is laid with the kit's bays,
-corner facets and roof borders (`lay` clips each piece at the mitres), its roof the kit's plating along the module; hip roofs,
-lanterns, control rooms, masts, radiators, glass vaults, gables and the landing deck are modelled here in the same finishes. A
-volume stops under its building's lowest visible roof, so no runtime floor stands through a pitched roof or glass.
+the Frontier kit's own pieces ([theme_kits.py](theme_kits.py)): each module is a box whose outline is laid with the kit's bays and
+corner facets (`lay` clips each piece at the mitres) under a jointed steel rim, its roof the kit's plating along the module; hip
+roofs, lanterns, control rooms, masts, radiators, glass vaults, gables, the landing deck and the roofs' plant, pipes and hatches
+are modelled here in the same finishes. It writes the near level only. A volume stops under its building's lowest visible roof, so
+no runtime floor stands through a pitched roof or glass.
 [imperial_buildings.py](imperial_buildings.py) builds the seven `imperial-*` buildings from their sheets in `references/` out of
 the Imperial kit's bays ([imperial_kit.py](imperial_kit.py)), each laid at its own width (a bay builder takes its length, so nothing
 is stretched) with a pier closing every corner. Its `hip` makes their roofs: seamed, flared at the eave, the eave run out and
@@ -56,9 +57,11 @@ a column) add gabled portals in stepped orders, blind arcades (`gallery`), a ros
 the export of the three levels of detail.
 
 [look_accessories.py](look_accessories.py) builds each look's accessories: small props in the look's own finishes (gates,
-lanterns, benches, fountains, street lights, containers...), written to `data/models/board/scenery/<look>/<name>.glb` in
-two levels of detail. They are decoration only: no volumes, no building hexes. The editor lists them under the look's
-buildings (blueprint section `buildings/<look>-accessories`); a new one takes its id from `tools/move_model.py --stamp`.
+lanterns, benches, fountains, street lights...), written to `data/models/board/scenery/<look>/<name>.glb`, each level of
+detail built for the size it is drawn at. (The frontier look's are built by
+[fittings/build.py](../board-models/fittings/build.py).) They are decoration only: no volumes, no building hexes. The
+editor lists them under the look's buildings (blueprint section `buildings/<look>-accessories`); a new one takes its id
+from `tools/move_model.py --stamp`.
 
 ## Building with repeated floors
 
@@ -126,18 +129,21 @@ Use the shared `role` field and `export_model()` in [authored_examples.py](autho
 - **LOD:** optional roots are `<name>-lod0`, `<name>-lod1`, etc., with identity transforms; an ungrouped model also works.
   Keep module names, placement, material finishes and tint regions consistent between LODs. Export helpers once,
   outside the visible LOD roots. Stay within 65,535 visible vertices per LOD, including duplicated double-sided faces.
-  The game picks a level from the object's larger side on screen, counting at most five hexes of it (`TreeLod.prop`): LOD1
-  under 80 pixels, LOD2 under 24. So every level of a giant shows at about 16 pixels a hex, with parts it must keep readable.
-  `export_model(level=1 or 2)` derives both through [building_lod.py](building_lod.py): each connected piece merges with
-  itself on a grid, thin pieces go and leave their colour on what they sat on, sheets keep both faces, windows and lamps stay. Overlapping
-  plates and lattices shred that way, so author their far shapes; `hpg_headquarters.py` does for its dish, antenna and generators,
-  `civic_buildings.py` for its arena. An authored far shape must enclose the finer levels: the shadow map picks its casters'
-  level by its own texel, so a finer part standing above the shape would shade it.
-  [authored_far.py](authored_far.py) builds the distant levels of the listed standalone buildings.
-  LOD1 uses the visible parts of the near model or a theme's authored intermediate level.
-  LOD2 uses the same geometry selection as [far_levels.py](far_levels.py). It preserves connected
-  faces, glazing, cutouts and lit groups. The triangles reuse the existing UVs, materials and vertex
-  colours, with the same wet weather and lighting response. Neither step renders an image.
+  The game cuts these buildings into hexes and picks their level by the width of a hex on screen (`BoardIndustrial.level`):
+  LOD1 under 80 pixels a hex, LOD2 under 24, so a building of three hexes still covers some 240 and 70 pixels when it changes.
+  A model placed as scenery instead takes its level from its larger side, counting at most five hexes of it (`TreeLod.prop`).
+  Shadows are cast by the near level, so a far shape need not enclose it.
+  [authored_far.py](authored_far.py) makes both distant levels of the buildings it lists out of the near level in the GLB: run it
+  after the building's own script. [far_simplify.py](far_simplify.py) does the work. It compares pictures of the near level
+  from all round, at the size each level first shows at, with those of ever coarser versions of every connected piece, and spends
+  the triangles where they show. Small windows become fewer larger ones with the same materials and lit area, and what goes
+  leaves its colour on what stays. It writes no textures and renders no image to disk.
+  For a lattice whose members are far thinner than a pixel it takes solid bays (`closed_mast`).
+  Two faces in one plane flicker on the board: `python tools/face_overlaps.py --fix <name>` parts them. Run it before
+  authored_far.py, whose simplification they disturb; the far levels that writes are parted already.
+  For other models `export_model(level=1 or 2)` derives both through [building_lod.py](building_lod.py): each connected piece
+  merges with itself on a grid, thin pieces go and leave their colour on what they sat on, sheets keep both faces, windows and
+  lamps stay. Overlapping plates and lattices shred that way.
 - **Floors:** a volume more than one level tall gets the game's own tan floor at each level, 18 units apart. Keep visible
   decks above a floor that falls inside their volume, or the floor lies over the deck and buries what stands on it.
 
