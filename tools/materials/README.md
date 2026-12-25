@@ -107,7 +107,7 @@ The heavy industrial kit uses the original artwork fitted to each component.
 The four passenger cars use model geometry for their panels, glazing, lamps, rims and trim.
 The four bodies share `structures/vehicles/car`. Each model keeps its own UVs and Paint slot
 with 19 colour presets. Glazing, reflectors, wheels and tread use their own materials.
-Projected decals and ground damage use the original brushes with their own opacity and placement.
+Projected decals and ground damage use their own brushes, opacity and placement.
 The [damage notes](../../data/models/board/textures/terrain/damage/README.md) describe impact shapes.
 
 ## Loose and constrained materials

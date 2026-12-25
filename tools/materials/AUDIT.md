@@ -125,9 +125,10 @@ and 12 Python tests. The asset validator checked 144 features and 532 plant leve
   the exception and now recolours the Mars pigment. The two edge masks also trace to `4ad98f6713`.
 - After UI switched to modelled courts, 153 board decal images remain, including 150 registered stamps and three
   diagnostic cards. Thirty decal origins remain unverified. The road markings graph remains
-  procedural. The nine original
-  [damage brushes](../../data/models/board/textures/terrain/damage/README.md) remain by
-  request despite the ImageGen credit. They use the original alpha masks and impact shapes.
+  procedural. The nine
+  [damage brushes](../../data/models/board/textures/terrain/damage/README.md) were first kept by
+  request despite their ImageGen credit. Procedural graphs with their own relief have since
+  replaced them, without any image input.
 - The habitat roof, pier and wall use their original projects, ten source images and
   ten installed maps. The original notes call these photographic studies without identifying
   a supplier. They remain unverified. The deck includes recessed grates, inspection hatches
@@ -249,7 +250,7 @@ review only. They never supply replacement texture files.
   including local light at night. Flowing lava uses Lava 005 and keeps its moving coordinates.
   The coverage threshold accounts for the changed relief of the solid plates. The ice sheet
   reads its crack mask from displacement and keeps its procedural floe boundaries.
-- The original damage and decal art remains separate from the ground underneath. Decorative
+- Damage and decal art remains separate from the ground underneath. Decorative
   shrubs and stones use the same projected alpha test as the reed beds. A rotated
   sign can clear the next hex while leaving its transparent corners open to growth.
 - [The UI snowline fix](https://github.com/exeea/megamek/commit/ea1266886f317920f50a9608cdf894ccbbd109cf)

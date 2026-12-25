@@ -49,15 +49,15 @@ Classic can allocate some of the same floor, beach and riverbed textures while p
 
 | Material | Path and file | Source | What it does |
 | --- | --- | --- | --- |
-| ballistic-blast | [terrain/damage/ballistic-blast.tres](../../data/models/board/textures/terrain/damage/ballistic-blast.tres) | [ImageGen · original brush](terrain/damage/ballistic-blast/ballistic-blast.ptex) | Stamps a compact projectile strike on the impact surface. |
-| ballistic-gouge | [terrain/damage/ballistic-gouge.tres](../../data/models/board/textures/terrain/damage/ballistic-gouge.tres) | [ImageGen · original brush](terrain/damage/ballistic-gouge/ballistic-gouge.ptex) | Draws a glancing projectile scar along its trajectory. |
-| explosive-blast | [terrain/damage/explosive-blast.tres](../../data/models/board/textures/terrain/damage/explosive-blast.tres) | [ImageGen · original brush](terrain/damage/explosive-blast/explosive-blast.ptex) | Leaves a radial blast crater and scattered ejecta. |
-| fire-burn | [terrain/damage/fire-burn.tres](../../data/models/board/textures/terrain/damage/fire-burn.tres) | [ImageGen · original brush](terrain/damage/fire-burn/fire-burn.ptex) | Darkens the ground after combustion or a fuel-air event. |
-| laser-blast | [terrain/damage/laser-blast.tres](../../data/models/board/textures/terrain/damage/laser-blast.tres) | [ImageGen · original brush](terrain/damage/laser-blast/laser-blast.ptex) | Leaves a concentrated thermal impact at a steep angle. |
-| laser-gouge | [terrain/damage/laser-gouge.tres](../../data/models/board/textures/terrain/damage/laser-gouge.tres) | [ImageGen · original brush](terrain/damage/laser-gouge/laser-gouge.ptex) | Cuts a heated line along a grazing laser strike. |
-| plasma-splash | [terrain/damage/plasma-splash.tres](../../data/models/board/textures/terrain/damage/plasma-splash.tres) | [ImageGen · original brush](terrain/damage/plasma-splash/plasma-splash.ptex) | Spreads a thermal splash around the point of impact. |
-| ppc-blast | [terrain/damage/ppc-blast.tres](../../data/models/board/textures/terrain/damage/ppc-blast.tres) | [ImageGen · original brush](terrain/damage/ppc-blast/ppc-blast.ptex) | Marks a near-normal particle cannon impact. |
-| ppc-gouge | [terrain/damage/ppc-gouge.tres](../../data/models/board/textures/terrain/damage/ppc-gouge.tres) | [ImageGen · original brush](terrain/damage/ppc-gouge/ppc-gouge.ptex) | Draws the elongated scar of a glancing particle cannon strike. |
+| ballistic-blast | [terrain/damage/ballistic-blast.tres](../../data/models/board/textures/terrain/damage/ballistic-blast.tres) | [Procedural · Material Maker](terrain/damage/ballistic-blast/ballistic-blast.ptex) | Stamps a compact projectile strike on the impact surface. |
+| ballistic-gouge | [terrain/damage/ballistic-gouge.tres](../../data/models/board/textures/terrain/damage/ballistic-gouge.tres) | [Procedural · Material Maker](terrain/damage/ballistic-gouge/ballistic-gouge.ptex) | Draws a glancing projectile scar along its trajectory. |
+| explosive-blast | [terrain/damage/explosive-blast.tres](../../data/models/board/textures/terrain/damage/explosive-blast.tres) | [Procedural · Material Maker](terrain/damage/explosive-blast/explosive-blast.ptex) | Leaves a radial blast crater and scattered ejecta. |
+| fire-burn | [terrain/damage/fire-burn.tres](../../data/models/board/textures/terrain/damage/fire-burn.tres) | [Procedural · Material Maker](terrain/damage/fire-burn/fire-burn.ptex) | Darkens the ground after combustion or a fuel-air event. |
+| laser-blast | [terrain/damage/laser-blast.tres](../../data/models/board/textures/terrain/damage/laser-blast.tres) | [Procedural · Material Maker](terrain/damage/laser-blast/laser-blast.ptex) | Leaves a concentrated thermal impact at a steep angle. |
+| laser-gouge | [terrain/damage/laser-gouge.tres](../../data/models/board/textures/terrain/damage/laser-gouge.tres) | [Procedural · Material Maker](terrain/damage/laser-gouge/laser-gouge.ptex) | Cuts a heated line along a grazing laser strike. |
+| plasma-splash | [terrain/damage/plasma-splash.tres](../../data/models/board/textures/terrain/damage/plasma-splash.tres) | [Procedural · Material Maker](terrain/damage/plasma-splash/plasma-splash.ptex) | Spreads a thermal splash around the point of impact. |
+| ppc-blast | [terrain/damage/ppc-blast.tres](../../data/models/board/textures/terrain/damage/ppc-blast.tres) | [Procedural · Material Maker](terrain/damage/ppc-blast/ppc-blast.ptex) | Marks a near-normal particle cannon impact. |
+| ppc-gouge | [terrain/damage/ppc-gouge.tres](../../data/models/board/textures/terrain/damage/ppc-gouge.tres) | [Procedural · Material Maker](terrain/damage/ppc-gouge/ppc-gouge.ptex) | Draws the elongated scar of a glancing particle cannon strike. |
 
 ## scenery
 
