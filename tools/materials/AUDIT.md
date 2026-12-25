@@ -128,12 +128,12 @@ and 12 Python tests. The asset validator checked 144 features and 532 plant leve
   procedural. The nine original
   [damage brushes](../../data/models/board/textures/terrain/damage/README.md) remain by
   request despite the ImageGen credit. They use the original alpha masks and impact shapes.
-- The habitat roof, pier and wall use their original UI projects, ten source images and
+- The habitat roof, pier and wall use their original projects, ten source images and
   ten installed maps. The original notes call these photographic studies without identifying
   a supplier. They remain unverified. The deck includes recessed grates, inspection hatches
   and hazard stripes. The original wall's alpha controls paint coverage. Its emission map
   lights the two window rows at different intensities.
-- Heavy Industrial uses the original UI atlases for the pipes, process equipment, reactor,
+- Heavy Industrial uses the original atlases for the pipes, process equipment, reactor,
   shafts, smelter, tower and works. Generic metal sheets placed grime and panel breaks
   across unrelated parts of the model. The seven restored projects keep the original
   image inputs, runtime maps, material settings and UVs. Their origin remains unverified.

@@ -106,7 +106,7 @@ In Classic a natural bridge normally takes its top artwork from an adjoining ban
 | diamond-plate | [structures/common/diamond-plate.tres](../../data/models/board/textures/structures/common/diamond-plate.tres) | [Procedural · Material Maker](structures/common/diamond-plate/diamond-plate.ptex) | Gives walkways and vehicle steps a raised anti-slip pattern. |
 | ferrocrete | [structures/common/ferrocrete.tres](../../data/models/board/textures/structures/common/ferrocrete.tres) | [Poly Haven · Concrete Brick Wall 001](https://polyhaven.com/a/concrete_brick_wall_001) | Forms the masonry bond of reinforced walls. |
 | grille | [structures/common/grille.tres](../../data/models/board/textures/structures/common/grille.tres) | [ambientCG · Metal Walkway 006](https://ambientcg.com/a/MetalWalkway006) | Adds a dark mesh pattern to recessed grilles. |
-| hazard-stripes | [structures/common/hazard-stripes.tres](../../data/models/board/textures/structures/common/hazard-stripes.tres) | [Original UI · origin unverified](structures/common/hazard-stripes/hazard-stripes.ptex) | Marks hazardous edges on model geometry and the ends of the military bridge with black and yellow bands. The ground chevron is a separate decal. |
+| hazard-stripes | [structures/common/hazard-stripes.tres](../../data/models/board/textures/structures/common/hazard-stripes.tres) | [Original · origin unverified](structures/common/hazard-stripes/hazard-stripes.ptex) | Marks hazardous edges on model geometry and the ends of the military bridge with black and yellow bands. The ground chevron is a separate decal. |
 | hollow-brick | [structures/common/hollow-brick.tres](../../data/models/board/textures/structures/common/hollow-brick.tres) | [Poly Haven · Red Brick](https://polyhaven.com/a/red_brick) | Shows courses of warm fired brick on lighter structures. |
 | iron | [structures/common/iron.tres](../../data/models/board/textures/structures/common/iron.tres) | [Procedural · Material Maker](structures/common/iron/iron.ptex) | Shades exposed iron members and fittings. |
 | louvre | [structures/common/louvre.tres](../../data/models/board/textures/structures/common/louvre.tres) | [Procedural · Material Maker](structures/common/louvre/louvre.ptex) | Draws parallel ventilation slats and their recesses. |
@@ -157,13 +157,13 @@ In Classic a natural bridge normally takes its top artwork from an adjoining ban
 | Material | Path and file | Source | What it does |
 | --- | --- | --- | --- |
 | fan | [structures/industrial/fan.tres](../../data/models/board/textures/structures/industrial/fan.tres) | [ambientCG · Metal 011](https://ambientcg.com/a/Metal011) | Finishes the vanes, hub and guard of the industrial fan. |
-| plant-pipes | [structures/industrial/plant-pipes.tres](../../data/models/board/textures/structures/industrial/plant-pipes.tres) | [Original UI · origin unverified](structures/industrial/plant-pipes/plant-pipes.ptex) | Marks pipe runs, insulation and flanges along the pipe rack. |
-| plant-process | [structures/industrial/plant-process.tres](../../data/models/board/textures/structures/industrial/plant-process.tres) | [Original UI · origin unverified](structures/industrial/plant-process/plant-process.ptex) | Surfaces process tanks and their inspection bands. |
-| plant-reactor | [structures/industrial/plant-reactor.tres](../../data/models/board/textures/structures/industrial/plant-reactor.tres) | [Original UI · origin unverified](structures/industrial/plant-reactor/plant-reactor.ptex) | Shades reactor vessels, service sections and recessed seams. |
-| plant-shafts | [structures/industrial/plant-shafts.tres](../../data/models/board/textures/structures/industrial/plant-shafts.tres) | [Original UI · origin unverified](structures/industrial/plant-shafts/plant-shafts.ptex) | Defines fluted service shafts and identification bands. |
-| plant-smelter | [structures/industrial/plant-smelter.tres](../../data/models/board/textures/structures/industrial/plant-smelter.tres) | [Original UI · origin unverified](structures/industrial/plant-smelter/plant-smelter.ptex) | Covers heat-exposed panels, inspection covers and expansion joints. |
-| plant-tower | [structures/industrial/plant-tower.tres](../../data/models/board/textures/structures/industrial/plant-tower.tres) | [Original UI · origin unverified](structures/industrial/plant-tower/plant-tower.ptex) | Clads cooling towers and highlights their weathered shoulders. |
-| plant-works | [structures/industrial/plant-works.tres](../../data/models/board/textures/structures/industrial/plant-works.tres) | [Original UI · origin unverified](structures/industrial/plant-works/plant-works.ptex) | Shades the factory shell, panel fixings and safety markings. |
+| plant-pipes | [structures/industrial/plant-pipes.tres](../../data/models/board/textures/structures/industrial/plant-pipes.tres) | [Original · origin unverified](structures/industrial/plant-pipes/plant-pipes.ptex) | Marks pipe runs, insulation and flanges along the pipe rack. |
+| plant-process | [structures/industrial/plant-process.tres](../../data/models/board/textures/structures/industrial/plant-process.tres) | [Original · origin unverified](structures/industrial/plant-process/plant-process.ptex) | Surfaces process tanks and their inspection bands. |
+| plant-reactor | [structures/industrial/plant-reactor.tres](../../data/models/board/textures/structures/industrial/plant-reactor.tres) | [Original · origin unverified](structures/industrial/plant-reactor/plant-reactor.ptex) | Shades reactor vessels, service sections and recessed seams. |
+| plant-shafts | [structures/industrial/plant-shafts.tres](../../data/models/board/textures/structures/industrial/plant-shafts.tres) | [Original · origin unverified](structures/industrial/plant-shafts/plant-shafts.ptex) | Defines fluted service shafts and identification bands. |
+| plant-smelter | [structures/industrial/plant-smelter.tres](../../data/models/board/textures/structures/industrial/plant-smelter.tres) | [Original · origin unverified](structures/industrial/plant-smelter/plant-smelter.ptex) | Covers heat-exposed panels, inspection covers and expansion joints. |
+| plant-tower | [structures/industrial/plant-tower.tres](../../data/models/board/textures/structures/industrial/plant-tower.tres) | [Original · origin unverified](structures/industrial/plant-tower/plant-tower.ptex) | Clads cooling towers and highlights their weathered shoulders. |
+| plant-works | [structures/industrial/plant-works.tres](../../data/models/board/textures/structures/industrial/plant-works.tres) | [Original · origin unverified](structures/industrial/plant-works/plant-works.ptex) | Shades the factory shell, panel fixings and safety markings. |
 
 ## structures/lunar
 
@@ -179,9 +179,9 @@ In Classic a natural bridge normally takes its top artwork from an adjoining ban
 | dome-marker | [structures/lunar/dome-marker.tres](../../data/models/board/textures/structures/lunar/dome-marker.tres) | [Procedural · Material Maker](structures/lunar/dome-marker/dome-marker.ptex) | Lights exterior navigation and warning markers. |
 | dome-trim | [structures/lunar/dome-trim.tres](../../data/models/board/textures/structures/lunar/dome-trim.tres) | [Procedural · Material Maker](structures/lunar/dome-trim/dome-trim.ptex) | Accents the outer edges of the dome panels. |
 | dome-window | [structures/lunar/dome-window.tres](../../data/models/board/textures/structures/lunar/dome-window.tres) | [Procedural · Material Maker](structures/lunar/dome-window/dome-window.ptex) | Provides lit window strips on the dome structure. |
-| habitat-pier | [structures/lunar/habitat-pier.tres](../../data/models/board/textures/structures/lunar/habitat-pier.tres) | [Original UI · origin unverified](structures/lunar/habitat-pier/habitat-pier.ptex) | Wraps the piers, curved rim and skirt in ribbed steel. |
-| habitat-roof | [structures/lunar/habitat-roof.tres](../../data/models/board/textures/structures/lunar/habitat-roof.tres) | [Original UI · origin unverified](structures/lunar/habitat-roof/habitat-roof.ptex) | Covers the deck with riveted plating, inspection hatches, recessed grates and hazard stripes. |
-| habitat-wall | [structures/lunar/habitat-wall.tres](../../data/models/board/textures/structures/lunar/habitat-wall.tres) | [Original UI · origin unverified](structures/lunar/habitat-wall/habitat-wall.ptex) | Wraps two storeys in ribbed cladding with bolted bands. A paint mask protects the windows and a separate emission map lights them at night. |
+| habitat-pier | [structures/lunar/habitat-pier.tres](../../data/models/board/textures/structures/lunar/habitat-pier.tres) | [Original · origin unverified](structures/lunar/habitat-pier/habitat-pier.ptex) | Wraps the piers, curved rim and skirt in ribbed steel. |
+| habitat-roof | [structures/lunar/habitat-roof.tres](../../data/models/board/textures/structures/lunar/habitat-roof.tres) | [Original · origin unverified](structures/lunar/habitat-roof/habitat-roof.ptex) | Covers the deck with riveted plating, inspection hatches, recessed grates and hazard stripes. |
+| habitat-wall | [structures/lunar/habitat-wall.tres](../../data/models/board/textures/structures/lunar/habitat-wall.tres) | [Original · origin unverified](structures/lunar/habitat-wall/habitat-wall.ptex) | Wraps two storeys in ribbed cladding with bolted bands. A paint mask protects the windows and a separate emission map lights them at night. |
 | regolith-concrete | [structures/lunar/regolith-concrete.tres](../../data/models/board/textures/structures/lunar/regolith-concrete.tres) | [Poly Haven · Concrete Tiles](https://polyhaven.com/a/concrete_tiles) | Defines slab joints in the colony foundation. |
 | skylight-glass | [structures/lunar/skylight-glass.tres](../../data/models/board/textures/structures/lunar/skylight-glass.tres) | [Poly Haven · Blue Metal Plate](https://polyhaven.com/a/blue_metal_plate) | Shades the blue reflective skylights of a colony building. |
 | solar-cells | [structures/lunar/solar-cells.tres](../../data/models/board/textures/structures/lunar/solar-cells.tres) | [ambientCG · Solar Panel 003](https://ambientcg.com/a/SolarPanel003) | Shows photovoltaic cells and their connecting conductors. |
@@ -280,14 +280,14 @@ The [decal registry](../../data/models/board/decals/decals.json) names 150 stamp
 
 | Material | Path and file | Source | What it does |
 | --- | --- | --- | --- |
-| autocannon-pockmarks | [decals/damage/autocannon-pockmarks.png](../../data/models/board/decals/damage/autocannon-pockmarks.png) | Original UI · origin unverified | Applies the autocannon pockmarks stamp with its original alpha edge. |
-| blast-scorch | [decals/damage/blast-scorch.png](../../data/models/board/decals/damage/blast-scorch.png) | Original UI · origin unverified | Applies the blast scorch stamp with its original alpha edge. |
+| autocannon-pockmarks | [decals/damage/autocannon-pockmarks.png](../../data/models/board/decals/damage/autocannon-pockmarks.png) | Original · origin unverified | Applies the autocannon pockmarks stamp with its original alpha edge. |
+| blast-scorch | [decals/damage/blast-scorch.png](../../data/models/board/decals/damage/blast-scorch.png) | Original · origin unverified | Applies the blast scorch stamp with its original alpha edge. |
 | cleared-rubble-gravel | [decals/damage/cleared-rubble-gravel.png](../../data/models/board/decals/damage/cleared-rubble-gravel.png) | Legacy Saxarba artwork | Applies the cleared rubble gravel stamp with its original alpha edge. |
-| glass-scatter | [decals/damage/glass-scatter.png](../../data/models/board/decals/damage/glass-scatter.png) | Original UI · origin unverified | Applies the glass scatter stamp with its original alpha edge. |
-| laser-scoring | [decals/damage/laser-scoring.png](../../data/models/board/decals/damage/laser-scoring.png) | Original UI · origin unverified | Applies the laser scoring stamp with its original alpha edge. |
+| glass-scatter | [decals/damage/glass-scatter.png](../../data/models/board/decals/damage/glass-scatter.png) | Original · origin unverified | Applies the glass scatter stamp with its original alpha edge. |
+| laser-scoring | [decals/damage/laser-scoring.png](../../data/models/board/decals/damage/laser-scoring.png) | Original · origin unverified | Applies the laser scoring stamp with its original alpha edge. |
 | rubble-light-path | [decals/damage/rubble-light-path.png](../../data/models/board/decals/damage/rubble-light-path.png) | Legacy Saxarba artwork | Applies the rubble light path stamp with its original alpha edge. |
-| rubble-scatter | [decals/damage/rubble-scatter.png](../../data/models/board/decals/damage/rubble-scatter.png) | Original UI · origin unverified | Applies the rubble scatter stamp with its original alpha edge. |
-| shattered-concrete | [decals/damage/shattered-concrete.png](../../data/models/board/decals/damage/shattered-concrete.png) | Original UI · origin unverified | Applies the shattered concrete stamp with its original alpha edge. |
+| rubble-scatter | [decals/damage/rubble-scatter.png](../../data/models/board/decals/damage/rubble-scatter.png) | Original · origin unverified | Applies the rubble scatter stamp with its original alpha edge. |
+| shattered-concrete | [decals/damage/shattered-concrete.png](../../data/models/board/decals/damage/shattered-concrete.png) | Original · origin unverified | Applies the shattered concrete stamp with its original alpha edge. |
 
 </details>
 
@@ -346,10 +346,10 @@ The [decal registry](../../data/models/board/decals/decals.json) names 150 stamp
 
 | Material | Path and file | Source | What it does |
 | --- | --- | --- | --- |
-| magma-b | [decals/geysers/magma-b.png](../../data/models/board/decals/geysers/magma-b.png) | Original UI · origin unverified | Blends the magma b vent apron into the ground. |
-| magma | [decals/geysers/magma.png](../../data/models/board/decals/geysers/magma.png) | Original UI · origin unverified | Blends the magma vent apron into the ground. |
-| water-b | [decals/geysers/water-b.png](../../data/models/board/decals/geysers/water-b.png) | Original UI · origin unverified | Blends the water b vent apron into the ground. |
-| water | [decals/geysers/water.png](../../data/models/board/decals/geysers/water.png) | Original UI · origin unverified | Blends the water vent apron into the ground. |
+| magma-b | [decals/geysers/magma-b.png](../../data/models/board/decals/geysers/magma-b.png) | Original · origin unverified | Blends the magma b vent apron into the ground. |
+| magma | [decals/geysers/magma.png](../../data/models/board/decals/geysers/magma.png) | Original · origin unverified | Blends the magma vent apron into the ground. |
+| water-b | [decals/geysers/water-b.png](../../data/models/board/decals/geysers/water-b.png) | Original · origin unverified | Blends the water b vent apron into the ground. |
+| water | [decals/geysers/water.png](../../data/models/board/decals/geysers/water.png) | Original · origin unverified | Blends the water vent apron into the ground. |
 
 </details>
 
@@ -358,14 +358,14 @@ The [decal registry](../../data/models/board/decals/decals.json) names 150 stamp
 
 | Material | Path and file | Source | What it does |
 | --- | --- | --- | --- |
-| cargo-drop-zone | [decals/industrial/cargo-drop-zone.png](../../data/models/board/decals/industrial/cargo-drop-zone.png) | Original UI · origin unverified | Places the cargo drop zone marking on an industrial floor. |
-| coolant-service-zone | [decals/industrial/coolant-service-zone.png](../../data/models/board/decals/industrial/coolant-service-zone.png) | Original UI · origin unverified | Places the coolant service zone marking on an industrial floor. |
-| coolant-spill | [decals/industrial/coolant-spill.png](../../data/models/board/decals/industrial/coolant-spill.png) | Original UI · origin unverified | Places the coolant spill marking on an industrial floor. |
-| drain-grate | [decals/industrial/drain-grate.png](../../data/models/board/decals/industrial/drain-grate.png) | Original UI · origin unverified | Places the drain grate marking on an industrial floor. |
-| hazard-chevron-strip | [decals/industrial/hazard-chevron-strip.png](../../data/models/board/decals/industrial/hazard-chevron-strip.png) | Original UI · origin unverified | Places the hazard chevron strip marking on an industrial floor. |
-| maintenance-hatch | [decals/industrial/maintenance-hatch.png](../../data/models/board/decals/industrial/maintenance-hatch.png) | Original UI · origin unverified | Places the maintenance hatch marking on an industrial floor. |
-| mech-service-bay | [decals/industrial/mech-service-bay.png](../../data/models/board/decals/industrial/mech-service-bay.png) | Original UI · origin unverified | Places the mech service bay marking on an industrial floor. |
-| oil-spill | [decals/industrial/oil-spill.png](../../data/models/board/decals/industrial/oil-spill.png) | Original UI · origin unverified | Places the oil spill marking on an industrial floor. |
+| cargo-drop-zone | [decals/industrial/cargo-drop-zone.png](../../data/models/board/decals/industrial/cargo-drop-zone.png) | Original · origin unverified | Places the cargo drop zone marking on an industrial floor. |
+| coolant-service-zone | [decals/industrial/coolant-service-zone.png](../../data/models/board/decals/industrial/coolant-service-zone.png) | Original · origin unverified | Places the coolant service zone marking on an industrial floor. |
+| coolant-spill | [decals/industrial/coolant-spill.png](../../data/models/board/decals/industrial/coolant-spill.png) | Original · origin unverified | Places the coolant spill marking on an industrial floor. |
+| drain-grate | [decals/industrial/drain-grate.png](../../data/models/board/decals/industrial/drain-grate.png) | Original · origin unverified | Places the drain grate marking on an industrial floor. |
+| hazard-chevron-strip | [decals/industrial/hazard-chevron-strip.png](../../data/models/board/decals/industrial/hazard-chevron-strip.png) | Original · origin unverified | Places the hazard chevron strip marking on an industrial floor. |
+| maintenance-hatch | [decals/industrial/maintenance-hatch.png](../../data/models/board/decals/industrial/maintenance-hatch.png) | Original · origin unverified | Places the maintenance hatch marking on an industrial floor. |
+| mech-service-bay | [decals/industrial/mech-service-bay.png](../../data/models/board/decals/industrial/mech-service-bay.png) | Original · origin unverified | Places the mech service bay marking on an industrial floor. |
+| oil-spill | [decals/industrial/oil-spill.png](../../data/models/board/decals/industrial/oil-spill.png) | Original · origin unverified | Places the oil spill marking on an industrial floor. |
 
 </details>
 
@@ -482,10 +482,10 @@ The [decal registry](../../data/models/board/decals/decals.json) names 150 stamp
 
 | Material | Path and file | Source | What it does |
 | --- | --- | --- | --- |
-| approach-chevrons | [decals/spaceport/approach-chevrons.png](../../data/models/board/decals/spaceport/approach-chevrons.png) | Original UI · origin unverified | Paints the approach chevrons at a spaceport. |
-| blast-exclusion-ring | [decals/spaceport/blast-exclusion-ring.png](../../data/models/board/decals/spaceport/blast-exclusion-ring.png) | Original UI · origin unverified | Paints the blast exclusion ring at a spaceport. |
-| cargo-pad | [decals/spaceport/cargo-pad.png](../../data/models/board/decals/spaceport/cargo-pad.png) | Original UI · origin unverified | Paints the cargo pad at a spaceport. |
-| vtol-landing-pad | [decals/spaceport/vtol-landing-pad.png](../../data/models/board/decals/spaceport/vtol-landing-pad.png) | Original UI · origin unverified | Paints the vtol landing pad at a spaceport. |
+| approach-chevrons | [decals/spaceport/approach-chevrons.png](../../data/models/board/decals/spaceport/approach-chevrons.png) | Original · origin unverified | Paints the approach chevrons at a spaceport. |
+| blast-exclusion-ring | [decals/spaceport/blast-exclusion-ring.png](../../data/models/board/decals/spaceport/blast-exclusion-ring.png) | Original · origin unverified | Paints the blast exclusion ring at a spaceport. |
+| cargo-pad | [decals/spaceport/cargo-pad.png](../../data/models/board/decals/spaceport/cargo-pad.png) | Original · origin unverified | Paints the cargo pad at a spaceport. |
+| vtol-landing-pad | [decals/spaceport/vtol-landing-pad.png](../../data/models/board/decals/spaceport/vtol-landing-pad.png) | Original · origin unverified | Paints the vtol landing pad at a spaceport. |
 
 </details>
 
@@ -494,14 +494,14 @@ The [decal registry](../../data/models/board/decals/decals.json) names 150 stamp
 
 | Material | Path and file | Source | What it does |
 | --- | --- | --- | --- |
-| crosswalk-worn | [decals/urban/crosswalk-worn.png](../../data/models/board/decals/urban/crosswalk-worn.png) | Original UI · origin unverified | Paints the crosswalk worn street marking. |
-| keep-clear-box | [decals/urban/keep-clear-box.png](../../data/models/board/decals/urban/keep-clear-box.png) | Original UI · origin unverified | Paints the keep clear box street marking. |
-| lane-arrow-left | [decals/urban/lane-arrow-left.png](../../data/models/board/decals/urban/lane-arrow-left.png) | Original UI · origin unverified | Paints the lane arrow left street marking. |
-| lane-arrow-right | [decals/urban/lane-arrow-right.png](../../data/models/board/decals/urban/lane-arrow-right.png) | Original UI · origin unverified | Paints the lane arrow right street marking. |
-| lane-arrow-straight-left | [decals/urban/lane-arrow-straight-left.png](../../data/models/board/decals/urban/lane-arrow-straight-left.png) | Original UI · origin unverified | Paints the lane arrow straight left street marking. |
-| lane-arrow-straight | [decals/urban/lane-arrow-straight.png](../../data/models/board/decals/urban/lane-arrow-straight.png) | Original UI · origin unverified | Paints the lane arrow straight street marking. |
-| loading-bay | [decals/urban/loading-bay.png](../../data/models/board/decals/urban/loading-bay.png) | Original UI · origin unverified | Paints the loading bay street marking. |
-| stop-line-worn | [decals/urban/stop-line-worn.png](../../data/models/board/decals/urban/stop-line-worn.png) | Original UI · origin unverified | Paints the stop line worn street marking. |
+| crosswalk-worn | [decals/urban/crosswalk-worn.png](../../data/models/board/decals/urban/crosswalk-worn.png) | Original · origin unverified | Paints the crosswalk worn street marking. |
+| keep-clear-box | [decals/urban/keep-clear-box.png](../../data/models/board/decals/urban/keep-clear-box.png) | Original · origin unverified | Paints the keep clear box street marking. |
+| lane-arrow-left | [decals/urban/lane-arrow-left.png](../../data/models/board/decals/urban/lane-arrow-left.png) | Original · origin unverified | Paints the lane arrow left street marking. |
+| lane-arrow-right | [decals/urban/lane-arrow-right.png](../../data/models/board/decals/urban/lane-arrow-right.png) | Original · origin unverified | Paints the lane arrow right street marking. |
+| lane-arrow-straight-left | [decals/urban/lane-arrow-straight-left.png](../../data/models/board/decals/urban/lane-arrow-straight-left.png) | Original · origin unverified | Paints the lane arrow straight left street marking. |
+| lane-arrow-straight | [decals/urban/lane-arrow-straight.png](../../data/models/board/decals/urban/lane-arrow-straight.png) | Original · origin unverified | Paints the lane arrow straight street marking. |
+| loading-bay | [decals/urban/loading-bay.png](../../data/models/board/decals/urban/loading-bay.png) | Original · origin unverified | Paints the loading bay street marking. |
+| stop-line-worn | [decals/urban/stop-line-worn.png](../../data/models/board/decals/urban/stop-line-worn.png) | Original · origin unverified | Paints the stop line worn street marking. |
 
 </details>
 
@@ -514,13 +514,13 @@ The original overlays are separate from the terrain brushes. Google’s SynthID 
 
 | Material | Path and file | Source | What it does |
 | --- | --- | --- | --- |
-| armor-stripped | [units/textures/armor-stripped.png](../../data/models/units/textures/armor-stripped.png) | Original UI · origin unverified | Shows an armour section after its plating is stripped. |
-| armor-worn | [units/textures/armor-worn.png](../../data/models/units/textures/armor-worn.png) | Original UI · origin unverified | Adds wear to remaining armour. |
-| body-damage-100 | [units/textures/body-damage-100.png](../../data/models/units/textures/body-damage-100.png) | Original UI · origin unverified | Marks the 100% body-damage stage. |
-| body-damage-25 | [units/textures/body-damage-25.png](../../data/models/units/textures/body-damage-25.png) | Original UI · origin unverified | Marks the 25% body-damage stage. |
-| body-damage-50 | [units/textures/body-damage-50.png](../../data/models/units/textures/body-damage-50.png) | Original UI · origin unverified | Marks the 50% body-damage stage. |
-| body-damage-75 | [units/textures/body-damage-75.png](../../data/models/units/textures/body-damage-75.png) | Original UI · origin unverified | Marks the 75% body-damage stage. |
+| armor-stripped | [units/textures/armor-stripped.png](../../data/models/units/textures/armor-stripped.png) | Original · origin unverified | Shows an armour section after its plating is stripped. |
+| armor-worn | [units/textures/armor-worn.png](../../data/models/units/textures/armor-worn.png) | Original · origin unverified | Adds wear to remaining armour. |
+| body-damage-100 | [units/textures/body-damage-100.png](../../data/models/units/textures/body-damage-100.png) | Original · origin unverified | Marks the 100% body-damage stage. |
+| body-damage-25 | [units/textures/body-damage-25.png](../../data/models/units/textures/body-damage-25.png) | Original · origin unverified | Marks the 25% body-damage stage. |
+| body-damage-50 | [units/textures/body-damage-50.png](../../data/models/units/textures/body-damage-50.png) | Original · origin unverified | Marks the 50% body-damage stage. |
+| body-damage-75 | [units/textures/body-damage-75.png](../../data/models/units/textures/body-damage-75.png) | Original · origin unverified | Marks the 75% body-damage stage. |
 | destroyed-armor | [units/textures/destroyed-armor.png](../../data/models/units/textures/destroyed-armor.png) | Approved local unit art | Shows the approved destroyed armour finish. |
-| structure-battered | [units/textures/structure-battered.png](../../data/models/units/textures/structure-battered.png) | Original UI · origin unverified | Marks damage to exposed internal structure. |
+| structure-battered | [units/textures/structure-battered.png](../../data/models/units/textures/structure-battered.png) | Original · origin unverified | Marks damage to exposed internal structure. |
 
 </details>

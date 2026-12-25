@@ -140,7 +140,7 @@ The lunar structures retain procedural deck panels, trim, glass, markers and lam
 frames use original plates. See the [dome projects](structures/lunar/dome-cladding/README.md).
 The glass keeps its premultiplied transparency and the roof retains its own panel spacing.
 
-The lunar habitat uses the original UI [roof](structures/lunar/habitat-roof/habitat-roof.ptex),
+The lunar habitat uses the original [roof](structures/lunar/habitat-roof/habitat-roof.ptex),
 [pier](structures/lunar/habitat-pier/habitat-pier.ptex) and
 [wall](structures/lunar/habitat-wall/habitat-wall.ptex) studies. The roof repeats its access panels,
 vents and striped edge on the board axes. The wall has two storeys of cladding with three window
