@@ -163,16 +163,13 @@ already used a supplier original and changed for its appearance.
 | --- | --- | --- |
 | `temperate-cliff` | [Rock 023](https://ambientcg.com/a/Rock023) | Level beds of grey rock broken by upright joints. The same choice affects loose rocks that share the cliff material. |
 | `arid-cliff` | [Marble Cliff 03](https://polyhaven.com/a/marble_cliff_03) | Heavy sandstone beds split by long joints. |
-| `lunar-cliff` | [Rock 026](https://ambientcg.com/a/Rock026) | Rugged pale rock with deep hollows. It is much brighter than before. |
-| `volcano-cliff` | [Marble Cliff 01](https://polyhaven.com/a/marble_cliff_01) | Upright cracked columns, tinted to cooled basalt. |
+| `lunar-cliff` | [Rock 026](https://ambientcg.com/a/Rock026) | Rugged rock with deep hollows, toned down to the regolith around it. |
+| `volcano-cliff` | [Marble Rock 03](https://polyhaven.com/a/marble_rock_03) | Angular jointed blocks with dark seams, tinted to cooled basalt. |
 | `fungus-cliff` | [Marble Cliff 06](https://polyhaven.com/a/marble_cliff_06) | Broken rock in the violet of the fungal ground, shared with `arid-stone`. |
 | `lava-flow` | [Lava 005](https://ambientcg.com/a/Lava005) | One emission map sets the light and the exposed melt. |
 | `fortress-concrete`, `fortress-wall` | [Concrete Wall 008](https://polyhaven.com/a/concrete_wall_008) | Faint casting joints. The wall uses a darker tint. |
 | `fortress-roof` | [Large Floor Tiles 02](https://polyhaven.com/a/large_floor_tiles_02) | Heavy weathered slabs with open joints, sunlit concrete in tone. |
 | Classic `sand` | The handmade `mars` pigment | Hue, saturation and value keep the mean colour of the previous sand at 128 pixels. |
-
-The generated `desert-cap` is installed again at its original 12 m span. It serves as the visual reference until a
-supplier material matches its pale slabs and sand-filled joints. The totals above still count it as replaced.
 
 The tints were set from the mean colour of the earlier maps and then adjusted on the calibration board.
 
@@ -226,7 +223,8 @@ review only. They never supply replacement texture files.
   cluster as the camera moves closer. The ground colour and the shading around each root
   follow the same positions. [Marble Rock 01](https://polyhaven.com/a/marble_rock_01)
   provides fractured exposed stone. [Ground 079 L](https://ambientcg.com/view?id=Ground079L)
-  supplies sand grain. Wind and shoreline ridges follow metres on the board.
+  supplies sand grain. [Ground 050](https://ambientcg.com/a/Ground050) gives
+  MUD its hollows and puddles. Wind and shoreline ridges follow metres on the board.
 - Lunar dust and scree have separate sources. Impact bowls and ejecta follow the crater
   geometry. [Pitted mossy rock](https://polyhaven.com/a/rock_pitted_mossy) breaks up the
   volcanic rim while the lower ash surface keeps its own source. [Burned Ground 01](https://polyhaven.com/a/burned_ground_01)
