@@ -1,6 +1,6 @@
 # Enhanced board materials
 
-[Classic](CLASSIC.md) · [Shared](COMMON.md) · [Source register](originals.json) · [Audit](AUDIT.md)
+[Classic](CLASSIC.md) · [Shared](COMMON.md) · [Source register](originals.json)
 
 These materials are exclusive to Enhanced. The renderer chooses the ground, wall, rim, debris and basin materials independently. The [shared ground and cliff table](COMMON.md#terrainsurfaces) contains the main surface of each terrain family, because Classic also uses those materials on bridges and props.
 

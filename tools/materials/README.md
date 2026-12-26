@@ -3,7 +3,7 @@
 The board loads Godot resources under [data/models/board/textures](../../data/models/board/textures).
 A Material Maker graph at `<folder>/<name>/<name>.ptex` authors the matching `<folder>/<name>.tres`.
 The game reads the resource, its factors and the original maps. The shared container detail and diagnostic
-panel are separate resources. The [audit](AUDIT.md) explains which artwork was retained.
+panel are separate resources.
 
 Keep export instructions and source notes here and in the source register. The editable
 graphs contain the material controls, connected nodes and export settings.
@@ -32,11 +32,12 @@ Terrain surfaces are named `<surface>-<role>`: the ground type, then what the ma
 bedrock), `bank` (soil on banks), `cap` (mesa cap plates) or `floor` (what gathers in sunken ground,
 in place of the ground from level -1 down: every natural family but sand and snow has one; sand, snow and concrete keep their ground).
 `temperate-*` is shared by grassland, dirt, rock, concrete, snow and tropical ground, `arid-*` by sand
-and desert. `biome-*` serve fields, marsh and mud. Other surfaces include
+and desert. `biome-soil` serves fields and marsh, `biome-mud` ponds and trenches. Other surfaces include
 `concrete-mulch`, `ground-scorch` and `scatter-stone`.
 
 The desert theme uses `desert-ground` at level zero and `desert-floor` for exposed hardpan
-and hollows. Gameplay SAND adds the distinct ripples of `sand-ground` over the local geology.
+and hollows. Gameplay SAND adds the distinct ripples of `sand-ground` over the local geology, and MUD
+the puddled earth of `mud-ground`.
 A paved road across either has the same gravel shoulder. Snow covers that shoulder with `snow-ground`.
 
 ## The material

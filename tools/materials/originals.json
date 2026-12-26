@@ -360,6 +360,35 @@
         }
       }
     },
+    "Ground050": {
+      "title": "Ground 050",
+      "provider": "ambientCG",
+      "source": "https://ambientcg.com/a/Ground050",
+      "released": "2022-03-06",
+      "method": "fully procedural",
+      "download": "https://ambientcg.com/get?file=Ground050_1K-PNG.zip",
+      "surfaceMetres": [
+        2.0,
+        2.0
+      ],
+      "files": {
+        "Ground050_1K-PNG_Color.png": {
+          "sha256": "34bf63b2196830a13393f01a3d447aa4f46ecac0372e6c8a728668fc02a690fc"
+        },
+        "Ground050_1K-PNG_Roughness.png": {
+          "sha256": "e6f9f9dc5d487a99e0d0ceb8008321704f4cf927976eb83ad4296ace96b96244"
+        },
+        "Ground050_1K-PNG_AmbientOcclusion.png": {
+          "sha256": "fee23a58c02194404f70455e34cff3377ed47e62b43cca7e652edfb9e900d8e9"
+        },
+        "Ground050_1K-PNG_NormalGL.png": {
+          "sha256": "14a77c8423a870c43e4722f410822cb832c951a64d65917385f7c4cb60d00fa9"
+        },
+        "Ground050_1K-PNG_Displacement.png": {
+          "sha256": "39824dd15555b8ff79533a53ea1efecf8d87377580c12d9d2fe3a1c8d70b103a"
+        }
+      }
+    },
     "Ground058": {
       "title": "Ground 058",
       "provider": "ambientCG",
@@ -2458,37 +2487,6 @@
         }
       }
     },
-    "marble_cliff_01": {
-      "title": "Marble Cliff 01",
-      "provider": "Poly Haven",
-      "source": "https://polyhaven.com/a/marble_cliff_01",
-      "released": "2026-04-09",
-      "authors": {
-        "Amal Kumar": "All"
-      },
-      "surfaceMetres": [
-        4.299,
-        4.299
-      ],
-      "files": {
-        "marble_cliff_01_diff_1k.png": {
-          "sha256": "7258b7bdec390d38bbe686da53c1ee55d27f428e33f7337c2956c99ce66d7a23",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_01/marble_cliff_01_diff_1k.png"
-        },
-        "marble_cliff_01_arm_1k.png": {
-          "sha256": "a2e463020b404997183a5893b8d53203e4db6084576bb88e255071eb60713eaa",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_01/marble_cliff_01_arm_1k.png"
-        },
-        "marble_cliff_01_nor_gl_1k.png": {
-          "sha256": "f17d5f90347e16e20d39e4fbeed71ae84aaa0fff71a431715c328da347f09fa9",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_01/marble_cliff_01_nor_gl_1k.png"
-        },
-        "marble_cliff_01_disp_1k.png": {
-          "sha256": "812e300149c18f9947e945c3c0ade13e554573d052d8872b7e2cab0cea2757b0",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_01/marble_cliff_01_disp_1k.png"
-        }
-      }
-    },
     "marble_cliff_03": {
       "title": "Marble Cliff 03",
       "provider": "Poly Haven",
@@ -2606,6 +2604,37 @@
         "marble_rock_01_disp_1k.png": {
           "sha256": "e64f48ce1ba99610fc9d0392c1eb36c4fbb303c1bc7f4e9f1575b570d6e745ce",
           "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_rock_01/marble_rock_01_disp_1k.png"
+        }
+      }
+    },
+    "marble_rock_03": {
+      "title": "Marble Rock 03",
+      "provider": "Poly Haven",
+      "source": "https://polyhaven.com/a/marble_rock_03",
+      "released": "2026-07-06",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "surfaceMetres": [
+        1.798,
+        1.798
+      ],
+      "files": {
+        "marble_rock_03_diff_1k.png": {
+          "sha256": "80c17b566157677b88ea9c39d444bfecb6f42601633521bcf7136e5b905b6766",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_rock_03/marble_rock_03_diff_1k.png"
+        },
+        "marble_rock_03_arm_1k.png": {
+          "sha256": "9f0179c17cec5ee9b4fb4629b2b59b68c5445564e43db9e3f271586f6d336977",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_rock_03/marble_rock_03_arm_1k.png"
+        },
+        "marble_rock_03_nor_gl_1k.png": {
+          "sha256": "f68a147ae652f495a8c9a37f7b415ef6624fe077a1e5c6fb02c7f71a045440a2",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_rock_03/marble_rock_03_nor_gl_1k.png"
+        },
+        "marble_rock_03_disp_1k.png": {
+          "sha256": "c322d0e1641a6d3d7f092ffdd2e5ae3a98295212060a122eaec600da1f91a842",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_rock_03/marble_rock_03_disp_1k.png"
         }
       }
     },
@@ -4740,6 +4769,17 @@
         "heightmap": "rocks_ground_08_disp_1k.png"
       }
     },
+    "terrain/surfaces/mud-ground": {
+      "asset": "Ground050",
+      "reason": "Churned wet earth with hollows that hold water. The renderer decides which hollows fill and takes the hue of the local soil.",
+      "maps": {
+        "albedo": "Ground050_1K-PNG_Color.png",
+        "roughness": "Ground050_1K-PNG_Roughness.png",
+        "ao": "Ground050_1K-PNG_AmbientOcclusion.png",
+        "normal": "Ground050_1K-PNG_NormalGL.png",
+        "heightmap": "Ground050_1K-PNG_Displacement.png"
+      }
+    },
     "terrain/surfaces/rock-floor": {
       "asset": "Rocks006",
       "reason": "Loose angular scree, with open joints between individual broken stones.",
@@ -4908,13 +4948,13 @@
       }
     },
     "terrain/surfaces/volcano-cliff": {
-      "asset": "marble_cliff_01",
-      "reason": "Upright jointed columns, tinted to cooled basalt.",
+      "asset": "marble_rock_03",
+      "reason": "Angular jointed blocks with dark seams, tinted to cooled basalt.",
       "maps": {
-        "albedo": "marble_cliff_01_diff_1k.png",
-        "orm": "marble_cliff_01_arm_1k.png",
-        "normal": "marble_cliff_01_nor_gl_1k.png",
-        "heightmap": "marble_cliff_01_disp_1k.png"
+        "albedo": "marble_rock_03_diff_1k.png",
+        "orm": "marble_rock_03_arm_1k.png",
+        "normal": "marble_rock_03_nor_gl_1k.png",
+        "heightmap": "marble_rock_03_disp_1k.png"
       }
     },
     "terrain/surfaces/volcano-floor": {

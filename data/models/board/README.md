@@ -899,10 +899,7 @@ Roof/terrain/water art comes from the existing MegaMek data tileset; its license
 headers and original paths are retained. The repository license remains at
 `../../../LICENSE`.
 
-The plant meshes, crop model and bridge terminal and pier kits are original work. The
-[material audit](../../../tools/materials/AUDIT.md) records supplier images, procedural
-graphs and retained artwork. Classic, terrain damage and the decal library keep the original
-UI files, including their source projects and credits where present.
+The plant meshes, crop model and bridge terminal and pier kits are original work.
 
 ## Plant GLB packaging
 

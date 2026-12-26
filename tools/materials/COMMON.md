@@ -1,6 +1,6 @@
 # Shared board materials
 
-[Enhanced](ENHANCED.md) · [Classic](CLASSIC.md) · [Source register](originals.json) · [Audit](AUDIT.md)
+[Enhanced](ENHANCED.md) · [Classic](CLASSIC.md) · [Source register](originals.json)
 
 These materials serve both Classic and Enhanced. The two modes share structure kits, placed objects, road paint, units and their damage overlays. A shared model can use a material even when Classic depicts the surrounding terrain with a flat tile.
 

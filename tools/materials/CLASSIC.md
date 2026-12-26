@@ -1,6 +1,6 @@
 # Classic board materials
 
-[Enhanced](ENHANCED.md) · [Shared](COMMON.md) · [Source register](originals.json) · [Audit](AUDIT.md)
+[Enhanced](ENHANCED.md) · [Shared](COMMON.md) · [Source register](originals.json)
 
 Classic draws a flat hex top with the original tileset. Each cliff wall repeats the corresponding cross-section below the top. Two additional masks darken its upper edge. For bridges, road surfaces, ice and placed objects see [Common](COMMON.md).
 
