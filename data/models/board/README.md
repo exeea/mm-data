@@ -474,16 +474,15 @@ enlarged together by 1.25 for native-size cars; the existing paint images are re
 The cars_7/2b shelter moves outward to keep its walkway behind the enlarged bays.
 Seats and decal rows exist only for the conversion.
 
-The 64 `saxarba/roads/road_trees00`-`63` layouts keep their 336 scale-0.4
-trees. Their anchors are fitted against the actual plain `BoardRoad.clearance`
-shape with 1.5 px between pavement and each row's rotated GLB bounds. The broad-tree
-bounds at this scale are 6.76 x 7.77 px; alternate park species can overhang the verge.
-The straight-road trunks stand 18.57–23.01 px from the axis, with their original along-road spacing.
+The 64 `saxarba/roads/road_trees00`-`63` layouts line both sides of their road with 264 scale-0.4 trees. A row stands
+8 px off the pavement's edge, 24 px from tree to tree, and stays 12 px clear of the hex's border on each arm, so rows of
+neighbouring hexes neither meet nor crowd at a corner. The broad-tree bounds at this scale are 6.76 x 7.77 px;
+alternate park species can overhang the verge.
 Conversion and stamps use the union of road and ground-rail exits; only hexes with
 conventional ground rail receive extra displacement, measured against the existing `RailRoute`
 courses and the centered/beside corridor union, including the track's 1.3 runtime scale.
 Maglev receives no conventional-ballast displacement.
-Crowns can extend into neighboring hexes. Tree scales and each layout's count stay unchanged.
+Crowns can extend into neighboring hexes. Tree scales stay unchanged.
 
 ## Editor palette, import and stamps
 

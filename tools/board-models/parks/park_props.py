@@ -685,12 +685,11 @@ def picnic_table(rng):
 
 
 def pillar(rng):
-    """A stone column: a chamfered square plinth, a moulded base, a round shaft that narrows, a capital under a square slab."""
-    la.block('plinth', -3.4, 3.4, -3.4, 3.4, 0, 1.3, hk.STONE, hk.RUSTIC, edge=.16)
+    """A stone column, round from its plinth to its slab: it stands along roads of any direction and never looks turned."""
+    la.lathe('plinth', [(3.4, 0), (3.4, 1.14), (3.24, 1.3)], 32, hk.STONE, hk.RUSTIC)
     la.lathe('column', [(2.95, 1.3), (3.05, 1.5), (3.0, 1.72), (2.7, 1.85), (2.55, 1.98), (2.72, 2.14), (2.62, 2.32), (2.36, 2.42), (2.3, 2.9), (2.08, 5.7), (2.06, 5.95),
                         (2.26, 6.05), (2.26, 6.2), (2.12, 6.28), (2.3, 6.5), (2.75, 6.8), (2.95, 6.9), (2.95, 7.0)], 32, hk.STONE, hk.DRESSING, top=False)
-    la.block('abacus', -3.1, 3.1, -3.1, 3.1, 7.0, 7.7, hk.STONE, hk.DRESSING, edge=.12, foot=.9)
-    add('abacus', hk.STONE, mixed(hk.DRESSING, .55), level(f.rect(-3.1, 3.1, -3.1, 3.1), 7.0), [(3, 2, 1, 0)])
+    la.lathe('abacus', [(2.9, 7.0), (3.3, 7.0), (3.3, 7.56), (3.16, 7.7)], 32, hk.STONE, hk.DRESSING)
 
 
 PROPS = {'plaza': (plaza, 'hex'), 'plaza-pillars': (plaza_pillars, 'hex'), 'plaza-hedge': (plaza_hedge, 'hex'),

@@ -70,9 +70,10 @@ FAR = {'fungus': {'cliff-cups': 250}}
 MYCELIUM = {'id': 'mycelium', 'diffuse': [1, 1, 1], 'roughness': 1, 'metallic': 0, 'textures': [
     {'id': 'mycelium', 'type': 'DIFFUSE', 'filename': '../textures/vegetation/fungus/mycelium_albedo.png'}]}
 # The corals of layered rock: their material, the units one repeat of it covers, how far its layers dip, and the linear
-# factors that turn the grey stone into beds of pale and of rusty sandstone, about BED units thick.
+# factors that turn the stone into beds of pale and of rusty sandstone, about BED units thick. The material's own colour
+# takes the warm cliff scan back to grey first.
 STRATA = {'mars': ('spiral-whorls',)}
-BEDS = {'id': 'coral', 'diffuse': [1, 1, 1], 'roughness': 1, 'metallic': 0, 'textures': [
+BEDS = {'id': 'coral', 'diffuse': [.5, .69, .925], 'roughness': 1, 'metallic': 0, 'textures': [
     {'id': 'coral', 'type': 'DIFFUSE', 'filename': '../textures/terrain/surfaces/temperate-cliff_albedo.png'}]}
 BEDS_REPEAT, DIP, BED = 20, .3, 2.6
 PALE, RUSTY = (1, .8, .58), (.8, .36, .19)

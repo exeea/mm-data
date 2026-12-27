@@ -33,8 +33,6 @@ BUDGETS = (32000, 10000, 2600)
 WINTER = (dict(branches=600, least=.045, fans=1000, twigs=3, radius=.045, shade=.62, laden=750, wide=.09),
           dict(branches=130, least=.09, fans=330, twigs=2, radius=.14, shade=1.2, laden=260, wide=.15),
           dict(branches=40, least=.14, fans=140, twigs=2, radius=.19, shade=1.2, laden=110, wide=.18))
-# Bare wood is wet in winter and stands dark against the snow.
-WET = .66
 # The cover at which a texel of the bare crown's distant quad is drawn: a lower one fills the gaps between its twigs.
 BARE = .3
 WINTER_SHRUBS = ('foliage-snow', 'foliage-snow-2', 'foliage-snow-3')
@@ -107,10 +105,13 @@ def tube(points, sides, vertex, indices, tint):
         for k in range(sides + 1):
             angle = math.tau * k / sides
             radial = across * math.cos(angle) + side * math.sin(angle)
-            # Broad shallow root flutes disappear up the stem rather than producing a regular cylinder.
-            flute = 1 + .08 * math.sin(angle * 5 + point.z * .8) * max(0, 1 - point.z / 1.4)
+            # Broad shallow root flutes disappear up the stem rather than producing a regular cylinder. The foot
+            # flares into uneven roots, dark with soil and moss.
+            foot = math.exp(-max(0, point.z) / .22)
+            flute = 1 + .08 * math.sin(angle * 5 + point.z * .8) * max(0, 1 - point.z / 1.4) + foot * (
+                .42 + .2 * math.sin(angle * 3 + 1.1) + .12 * math.sin(angle * 5))
             p = point + radial * radius * flute
-            shade = .86 + .14 * min(1, point.z / 1.5)
+            shade = (.86 + .14 * min(1, point.z / 1.5)) * (1 - .42 * foot)
             ring.append(vertex(p, radial, tuple(c * shade for c in tint), (k / sides * 1.3, -distance * 1.7)))
         if rings:
             a, b = rings[-1], ring
@@ -119,10 +120,10 @@ def tube(points, sides, vertex, indices, tint):
         rings.append(ring)
 
 
-def wood(paths, lod, vertex, indices, birch, limit=None, floor=0, wet=1):
-    """Draw the branches and return their centre lines. A winter crown gives its own number, least radius and shade."""
+def wood(paths, lod, vertex, indices, birch, limit=None, floor=0):
+    """Draw the branches and return their centre lines. A winter crown gives its own number and least radius."""
     cutoff = 0 if limit or lod == 2 else (.009, .05)[lod] * (.65 if birch else 1)
-    tint = (.96, .96, .94) if birch else tuple(c * wet for c in (.88, .85, .80))
+    tint = (.84, .80, .70) if birch else (.60, .53, .45)
     # Ordered by thickness so a twig can be reattached to the already simplified parent geometry.
     ordered = sorted(paths, key=lambda p: max(r for _, r in p), reverse=True)
     drawn = []
@@ -133,6 +134,11 @@ def wood(paths, lod, vertex, indices, birch, limit=None, floor=0, wet=1):
         stride = (3 if radius > .09 else 5, 5, 9)[lod]
         points = [path[i] for i in range(0, len(path) - 1, stride)] + [path[-1]]
         points = [(p.copy(), max(r, floor)) for p, r in points]
+        if not ordinal and lod < 2:
+            # The trunk's flare needs rings of its own.
+            (low, wide), (high, narrow) = points[:2]
+            points[1:1] = [(low.lerp(high, t), wide + (narrow - wide) * t)
+                           for t in (z / max(high.z - low.z, .001) for z in ((.1, .28, .6), (.28,))[lod]) if t < .8]
         if drawn and points[0][0].z > .01:
             root = points[0][0]
             nearest, best = None, float('inf')
@@ -216,7 +222,7 @@ def winter(scene, name, lod, paths, sprays, spec=None, budgets=None, fruit=None)
     unit = 1 / scale
     vertices, vertex = welder(scale, width, scene.get('mm_lean', 0))
     bark, snow, birch = [], [], name.startswith('birch')
-    drawn = wood(paths, lod, vertex, bark, birch, branches, crown['least'] * unit, WET)
+    drawn = wood(paths, lod, vertex, bark, birch, branches, crown['least'] * unit)
     for points in drawn:
         snow_cap([[*p, r] for p, r in points], lambda p, n: vertex(Vector(p), Vector(n), (1, 1, 1), snow_uv(p, unit)),
                  snow, unit)

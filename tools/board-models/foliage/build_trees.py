@@ -531,7 +531,11 @@ class Tree:
                 if self.kind == 'palm' and self.spec.get('natural'):
                     along = point[2] / (HEIGHT * self.spec['crown'])
                     damp = .77 + .23 * math.sin(along * math.pi)
-                    color = [min(1, c * damp * tone) for c, tone in zip(color, (1.12, .98, .77))]
+                    # Weathered bark is grey-brown; soil and moss darken its foot, which spreads unevenly.
+                    foot = math.exp(-point[2] / 1.2)
+                    damp *= 1 - .24 * foot
+                    color = [min(1, c * damp * tone) for c, tone in zip(color, (1.0, .955, .87))]
+                    r *= 1 + .06 * foot * math.cos(3 * angle + self.spec['seed'])
                     u += .023 * math.sin(2 * angle + point[2] * .44)
                 if cactus_skin:
                     # The cactus material shades four ribs per repeat with their crests at (i + .5) / 4.
@@ -1199,10 +1203,13 @@ class Tree:
         control = add([0, 0, top * .5], heading, spec['curve'][0] * HEIGHT)
         end = add([0, 0, top], heading, spec['curve'][1] * HEIGHT)
         rings = level['rings']
-        points = [bezier([0, 0, 0], control, end, k / rings) for k in range(rings + 1)]
+        # A natural trunk's rings crowd at its foot, where the mat of roots flares into the soil.
+        shares = [(k / rings) ** (1.7 if natural else 1) for k in range(rings + 1)]
+        points = [bezier([0, 0, 0], control, end, t) for t in shares]
         foot, crown = spec['trunk'], spec['top']
-        radii = [crown + (foot - crown) * (1 - k / rings) ** 2 + .35 * foot * math.exp(-points[k][2] / 1.2)
-                 for k in range(rings + 1)]
+        flare = (.42, 1.1) if natural else (.35, 1.2)
+        radii = [crown + (foot - crown) * (1 - t) ** 2 + flare[0] * foot * math.exp(-point[2] / flare[1])
+                 for t, point in zip(shares, points)]
         if natural and level.get('collar', True):
             # Persistent leaf bases form a rough collar around the growing point.
             points[-1] = add(end, [0, 0, -1.55 * crown])
