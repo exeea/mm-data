@@ -2,7 +2,6 @@
   "style": "bays",
   "pieces": "hangar-heavy-pieces.glb",
   "shared": {
-    "planar": {"structures/common/concrete-panels": 18.0},
     "bay": 24.0,
     "roof": "flat",
     "vaulted": "vault",
@@ -30,15 +29,15 @@
         "shape": "plates",
         "rise": 9.0,
         "segments": [2],
-        "gable": {"material": "structures/common/concrete-panels#paint", "repeat": 18.0, "tint": "#e6e3d9"},
-        "trim": {"material": "structures/common/concrete-panels", "repeat": 12.0, "tint": "#ccc9bf"},
+        "gable": {"material": "structures/common/painted-steel#paint", "repeat": 18.0, "tint": "#66635e"},
+        "trim": {"material": "structures/common/white-stone", "repeat": 12.0, "tint": "#e6e3d6"},
         "verge": 0.9,
         "ribPitch": 24.0,
         "ribWidth": 5.4,
         "ribHeight": 1.1,
         "tint": "#666b70"
       },
-      "runs": [{"bays": ["hall-eave"]}]
+      "runs": [{"bays": ["hall-eave"], "planar": {"structures/common/painted-steel": 18.0}}]
     },
     "flat": {
       "material": "structures/buildings/fortress-roof",
@@ -46,7 +45,12 @@
       "inset": 0.15,
       "heights": [0.3],
       "aviationLights": true,
-      "runs": [{"bays": ["parapet-plain", "parapet-plain", "parapet-tall"]}]
+      "runs": [
+        {
+          "bays": ["parapet-plain", "parapet-plain", "parapet-tall"],
+          "planar": {"structures/common/concrete-panels": 18.0}
+        }
+      ]
     }
   },
   "variants": [
@@ -73,13 +77,21 @@
       "base": [
         {
           "bays": ["hall-base-plain", "hall-base-vent", "hall-base-lamp", "hall-base-plain"],
+          "planar": {"structures/common/painted-steel": 18.0},
           "entrance": "hall-base-door"
         },
-        {"bays": ["hall-base-lamp", "hall-base-plain", "hall-base-vent"], "entrance": "hall-base-door"}
+        {
+          "bays": ["hall-base-lamp", "hall-base-plain", "hall-base-vent"],
+          "planar": {"structures/common/painted-steel": 18.0},
+          "entrance": "hall-base-door"
+        }
       ],
       "floor": [
-        {"bays": ["hall-windows", "hall-plain", "hall-plain"]},
-        {"bays": ["hall-plain", "hall-windows", "hall-vent", "hall-plain"]}
+        {"bays": ["hall-windows", "hall-plain", "hall-plain"], "planar": {"structures/common/painted-steel": 18.0}},
+        {
+          "bays": ["hall-plain", "hall-windows", "hall-vent", "hall-plain"],
+          "planar": {"structures/common/painted-steel": 18.0}
+        }
       ]
     },
     {
@@ -103,10 +115,21 @@
         "apron": 4.0
       },
       "base": [
-        {"bays": ["base-plain", "base-louvre", "base-lamp", "base-plain"], "entrance": "base-door"},
-        {"bays": ["base-lamp", "base-plain", "base-plain", "base-louvre"], "entrance": "base-door"}
+        {
+          "bays": ["base-plain", "base-louvre", "base-lamp", "base-plain"],
+          "planar": {"structures/common/concrete-panels": 18.0},
+          "entrance": "base-door"
+        },
+        {
+          "bays": ["base-lamp", "base-plain", "base-plain", "base-louvre"],
+          "planar": {"structures/common/concrete-panels": 18.0},
+          "entrance": "base-door"
+        }
       ],
-      "floor": [{"bays": ["slits", "plain", "slits", "louvre"]}, {"bays": ["plain", "slits", "plain", "slits"]}]
+      "floor": [
+        {"bays": ["slits", "plain", "slits", "louvre"], "planar": {"structures/common/concrete-panels": 18.0}},
+        {"bays": ["plain", "slits", "plain", "slits"], "planar": {"structures/common/concrete-panels": 18.0}}
+      ]
     }
   ]
 }

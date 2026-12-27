@@ -3,22 +3,21 @@
   "pieces": "building-castle-brian-pieces.glb",
   "shared": {
     "bay": 24.0,
+    "roof": "parapet",
     "lone": [[-20.78125, -34.25], [20.78125, -34.25], [20.78125, 34.25], [-20.78125, 34.25]],
     "bandEnd": 1.75,
     "varyBays": true,
     "floors": {"material": "structures/common/cast-concrete", "repeat": 12.0, "inset": 3.0, "heights": [0.05]},
     "sidewalk": {"material": "structures/buildings/light-sidewalk", "repeat": 12.0, "width": 5.0, "kerb": 0.25},
-    "base": {"planar": {"structures/common/ferrocrete": 18.0, "structures/common/cast-concrete": 12.0}, "margin": 1.9},
-    "floor": {
-      "planar": {"structures/common/ferrocrete": 18.0, "structures/common/cast-concrete": 12.0},
-      "margin": 1.9
-    },
+    "base": {"planar": {"structures/common/cast-concrete": 18.0}, "margin": 1.9},
+    "floor": {"planar": {"structures/common/cast-concrete": 18.0}, "margin": 1.9},
     "hull": true
   },
   "roofs": {
     "parapet": {
-      "material": "roads/asphalt",
+      "material": "structures/buildings/armour-deck",
       "repeat": 36.0,
+      "tint": "#ffffff",
       "inset": 0.15,
       "heights": [0.3],
       "aviationLights": true,
@@ -26,38 +25,17 @@
         {
           "bays": ["parapet-plain", "parapet-lamps", "parapet-plain"],
           "planar": {
-            "structures/common/ferrocrete": 18.0,
-            "structures/common/cast-concrete": 12.0,
+            "structures/common/cast-concrete": 18.0,
             "structures/buildings/light-sidewalk": 12.0,
             "roads/gravel": 30.0,
-            "roads/asphalt": 36.0
+            "roads/asphalt": 36.0,
+            "structures/buildings/fortress-roof": 24.0,
+            "structures/buildings/fortress-concrete": 18.0,
+            "structures/buildings/armour-deck": 36.0
           },
-          "margin": 1.9,
+          "margin": 6.0,
           "ends": {"piece": "parapet-end", "length": 6.0},
           "round": {"piece": "parapet-end", "length": 6.0},
-          "under": {"piece": "margin", "length": 24.0}
-        }
-      ]
-    },
-    "edge": {
-      "material": "roads/asphalt",
-      "repeat": 36.0,
-      "inset": 0.15,
-      "heights": [0.3],
-      "aviationLights": true,
-      "runs": [
-        {
-          "bays": ["edge-plain", "edge-lamps", "edge-plain"],
-          "planar": {
-            "structures/common/ferrocrete": 18.0,
-            "structures/common/cast-concrete": 12.0,
-            "structures/buildings/light-sidewalk": 12.0,
-            "roads/gravel": 30.0,
-            "roads/asphalt": 36.0
-          },
-          "margin": 1.9,
-          "ends": {"piece": "edge-end", "length": 6.0},
-          "round": {"piece": "edge-end", "length": 6.0},
           "under": {"piece": "margin", "length": 24.0}
         }
       ]
@@ -66,14 +44,8 @@
   "variants": [
     {
       "name": "terraces",
-      "roof": "parapet",
-      "fittings": [
-        {"court": [[0, 0, 0]]},
-        {"section": [[0, 0, 0]]},
-        {"cowls": [[0, 0, 0]]},
-        {"drains": [[0, 0, 0]]},
-        {"house": [[0, 0, 0]]}
-      ],
+      "fittings": [{"hatch": [[0, 0, 0]]}, {"cowls": [[0, 0, 0]]}, {"silo": [[0, 0, 0]]}, {"drains": [[0, 0, 0]]}],
+      "solid": "terrace-base-glacis",
       "base": [
         {
           "bays": ["terrace-base-glacis", "terrace-base-louvre", "terrace-base-glacis", "terrace-base-core"],
@@ -90,34 +62,36 @@
       ],
       "floor": [
         {
-          "bays": ["terrace-garden", "terrace-planted", "terrace-strip", "terrace-garden-b"],
+          "bays": ["terrace-intake-b", "terrace-intake", "terrace-blank-b", "terrace-plates-b", "terrace-slit-b"],
           "ends": {"piece": "terrace-end", "length": 6.0},
           "round": {"piece": "terrace-end", "length": 6.0}
         },
         {
           "bays": [
-            "terrace-garden-b",
-            "terrace-shutter",
-            "terrace-strip",
-            "terrace-shutter-b",
-            "terrace-strip-b",
+            "terrace-plates-b",
+            "terrace-blank",
+            "terrace-slit-b",
+            "terrace-plates-b",
+            "terrace-plates",
+            "terrace-intake-b",
             "terrace-core"
           ],
           "ends": {"piece": "terrace-end", "length": 6.0},
           "round": {"piece": "terrace-end", "length": 6.0}
         },
         {
-          "bays": ["terrace-planted-b", "terrace-strip-b", "terrace-planted", "terrace-strip"],
+          "bays": ["terrace-slit", "terrace-plates", "terrace-blank-b", "terrace-plates", "terrace-plates-b"],
           "ends": {"piece": "terrace-end", "length": 6.0},
           "round": {"piece": "terrace-end", "length": 6.0}
         },
         {
           "bays": [
-            "terrace-garden",
-            "terrace-strip-b",
-            "terrace-planted-b",
-            "terrace-planted",
-            "terrace-shutter-b",
+            "terrace-plates-b",
+            "terrace-plates-b",
+            "terrace-plates",
+            "terrace-intake",
+            "terrace-slit-b",
+            "terrace-blank",
             "terrace-core"
           ],
           "ends": {"piece": "terrace-end", "length": 6.0},
@@ -127,8 +101,8 @@
     },
     {
       "name": "exoskeleton",
-      "roof": "edge",
-      "fittings": [{"yard": [[0, 0, 0]]}, {"section": [[0, 0, 0]]}, {"cowls": [[0, 0, 0]]}, {"drains": [[0, 0, 0]]}],
+      "fittings": [{"silo": [[0, 0, 0]]}, {"cowls": [[0, 0, 0]]}, {"hatch": [[0, 0, 0]]}, {"drains": [[0, 0, 0]]}],
+      "solid": "frame-base-solid",
       "base": [
         {
           "bays": ["frame-base-plinth", "frame-base-brace-up", "frame-base-plinth", "frame-base-brace-down"],

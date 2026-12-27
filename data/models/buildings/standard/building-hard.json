@@ -3,22 +3,28 @@
   "pieces": "building-hard-pieces.glb",
   "shared": {"bay": 24.0, "hull": true},
   "roofs": {
-    "flat": {
-      "material": "roads/asphalt",
-      "repeat": 36.0,
+    "parapet": {
+      "material": "structures/buildings/fortress-concrete",
+      "repeat": 18.0,
+      "tint": "#c4c7c9",
       "inset": 0.15,
       "heights": [1.0],
       "aviationLights": true,
       "runs": [
         {
-          "bays": ["roof"],
+          "bays": ["parapet-plain", "parapet-lamps", "parapet-plain"],
           "planar": {
             "structures/buildings/fortress-concrete": 18.0,
-            "structures/common/cast-concrete": 12.0,
+            "structures/common/cast-concrete": 18.0,
             "structures/buildings/light-sidewalk": 12.0,
             "roads/gravel": 30.0,
-            "roads/asphalt": 36.0
+            "roads/asphalt": 36.0,
+            "structures/buildings/fortress-roof": 24.0,
+            "structures/buildings/armour-deck": 36.0
           },
+          "margin": 1.9,
+          "ends": {"piece": "parapet-end", "length": 6.0},
+          "round": {"piece": "parapet-end", "length": 6.0},
           "under": {"piece": "margin", "length": 24.0}
         }
       ]
@@ -27,64 +33,60 @@
   "variants": [
     {
       "name": "default",
-      "roof": "flat",
+      "roof": "parapet",
       "lone": [[-20.78125, -34.25], [20.78125, -34.25], [20.78125, 34.25], [-20.78125, 34.25]],
       "bandEnd": 1.75,
       "varyBays": true,
-      "fittings": [
-        {"vents": [[0, 0, 0]]},
-        {"section": [[0, 0, 0]]},
-        {"post": [[0, 0, 0]]},
-        {"drains": [[0, 0, 0]]},
-        {"house": [[0, 0, 0]]}
-      ],
+      "fittings": [{"vents": [[0, 0, 0]]}, {"post": [[0, 0, 0]]}, {"drains": [[0, 0, 0]]}, {"house": [[0, 0, 0]]}],
       "floors": {"material": "structures/common/cast-concrete", "repeat": 12.0, "inset": 4.0, "heights": [0.05]},
       "sidewalk": {"material": "structures/buildings/light-sidewalk", "repeat": 12.0, "width": 5.0, "kerb": 0.25},
-      "solid": "base-bay5",
+      "solid": "bunker-base-solid",
       "base": [
         {
-          "bays": ["base-bay1", "base-bay5", "base-bay4", "base-bay2", "base-bay1", "base-bay0"],
+          "bays": ["bunker-base-plain", "bunker-base-vent", "bunker-base-plain", "bunker-base-plain"],
           "planar": {"structures/buildings/fortress-concrete": 18.0, "structures/common/cast-concrete": 12.0},
-          "entrance": "base-bay3"
+          "margin": 1.9,
+          "ends": {"piece": "bunker-base-end", "length": 6.0},
+          "entrance": "bunker-base-entrance",
+          "round": {"piece": "bunker-base-end", "length": 6.0}
         },
         {
-          "bays": ["base-bay4", "base-bay0", "base-bay1", "base-bay5", "base-bay2", "base-bay4"],
+          "bays": ["bunker-base-vent", "bunker-base-plain", "bunker-base-plain"],
           "planar": {"structures/buildings/fortress-concrete": 18.0, "structures/common/cast-concrete": 12.0},
-          "entrance": "base-bay3"
+          "margin": 1.9,
+          "ends": {"piece": "bunker-base-end", "length": 6.0},
+          "entrance": "bunker-base-entrance",
+          "round": {"piece": "bunker-base-end", "length": 6.0}
         }
       ],
       "floor": [
         {
-          "bays": ["floor-bay3-b", "floor-bay1", "floor-bay1-b", "floor-bay4", "floor-bay0", "floor-bay5-b"],
-          "planar": {"structures/buildings/fortress-concrete": 18.0, "structures/common/cast-concrete": 12.0}
+          "bays": ["bunker-vent", "bunker-plate", "bunker-shutters", "bunker-vent-b"],
+          "planar": {"structures/buildings/fortress-concrete": 18.0, "structures/common/cast-concrete": 12.0},
+          "margin": 1.9,
+          "ends": {"piece": "bunker-end", "length": 6.0},
+          "round": {"piece": "bunker-end", "length": 6.0}
         },
         {
-          "bays": [
-            "floor-bay2",
-            "floor-bay4-b",
-            "floor-bay3-b",
-            "floor-bay1-b",
-            "floor-bay5",
-            "floor-bay5-b",
-            "floor-bay0"
-          ],
-          "planar": {"structures/buildings/fortress-concrete": 18.0, "structures/common/cast-concrete": 12.0}
+          "bays": ["bunker-vent-b", "bunker-slab", "bunker-shutters", "bunker-slab-b", "bunker-shutters-b"],
+          "planar": {"structures/buildings/fortress-concrete": 18.0, "structures/common/cast-concrete": 12.0},
+          "margin": 1.9,
+          "ends": {"piece": "bunker-end", "length": 6.0},
+          "round": {"piece": "bunker-end", "length": 6.0}
         },
         {
-          "bays": ["floor-bay4", "floor-bay1-b", "floor-bay3", "floor-bay0-b", "floor-bay1", "floor-bay4-b"],
-          "planar": {"structures/buildings/fortress-concrete": 18.0, "structures/common/cast-concrete": 12.0}
+          "bays": ["bunker-plate-b", "bunker-shutters-b", "bunker-plate", "bunker-shutters"],
+          "planar": {"structures/buildings/fortress-concrete": 18.0, "structures/common/cast-concrete": 12.0},
+          "margin": 1.9,
+          "ends": {"piece": "bunker-end", "length": 6.0},
+          "round": {"piece": "bunker-end", "length": 6.0}
         },
         {
-          "bays": [
-            "floor-bay3-b",
-            "floor-bay2-b",
-            "floor-bay4",
-            "floor-bay1",
-            "floor-bay0-b",
-            "floor-bay2",
-            "floor-bay0"
-          ],
-          "planar": {"structures/buildings/fortress-concrete": 18.0, "structures/common/cast-concrete": 12.0}
+          "bays": ["bunker-vent", "bunker-shutters-b", "bunker-plate-b", "bunker-plate", "bunker-slab-b"],
+          "planar": {"structures/buildings/fortress-concrete": 18.0, "structures/common/cast-concrete": 12.0},
+          "margin": 1.9,
+          "ends": {"piece": "bunker-end", "length": 6.0},
+          "round": {"piece": "bunker-end", "length": 6.0}
         }
       ]
     }

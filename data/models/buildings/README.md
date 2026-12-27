@@ -128,7 +128,7 @@ A roof has the slab fields of `floors`, its own `runs`, and optionally `underlay
 | `under` | one stretch along the whole wall |
 | `planar` | materials textured along the wall's line (units a repeat) |
 | `entrance` | the ground storey's piece in a hub face's first bay and beside the middle of a whole hex's front |
-| `solid` | a windowless piece of the same width for bays blocked by a slope. Without one the kit generates a plain wall panel. |
+| `solid` | a windowless piece of the same width for bays blocked by a slope, windowless in all its storeys: the bank covers the whole level. Without one the kit generates a plain wall panel. |
 | `round`, `shallow` | the stretch at a rounded corner, and the one used where the walls turn less than 75 degrees |
 | `joints` | for a kit of modules, one per hex's storey: `start` and `end` pieces (`length`) where a wall ends its module |
 | `seam` | a roof run's stretch along each joint |
@@ -141,11 +141,11 @@ runs into the taller wall (`-wall`). A storey carries a sill (`-sill`) over a he
 closes links.
 
 Roof `fittings` are a list of layouts, one drawn per hex by its place: each names pieces and where they stand
-(`{"chimney": [[x, y], [x, y, turn in degrees]]}`; `{}` a bare roof); `{"square": [...], "angled": [...]}` where the
-footprints differ. A kit without fittings or a vault has its Angled corner pieces built once and turned.
+(`{"chimney": [[x, y], [x, y, turn in degrees]]}`; `{}` a bare roof), about the hex's middle with y along the building;
+the game turns the layout the way the building runs. `{"square": [...], "angled": [...]}` where the footprints differ. A kit without fittings or a vault has its Angled corner pieces built once and turned.
 The standard buildings' layouts are clusters (`roof_fittings.py`): one plant yard, a garden court or bare roof with its
-drains, sections of other tones and walks, so that the hexes of a wide roof differ. The game builds the whole roof with its
-edge for every layout: each costs memory for each piece, so a roof has no more than five.
+drains, sections of other tones and walks, so that the hexes of a wide roof differ. A layout is a model of its own beside the
+roof's pieces, and a second one drawn in for a compact building by itself.
 
 ### `habitat` variants
 
@@ -218,7 +218,7 @@ A kit's variants and roofs are those its JSON lists.
 | Kit | Style | Built by |
 | --- | --- | --- |
 | `standard/building-light` | bays | hand-made art in `art/building_light_00.glb` and the battlements variant from `art/fortress_light_a_52.glb`. The fittings on both roofs: `standard_buildings.py light`, then `far_levels.py building-light` |
-| the other `standard/building-<weight>` | bays | `standard_buildings.py`; medium, heavy and hardened from `art/building_<weight>-proposal.glb`; their far levels `far_levels.py` |
+| the other `standard/building-<weight>` | bays | `standard_buildings.py`, which models every piece and says what tells the weights apart; their far levels `far_levels.py` |
 | `standard/hangar-light`, `-medium`, `-heavy`, `-hard` | bays | `hangar_kits.py`, from `art/hangar_<weight>_a-proposal.glb`; their far levels `far_levels.py` |
 | `standard/hangar-civilian`, `-castle-brian` | bays | `hangar_civilian_castle_brian.py`, its pieces modelled from Blender option prototypes; their far levels `far_levels.py` |
 | `civic/civic`, `utopia/utopia`, `frontier/frontier` | bays | `theme_kits.py`; their far levels `far_levels.py` |
@@ -264,7 +264,8 @@ hangar-class building has no interior floors by default.
 - `buildings/multihex/dome` and `biodome` are generated over a whole building (`BoardMultiHexBuilding`), with no model
   per hex. Their surfaces are the board materials in `structures/lunar/`.
 - `multihex/lunar-equipment.glb` holds their support pieces, one node per piece and level (`<piece>-lod0`,
-  `<piece>-lod1`), each on its origin with its front to +Y: `tanks`, `plant`, `airlock` and `pylon`.
+  `<piece>-lod1`, `<piece>-lod2`), each on its origin with its front to +Y: the domes' rims, decks, towers and the floor
+  under the glass. `tools/buildings/lunar_equipment.py` lists and builds them.
 - The board objects of the editor's Buildings > Rooftop (`board/scenery/roofs/`) and Buildings > Colony
   (`board/scenery/colony/`) sections are built by `tools/board-models/fittings/build.py`.
 

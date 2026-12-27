@@ -3,22 +3,31 @@
   "pieces": "building-heavy-pieces.glb",
   "shared": {"bay": 24.0, "hull": true},
   "roofs": {
-    "flat": {
-      "material": "roads/gravel",
-      "repeat": 30.0,
+    "parapet": {
+      "material": "structures/buildings/fortress-roof",
+      "repeat": 24.0,
+      "tint": "#ffffff",
       "inset": 0.15,
       "heights": [1.0],
       "aviationLights": true,
       "runs": [
         {
-          "bays": ["roof"],
+          "bays": ["parapet-plain", "parapet-lamps", "parapet-plain"],
           "planar": {
-            "structures/common/concrete-panels": 18.0,
-            "structures/common/cast-concrete": 12.0,
+            "structures/heritage/limestone": 18.0,
+            "structures/imperial/roof-pavers": 18.0,
+            "structures/common/white-stone": 18.0,
+            "structures/common/cast-concrete": 18.0,
             "structures/buildings/light-sidewalk": 12.0,
             "roads/gravel": 30.0,
-            "roads/asphalt": 36.0
+            "roads/asphalt": 36.0,
+            "structures/buildings/fortress-roof": 24.0,
+            "structures/buildings/fortress-concrete": 18.0,
+            "structures/buildings/armour-deck": 36.0
           },
+          "margin": 1.9,
+          "ends": {"piece": "parapet-end", "length": 6.0},
+          "round": {"piece": "parapet-end", "length": 6.0},
           "under": {"piece": "margin", "length": 24.0}
         }
       ]
@@ -27,64 +36,97 @@
   "variants": [
     {
       "name": "default",
-      "roof": "flat",
+      "roof": "parapet",
       "lone": [[-20.78125, -34.25], [20.78125, -34.25], [20.78125, 34.25], [-20.78125, 34.25]],
       "bandEnd": 1.75,
       "varyBays": true,
-      "fittings": [
-        {"yard": [[0, 0, 0]]},
-        {"section": [[0, 0, 0]]},
-        {"tanks": [[0, 0, 0]]},
-        {"drains": [[0, 0, 0]]},
-        {"house": [[0, 0, 0]]}
-      ],
-      "floors": {"material": "structures/common/cast-concrete", "repeat": 12.0, "inset": 2.0, "heights": [0.05]},
+      "fittings": [{"yard": [[0, 0, 0]]}, {"tanks": [[0, 0, 0]]}, {"drains": [[0, 0, 0]]}, {"house": [[0, 0, 0]]}],
+      "floors": {"material": "structures/common/cast-concrete", "repeat": 12.0, "inset": 3.4, "heights": [0.05]},
       "sidewalk": {"material": "structures/buildings/light-sidewalk", "repeat": 12.0, "width": 5.0, "kerb": 0.25},
-      "solid": "base-bay5",
+      "solid": "stone-base-blank",
       "base": [
         {
-          "bays": ["base-bay1", "base-bay5", "base-bay2", "base-bay4", "base-bay3", "base-bay2"],
-          "planar": {"structures/common/concrete-panels": 18.0, "structures/common/cast-concrete": 12.0},
-          "entrance": "base-bay0"
+          "bays": ["stone-base-arches", "stone-base-arches", "stone-base-blank", "stone-base-arches"],
+          "planar": {
+            "structures/heritage/limestone": 18.0,
+            "structures/imperial/roof-pavers": 18.0,
+            "structures/common/white-stone": 18.0,
+            "structures/common/cast-concrete": 12.0
+          },
+          "margin": 1.9,
+          "ends": {"piece": "stone-base-end", "length": 6.0},
+          "entrance": "stone-base-entrance",
+          "round": {"piece": "stone-base-end", "length": 6.0}
         },
         {
-          "bays": ["base-bay2", "base-bay4", "base-bay1", "base-bay5", "base-bay2", "base-bay3"],
-          "planar": {"structures/common/concrete-panels": 18.0, "structures/common/cast-concrete": 12.0},
-          "entrance": "base-bay0"
+          "bays": ["stone-base-arches", "stone-base-blank", "stone-base-arches"],
+          "planar": {
+            "structures/heritage/limestone": 18.0,
+            "structures/imperial/roof-pavers": 18.0,
+            "structures/common/white-stone": 18.0,
+            "structures/common/cast-concrete": 12.0
+          },
+          "margin": 1.9,
+          "ends": {"piece": "stone-base-end", "length": 6.0},
+          "entrance": "stone-base-entrance",
+          "round": {"piece": "stone-base-end", "length": 6.0}
         }
       ],
       "floor": [
         {
-          "bays": ["floor-bay3-b", "floor-bay1", "floor-bay1-b", "floor-bay4", "floor-bay0", "floor-bay5-b"],
-          "planar": {"structures/common/concrete-panels": 18.0, "structures/common/cast-concrete": 12.0}
+          "bays": ["stone-fins-b", "stone-fins", "stone-windows-b", "stone-slits-b", "stone-windows-b"],
+          "planar": {
+            "structures/heritage/limestone": 18.0,
+            "structures/imperial/roof-pavers": 18.0,
+            "structures/common/white-stone": 18.0,
+            "structures/common/cast-concrete": 12.0
+          },
+          "margin": 1.9,
+          "ends": {"piece": "stone-end", "length": 6.0},
+          "round": {"piece": "stone-end", "length": 6.0}
         },
         {
           "bays": [
-            "floor-bay2",
-            "floor-bay4-b",
-            "floor-bay3-b",
-            "floor-bay1-b",
-            "floor-bay5",
-            "floor-bay5-b",
-            "floor-bay0"
+            "stone-relief-b",
+            "stone-windows",
+            "stone-windows-b",
+            "stone-slits-b",
+            "stone-slits",
+            "stone-fins-b"
           ],
-          "planar": {"structures/common/concrete-panels": 18.0, "structures/common/cast-concrete": 12.0}
+          "planar": {
+            "structures/heritage/limestone": 18.0,
+            "structures/imperial/roof-pavers": 18.0,
+            "structures/common/white-stone": 18.0,
+            "structures/common/cast-concrete": 12.0
+          },
+          "margin": 1.9,
+          "ends": {"piece": "stone-end", "length": 6.0},
+          "round": {"piece": "stone-end", "length": 6.0}
         },
         {
-          "bays": ["floor-bay4", "floor-bay1-b", "floor-bay3", "floor-bay0-b", "floor-bay1", "floor-bay4-b"],
-          "planar": {"structures/common/concrete-panels": 18.0, "structures/common/cast-concrete": 12.0}
+          "bays": ["stone-windows", "stone-slits", "stone-windows-b", "stone-relief", "stone-relief-b"],
+          "planar": {
+            "structures/heritage/limestone": 18.0,
+            "structures/imperial/roof-pavers": 18.0,
+            "structures/common/white-stone": 18.0,
+            "structures/common/cast-concrete": 12.0
+          },
+          "margin": 1.9,
+          "ends": {"piece": "stone-end", "length": 6.0},
+          "round": {"piece": "stone-end", "length": 6.0}
         },
         {
-          "bays": [
-            "floor-bay3-b",
-            "floor-bay2-b",
-            "floor-bay4",
-            "floor-bay1",
-            "floor-bay0-b",
-            "floor-bay2",
-            "floor-bay0"
-          ],
-          "planar": {"structures/common/concrete-panels": 18.0, "structures/common/cast-concrete": 12.0}
+          "bays": ["stone-slits-b", "stone-relief-b", "stone-slits", "stone-fins", "stone-windows-b", "stone-windows"],
+          "planar": {
+            "structures/heritage/limestone": 18.0,
+            "structures/imperial/roof-pavers": 18.0,
+            "structures/common/white-stone": 18.0,
+            "structures/common/cast-concrete": 12.0
+          },
+          "margin": 1.9,
+          "ends": {"piece": "stone-end", "length": 6.0},
+          "round": {"piece": "stone-end", "length": 6.0}
         }
       ]
     }

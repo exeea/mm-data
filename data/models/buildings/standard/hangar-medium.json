@@ -36,7 +36,7 @@
         "ribPitch": 24.0,
         "ribWidth": 2.0,
         "ribHeight": 0.5,
-        "tint": "#858a8c"
+        "tint": "#b2b8ba"
       },
       "runs": [{"bays": ["hall-eave"]}]
     },

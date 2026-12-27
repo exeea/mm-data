@@ -21,8 +21,8 @@
   },
   "roofs": {
     "vault": {
-      "material": "structures/imperial/roof-pavers",
-      "repeat": 24.0,
+      "material": "structures/buildings/fortress-concrete",
+      "repeat": 18.0,
       "inset": 0.0,
       "heights": [0.3],
       "aviationLights": true,
@@ -31,12 +31,12 @@
         "rise": 9.0,
         "segments": [6, 3, 2],
         "gable": {"material": "structures/buildings/fortress-concrete#paint", "repeat": 18.0, "tint": "#f7f2e8"},
-        "trim": {"material": "structures/buildings/fortress-concrete", "repeat": 12.0, "tint": "#e0dbd1"},
+        "trim": {"material": "structures/common/painted-steel", "repeat": 12.0, "tint": "#e0dbd1"},
         "verge": 0.9,
         "ribPitch": 24.0,
         "ribWidth": 0.0,
         "ribHeight": 0.0,
-        "tint": "#e6e0d6"
+        "tint": "#dbd9d1"
       },
       "runs": [{"bays": ["hall-eave"]}]
     },

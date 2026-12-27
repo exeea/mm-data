@@ -2,7 +2,7 @@
   "style": "bays",
   "pieces": "hangar-castle-brian-pieces.glb",
   "shared": {
-    "planar": {"structures/common/ferrocrete": 18.0},
+    "planar": {"structures/common/cast-concrete": 18.0},
     "bay": 24.0,
     "roof": "flat",
     "vaulted": "vault",
@@ -30,7 +30,7 @@
         "shape": "arch",
         "rise": 9.0,
         "segments": [6, 3, 2],
-        "gable": {"material": "structures/common/ferrocrete#paint", "repeat": 18.0, "tint": "#f7f5ed"},
+        "gable": {"material": "structures/common/cast-concrete#paint", "repeat": 18.0, "tint": "#c2ccd6"},
         "trim": {"material": "structures/common/satin-steel", "repeat": 12.0, "tint": "#707885"},
         "verge": 0.9,
         "ribPitch": 24.0,
@@ -55,7 +55,7 @@
       "floors": {"material": "structures/common/cast-concrete", "repeat": 12.0, "inset": 2.0, "heights": [0.05]},
       "largeDoor": {
         "leaf": {"material": "structures/buildings/fortress-steel", "repeat": 18.0, "tint": "#ffffff"},
-        "frame": {"material": "structures/common/ferrocrete", "repeat": 18.0, "tint": "#f7f5ed"},
+        "frame": {"material": "structures/common/cast-concrete", "repeat": 18.0, "tint": "#c2ccd6"},
         "jamb": 2.6,
         "header": 3.0,
         "out": 3.0,

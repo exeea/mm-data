@@ -3,8 +3,8 @@ yards, roof lights, solar fields, a stair's head, ducts and fans.
 
 Pieces for standard_buildings and theme_kits, each a builder(rng) about its origin, its front to -Y. A kit's `fittings`
 lists its layouts: every hex of a roof draws one, about its middle, with nothing cut at the walls. A hex joined on one
-side alone is a band a hexside wide, lying any of six ways, so a layout keeps within a hexagon 19.3 from the middle to its
-sides, which face +-X (REACH), and leaves the middle low: units stand there. What belongs together is one piece, a
+side alone is a band a hexside wide; the game turns a layout the way the building runs (+-Y here). A layout keeps within a
+hexagon 19.3 from the middle to its sides, which face +-X (REACH), and leaves the middle low: units stand there. What belongs together is one piece, a
 cluster, and about half of a kit's layouts hold next to nothing: a roof is mostly empty.
 """
 import math
@@ -23,6 +23,8 @@ KERB = (.70, .70, .67)
 REACH = 19.3
 GRAVEL, ASPHALT = 'roads/gravel', 'roads/asphalt'
 DECKS = {GRAVEL: 30.0, ASPHALT: 36.0}  # The decks without a grain, their repeats: a patch on them needs no matching seam.
+# What tints a deck, sRGB; any other shows its material as it is. (A kit's roof slab carries it as its `tint`.)
+TONES = {CAST: (.83, .84, .85), 'structures/buildings/fortress-concrete': (.77, .78, .79)}
 PAVERS = 'structures/buildings/light-sidewalk'  # Slabs of 3 by 3 units.
 FLAT = .12  # What lies flat stands this far over what it lies on; where dirt ends it dips under it (SUNK): no edge shows.
 SUNK = -.05
@@ -31,6 +33,10 @@ UNIT, UNIT_TOP = (.54, .56, .56), (.58, .60, .60)
 
 
 # -- What lies flat -------------------------------------------------------------------------------------
+
+def toned(deck, share=1.0):
+    return tuple(share*v for v in TONES.get(deck, (1, 1, 1)))
+
 
 def out(x, y):
     """How far a point lies from the middle, measured as the narrowest roof is (REACH)."""
@@ -61,7 +67,7 @@ def margin(deck, inner, height, gutter=1.5, walk=2.9, dirt=6.5, length=24.0):
         if walk:
             strip('walk', PAVERS, (.96, .96, .95), y, y+walk, z+.1)
             y += walk
-        strip('dirty deck', deck, (1, 1, 1), y, y+dirt, z, height+SUNK, [.66, .66, 1, 1])
+        strip('dirty deck', deck, toned(deck), y, y+dirt, z, height+SUNK, [.66, .66, 1, 1])
     return build
 
 
@@ -73,7 +79,7 @@ def stain(rng, deck, x, y, radius, dark=.6, z=FLAT, sides=9):
         while out(x+r*math.cos(a), y+r*math.sin(a)) > REACH:
             r -= .25
         rim.append((x+r*math.cos(a), y+r*math.sin(a), z-FLAT+SUNK))
-    add('stain', deck, (1, 1, 1), [(x, y, z), *rim], [(0, k+1, (k+1) % sides+1) for k in range(sides)], [dark]+[1]*sides)
+    add('stain', deck, toned(deck), [(x, y, z), *rim], [(0, k+1, (k+1) % sides+1) for k in range(sides)], [dark]+[1]*sides)
 
 
 def drain(rng, deck, x, y, radius=6.5, z=FLAT):
@@ -86,7 +92,7 @@ def section(deck, x0, x1, y0, y1, height=.6, tone=.9, edge=ZINC_DARK):
     """A section of the roof laid by itself: its own deck inside a sheet metal kerb."""
     inside((x0, y0), (x1, y0), (x1, y1), (x0, y1))
     cuboid('section kerb', x0, x1, y0, y1, 0, height, MATTE, edge, omit='b')
-    lying('section deck', deck, (1, 1, 1), x0+.6, x1-.6, y0+.6, y1-.6, height+FLAT, [tone*w for w in (1, .9, .97, 1.08)])
+    lying('section deck', deck, toned(deck), x0+.6, x1-.6, y0+.6, y1-.6, height+FLAT, [tone*w for w in (1, .9, .97, 1.08)])
 
 
 def walk(*legs):
@@ -114,8 +120,8 @@ def quiet(deck, other, tone=.9):
         vent_pipe(-6, 12.6, 1.8)
 
     def drains(rng):
-        lying('later deck', deck, (.84,)*3, -13, 3.4, -11.5, 2.6)
-        lying('later deck', deck, (.92,)*3, 3.4, 14.5, -1.6, 8.6)
+        lying('later deck', deck, toned(deck, .84), -13, 3.4, -11.5, 2.6)
+        lying('later deck', deck, toned(deck, .92), 3.4, 14.5, -1.6, 8.6)
         drain(rng, deck, 10, -9, 7)
         drain(rng, deck, -10, 9, 6)
         for x in (4, 6.4):

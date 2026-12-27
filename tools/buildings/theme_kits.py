@@ -1401,8 +1401,9 @@ KITS = {
 
 # -- Export -------------------------------------------------------------------------------------------
 
-def models(kit, pieces, painted=None):
-    """A kit's pieces as the GLB writer's levels; `painted` says which of their objects take a building's tint."""
+def models(kit, pieces, painted=None, decks=roof.DECKS):
+    """A kit's pieces as the GLB writer's levels; `painted` says which of their objects take a building's tint, `decks` the
+    materials of its flat roofs and their repeats."""
     shared.fresh(kit+'-pieces')
     levels = {level: {'meshes': [], 'nodes': [], 'materials': []} for level in (0, 1, 2)}
     counts = {}
@@ -1432,12 +1433,15 @@ def models(kit, pieces, painted=None):
                 obj['building_paint'] = True
         for obj in made:
             # The authored roofs' lawn scale (utopia_buildings) and a flat roof's deck, seen from above.
-            repeat = {LAWN: LAWN_REPEAT, **roof.DECKS}.get(obj['board_material'])
+            repeat = {LAWN: LAWN_REPEAT, **decks}.get(obj['board_material'])
             if repeat:
                 layer = obj.data.uv_layers.new(name='UVMap')
-                for loop in obj.data.loops:
-                    co = obj.data.vertices[loop.vertex_index].co
-                    layer.data[loop.index].uv = co.x/repeat, co.y/repeat
+                for face in obj.data.polygons:
+                    x, y, z = (abs(v) for v in face.normal)
+                    a, b = (0, 1) if z > max(x, y) else (1, 2) if x > y else (0, 2)
+                    for loop in face.loop_indices:
+                        co = obj.data.vertices[obj.data.loops[loop].vertex_index].co
+                        layer.data[loop].uv = co[a]/repeat, co[b]/repeat
         for obj in made:
             obj['module'] = name
             if kit == 'utopia' and obj.get('building_night_emission'):
@@ -1461,10 +1465,10 @@ def models(kit, pieces, painted=None):
     return levels
 
 
-def build(kit, folder=None, painted=None):
+def build(kit, folder=None, painted=None, decks=roof.DECKS):
     """Builds a kit's pieces GLB and JSON into data/models/buildings/<folder, else the kit's name>."""
     pieces, roofs, variants = KITS[kit]
-    levels = models(kit, pieces, painted)
+    levels = models(kit, pieces, painted, decks)
     folder = DATA/'models/buildings'/(folder or kit)
     folder.mkdir(parents=True, exist_ok=True)
     write_glb(folder/f'{kit}-pieces.glb', levels=levels)

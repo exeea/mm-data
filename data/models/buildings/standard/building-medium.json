@@ -3,22 +3,29 @@
   "pieces": "building-medium-pieces.glb",
   "shared": {"bay": 24.0, "hull": true},
   "roofs": {
-    "flat": {
-      "material": "roads/asphalt",
-      "repeat": 36.0,
+    "parapet": {
+      "material": "structures/common/cast-concrete",
+      "repeat": 18.0,
+      "tint": "#d4d6d9",
       "inset": 0.15,
       "heights": [1.0],
       "aviationLights": true,
       "runs": [
         {
-          "bays": ["roof"],
+          "bays": ["parapet-plain", "parapet-lamps", "parapet-plain"],
           "planar": {
             "structures/common/white-stone": 18.0,
-            "structures/common/cast-concrete": 12.0,
+            "structures/common/cast-concrete": 18.0,
             "structures/buildings/light-sidewalk": 12.0,
             "roads/gravel": 30.0,
-            "roads/asphalt": 36.0
+            "roads/asphalt": 36.0,
+            "structures/buildings/fortress-roof": 24.0,
+            "structures/buildings/fortress-concrete": 18.0,
+            "structures/buildings/armour-deck": 36.0
           },
+          "margin": 1.9,
+          "ends": {"piece": "parapet-end", "length": 6.0},
+          "round": {"piece": "parapet-end", "length": 6.0},
           "under": {"piece": "margin", "length": 24.0}
         }
       ]
@@ -27,82 +34,66 @@
   "variants": [
     {
       "name": "default",
-      "roof": "flat",
+      "roof": "parapet",
       "lone": [[-20.78125, -34.25], [20.78125, -34.25], [20.78125, 34.25], [-20.78125, 34.25]],
       "bandEnd": 1.75,
       "varyBays": true,
       "fittings": [
+        {"court": [[0, 0, 0]]},
         {"yard": [[0, 0, 0]]},
-        {"section": [[0, 0, 0]]},
         {"field": [[0, 0, 0]]},
         {"drains": [[0, 0, 0]]},
         {"house": [[0, 0, 0]]}
       ],
-      "floors": {"material": "structures/common/cast-concrete", "repeat": 12.0, "inset": 1.25, "heights": [0.05]},
+      "floors": {"material": "structures/common/cast-concrete", "repeat": 12.0, "inset": 4.2, "heights": [0.05]},
       "sidewalk": {"material": "structures/buildings/light-sidewalk", "repeat": 12.0, "width": 5.0, "kerb": 0.25},
-      "solid": "base-bay5",
+      "solid": "frame-base-solid",
       "base": [
         {
-          "bays": ["base-bay1", "base-bay5", "base-bay4", "base-bay2", "base-bay1", "base-bay3"],
+          "bays": ["frame-base-shops", "frame-base-blank", "frame-base-shops", "frame-base-dock"],
           "planar": {"structures/common/white-stone": 18.0, "structures/common/cast-concrete": 12.0},
-          "entrance": "base-bay0"
+          "margin": 1.9,
+          "ends": {"piece": "frame-base-end", "length": 6.0},
+          "entrance": "frame-base-entrance",
+          "round": {"piece": "frame-base-end", "length": 6.0}
         },
         {
-          "bays": ["base-bay4", "base-bay3", "base-bay1", "base-bay5", "base-bay2", "base-bay4"],
+          "bays": ["frame-base-shops", "frame-base-shops", "frame-base-dock"],
           "planar": {"structures/common/white-stone": 18.0, "structures/common/cast-concrete": 12.0},
-          "entrance": "base-bay0"
+          "margin": 1.9,
+          "ends": {"piece": "frame-base-end", "length": 6.0},
+          "entrance": "frame-base-entrance",
+          "round": {"piece": "frame-base-end", "length": 6.0}
         }
       ],
       "floor": [
         {
-          "bays": [
-            "floor-bay5",
-            "floor-bay2",
-            "floor-bay6",
-            "floor-bay3-b",
-            "floor-bay0",
-            "floor-bay1",
-            "floor-bay1-b"
-          ],
-          "planar": {"structures/common/white-stone": 18.0, "structures/common/cast-concrete": 12.0}
+          "bays": ["frame-stair-b", "frame-stair", "frame-offices-b", "frame-flats-b", "frame-works-b"],
+          "planar": {"structures/common/white-stone": 18.0, "structures/common/cast-concrete": 12.0},
+          "margin": 1.9,
+          "ends": {"piece": "frame-end", "length": 6.0},
+          "round": {"piece": "frame-end", "length": 6.0}
         },
         {
-          "bays": [
-            "floor-bay5",
-            "floor-bay2-b",
-            "floor-bay0",
-            "floor-bay1-b",
-            "floor-bay3",
-            "floor-bay4-b",
-            "floor-bay1",
-            "floor-bay5-b"
-          ],
-          "planar": {"structures/common/white-stone": 18.0, "structures/common/cast-concrete": 12.0}
+          "bays": ["frame-flats-b", "frame-offices", "frame-works-b", "frame-flats-b", "frame-flats", "frame-stair-b"],
+          "planar": {"structures/common/white-stone": 18.0, "structures/common/cast-concrete": 12.0},
+          "margin": 1.9,
+          "ends": {"piece": "frame-end", "length": 6.0},
+          "round": {"piece": "frame-end", "length": 6.0}
         },
         {
-          "bays": [
-            "floor-bay6",
-            "floor-bay1",
-            "floor-bay3",
-            "floor-bay5-b",
-            "floor-bay1-b",
-            "floor-bay6-b",
-            "floor-bay0"
-          ],
-          "planar": {"structures/common/white-stone": 18.0, "structures/common/cast-concrete": 12.0}
+          "bays": ["frame-works", "frame-flats", "frame-offices-b", "frame-flats", "frame-flats-b"],
+          "planar": {"structures/common/white-stone": 18.0, "structures/common/cast-concrete": 12.0},
+          "margin": 1.9,
+          "ends": {"piece": "frame-end", "length": 6.0},
+          "round": {"piece": "frame-end", "length": 6.0}
         },
         {
-          "bays": [
-            "floor-bay6-b",
-            "floor-bay2-b",
-            "floor-bay1",
-            "floor-bay3",
-            "floor-bay5-b",
-            "floor-bay0",
-            "floor-bay6",
-            "floor-bay1-b"
-          ],
-          "planar": {"structures/common/white-stone": 18.0, "structures/common/cast-concrete": 12.0}
+          "bays": ["frame-flats-b", "frame-flats-b", "frame-flats", "frame-stair", "frame-works-b", "frame-offices"],
+          "planar": {"structures/common/white-stone": 18.0, "structures/common/cast-concrete": 12.0},
+          "margin": 1.9,
+          "ends": {"piece": "frame-end", "length": 6.0},
+          "round": {"piece": "frame-end", "length": 6.0}
         }
       ]
     }

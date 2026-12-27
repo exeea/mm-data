@@ -40,6 +40,8 @@ HAZARD = 'structures/common/hazard-stripes'
 YELLOW = 'structures/common/safety-yellow'
 ARMOUR = 'structures/buildings/fortress-steel'
 GLASS = k.DOOR_GLASS
+PLATE = (.34, .36, .36)  # A hardened building's armour plate, painted steel.
+STONE = 'structures/common/white-stone'
 FRAME = (.34, .36, .37)  # Portal frames, girts and trims.
 DARK = (.20, .21, .22)
 KERB = (.70, .70, .67)
@@ -315,11 +317,11 @@ ART = Path(__file__).resolve().parent/'art'
 HALLS = {
     'light': {'rib': 1.5, 'crown': .4, 'over': (.80, .82, .82), 'wall': (CORRUGATED, SAGE), 'frame': (MATTE, FRAME), 'roof': (TIN_ROOF, 12.0, (.80, .82, .82), 'gable', 6.0),
               'repeat': 12.0, 'segments': (1,)},
-    'medium': {'rib': 2.0, 'crown': .5, 'over': PALE, 'wall': (SHEET, PALE), 'frame': (SHEET, (.30, .34, .38)), 'roof': (TIN_ROOF, 12.0, (.52, .54, .55), 'bow', 8.0),
+    'medium': {'rib': 2.0, 'crown': .5, 'over': PALE, 'wall': (SHEET, PALE), 'frame': (SHEET, (.62, .66, .67)), 'roof': (TIN_ROOF, 12.0, (.70, .72, .73), 'bow', 8.0),
                'repeat': 12.0},
-    'heavy': {'rib': 2.5, 'crown': .7, 'over': (.80, .79, .75), 'wall': (PANELS, PRECAST), 'frame': (PANELS, (.80, .79, .75)), 'roof': (TIN_ROOF, 12.0, (.40, .42, .44), 'plates', 9.0),
+    'heavy': {'rib': 2.5, 'crown': .7, 'over': (.90, .89, .84), 'wall': (SHEET, (.40, .39, .37)), 'frame': (STONE, (.90, .89, .84)), 'roof': (TIN_ROOF, 12.0, (.40, .42, .44), 'plates', 9.0),
               'repeat': 18.0, 'ribs': (5.4, 1.1), 'segments': (2,)},
-    'hard': {'rib': 2.5, 'crown': .9, 'over': (.88, .86, .82), 'wall': (BUNKER, RAW), 'frame': (BUNKER, (.88, .86, .82)), 'roof': ('structures/imperial/roof-pavers', 24.0, (.90, .88, .84), 'arch', 9.0),
+    'hard': {'rib': 2.5, 'crown': .9, 'over': (.88, .86, .82), 'wall': (BUNKER, RAW), 'frame': (SHEET, PLATE), 'roof': (BUNKER, 18.0, (.86, .85, .82), 'arch', 9.0),
              'repeat': 18.0, 'ribs': (0.0, 0.0)},
 }
 

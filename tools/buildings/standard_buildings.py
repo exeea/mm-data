@@ -5,16 +5,23 @@ Writes data/models/buildings/standard/building-<weight>-pieces.glb and building-
 (GeneratedKit, BayKit), as theme_kits writes the looks' (its piece frame, levels of detail and export). Then
 `python far_levels.py building-<weight>` (the system Python) selects the visible panels for the distant level.
 
-A building is a habitat: people live and work in it, so every weight shows rooms' windows and doors (a fortress is the
-fortress class's kit). Medium, heavy and hardened are the designers' buildings (art/building_<weight>-proposal.glb:
-untextured wall bays, six or seven a storey), dressed here in the board's materials: each of their faces is sorted by
-where it lies (a wall panel, a slab's edge, a window's glass, a door, a canopy, a step) and takes that part's finish,
-and the script adds what a massing model leaves out (panes and mullions, door leaves, a hall's glass).
+A weight is told by its walls and by its roof, at any distance, without its colour:
+- civilian: thin walls, small windows, stairs and porches; a felt roof without a parapet, laundry and huts on it;
+- light (hand-made art): bands of windows between bands of ochre wall; a gravel roof;
+- medium: a grid of concrete, beams as strong as columns, wide windows deep in it; a pale roof with a rail, courts and plants;
+- heavy: stone piers over the whole height, dark walls between them; a dark roof in a broad ring of pale stone;
+- hardened: battered concrete, embrasures under visors of armour; a parapet of teeth;
+- Castle Brian: no window but slits, slabs of armour between buttresses; one unbroken belt of armour round a black roof.
+The stronger a building, the fewer its windows and lights and the thicker its roof's edge. No other weight has its roof
+fittings. Every bay is modelled here.
 """
 import math
 import random
 import sys
 from pathlib import Path
+
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import civic_blocks as c
@@ -22,146 +29,36 @@ import civic_habitat as h
 import hangar_kits as hk
 import roof_fittings as roof
 import theme_kits as k
-from civic_citadel import GLAZING
-from civic_habitat import CAST, PAINT, PANELS, SLATS, STEEL, add, cuboid
+import weathering
+from civic_habitat import CAST, PAINT, PANELS, SLATS, STEEL, add, cuboid, disc, round_prism
 from glb_geometry import write_glb
 from theme_kits import LEVEL, W
 
 MATTE = hk.MATTE
 BUNKER = hk.BUNKER
 WHITE = 'structures/common/white-stone'
+ASHLAR = 'structures/heritage/limestone'
+GRANITE = 'structures/imperial/roof-pavers'  # Dark slabs.
+SLABS = 'structures/buildings/armour-deck'  # Slabs of armour, 6 m a side.
 SIDEWALK = 'structures/buildings/light-sidewalk'
 DARK = (.20, .21, .22)
 KERB = (.70, .70, .67)
 BACK = (.62, .62, .58)
-LEAF = (.38, .43, .43)
+FLAGS = 'structures/buildings/fortress-roof'  # Large square stone slabs.
+# A weight's flat roof tells it from above: civilian felt and slabs, light gravel, medium pale concrete, heavy stone slabs
+# inside broad copings, hardened grey bunker concrete, Castle Brian armour plate.
+DECKS = {**roof.DECKS, CAST: 18.0, FLAGS: 24.0, BUNKER: 18.0, SLABS: 36.0}
 LOBBY = (.72, .66, .50)  # A lit hall behind a doorway's glass.
-SKY = (.70, .80, .95)  # A pane that shows the sky.
+WINDOW = 'structures/buildings/window-glass'  # Half a mirror of what is around it.
+ROOM, SKY = (.31, .35, .36), (.82, .86, .88)  # A pane over a dark room, and one that catches more of the sky.
+SHEET, PLATE = hk.SHEET, hk.PLATE
+# Armour, tinted dark, streaked or plain. Painted steel would flash in the sun: these are matte.
+ARMOURED, MATT = 'structures/common/bridge-concrete', 'structures/common/painted-render'
+AWNINGS = (.52, .30, .24), (.34, .42, .42), (.66, .60, .48), (.36, .40, .34)
+BLINDS = (.80, .78, .72), (.66, .66, .62), (.70, .64, .54)
 
 
-# -- The designers' buildings -----------------------------------------------------------------------------
-
-def faces(weight, node, cache={}):
-    """A proposal piece's triangles, its wall starting at x 0: (corners, normal, patch). A triangle that faces straight out
-    of the wall is part of a flat patch, the triangles joined to it at its depth: (y, x0, x1, z0, z1, whole), its depth,
-    its extent and whether it fills that rectangle."""
-    if (weight, node) not in cache:
-        triangles = hk.proposal(f'building_{weight}-proposal')[node]
-        shift = round(min(corner[0] for corners, _ in triangles for corner in corners))
-        triangles = [([(x-shift, y, z) for x, y, z in corners], n) for corners, n in triangles]
-        parent = {}
-
-        def find(key):
-            while parent.setdefault(key, key) != key:
-                parent[key] = parent[parent[key]]
-                key = parent[key]
-            return key
-
-        keys = {}
-        for index, (corners, n) in enumerate(triangles):
-            if n[1] < -.99:
-                keys[index] = [tuple(round(v, 2) for v in corner) for corner in corners]
-                for key in keys[index][1:]:
-                    parent[find(key)] = find(keys[index][0])
-        points, areas = {}, {}
-        for index, (a, b, c) in keys.items():
-            root = find(a)
-            points.setdefault(root, []).extend((a, b, c))
-            areas[root] = areas.get(root, 0)+abs((b[0]-a[0])*(c[2]-a[2])-(c[0]-a[0])*(b[2]-a[2]))/2
-        patches = {}
-        for root, found in points.items():
-            x0, x1, z0, z1 = min(p[0] for p in found), max(p[0] for p in found), min(p[2] for p in found), max(p[2] for p in found)
-            patches[root] = (found[0][1], x0, x1, z0, z1, areas[root] > .98*(x1-x0)*(z1-z0))
-        cache[weight, node] = [(corners, n, patches[find(keys[index][0])] if index in keys else None)
-                               for index, (corners, n) in enumerate(triangles)]
-    return cache[weight, node]
-
-
-def hidden(corners, n, top, over):
-    """Faces that lie on the pieces beside, under and over a storey's piece: its ends, its underside, and its top (`top`
-    high) where the storey above, standing `over` out of the wall line, covers it. A cornice's top shows."""
-    xs, ys, zs = [c[0] for c in corners], [c[1] for c in corners], [c[2] for c in corners]
-    return ((abs(n[0]) > .99 and (max(xs) < .01 or min(xs) > W-.01)) or (n[2] < -.99 and max(zs) < .01)
-            or (n[2] > .99 and min(zs) > top-.01 and min(ys) > -over-.01))
-
-
-def ground(corners, n, patch, behind):
-    """The plinth a ground storey stands on and a doorway's steps (their risers and treads lie `behind` this depth)."""
-    ys, zs = [c[1] for c in corners], [c[2] for c in corners]
-    return (max(zs) <= .31 or (n[2] > .99 and max(zs) < 3.5 and min(ys) > behind)
-            or bool(patch and patch[4] < 3.5 and patch[4]-patch[3] < .7 and patch[0] > behind))
-
-
-def medium_part(module, corners, n, patch):
-    """Precast panels between slab edges: a panel's face stands 1 out of the wall line and its slab edges 2; grooves frame
-    it. Sunk in it: slot windows and long windows at the wall line, loggias 3.5 behind; on the ground shop windows with
-    cut corners, doors, doorways up steps, canopies."""
-    ys = [c[1] for c in corners]
-    if n[1] > .99:
-        return 'back'
-    if ground(corners, n, patch, -.1):
-        return 'kerb'
-    if min(ys) < -2.5:
-        return 'canopy'
-    if patch and patch[0] > -.5:
-        y, x0, x1, z0, z1, whole = patch
-        if (x1-x0)*(z1-z0) < 4 or module == 'roof':
-            return 'groove'  # The triangles in a frame's corners; the parapet's sunk face.
-        if y > 3:
-            return 'doorway' if module == 'base' else 'glass'
-        return 'door' if module == 'base' and z0 < 1 else 'glass'
-    if max(ys) > -.95:
-        return 'groove'  # Whatever turns in behind a panel's face.
-    return 'slab' if min(ys) < -1.5 else 'wall'
-
-
-def heavy_part(module, corners, n, patch):
-    """Concrete piers (the bay's ends 1.7 out of the wall line, two between them 1.3) with walls half a unit out between
-    them; up each wall a channel of tall windows over spandrels. On the ground a plinth course and a band, a porch of
-    columns up steps, tall doors, a round canopy; a cornice 4 out under the storey above."""
-    ys, zs = [c[1] for c in corners], [c[2] for c in corners]
-    if n[1] > .99:
-        return 'back'
-    if ground(corners, n, patch, .1):
-        return 'kerb'
-    if min(ys) < -2.5:
-        return 'canopy' if max(zs) < 14 and module != 'roof' else 'slab'
-    if patch:
-        y, x0, x1, z0, z1, whole = patch
-        if y > .3:
-            return 'doorway' if module == 'base' else 'glass'  # A porch's back and a tall door are a hall's glass.
-        if y > -.1:
-            return 'spandrel'
-        if y > -.6:
-            return 'wall'
-        return 'band' if y > -1.2 else 'pier'
-    if max(ys) > -.45:
-        return 'reveal'
-    return 'pier' if min(ys) < -1.0 else 'band' if module != 'roof' else 'wall'
-
-
-def hard_part(module, corners, n, patch):
-    """A bunker of a building: battered buttresses at each bay's ends, slab edges and their caps, walls a unit thick
-    in front of deep window strips, and balconies behind solid parapets that lean out; on the ground a loading door, a
-    doorway up steps and a blank annex."""
-    xs, ys, zs = [c[0] for c in corners], [c[1] for c in corners], [c[2] for c in corners]
-    if n[1] > .99:
-        return 'back'
-    if ground(corners, n, patch, 1):
-        return 'kerb'
-    if patch and patch[0] > 2:
-        y, x0, x1, z0, z1, whole = patch
-        if module == 'base' and z0 < 1:
-            return 'doorway' if y > 5 else 'loading'
-        return 'glass'
-    if max(xs) < 3.95 or min(xs) > 20.05:
-        return 'slab' if min(ys) < -3 or (module == 'roof' and max(zs) > 2.6) else 'buttress'
-    if min(ys) < -1:
-        return 'slab'  # Slab edges, parapets and the annex.
-    if max(ys) > .2:
-        return 'reveal'
-    return 'wall'
-
+# -- Windows, halls and loggias ---------------------------------------------------------------------------
 
 def lobby(patch):
     """A hall's glass behind a doorway: lit panes between mullions, a transom over its doors."""
@@ -169,7 +66,7 @@ def lobby(patch):
     count = max(1, round((x1-x0)/3.2))
     for i in range(count):
         a, b = x0+(x1-x0)*i/count, x0+(x1-x0)*(i+1)/count
-        add('lobby glass', h.PALE_GLASS, LOBBY, [(a, y, z0), (b, y, z0), (b, y, z1), (a, y, z1)], [(0, 1, 2, 3)], light='night')
+        add('lobby glass', WINDOW, LOBBY, [(a, y, z0), (b, y, z0), (b, y, z1), (a, y, z1)], [(0, 1, 2, 3)], light='night')
         if i:
             cuboid('lobby mullion', a-.15, a+.15, y-.2, y, z0, z1, STEEL, DARK, omit='bk', detail=True)
     if z1-z0 > 9:
@@ -177,38 +74,177 @@ def lobby(patch):
 
 
 def glazing(rng, lit):
-    """A pane's finish (material, tint, light): most dark, some pale with the sky, some lit at night."""
+    """A pane's finish (tint, light): most dark, some pale with the sky, some lit at night."""
     pick = rng.random()
-    return (h.PALE_GLASS, SKY, 'off') if lit < pick < lit+.22 else (h.DARK_GLASS, GLAZING, 'night' if pick < lit else 'off')
+    return (SKY, 'off') if lit < pick < lit+.22 else (ROOM, 'night' if pick < lit else 'off')
 
 
-def panes(patch, rng, lit, pitch=4.4):
-    """A window's panes between mullions."""
+def panes(patch, rng, lit, pitch=4.4, trim=DARK):
+    """A window's panes between mullions in a frame, the blinds of some let down."""
     y, x0, x1, z0, z1, whole = patch
     count = max(1, round((x1-x0)/pitch))
     for i in range(count):
         a, b = x0+(x1-x0)*i/count, x0+(x1-x0)*(i+1)/count
-        key, colour, light = glazing(rng, lit)
-        add('window', key, colour, [(a, y, z0), (b, y, z0), (b, y, z1), (a, y, z1)], [(0, 1, 2, 3)], light=light)
+        colour, light = glazing(rng, lit)
+        foot = z1-(z1-z0)*rng.choice((0, 0, 0, .22, .4, .65))
+        add('window', WINDOW, colour, [(a, y, z0), (b, y, z0), (b, y, foot), (a, y, foot)], [(0, 1, 2, 3)], light=light)
+        if foot < z1:
+            add('window blind', PAINT, rng.choice(BLINDS), [(a, y, foot), (b, y, foot), (b, y, z1), (a, y, z1)], [(0, 1, 2, 3)],
+                light='night' if light == 'night' else None)
         if i:
-            cuboid('window mullion', a-.12, a+.12, y-.15, y, z0, z1, STEEL, DARK, omit='bk', detail=True)
+            cuboid('window mullion', a-.14, a+.14, y-.3, y, z0, z1, STEEL, trim, omit='bk', detail=True)
+    for a, b, omit in ((x0, x0+.24, 'bkl'), (x1-.24, x1, 'bkr')):
+        cuboid('window frame', a, b, y-.35, y, z0, z1, STEEL, trim, omit=omit, detail=True)
+    for a, b, omit in ((z0, z0+.26, 'bklr'), (z1-.26, z1, 'tklr')):
+        cuboid('window frame', x0, x1, y-.35, y, a, b, STEEL, trim, omit=omit, detail=True)
+
+
+def loggia(patch, rng):
+    """What makes an open loggia somebody's: a rail along its edge, a wall between neighbours, and on some a trough of
+    plants, an awning or an air conditioner."""
+    y, x0, x1, z0, z1, whole = patch
+    h.rail('loggia rail', (x0, .35, z0), (x1, .35, z0), 3.2, 2.9)
+    halves = [(x0, x1)]
+    if x1-x0 > 12:
+        middle = (x0+x1)/2
+        cuboid('loggia wall', middle-.3, middle+.3, .1, y, z0, z1, WHITE, (.80, .79, .75), omit='bkt')
+        halves = [(x0, middle-.3), (middle+.3, x1)]
+    for a, b in halves:
+        kind = rng.choice(('plants', 'awning', 'cooler', 'plants', None, None))
+        if kind == 'plants':
+            cuboid('loggia trough', a+.5, b-.5, .7, 1.7, z0, z0+1.2, PAINT, (.46, .44, .40), omit='bk')
+            for i in range(round((b-a)/1.7)):
+                h.foliage_clump(a+1.3+1.7*i, 1.2, z0+1.0, rng.uniform(1.5, 2.3), rng.uniform(1.2, 2.4), rng, depth=.8)
+        elif kind == 'awning':
+            low, high = z1-2.6, z1-.35
+            add('loggia awning', PAINT, rng.choice(AWNINGS), [(a+.2, -.9, low), (b-.2, -.9, low), (b-.2, 2.2, high), (a+.2, 2.2, high),
+                                                             (a+.2, -.9, low-.5), (b-.2, -.9, low-.5)], [(0, 1, 2, 3), (4, 5, 1, 0)])
+        elif kind == 'cooler':
+            h.ac_unit(b-2.2, y, z0+4.2)
+
+
+# -- Weather ----------------------------------------------------------------------------------------------
+STONE = WHITE, ASHLAR, GRANITE, PANELS, CAST, BUNKER  # What soot and rain show on.
+SKYWARD = [(math.sqrt(t)*math.cos(2.39996*i), math.sqrt(t)*math.sin(2.39996*i), math.sqrt(1-t)) for i, t in ((i, (i+.5)/20) for i in range(20))]
+
+
+def aged(module):
+    """Darkens a piece's stone where it lies in the shelter of its ledges and recesses, under the drip of what stands out
+    over it and at the ground, cutting its faces where that changes across them."""
+    verts, polygons = [], []
+    storey = [(dx, dz) for dx in (0, -W, W) for dz in ((0, LEVEL, -LEVEL) if module == 'floor' else (0,))]
+    for (_, _, _, detail, _), b in h.bins.items():
+        for dx, dz in () if detail else storey:
+            at = len(verts)
+            verts += [(x+dx, y, z+dz) for x, y, z in b['v']]
+            polygons += [tuple(i+at for i in face) for face in b['f']]
+    tree = BVHTree.FromPolygons(verts, polygons)
+    shades = {}
+
+    def shade(point, n):
+        key = tuple(round(v, 2) for v in (*point, *n))
+        if key not in shades:
+            x, y, z = point
+            side = Vector((0, 0, 1)).cross(n).normalized() if abs(n.z) < .9 else Vector((1, 0, 0))
+            up, start = n.cross(side), Vector(point)+n*.06
+            hits = [tree.ray_cast(start, a*side+b*up+c*n, 9.0)[3] for a, b, c in SKYWARD]
+            w = 1-.5*sum(1-d/9 for d in hits if d is not None)/len(hits)
+            clear = min(1, max(0, min(x, W-x)/2))  # Bays meet in any order: no stain runs over a bay's ends.
+            if abs(n.z) < .7:
+                drip = tree.ray_cast(Vector(point)+n*.3, (0, 0, 1), 14.0)[3]
+                if drip is not None:
+                    w -= clear*.34*weathering.noise(x/1.5+y, module == 'base')**2*math.exp(-drip/6)
+                if module == 'base':
+                    w -= (.10+.14*clear*weathering.noise(x/2.6, 5))*math.exp(-z/2.6)
+                w -= .12*clear*weathering.noise(x/9+3, z/7)
+            elif n.z > 0:
+                w -= .06+.16*clear*weathering.noise(x/3.1, y/2+9)
+            shades[key] = max(.42, w)
+        return shades[key]
+
+    triangles = []
+    for key, b in h.bins.items():
+        if key[1] in STONE and not key[3]:
+            for face in b['f']:
+                for i in range(1, len(face)-1):
+                    corners = [b['v'][face[j]] for j in (0, i, i+1)]
+                    n = (Vector(corners[1])-Vector(corners[0])).cross(Vector(corners[2])-Vector(corners[0]))
+                    if n.length > 1e-6:
+                        triangles.append((key, corners, n.normalized()))
+            b['v'], b['f'], b['w'] = [], [], []
+    name = lambda p, q: tuple(sorted((tuple(round(v, 3) for v in p), tuple(round(v, 3) for v in q))))
+    half = lambda p, q: tuple((a+b)/2 for a, b in zip(p, q))
+    for _ in range(3):
+        cut = set()
+        for _, corners, n in triangles:
+            for p, q in zip(corners, corners[1:]+corners[:1]):
+                length = math.dist(p, q)
+                if length > 9 or length > 2.4 and abs(shade(half(p, q), n)-(shade(p, n)+shade(q, n))/2) > .07:
+                    cut.add(name(p, q))
+        if not cut:
+            break
+        done = []
+        for key, (p, q, r), n in triangles:
+            while name(p, q) not in cut and {name(q, r), name(r, p)} & cut:  # Turned until its first side is a cut one.
+                p, q, r = q, r, p
+            if name(p, q) not in cut:
+                done.append((key, [p, q, r], n))
+                continue
+            m = half(p, q)
+            for a, b in ((r, p), (q, r)):  # The two halves, each cut again across its outer side.
+                if name(a, b) in cut:
+                    o = half(a, b)
+                    done += [(key, [m, a, o], n), (key, [m, o, b], n)]
+                else:
+                    done.append((key, [m, a, b], n))
+        triangles = done
+    for key, corners, n in triangles:
+        b = h.bins[key]
+        b['f'].append(tuple(range(len(b['v']), len(b['v'])+3)))
+        b['v'] += corners
+        b['w'] += [shade(corner, n) for corner in corners]
 
 
 # What stands together on these roofs besides roof_fittings' own clusters.
 
-def tank_yard(rng):
+def tank_yard(deck):
     """Two long tanks in their cradles on one plinth, a wall of concrete between them and the open roof."""
-    cuboid('plinth', -15.2, 15.2, 1.6, 13.4, 0, 1.0, CAST, KERB, omit='b')
-    for y in (4.9, 10.3):
-        for x in (-8, 8):
-            cuboid('tank cradle', x-.6, x+.6, y-2.1, y+2.1, 1.0, 2.6, CAST, BACK, omit='b')
-        ring = [(2.4*math.cos(a), 2.4*math.sin(a)) for a in (math.tau*(i+.5)/8 for i in range(8))]
-        verts = [(x, y+r*scale, 4.4+z*scale) for x, scale in ((-14, .55), (-12.6, 1), (12.6, 1), (14, .55)) for r, z in ring]
-        add('tank', PAINT, (.70, .72, .70), verts, [(8*k+i, 8*k+(i+1) % 8, 8*k+8+(i+1) % 8, 8*k+8+i) for k in range(3) for i in range(8)]
-            +[tuple(range(7, -1, -1)), tuple(range(24, 32))])
-    cuboid('tank valves', -1.6, 1.6, 6.4, 8.8, 1.0, 5.6, PAINT, roof.PIPE_RED, omit='b')
-    roof.stain(rng, roof.GRAVEL, 4, -3.6, 10, .66)
-    roof.walk((-12, 12, -1.8, 1.2))
+    def build(rng):
+        cuboid('plinth', -15.2, 15.2, 1.6, 13.4, 0, 1.0, CAST, KERB, omit='b')
+        for y in (4.9, 10.3):
+            for x in (-8, 8):
+                cuboid('tank cradle', x-.6, x+.6, y-2.1, y+2.1, 1.0, 2.6, CAST, BACK, omit='b')
+            ring = [(math.cos(a), math.sin(a)) for a in (math.tau*(i+.5)/12 for i in range(12))]
+            hoop = lambda x, radius: [(x, y+radius*a, 4.4+radius*b) for a, b in ring]
+            stations = (-13.7, .8), (-13.2, 1.7), (-12.1, 2.4), (12.1, 2.4), (13.2, 1.7), (13.7, .8)
+            verts = [v for x, radius in stations for v in hoop(x, radius)]
+            add('tank', PAINT, (.60, .62, .60), verts, [(12*k+i, 12*k+(i+1) % 12, 12*k+12+(i+1) % 12, 12*k+12+i) for k in range(5) for i in range(12)]
+                +[tuple(range(11, -1, -1)), tuple(range(60, 72))])
+            for x in (-8, 0, 8):
+                add('tank strap', STEEL, (.44, .46, .46), hoop(x-.35, 2.5)+hoop(x+.35, 2.5), [(i, (i+1) % 12, 12+(i+1) % 12, 12+i) for i in range(12)])
+            round_prism('tank manhole', 4.4, y, 6.6, 7.4, .9, PAINT, (.46, .48, .47), 8)
+            cuboid('tank pipe', -4.4, -3.8, y-.3, y+.3, 6.6, 8.0, PAINT, roof.PIPE, omit='b')
+        cuboid('tank pipe', -4.4, -3.8, 4.9, 10.3, 7.6, 8.2, PAINT, roof.PIPE, omit='')
+        cuboid('tank valves', -1.4, 1.4, 6.6, 8.6, 1.0, 3.4, PAINT, roof.PIPE_RED, omit='b')
+        for x in (-11, 11):
+            cuboid('tank walkway', x-1.0, x+1.0, 2.0, 13.2, 7.0, 7.3, h.GRILLE, (.50, .52, .52), omit='')
+        roof.stain(rng, deck, 4, -3.6, 10, .66)
+        roof.walk((-12, 12, -1.8, 1.2))
+    return build
+
+
+def garden_court(rng):
+    """A roof terrace: planters round a paved court, benches."""
+    roof.lying('court', roof.PAVERS, (.96, .96, .95), -9.6, 9.6, -9, 8.2)
+    for x0, x1, y0, y1 in ((-14, 14, 8.4, 13.6), (-14, -9.8, -7, 8.4), (9.8, 14, -7, 8.4)):
+        roof.inside((x0, y0), (x1, y1))
+        cuboid('wall planter', x0, x1, y0, y1, 0, 2.0, WHITE, (.84, .83, .79), omit='b')
+        quad('planter soil', k.LAWN, k.LAWN_TINT, (x0+.6, y0+.6, 2.1), (x1-.6, y0+.6, 2.1), (x1-.6, y1-.6, 2.1), (x0+.6, y1-.6, 2.1))
+    for x, y in [(-12.4+3.1*i, 11) for i in range(9)]+[(x, y) for x in (-11.9, 11.9) for y in (-4.6, -1.2, 2.2, 5.6)]:
+        if rng.random() < .8:
+            h.foliage_clump(x+rng.uniform(-.5, .5), y+rng.uniform(-.6, .6), 1.9, rng.uniform(2.6, 4.2), rng.uniform(1.4, 3.6), rng)
+    for y in (-6, 5):
+        cuboid('bench', -8.4, -6.6, y-2.6, y+2.6, 0, 1.1, WHITE, (.95, .94, .90), omit='b')
 
 
 def cowl(name, x, y, z, half, slope, key, colour, height=1.8, depth=1.5):
@@ -230,95 +266,32 @@ def vent_yard(key, block, cap, deck):
     return build
 
 
-def post(rng):
+def post(deck):
     """A watch post: an armoured cupola on a ring of concrete, its hatch and a walk to it."""
-    h.round_prism('post ring', 0, 5.6, 0, 1.0, 8.6, BUNKER, (.84, .82, .78), 12)
-    for r0, r1, z0, z1 in ((6.2, 5.2, 1.0, 4.4),):
-        low, high = ([(r*math.cos(math.tau*i/10), 5.6+r*math.sin(math.tau*i/10), z) for i in range(10)] for r, z in ((r0, z0), (r1, z1)))
-        add('cupola', hk.ARMOUR, (1, 1, 1), low+high, [(i, (i+1) % 10, 10+(i+1) % 10, 10+i) for i in range(10)]+[tuple(range(10, 20))])
-    add('cupola slit', PAINT, (.05, .05, .05), [(-2.4, -.35, 2.0), (2.4, -.35, 2.0), (2.4, .05, 3.2), (-2.4, .05, 3.2)], [(0, 1, 2, 3)])
-    cuboid('hatch kerb', -13, -8.6, -8.6, -4.2, 0, 1.2, BUNKER, (.84, .82, .78), omit='b')
-    h.deck('hatch lid', -12.6, -9, -8.2, -4.6, 1.3, hk.ARMOUR, (1, 1, 1))
-    roof.walk((-1.5, 1.5, -14, -3.4))
-    roof.drain(rng, roof.ASPHALT, 9, -8, 5)
+    def build(rng):
+        h.round_prism('post ring', 0, 5.6, 0, 1.0, 8.6, BUNKER, (.84, .82, .78), 12)
+        ring = lambda r, z, turn=0.0: [(r*math.cos(math.tau*(i+turn)/12), 5.6+r*math.sin(math.tau*(i+turn)/12), z) for i in range(12)]
+        band = [(i, (i+1) % 12, 12+(i+1) % 12, 12+i) for i in range(12)]
+        for name, r0, r1, z0, z1, key, colour in (('cupola collar', 6.8, 6.8, 1.0, 1.7, MATT, HARD_PLATE), ('cupola', 6.1, 5.7, 1.7, 3.0, MATT, HARD_PLATE),
+                                                  ('cupola blocks', 5.4, 5.4, 3.0, 3.7, PAINT, (.05, .06, .07)), ('cupola', 5.9, 3.4, 3.7, 5.3, MATT, HARD_PLATE)):
+            add(name, key, colour, ring(r0, z0)+ring(r1, z1), band+[tuple(range(12, 24))])
+        for i in range(0, 12, 2):  # What parts its vision blocks.
+            (x0, y0, _), (x1, y1, _) = ring(5.75, 0, -.12)[i], ring(5.75, 0, .12)[i]
+            (x2, y2, _), (x3, y3, _) = ring(5.3, 0, .12)[i], ring(5.3, 0, -.12)[i]
+            add('cupola post', MATT, HARD_PLATE, [(x, y, z) for z in (3.0, 3.7) for x, y in ((x0, y0), (x1, y1), (x2, y2), (x3, y3))], [(0, 1, 5, 4), (1, 2, 6, 5), (3, 0, 4, 7)])
+        round_prism('cupola hatch', 0, 5.6, 5.3, 5.8, 1.9, MATT, HARD_PLATE, 10)
+        for x, y, z in ring(7.7, 1.02, .5):
+            disc('cupola bolt', x, y, z, .3, 'z', STEEL, DARK, 6, detail=True)
+        cuboid('hatch kerb', -13, -8.6, -8.6, -4.2, 0, 1.2, BUNKER, (.84, .82, .78), omit='b')
+        h.deck('hatch lid', -12.6, -9, -8.2, -4.6, 1.3, hk.ARMOUR, (1, 1, 1))
+        roof.walk((-1.5, 1.5, -14, -3.4))
+        roof.drain(rng, deck, 9, -8, 5)
+    return build
 
 
-LOOKS = {
-    'medium': {
-        'part': medium_part, 'lit': .3, 'depth': 1.25, 'over': 2.0, 'roof': (roof.ASPHALT, 1.25, 2.9), 'planar': {WHITE: 18.0, CAST: 12.0},
-        'finish': {'wall': ('wall panel', WHITE, (.95, .94, .90)), 'groove': ('wall groove', WHITE, (.74, .74, .71)),
-                   'slab': ('slab edge', CAST, (.86, .86, .83)), 'canopy': ('canopy', MATTE, DARK), 'kerb': ('kerb', CAST, KERB),
-                   'back': ('back', CAST, BACK), 'door': ('door leaf', PAINT, LEAF)},
-        'fittings': ({'yard': roof.yard(roof.ASPHALT, screen=(SLATS, (.80, .82, .80))), 'field': roof.solar_field,
-                      'house': roof.house(WHITE, (.95, .94, .90), KERB, roof.ASPHALT), **roof.quiet(roof.ASPHALT, roof.GRAVEL)},
-                     roof.layouts('yard', 'section', 'field', 'drains', 'house')),
-        'entrance': 'bay0',
-        'base': (['bay1', 'bay5', 'bay4', 'bay2', 'bay1', 'bay3'], ['bay4', 'bay3', 'bay1', 'bay5', 'bay2', 'bay4']),
-        'floor': ['bay0', 'bay1', 'bay2', 'bay3', 'bay4', 'bay5', 'bay6'],
-    },
-    'heavy': {
-        'part': heavy_part, 'lit': .3, 'depth': 2.0, 'over': 1.7, 'roof': (roof.GRAVEL, 1.25, 0), 'planar': {PANELS: 18.0, CAST: 12.0},
-        'finish': {'wall': ('wall', PANELS, (.90, .89, .85)), 'pier': ('wall pier', PANELS, (.99, .97, .92)),
-                   'band': ('band', CAST, (.86, .85, .81)), 'slab': ('cornice', CAST, (.90, .89, .85)),
-                   'spandrel': ('spandrel', PAINT, (.26, .27, .27)), 'reveal': ('reveal', PANELS, (.72, .71, .68)),
-                   'canopy': ('canopy', MATTE, DARK), 'kerb': ('kerb', CAST, KERB), 'back': ('back', CAST, BACK)},
-        'fittings': ({'yard': roof.yard(roof.GRAVEL, unit=(.50, .53, .52), big=True), 'tanks': tank_yard,
-                      'house': roof.house(PANELS, (.90, .89, .85), KERB, roof.GRAVEL), **roof.quiet(roof.GRAVEL, roof.ASPHALT)},
-                     roof.layouts('yard', 'section', 'tanks', 'drains', 'house')),
-        'entrance': 'bay0',
-        'base': (['bay1', 'bay5', 'bay2', 'bay4', 'bay3', 'bay2'], ['bay2', 'bay4', 'bay1', 'bay5', 'bay2', 'bay3']),
-        'floor': ['bay0', 'bay1', 'bay2', 'bay3', 'bay4', 'bay5'],
-    },
-    'hard': {
-        'part': hard_part, 'lit': .25, 'depth': 4.0, 'over': 3.26, 'roof': (roof.ASPHALT, 2.07, 0), 'planar': {BUNKER: 18.0, CAST: 12.0},
-        'finish': {'wall': ('wall', BUNKER, hk.RAW), 'buttress': ('wall buttress', BUNKER, (.90, .88, .84)),
-                   'slab': ('slab edge', BUNKER, (.84, .82, .78)), 'reveal': ('reveal', BUNKER, (.70, .69, .66)),
-                   'kerb': ('kerb', CAST, KERB), 'back': ('back', CAST, BACK)},
-        'fittings': ({'vents': vent_yard(BUNKER, (.84, .82, .78), (.90, .88, .84), roof.ASPHALT), 'post': post,
-                      'house': roof.house(BUNKER, hk.RAW, (.84, .82, .78), roof.ASPHALT), **roof.quiet(roof.ASPHALT, CAST, .62)},
-                     roof.layouts('vents', 'section', 'post', 'drains', 'house')),
-        'entrance': 'bay3',
-        'base': (['bay1', 'bay5', 'bay4', 'bay2', 'bay1', 'bay0'], ['bay4', 'bay0', 'bay1', 'bay5', 'bay2', 'bay4']),
-        'floor': ['bay0', 'bay1', 'bay2', 'bay3', 'bay4', 'bay5'],
-    },
-}
-
-
-def dressed(weight, node, rng):
-    """A proposal piece in its weight's finishes, with what the script adds to its windows and doors."""
-    look = LOOKS[weight]
-    module = node.split('-')[0][:-1]
-    done = {}
-    for corners, n, patch in faces(weight, node):
-        if hidden(corners, n, LEVEL if module != 'roof' else 1e9, look['over']):
-            continue
-        part = look['part'](module, corners, n, patch)
-        if part not in ('glass', 'doorway', 'door', 'loading'):
-            add(*look['finish'][part], corners, [(0, 1, 2)])
-            continue
-        y, x0, x1, z0, z1, whole = patch
-        first = patch not in done
-        if part == 'glass' and whole:
-            if first:
-                panes(patch, rng, look['lit'])
-        elif part == 'glass':  # A slot or a window with cut corners: one pane, as modelled.
-            if first:
-                done[patch] = glazing(rng, look['lit'])
-            key, colour, light = done[patch]
-            add('window', key, colour, corners, [(0, 1, 2)], light=light)
-        elif part == 'doorway':
-            if first:
-                lobby(patch)
-        elif part == 'loading':
-            add('loading door', k.SECTIONAL, (.62, .64, .64), corners, [(0, 1, 2)])
-        else:
-            add(*look['finish'][part], corners, [(0, 1, 2)])
-            if first:
-                cuboid('door frame', x0, x1, y-.12, y, z1-.4, z1, STEEL, DARK, omit='k', detail=True)
-                middle = (x0+x1)/2
-                add('door vision panel', h.PALE_GLASS, h.PALE, [(middle-.9, y-.05, z0+3.6), (middle+.9, y-.05, z0+3.6), (middle+.9, y-.05, z0+5.8),
-                                                             (middle-.9, y-.05, z0+5.8)], [(0, 1, 2, 3)], light='night')
-        done.setdefault(patch, True)
+def armoured(x0, x1, front, back, foot, top, key, colour):
+    """A length of armoured parapet, its faces leaning in to its top."""
+    h.profile_x('parapet armour', [(back, 0), (front, 0), (front, foot), (front+1.4, top), (back-1.0, top)], x0, x1, key, colour)
 
 
 TWIN = '-b'  # A bay's twin: the same bay built from another seed.
@@ -332,43 +305,12 @@ def storeys(bays, count=4):
     return [order.sample(pool, len(bays)+i % 2) for i in range(count)]
 
 
-def edged(run, margin='margin', planar={roof.PAVERS: 12.0, **roof.DECKS}):
+def edged(run, margin='margin', planar={roof.PAVERS: 12.0, **DECKS}):
     """A flat roof's run with its margin laid under its edge."""
     return {**run, 'under': {'piece': margin, 'length': W}, 'planar': {**run['planar'], **planar}}
 
 
-def pieces(weight):
-    """A weight's pieces: base-bay<n>, floor-bay<n> and roof, the proposal's (its second base and floor modules repeat its
-    first)."""
-    deck, inner, walk = LOOKS[weight]['roof']
-    result = {'roof': lambda rng: dressed(weight, 'roof0-bay0-lod0', rng), 'margin': roof.margin(deck, inner, 1.0, walk=walk)}
-    fittings, layouts = LOOKS[weight]['fittings']
-    result.update({name: fittings[name] for layout in layouts for name in layout})
-    for node in sorted(hk.proposal(f'building_{weight}-proposal')):
-        module, bay = node.split('-')[:2]
-        if module in ('base0', 'floor0'):
-            result[f'{module[:-1]}-{bay}'] = lambda rng, node=node: dressed(weight, node, rng)
-        if module == 'floor0':
-            result[f'floor-{bay}{TWIN}'] = lambda rng, node=node: dressed(weight, node, rng)
-    return result
-
-
-def designed(weight):
-    """A designers' building as a kit: its pieces, its roof, its one variant."""
-    look = LOOKS[weight]
-    roofs = {'flat': {'material': look['roof'][0], 'repeat': roof.DECKS[look['roof'][0]], 'inset': k.OFF_WALL, 'heights': [1.0], 'aviationLights': True,
-                      'runs': [edged(k.run(['roof'], look['planar']))]}}
-    run = lambda module, bays: k.run([f'{module}-{bay}' for bay in bays], look['planar'], f"base-{look['entrance']}" if module == 'base' else None)
-    variant = {
-        'name': 'default', 'roof': 'flat', 'lone': k.LONE, 'bandEnd': 1.75, 'varyBays': True, 'fittings': look['fittings'][1],
-        'floors': {'material': CAST, 'repeat': 12.0, 'inset': look['depth'], 'heights': [0.05]},
-        'sidewalk': {'material': SIDEWALK, 'repeat': 12.0, 'width': 5.0, 'kerb': .25}, 'solid': 'base-bay5',
-        'base': [run('base', bays) for bays in look['base']], 'floor': [run('floor', bays) for bays in storeys(look['floor'])],
-    }
-    return pieces(weight), roofs, [variant]
-
-
-# -- Civilian: what people build for themselves, and what falls first -------------------------------------
+# -- Civilian ---------------------------------------------------------------------------------------------
 CLAP = 'structures/common/clapboard'
 PLANKS = 'structures/common/timber-planks'
 SHINGLES = 'structures/common/timber-shingles'
@@ -383,7 +325,7 @@ OLD_TIMBER = (.56, .52, .48)
 RAW = (.80, .79, .76)  # A concrete frame's columns and slab edges.
 RUSTY = (.66, .64, .62)  # Tin sheet gone dull.
 PAVED = 'structures/imperial/roof-pavers'
-CLOTHES = ((.90, .90, .88), (.36, .48, .66), (.72, .26, .22), (.84, .70, .30), (.42, .58, .46))
+CLOTHES = ((.88, .88, .86), (.84, .82, .76), (.40, .47, .58), (.56, .30, .27), (.30, .33, .38), (.60, .62, .60))
 STOREY = LEVEL/2  # A level is two storeys of rooms.
 END = k.ROUND  # A wall-end piece's length: the kit stretches it to the room the bays leave.
 MARGIN = 1.9  # How far the modelled kits' bays keep off a wall's ends: a Square hex's 20.8 of wall still takes a bay.
@@ -396,8 +338,8 @@ def quad(name, key, colour, a, b, c, d, both=False, **flags):
 
 def pane(x0, x1, z0, z1, y, rng, lit=.3, lean=0.0):
     """A pane at y, its head `lean` further in."""
-    key, colour, light = glazing(rng, lit)
-    quad('window', key, colour, (x0, y, z0), (x1, y, z0), (x1, y+lean, z1), (x0, y+lean, z1), light=light)
+    colour, light = glazing(rng, lit)
+    quad('window', WINDOW, colour, (x0, y, z0), (x1, y, z0), (x1, y+lean, z1), (x0, y+lean, z1), light=light)
 
 
 def clothesline(x0, x1, y, z, rng, count=4):
@@ -405,9 +347,16 @@ def clothesline(x0, x1, y, z, rng, count=4):
     cuboid('washing line', x0, x1, y-.03, y+.03, z-.03, z+.03, PAINT, DARK, omit='lr', detail=True)
     step = (x1-x0-1)/count
     for i in range(count):
-        a = x0+.5+i*step+rng.uniform(0, .3)
-        b, drop = a+rng.uniform(.5, .8)*step, rng.uniform(1.6, 2.8)
-        quad('washing', PAINT, rng.choice(CLOTHES), (a, y, z-drop), (b, y, z-drop), (b, y, z), (a, y, z), both=True, detail=True)
+        a, colour = x0+.5+i*step+rng.uniform(0, .3), rng.choice(CLOTHES)
+        b, drop = a+rng.uniform(.5, .8)*step, rng.uniform(1.8, 2.8)
+        middle, wide, sway = (a+b)/2, (b-a)/2, rng.uniform(-.5, .5)
+        kind = rng.choice(('shirt', 'trousers', 'towel', 'shirt'))
+        shapes = {'shirt': [((-1, -.12), (-.92, -.42), (.92, -.42), (1, -.12), (.3, 0), (-.3, 0)), ((-.55, -.42), (-.6, -1), (.6, -1), (.55, -.42))],
+                  'trousers': [((-.5, 0), (-.58, -1), (-.1, -1), (0, -.3)), ((0, -.3), (.1, -1), (.58, -1), (.5, 0)), ((-.5, 0), (0, -.3), (.5, 0))],
+                  'towel': [((-.8, 0), (-.8, -1), (.8, -.94), (.8, 0))]}
+        for shape in shapes[kind]:  # The wind takes its lower end.
+            corners = [(middle+wide*u, y-sway*v, z+drop*v) for u, v in shape]
+            add('washing', PAINT, colour, corners, [tuple(range(len(shape))), tuple(range(len(shape)-1, -1, -1))], detail=True)
 
 
 # Timber: a row of clapboard houses.
@@ -431,7 +380,7 @@ def plank_door(x, z0, rng, width=3.2, height=7.0):
     x0, x1 = x-width/2, x+width/2
     k.recess('door', x0, x1, z0, z0+height, .3, TRIM, RENDER)
     quad('door leaf', PLANKS, OLD_TIMBER, (x0, .25, z0), (x1, .25, z0), (x1, .25, z0+height), (x0, .25, z0+height))
-    quad('door pane', h.PALE_GLASS, LOBBY, (x-.7, .2, z0+4.4), (x+.7, .2, z0+4.4), (x+.7, .2, z0+5.8), (x-.7, .2, z0+5.8), light='night')
+    quad('door pane', WINDOW, LOBBY, (x-.7, .2, z0+4.4), (x+.7, .2, z0+4.4), (x+.7, .2, z0+5.8), (x-.7, .2, z0+5.8), light='night')
     for a, b in ((x0-.4, x0), (x1, x1+.4)):
         cuboid('casing', a, b, -.14, 0, z0, z0+height+.45, RENDER, TRIM, omit='bk')
     cuboid('casing', x0-.5, x1+.5, -.2, 0, z0+height, z0+height+.45, RENDER, TRIM, omit='k')
@@ -597,7 +546,7 @@ def steel_door(x, z, rng, width=3.2, height=6.6):
     x0, x1 = x-width/2, x+width/2
     k.recess('reveal', x0, x1, z, z+height, .4, RAW, CAST)
     quad('door leaf', PAINT, rng.choice(((.34, .40, .44), (.42, .30, .24), (.30, .38, .32))), (x0, .35, z), (x1, .35, z), (x1, .35, z+height), (x0, .35, z+height))
-    quad('door grille', h.PALE_GLASS, LOBBY, (x-.8, .3, z+4.2), (x+.8, .3, z+4.2), (x+.8, .3, z+5.6), (x-.8, .3, z+5.6), light='night')
+    quad('door grille', WINDOW, LOBBY, (x-.8, .3, z+4.2), (x+.8, .3, z+4.2), (x+.8, .3, z+5.6), (x-.8, .3, z+5.6), light='night')
 
 
 def masonry_bay(rng, kind, base):
@@ -782,22 +731,471 @@ def civilian():
     return pieces, roofs, variants
 
 
-# -- Castle Brian: a habitat built to outlast a siege ------------------------------------------------------
-FERRO = 'structures/common/ferrocrete'
-GUNMETAL = (.44, .47, .52)  # The Castle Brian walls' steel (satin steel in their armour's tone).
-GUN_DARK = (.31, .33, .37)
-PALE = (.97, .96, .93)
-SHADE = (.80, .79, .76)
-OUT, LEDGE, IN, GLASS = 3.0, 1.5, .5, .9  # A hood's lip stands OUT; on it a LEDGE, then a wall leaning back to IN. A hall's glass lies GLASS in.
-HOOD = 1.6  # A hood's fascia.
-BEAM = .2  # How far its edge beam lies in over its lip: the ledge on it starts behind.
-RIB = .8  # Half a steel rib, at each end of a bay.
-A, B = RIB, W-RIB
+# -- What the stronger buildings share ---------------------------------------------------------------------
+
+def sweep(name, key, colour, profile, x0, x1):
+    """The faces along a profile (y, z), listed from the wall's foot up and over, from x0 to x1."""
+    for (y0, z0), (y1, z1) in zip(profile, profile[1:]):
+        quad(name, key, colour, (x0, y0, z0), (x1, y0, z0), (x1, y1, z1), (x0, y1, z1))
+
+
+def panel(name, key, colour, x0, x1, z0, z1, y, holes=()):
+    """A wall face at y less its holes (x0, x1, z0, z1), side by side."""
+    edge = x0
+    for a, b, foot, head in [*holes, (x1, x1, z0, z0)]:
+        if a > edge:
+            quad(name, key, colour, (edge, y, z0), (a, y, z0), (a, y, z1), (edge, y, z1))
+        for low, high in ((z0, foot), (head, z1)) if b > a else ():
+            if high > low:
+                quad(name, key, colour, (a, y, low), (b, y, low), (b, y, high), (a, y, high))
+        edge = b
+
+
+def jambs(name, key, colour, x0, x1, z0, z1, front, back):
+    """The two sides of an opening from `front` in to `back`."""
+    quad(name, key, colour, (x0, front, z0), (x0, back, z0), (x0, back, z1), (x0, front, z1))
+    quad(name, key, colour, (x1, back, z0), (x1, front, z0), (x1, front, z1), (x1, back, z1))
 
 
 def bolts(points, y, radius=.16):
     for x, z in points:
-        h.disc('bolt', x, y, z, radius, '-y', STEEL, GUN_DARK, 6, detail=True)
+        disc('bolt', x, y, z, radius, '-y', STEEL, GUN_DARK, 6, detail=True)
+
+
+def slab(x0, x1, z0, z1, at, key, colour, thick=.9):
+    """A slab hung on a leaning wall (its y at a height: `at`), its edges chamfered."""
+    front = [(x0+.5, at(z0+.5)-thick, z0+.5), (x1-.5, at(z0+.5)-thick, z0+.5), (x1-.5, at(z1-.5)-thick, z1-.5), (x0+.5, at(z1-.5)-thick, z1-.5)]
+    back = [(x0, at(z0), z0), (x1, at(z0), z0), (x1, at(z1), z1), (x0, at(z1), z1)]
+    add('slab', key, colour, front, [(0, 1, 2, 3)])
+    add('slab edge', key, tuple(min(1, 1.35*v) for v in colour), front+back, [(4, 5, 1, 0), (5, 6, 2, 1), (6, 7, 3, 2), (7, 4, 0, 3)])
+
+
+def kit(planar, deck, inset, height, variants, pieces, corner=MARGIN):
+    """A kit of bays with ends: its pieces with the roof's margin, its roof, its variants. variants: (name, prefix, base
+    runs, entrance, storeys, fittings, solid), the bays' names without their prefix. inset: how deep its walls are. corner: how far
+    its roof's end piece goes on from a corner."""
+    run = lambda bays, end, entrance=None, margin=MARGIN: k.run(bays, planar, entrance, end, margin=margin)
+    roofs = {'parapet': {'material': deck, 'repeat': DECKS[deck], 'tint': k.kit_json.colour(roof.toned(deck)), 'inset': k.OFF_WALL,
+                         'heights': [height], 'aviationLights': True, 'runs': [edged(run(['parapet-plain', 'parapet-lamps', 'parapet-plain'], 'parapet-end', margin=corner))]}}
+    return pieces, roofs, [
+        {'name': name, 'roof': 'parapet', 'lone': k.LONE, 'bandEnd': 1.75, 'varyBays': True, 'fittings': fittings,
+         'floors': {'material': CAST, 'repeat': 12.0, 'inset': inset, 'heights': [0.05]},
+         'sidewalk': {'material': SIDEWALK, 'repeat': 12.0, 'width': 5.0, 'kerb': .25}, 'solid': f'{prefix}-base-{solid}',
+         'base': [run([f'{prefix}-base-{bay}' for bay in bays], f'{prefix}-base-end', f'{prefix}-base-{entrance}') for bays in base],
+         'floor': [run([f'{prefix}-{bay}' for bay in bays], f'{prefix}-end') for bays in floors]}
+        for name, prefix, base, entrance, floors, fittings, solid in variants]
+
+
+def bays(prefix, build, floors, base):
+    """The pieces of a front: each upper bay and its twin, each ground bay."""
+    return {**{f'{prefix}-{kind}{twin}': (lambda rng, kind=kind: build(rng, kind, False)) for kind in floors for twin in ('', TWIN)},
+            **{f'{prefix}-base-{kind}': (lambda rng, kind=kind: build(rng, kind, True)) for kind in base}}
+
+
+# -- Medium: a concrete frame, glazed ---------------------------------------------------------------------
+FRAME, FRAME_SHADE, SPANDREL = (.88, .87, .83), (.70, .70, .67), (.46, .50, .52)
+POST = 1.1  # Half a column: one stands every 4 m.
+BEAM_DEPTH = 1.9  # A floor's beam, as strong as the columns: the front is a grid.
+CELLS = (POST, W/2-POST), (W/2+POST, W-POST)  # What a bay's columns part.
+REACH = 2.1  # How far the grid stands out of the wall line.
+GLAZED, LOGGIA = .3, 3.6  # How far in a window lies, and one behind a loggia.
+
+
+def cell(x0, x1, z, rng, kind):
+    """A storey between two columns, under the next floor's beam. kind: `office` (a wide window over a precast apron),
+    `flat` (a loggia), `works` (louvres over the apron), `slab` (a ribbed precast slab, blind)."""
+    head = z+STOREY-BEAM_DEPTH
+    cuboid('wall beam', x0, x1, -REACH+.15, GLAZED, head, z+STOREY, WHITE, FRAME, omit='klr')
+    if kind == 'flat':
+        jambs('loggia wall', WHITE, FRAME_SHADE, x0, x1, z, head, -REACH+.15, LOGGIA)
+        for name, colour, foot, (near, far) in (('loggia floor', KERB, z+.12, (-REACH+.15, LOGGIA)), ('loggia soffit', FRAME_SHADE, head, (LOGGIA, GLAZED))):
+            quad(name, CAST, colour, (x0, near, foot), (x1, near, foot), (x1, far, foot), (x0, far, foot))
+        panes((LOGGIA, x0, x1, z+.12, head, True), rng, .3)
+        loggia((LOGGIA, x0, x1, z+.12, head, True), rng)
+        return
+    if kind == 'slab':
+        quad('wall slab', WHITE, SPANDREL, (x0, 0, z), (x1, 0, z), (x1, 0, head), (x0, 0, head))
+        for i in range(3):
+            x = x0+(x1-x0)*(i+.5)/3
+            cuboid('wall rib', x-.7, x+.7, -.8, 0, z+.5, head-.5, WHITE, FRAME_SHADE, omit='k')
+        return
+    sweep('wall apron', WHITE, SPANDREL, [(-.5, z), (-.5, z+1.6), (GLAZED, z+1.6)], x0, x1)
+    if kind == 'office':
+        panes((GLAZED, x0, x1, z+1.6, head, True), rng, .3)
+    else:
+        quad('plant louvre', SLATS, h.LOUVRE, (x0, 0, z+1.6), (x1, 0, z+1.6), (x1, 0, head), (x0, 0, head))
+
+
+def column(x0, x1, z0, z1, omit=''):
+    cuboid('wall column', x0, x1, -REACH, GLAZED, z0, z1, WHITE, FRAME, omit='bkt'+omit)
+
+
+def frame_bay(rng, kind, base):
+    """Two storeys of two cells between the columns. kind: `offices`, `flats` (loggias, one over the other), `works` (a
+    cell of louvres), `stair` (blind slabs, one over the other); on the ground, under a storey of offices, `shops` (a hall's
+    glass under a canopy), `dock` (a goods door), `blank` (slabs), `entrance` (a hall across the bay); `solid` (slabs in
+    both storeys) against a slope."""
+    column(0, POST, 0, LEVEL, 'l')
+    column(W-POST, W, 0, LEVEL, 'r')
+    column(W/2-POST, W/2+POST, STOREY-BEAM_DEPTH if base and kind == 'entrance' else 0, LEVEL)
+    side = rng.randrange(2)
+    if base:
+        head = STOREY-BEAM_DEPTH
+        for x0, x1 in CELLS:
+            cell(x0, x1, STOREY, rng, 'slab' if kind == 'solid' else 'office')
+        for x0, x1, omit in ((0, POST+.4, 'l'), (W/2-POST-.4, W/2+POST+.4, ''), (W-POST-.4, W, 'r')):
+            if kind != 'entrance' or omit:
+                cuboid('column foot', x0, x1, -REACH-.6, GLAZED, 0, 1.6, CAST, KERB, omit='bk'+omit)
+        if kind == 'entrance':
+            cuboid('wall beam', POST, W-POST, -REACH+.15, GLAZED, head, STOREY, WHITE, FRAME, omit='klr')
+            cuboid('step', POST+.4, W-POST-.4, -5.4, GLAZED, 0, .4, CAST, KERB, omit='bk')
+            lobby((GLAZED, POST, W-POST, .4, head, True))
+            cuboid('canopy', POST+.8, W-POST-.8, -6.2, -REACH, head-.3, head+.4, MATTE, DARK, omit='k')
+            for x in (3.6, W-3.6):
+                cuboid('canopy post', x-.25, x+.25, -5.7, -5.2, .4, head-.5, STEEL, DARK, omit='bt')
+            return
+        for i, (x0, x1) in enumerate(CELLS):
+            if kind == 'solid':
+                cell(x0, x1, 0, rng, 'slab')
+                continue
+            cuboid('wall beam', x0, x1, -REACH+.15, GLAZED, head, STOREY, WHITE, FRAME, omit='klr')
+            if kind == 'blank' or kind == 'dock' and i != side:
+                sweep('wall apron', WHITE, SPANDREL, [(0, 0), (0, head)], x0, x1)
+                quad('plant louvre', SLATS, h.LOUVRE, (x0+1.4, -.05, 4.2), (x1-1.4, -.05, 4.2), (x1-1.4, -.05, 6.2), (x0+1.4, -.05, 6.2))
+            elif kind == 'dock':
+                quad('goods door', k.SECTIONAL, (.62, .64, .64), (x0, GLAZED, 0), (x1, GLAZED, 0), (x1, GLAZED, head), (x0, GLAZED, head))
+                h.lamp((x0+x1)/2, -REACH+.15, head+.9)
+            else:
+                sweep('shop plinth', CAST, KERB, [(-.5, 0), (-.5, 1.0), (GLAZED, 1.0)], x0, x1)
+                lobby((GLAZED, x0, x1, 1.0, head, True))
+                cuboid('canopy', x0, x1, -4.6, -REACH, head-.2, head+.3, MATTE, DARK, omit='k')
+    else:
+        for z in (0, STOREY):
+            for i, (x0, x1) in enumerate(CELLS):
+                odd = i == side and (kind != 'works' or z)
+                cell(x0, x1, z, rng, {'flats': 'flat', 'works': 'works', 'stair': 'slab'}.get(kind, 'office') if odd else 'office')
+    aged('base' if base else 'floor')
+    k.back_wall(W, 0, LEVEL, depth=4.0)
+
+
+def frame_end(base):
+    """A wall's end: with the next column, one as broad again."""
+    cuboid('wall column', 0, END, -REACH-.3, GLAZED, 0, LEVEL, WHITE, FRAME, omit='bktlr')
+    if base:
+        cuboid('column foot', 0, END, -REACH-.6, GLAZED, 0, 1.6, CAST, KERB, omit='bklr')
+    k.back_wall(END, 0, LEVEL, depth=4.0)
+
+
+def frame_edge(length=W):
+    """A medium building's roof edge: a low upstand over the grid, a rail on it; at a corner a block."""
+    if length != W:
+        cuboid('wall corner', 0, length, -REACH-.3, 1.2, 0, 3.4, WHITE, FRAME, omit='b')
+        return
+    sweep('wall upstand', WHITE, FRAME, [(GLAZED, 0), (-REACH, 0), (-REACH, 2.4), (1.2, 2.4), (1.2, 0)], 0, length)
+    h.rail('roof rail', (0, -.4, 2.4), (length, -.4, 2.4), 2.6, 6)
+
+
+def medium():
+    floors, base = ('offices', 'flats', 'works', 'flats', 'stair'), ('shops', 'dock', 'blank', 'entrance', 'solid')
+    pieces = {**bays('frame', frame_bay, floors, base), 'frame-end': lambda rng: frame_end(False), 'frame-base-end': lambda rng: frame_end(True),
+              'parapet-plain': lambda rng: frame_edge(), 'parapet-lamps': lambda rng: frame_edge(), 'parapet-end': lambda rng: frame_edge(END),
+              'court': garden_court, 'yard': roof.yard(CAST, screen=(SLATS, (.52, .54, .54))), 'field': roof.solar_field,
+              'house': roof.house(WHITE, FRAME, KERB, CAST), 'drains': roof.quiet(CAST, roof.GRAVEL)['drains'], 'margin': roof.margin(CAST, 1.2, 1.0)}
+    return kit({WHITE: 18.0, CAST: 12.0}, CAST, 4.2, 1.0,
+               [('default', 'frame', (['shops', 'blank', 'shops', 'dock'], ['shops', 'shops', 'dock']), 'entrance', storeys(floors),
+                 roof.layouts('court', 'yard', 'field', 'drains', 'house'), 'solid')], pieces)
+
+
+# -- Heavy: monumental stone ------------------------------------------------------------------------------
+PIER, INFILL = (.86, .93, 1), (.62, .64, .68)
+CORNICE, COPING = (.72, .71, .67), (.78, .77, .73)
+BRONZE, BRONZE_TRIM = (.34, .30, .25), (.62, .59, .53)
+FRONT = 2.7  # How far the piers stand out of the wall line.
+HALF = 2.2  # Half a pier.
+FIELDS = (HALF, 10.7), (13.3, W-HALF)  # What a bay's middle pier parts.
+INNER = 1.0  # Its dark walls stand this far in.
+
+
+def stone_pier(x0, x1, front, z0, z1, courses=False, omit=''):
+    """A pier of pale stone, on the ground of rusticated blocks."""
+    if not courses:
+        cuboid('wall pier', x0, x1, -front, INNER, z0, z1, ASHLAR, PIER, omit='bkt'+omit)
+        return
+    count = round((z1-z0)/3.1)
+    cuboid('pier joint', x0+(0 if 'l' in omit else .3), x1-(0 if 'r' in omit else .3), -front+.35, INNER, z0, z1, ASHLAR, tuple(.6*v for v in PIER), omit='bkt'+omit)
+    for i in range(count):
+        a, b = z0+(z1-z0)*i/count, z0+(z1-z0)*(i+1)/count
+        cuboid('wall pier', x0, x1, -front, INNER, a+.18, b-.18, ASHLAR, PIER, omit='k'+omit)
+
+
+def tall_window(x0, x1, z0, z1, rng, lit=.5):
+    """A storey's window in the dark infill: bronze-framed, a stone sill."""
+    jambs('window reveal', GRANITE, (.50, .52, .55), x0, x1, z0, z1, INNER, INNER+1.0)
+    panes((INNER+1.0, x0, x1, z0, z1, True), rng, lit, trim=BRONZE_TRIM)
+    cuboid('window sill', x0-.3, x1+.3, INNER-.5, INNER+1.0, z0-.4, z0, ASHLAR, PIER, omit='k')
+
+
+def heavy_bay(rng, kind, base):
+    """A level between two half piers, a slimmer pier in its middle, dark stone behind them. kind: `windows` (a tall
+    window a storey in each field), `slits` (two slim ones), `relief` (one field a blank slab of the pale stone), `fins`
+    (bronze fins before the glass of one field). On the ground, over a battered plinth, `arches` (grilled arched
+    windows), `blank` (niches) and `entrance` (a portal)."""
+    for x0, x1, omit in ((0, HALF, 'l'), (W-HALF, W, 'r')):
+        stone_pier(x0, x1, FRONT, 0, LEVEL-2.2 if base else LEVEL, base, omit)
+    if base:
+        heavy_ground(rng, kind)
+    else:
+        stone_pier(10.7, 13.3, 1.2, 0, LEVEL)
+        for i, (a, b) in enumerate(FIELDS):
+            middle = (a+b)/2
+            if kind == 'relief' and i == rng.randrange(2):
+                panel('infill', GRANITE, INFILL, a, b, 0, LEVEL, INNER)
+                slab(a+1.0, b-1.0, 1.4, LEVEL-1.4, lambda z: INNER, ASHLAR, PIER, 1.3)
+                continue
+            widths = ((middle-3.0, middle-1.2), (middle+1.2, middle+3.0)) if kind == 'slits' else ((middle-1.9, middle+1.9),)
+            panel('infill', GRANITE, INFILL, a, b, 0, LEVEL, INNER, [(x0, x1, 1.5, LEVEL-1.3) for x0, x1 in widths])
+            for x0, x1 in widths:
+                tall_window(x0, x1, 1.5, 7.4, rng)
+                tall_window(x0, x1, 10.8, LEVEL-1.3, rng)
+                cuboid('spandrel', x0, x1, INNER+.3, INNER+1.0, 7.4, 10.4, PAINT, BRONZE, omit='kbtlr')
+                quad('infill head', GRANITE, (.40, .42, .44), (x0, INNER+1.0, LEVEL-1.3), (x1, INNER+1.0, LEVEL-1.3), (x1, INNER, LEVEL-1.3), (x0, INNER, LEVEL-1.3))
+            if kind == 'fins' and i == 0:
+                for n in range(6):
+                    x = a+1.0+(b-a-2.0)*n/5
+                    cuboid('bronze fin', x-.22, x+.22, -.9, INNER, 1.0, LEVEL-.8, PAINT, BRONZE, omit='k')
+                for z in (1.0, 9.0, LEVEL-1.1):
+                    cuboid('bronze rail', a+.6, b-.6, -.5, -.2, z, z+.35, PAINT, BRONZE, omit='')
+    aged('base' if base else 'floor')
+    k.back_wall(W, 0, LEVEL, depth=3.2)
+
+
+def heavy_ground(rng, kind):
+    top = LEVEL-2.2
+    a, b = HALF, W-HALF
+    if kind == 'entrance':
+        x0, x1, head = 6.4, W-6.4, 11.6
+        panel('wall portal', ASHLAR, PIER, a, b, 0, top, -1.2, [(x0, x1, 0, head)])
+        jambs('portal reveal', ASHLAR, PIER, x0, x1, 0, head, -1.2, 2.4)
+        quad('portal soffit', ASHLAR, (.55, .60, .64), (x0, 2.4, head), (x1, 2.4, head), (x1, -1.2, head), (x0, -1.2, head))
+        for x, turn in ((x0-1.3, 0), (x1, 0)):  # The portal's frame.
+            cuboid('portal frame', x, x+1.3, -1.9, -1.2, 0, head+1.3, WHITE, CORNICE, omit='bk')
+        cuboid('portal frame', x0, x1, -1.9, -1.2, head, head+1.3, WHITE, CORNICE, omit='klr')
+        for i in range(3):
+            cuboid('step', x0-1.0+.0*i, x1+1.0, -4.8+1.0*i, -1.9 if i < 2 else 2.4, .4*i, .4*(i+1), GRANITE, (.80, .82, .84), omit='bk')
+        lobby((2.4, x0, x1, 7.4, head, True))
+        for x in (x0, (x0+x1)/2):
+            cuboid('bronze door', x+.12, x+(x1-x0)/2-.12, 1.9, 2.4, 1.2, 7.2, PAINT, BRONZE, omit='k')
+            for z in (1.8, 4.6):
+                cuboid('door panel', x+.8, x+(x1-x0)/2-.8, 1.75, 1.9, z, z+2.1, PAINT, (.42, .37, .30), omit='k', detail=True)
+        cuboid('door lintel', x0, x1, 1.7, 2.4, 7.2, 7.5, PAINT, BRONZE_TRIM, omit='klr')
+        for x in (x0-2.6, x1+2.6):
+            h.lamp(x, -1.2, 8.2)
+    else:
+        plinth = [(-3.6, 0), (-3.6, 2.4), (-1.2, 3.2)]
+        sweep('plinth', GRANITE, (.74, .76, .80), plinth, a, b)
+        stone_pier(10.7, 13.3, 1.6, 3.2, top, True)
+        for x0, x1 in FIELDS:
+            middle, half = (x0+x1)/2, 2.7
+            for low, high in ((x0, middle-half), (middle+half, x1)):
+                panel('wall ground', ASHLAR, PIER, low, high, 3.2, top, -.6)
+            panel('wall ground', ASHLAR, PIER, middle-half, middle+half, 3.2, 4.4, -.6)
+            curve = k.arch_head('wall arch', middle, half, 4.4, 10.4, top, (ASHLAR, PIER), (ASHLAR, (.62, .67, .72)), 2.0, y=-.6)
+            quad('arch sill', ASHLAR, PIER, (middle-half, -.6, 4.4), (middle+half, -.6, 4.4), (middle+half, 1.4, 4.4), (middle-half, 1.4, 4.4))
+            cuboid('keystone', middle-.6, middle+.6, -1.1, -.6, 12.9, top, WHITE, CORNICE, omit='kt')
+            outline = [(middle-half, 4.4), *curve, (middle+half, 4.4)]
+            if kind == 'arches':
+                lit = rng.random() < .3
+                add('window', WINDOW, ROOM, [(x, 1.4, z) for x, z in outline], [tuple(range(len(outline)-1, -1, -1))], light='night' if lit else 'off')
+                for x in (middle-1.35, middle, middle+1.35):
+                    cuboid('window grille', x-.14, x+.14, .9, 1.3, 4.4, 10.4+math.sqrt(half**2-(x-middle)**2), STEEL, BRONZE_TRIM, omit='bkt')
+                for z in (7.2, 10.2):
+                    cuboid('window grille', middle-half, middle+half, .95, 1.25, z, z+.3, STEEL, BRONZE_TRIM, omit='klr')
+            else:
+                add('niche', GRANITE, INFILL, [(x, 1.4, z) for x, z in outline], [tuple(range(len(outline)-1, -1, -1))])
+    sweep('band', WHITE, CORNICE, [(-.6, top), (-FRONT-.9, top), (-FRONT-.9, top+1.5), (-FRONT-.3, LEVEL), (INNER, LEVEL)], 0, W)
+
+
+def heavy_end(rng, base):
+    if base:
+        stone_pier(0, END, FRONT+.4, 0, LEVEL-2.2, True, 'lr')
+        sweep('band', WHITE, CORNICE, [(-.6, LEVEL-2.2), (-FRONT-.9, LEVEL-2.2), (-FRONT-.9, LEVEL-.7), (-FRONT-.3, LEVEL), (INNER, LEVEL)], 0, END)
+    else:
+        stone_pier(0, END, FRONT+.4, 0, LEVEL, False, 'lr')
+    k.back_wall(END, 0, LEVEL, depth=3.2)
+
+
+def stone_edge(length=W):
+    """A heavy building's roof edge: a cornice, then a broad stone coping on its parapet, a block at each joint: a pale
+    ring round the dark deck."""
+    sweep('cornice', WHITE, CORNICE, [(INNER, 0), (-FRONT-.4, 0), (-3.6, .9), (-3.6, 1.7), (-1.0, 2.0)], 0, length)
+    sweep('wall parapet', ASHLAR, PIER, [(-.5, 1.9), (-.5, 3.0)], 0, length)
+    sweep('coping', WHITE, COPING, [(-.5, 3.0), (-.9, 3.0), (-.9, 3.8), (2.8, 3.8), (2.8, 3.0), (2.6, 3.0)], 0, length)
+    sweep('parapet back', ASHLAR, (.80, .86, .92), [(2.6, 3.0), (2.6, 0)], 0, length)
+    if length != W:
+        cuboid('coping block', 0, length, -1.5, 3.2, 1.8, 4.9, WHITE, COPING, omit='b')
+
+
+def heavy():
+    floors, base = ('windows', 'slits', 'windows', 'relief', 'fins'), ('arches', 'blank', 'entrance')
+    pieces = {**bays('stone', heavy_bay, floors, base), 'stone-end': lambda rng: heavy_end(rng, False), 'stone-base-end': lambda rng: heavy_end(rng, True),
+              'parapet-plain': lambda rng: stone_edge(), 'parapet-lamps': lambda rng: stone_edge(), 'parapet-end': lambda rng: stone_edge(END),
+              'yard': roof.yard(FLAGS, unit=(.50, .53, .52), big=True, screen=(ASHLAR, PIER)), 'tanks': tank_yard(FLAGS), 'house': roof.house(ASHLAR, PIER, KERB, FLAGS),
+              'drains': roof.quiet(FLAGS, roof.GRAVEL)['drains'], 'margin': roof.margin(FLAGS, 2.8, 1.0, walk=0)}
+    return kit({ASHLAR: 18.0, GRANITE: 18.0, WHITE: 18.0, CAST: 12.0}, FLAGS, 3.4, 1.0,
+               [('default', 'stone', (['arches', 'arches', 'blank', 'arches'], ['arches', 'blank', 'arches']), 'entrance', storeys(floors),
+                 roof.layouts('yard', 'tanks', 'drains', 'house'), 'blank')], pieces)
+
+
+# -- Hardened: a bunker people live in --------------------------------------------------------------------
+CONCRETE, CONCRETE_SHADE, HARD_PLATE = (.90, .89, .86), (.76, .75, .71), (.41, .45, .45)
+SHOULDER = 2.6  # Half a buttress.
+STAND = 3.2  # How far the buttresses stand out.
+APRON = 1.9  # How far the walls between them do, at a storey's foot.
+DEEP = .4  # Its closed embrasures are this deep; the glass of the open ones lies near the front, where a view from above meets it.
+
+
+def concrete_buttress(base):
+    """Half a buttress at each end of the bay, its flank splayed; a battered foot on the ground, a steel collar a level."""
+    levels = [(0, 5.0), (4.8, 4.2), (LEVEL, STAND)] if base else [(0, STAND), (LEVEL, STAND)]
+    for side in (0, 1):
+        at = lambda x: W-x if side else x
+        for (z0, y0), (z1, y1) in zip(levels, levels[1:]):
+            for (xa, ia), (xb, ib) in (((0, 0), (SHOULDER-.9, 0)), ((SHOULDER-.9, 0), (SHOULDER, .9)), ((SHOULDER, .9), (SHOULDER, None))):
+                y = lambda out, inset: 0 if inset is None else -out+inset
+                corners = [(at(xa), y(y0, ia), z0), (at(xb), y(y0, ib), z0), (at(xb), y(y1, ib), z1), (at(xa), y(y1, ia), z1)]
+                quad('wall buttress', BUNKER, CONCRETE, *(corners[::-1] if side else corners))
+        x0, x1 = sorted((at(0), at(SHOULDER+.15)))
+        cuboid('collar', x0, x1, -STAND-.35, -APRON+.4, LEVEL-2.0, LEVEL-.6, MATT, HARD_PLATE, omit='k'+('r' if side else 'l'))
+
+
+def visor(x0, x1, foot, head, rng):
+    """An embrasure's armour: a cast hood over it that leaves a slot at its foot, a strip of glass in some."""
+    open_ = rng.random() < .5
+    out, low, high = -APRON-(.2 if open_ else 1.0), foot+(2.4 if open_ else .5), head+.7
+    x0, x1 = x0-.4, x1+.4
+    h.profile_x('visor', [(-APRON, high), (-APRON-.8, high), (out-1.0, low+1.1), (out-1.0, low), (out, low-.2), (-APRON, low+.6)], x0, x1, MATT, HARD_PLATE)
+    count = round((x1-x0)/4.4)
+    for i in range(1, count):  # Its ribs, along the slope and down over the lip.
+        x = x0+(x1-x0)*i/count
+        for (y0, z0), (y1, z1) in (((out-1.15, low), (out-1.15, low+1.15)), ((out-1.15, low+1.15), (-APRON-.95, high))):
+            quad('visor rib', MATT, (.34, .37, .38), (x-.28, y0, z0), (x+.28, y0, z0), (x+.28, y1, z1), (x-.28, y1, z1))
+    if open_:
+        panes((-APRON+.4, x0+.4, x1-.4, foot, head, True), rng, .45, pitch=2.9)
+
+
+def bunker_storey(z, rng, kind='shutters'):
+    """A storey between the buttresses: battered concrete, a long embrasure in it under one armoured visor. kind:
+    `shutters`, `vent` (two short ones, louvres in one), `blank` (none), `plate` (none, but a plate of armour let into the wall)."""
+    a, b, foot, head = SHOULDER, W-SHOULDER, z+4.4, z+7.6
+    if kind in ('blank', 'plate'):
+        sweep('wall apron', BUNKER, CONCRETE, [(-APRON, z), (-APRON, z+9)], a, b)
+        if kind == 'plate':
+            slab(a+1.0, b-1.0, z+1.6, z+8.2, lambda _: -APRON, MATT, HARD_PLATE, .5)
+            bolts([(x, z+h) for x in (a+2.2, W/2, b-2.2) for h in (2.8, 7.0)], -APRON-.56, .3)
+        return
+    holes = ((a+.7, W/2-.7), (W/2+.7, b-.7)) if kind == 'vent' else ((a+1.2, b-1.2),)
+    panel('wall apron', BUNKER, CONCRETE, a, b, z, z+9, -APRON, [(*hole, foot, head) for hole in holes])
+    cuboid('sill course', a, b, -APRON-.5, -APRON, foot-.9, foot-.2, BUNKER, CONCRETE_SHADE, omit='klr')
+    for i, (x0, x1) in enumerate(holes):
+        jambs('embrasure', BUNKER, CONCRETE_SHADE, x0, x1, foot, head, -APRON, DEEP)
+        sweep('embrasure', BUNKER, CONCRETE_SHADE, [(-APRON, foot), (DEEP, foot)], x0, x1)
+        if kind == 'vent' and i == 0:
+            for n in range(3):
+                quad('vent louvre', h.SLATS, (.40, .42, .42), *[(x, y, foot+1.05*n+d) for x, y, d in ((x0, -APRON-.6, 0), (x1, -APRON-.6, 0), (x1, -APRON+.5, 1.2), (x0, -APRON+.5, 1.2))])
+        else:
+            visor(x0, x1, foot, head, rng)
+
+
+def hard_bay(rng, kind, base):
+    """A level of the bunker's front. kind: `shutters`, `vent` and `plate` (one storey of its two), `slab` (one hung slab of armour over both); on
+    the ground a blank battered storey under one with shutters: `plain`, `vent` (an air intake in it), `entrance` (a blast
+    door); under a blank one `solid`, against a slope."""
+    concrete_buttress(base)
+    a, b = SHOULDER, W-SHOULDER
+    if base:
+        head, at = STOREY, lambda z: -4.6+(4.6-APRON)*z/STOREY
+        gap = (7.2, W-7.2) if kind == 'entrance' else None
+        for x0, x1 in ((a, gap[0]), (gap[1], b)) if gap else ((a, b),):
+            sweep('wall foot', BUNKER, CONCRETE, [(at(0), 0), (at(head), head)], x0, x1)
+        if gap:
+            x0, x1, door = *gap, 7.2
+            jambs('door reveal', BUNKER, CONCRETE_SHADE, x0, x1, 0, door, -4.0, 2.2)
+            for x, flip in ((x0, False), (x1, True)):  # What the battered wall leaves open beside the porch.
+                corners = [(x, -4.0, 0), (x, at(0), 0), (x, at(head), head), (x, -4.0, head)]
+                quad('wall porch', BUNKER, CONCRETE, *(corners if flip else corners[::-1]))
+            sweep('wall porch', BUNKER, CONCRETE, [(2.2, door), (-4.0, door), (-4.0, head), (at(head), head)], x0, x1)
+            quad('door hazard', hk.HAZARD, (1, 1, 1), (x0, -4.03, door), (x1, -4.03, door), (x1, -4.03, door+.9), (x0, -4.03, door+.9))
+            middle = (x0+x1)/2
+            for p, q in ((x0, middle-.08), (middle+.08, x1)):
+                cuboid('blast door', p, q, 1.2, 2.2, 0, door, MATT, HARD_PLATE, omit='kb')
+                for z in (1.4, 4.4):
+                    cuboid('door rib', p+.5, q-.5, .8, 1.2, z, z+.8, MATT, (.52, .56, .56), omit='k')
+            for x in (x0-1.3, x1+1.3):
+                h.lamp(x, -3.6, 6.4)
+        elif kind == 'vent':
+            cuboid('intake hood', 6.6, W-6.6, -4.9, -2.0, 3.0, 7.0, BUNKER, CONCRETE_SHADE, omit='bk')
+            quad('intake louvre', h.SLATS, (.40, .42, .42), (7.3, -4.93, 3.4), (W-7.3, -4.93, 3.4), (W-7.3, -4.93, 6.4), (7.3, -4.93, 6.4))
+        bunker_storey(STOREY, rng, 'blank' if kind == 'solid' else 'shutters')
+    elif kind == 'slab':
+        for z in (0, STOREY):
+            bunker_storey(z, rng, 'blank')
+        slab(a+1.4, b-1.4, 2.2, LEVEL-2.6, lambda z: -APRON, MATT, HARD_PLATE, 1.0)
+        bolts([(x, z) for x in (a+2.8, b-2.8) for z in (3.7, LEVEL-4.1)], -APRON-1.06, .34)
+        for x in (W/2-4.6, W/2+4.6):
+            cuboid('slab rib', x-.35, x+.35, -APRON-1.4, -APRON-1.0, 3.2, LEVEL-3.6, MATT, (.52, .56, .56), omit='k')
+    else:
+        for z, what in zip((0, STOREY), rng.sample(['shutters', kind], 2)):
+            bunker_storey(z, rng, what)
+    aged('base' if base else 'floor')
+    k.back_wall(W, 0, LEVEL, depth=3.6)
+
+
+def hard_end(rng, base):
+    """A wall's end: a mass of concrete as far out as the buttresses, its collar round it."""
+    foot = [(-5.0, 0), (-4.2, 4.8)] if base else [(-STAND, 0)]
+    sweep('wall corner', BUNKER, CONCRETE, [*foot, (-STAND, LEVEL)], 0, END)
+    sweep('collar', MATT, HARD_PLATE, [(-STAND, LEVEL-2.0), (-STAND-.35, LEVEL-2.0), (-STAND-.35, LEVEL-.6), (-STAND, LEVEL-.6)], 0, END)
+    k.back_wall(END, 0, LEVEL, depth=3.6)
+
+
+def bunker_edge(length=W):
+    """A hardened building's roof edge: a parapet of plate as thick as its walls, embrasures between its lengths, and the
+    buttresses' concrete heads: teeth all round the roof."""
+    sweep('roof beam', BUNKER, CONCRETE_SHADE, [(0, 0), (-STAND-.4, 0), (-STAND-.4, 2.0), (-2.5, 2.4), (3.4, 2.4), (3.4, 0)], 0, length)
+    if length != W:
+        armoured(0, length, -STAND-.4, 4.0, 2.6, 5.4, BUNKER, CONCRETE)
+        return
+    for x0, x1 in ((3.1, 9.2), (14.8, W-3.1)):
+        armoured(x0, x1, -2.5, 3.4, 2.4, 4.4, MATT, HARD_PLATE)
+    armoured(9.2, 14.8, -2.45, 3.4, 2.2, 2.9, MATT, HARD_PLATE)
+    for x0, x1 in ((0, 3.1), (W-3.1, W)):
+        armoured(x0, x1, -STAND-.4, 4.0, 2.6, 5.4, BUNKER, CONCRETE)
+
+
+def hardened():
+    floors, base = ('shutters', 'slab', 'plate', 'vent'), ('plain', 'vent', 'entrance', 'solid')
+    pieces = {**bays('bunker', hard_bay, floors, base), 'bunker-end': lambda rng: hard_end(rng, False), 'bunker-base-end': lambda rng: hard_end(rng, True),
+              'parapet-plain': lambda rng: bunker_edge(), 'parapet-lamps': lambda rng: bunker_edge(), 'parapet-end': lambda rng: bunker_edge(END),
+              'vents': vent_yard(BUNKER, CONCRETE_SHADE, PLATE, BUNKER), 'post': post(BUNKER), 'house': roof.house(BUNKER, hk.RAW, CONCRETE_SHADE, BUNKER),
+              'drains': roof.quiet(BUNKER, roof.ASPHALT)['drains'], 'margin': roof.margin(BUNKER, 3.4, 1.0, walk=0)}
+    return kit({BUNKER: 18.0, CAST: 12.0}, BUNKER, 4.0, 1.0,
+               [('default', 'bunker', (['plain', 'vent', 'plain', 'plain'], ['vent', 'plain', 'plain']), 'entrance', storeys(floors),
+                 roof.layouts('vents', 'post', 'drains', 'house'), 'solid')], pieces)
+
+
+# -- Castle Brian: a habitat built to outlast a siege ------------------------------------------------------
+GUNMETAL = (.44, .47, .52)  # The Castle Brian walls' steel (satin steel in their armour's tone).
+GUN_DARK = (.31, .33, .37)
+PALE = (.76, .80, .84)  # Its concrete, cast in slabs as large as a room.
+SHADE = (.62, .66, .69)
+PLATING = (.38, .41, .46)  # Its armour: painted plate, darker and bluer than the hardened building's.
+BELT = (.64, .67, .71)  # Its roof's armour belt, which the sky lights.
+OUT, LEDGE, GLASS = 3.0, .7, .9  # A hood's lip stands OUT; on it a LEDGE, then a wall battered back. A hall's glass lies GLASS in.
+HOOD = 1.6  # A hood's fascia.
+BEAM = .2  # How far its edge beam lies in over its lip: the ledge on it starts behind.
+RIB = 3.4  # Half a buttress, at each end of a bay.
+PROUD = 4.3  # How far the buttresses and the roof's belt stand out.
+A, B = RIB, W-RIB
 
 
 def strip(z0, z1, rng, shutters=0.0, x0=A, x1=B, y=GLASS, lit=.35, lean=0.0):
@@ -815,170 +1213,186 @@ def strip(z0, z1, rng, shutters=0.0, x0=A, x1=B, y=GLASS, lit=.35, lean=0.0):
             add('mullion', STEEL, GUN_DARK, front+back, [(0, 1, 2, 3), (4, 0, 3, 7), (1, 5, 6, 2)], detail=True)
 
 
-def ribs(base=False, top=LEVEL):
-    """Half a gunmetal rib at each end of the bay: a web and its flange, on the ground a battered concrete buttress under it."""
-    for x0, x1, omit, f0, f1 in ((0, RIB, 'l', 0, RIB+.5), (W-RIB, W, 'r', W-RIB-.5, W)):
-        z0 = 0
-        if base:
-            h.profile_x('wall buttress', [(GLASS, 0), (-5, 0), (-5, .8), (-OUT-.7, STOREY-HOOD), (-OUT-.7, STOREY), (GLASS, STOREY)], x0, x1, FERRO, SHADE)
-            z0 = STOREY
-        cuboid('rib', x0, x1, -OUT-.5, GLASS, z0, top, STEEL, GUNMETAL, omit='bkt'+omit)
-        cuboid('rib flange', f0, f1, -OUT-.7, -OUT-.5, z0, top, STEEL, GUN_DARK, omit='bt'+omit)
+def buttress(base=False):
+    """Half an armoured buttress at each end of the bay, its flank splayed, on the ground on a battered foot."""
+    levels = [(0, 5.0), (.8, 5.0), (STOREY+3, PROUD), (LEVEL, PROUD)] if base else [(0, PROUD), (LEVEL, PROUD)]
+    for side in (0, 1):
+        at = lambda x: W-x if side else x
+        for (z0, y0), (z1, y1) in zip(levels, levels[1:]):
+            for (xa, ya), (xb, yb) in (((0, 0), (RIB-1.0, 0)), ((RIB-1.0, 0), (RIB, 1.0)), ((RIB, 1.0), (RIB, None))):
+                y = lambda out, inset: GLASS if inset is None else -out+inset
+                corners = [(at(xa), y(y0, ya), z0), (at(xb), y(y0, yb), z0), (at(xb), y(y1, yb), z1), (at(xa), y(y1, ya), z1)]
+                quad('buttress', ARMOURED, PLATING, *(corners[::-1] if side else corners))
+    bolts([(x, z) for x in (1.6, W-1.6) for z in (4.5, 13.5)], -PROUD-.02 if not base else -PROUD-.6, .2)
 
 
-def terrace(z, rng, kind='strip', foot=None, gap=None):
-    """One storey of the stepped front: a ledge on the hood below (a planter, where planted), a wall leaning back from it
-    (an upstand of ferrocrete under a band of armoured glass), and over it this storey's hood: a ferrocrete fascia under
-    a gunmetal edge beam. foot: on the ground, a glacis from that far out, open across `gap` (a porch's width)."""
-    top = z+STOREY
-    back = -(OUT-LEDGE)
-    if foot:
-        for a, b in ((A, gap[0]), (gap[1], B)) if gap else ((A, B),):
-            quad('wall glacis', FERRO, PALE, (a, -foot, z), (b, -foot, z), (b, -foot, z+.8), (a, -foot, z+.8))
-            quad('wall glacis', FERRO, PALE, (a, -foot, z+.8), (b, -foot, z+.8), (b, -OUT, top-HOOD), (a, -OUT, top-HOOD))
-    else:
-        head = top-HOOD-.6  # The wall's top, under the hood.
-        at = lambda height: back+(back+IN)*-1*height/(head-z)  # The leaning wall's y that far up it.
-        quad('ledge', CAST, (.80, .80, .77), (A, -OUT+BEAM, z), (B, -OUT+BEAM, z), (B, back, z), (A, back, z))
-        for z0, z1 in ((0, 1.6), (head-z-.5, head-z)):
-            quad('wall upstand', FERRO, PALE, (A, at(z0), z+z0), (B, at(z0), z+z0), (B, at(z1), z+z1), (A, at(z1), z+z1))
-        strip(z+1.6, head-.5, rng, .45 if kind == 'shutter' else .08, y=at(1.6), lean=at(head-z-.5)-at(1.6))
-        quad('hood soffit', CAST, (.55, .55, .53), (A, -IN, head), (B, -IN, head), (B, -OUT+.6, head), (A, -OUT+.6, head))
-        quad('hood soffit', CAST, (.66, .66, .64), (A, -OUT+.6, head), (B, -OUT+.6, head), (B, -OUT, top-HOOD), (A, -OUT, top-HOOD))
-        if kind == 'planted':
-            # A trough on the ledge: plants root .3 under their soil, and a storey's piece keeps to its own 18 units.
-            quad('planter lip', FERRO, SHADE, (A, -OUT+.3, z), (B, -OUT+.3, z), (B, -OUT+.3, z+.4), (A, -OUT+.3, z+.4))
-            quad('planter soil', k.LAWN, k.LAWN_TINT, (A, -OUT+.3, z+.4), (B, -OUT+.3, z+.4), (B, back, z+.4), (A, back, z+.4))
-            k.plants(A+1.2, B-1.2, -OUT+LEDGE/2+.15, z+.4, rng, size=(1.8, 2.6), spacing=2.4)
-    quad('wall hood', FERRO, SHADE, (A, -OUT, top-HOOD), (B, -OUT, top-HOOD), (B, -OUT, top-.5), (A, -OUT, top-.5))
-    cuboid('edge beam', A, B, -OUT-.15, -OUT+BEAM, top-.5, top, STEEL, GUNMETAL, omit='bklr')
-    bolts([(x, top-.25) for x in (3, 7.5, 12, 16.5, 21)], -OUT-.17, .13)
+def hood(top):
+    """The ferrocrete lip over a battered wall, a steel edge on it, its underside in shadow."""
+    head = top-HOOD-.6
+    quad('hood soffit', CAST, (.55, .55, .53), (A, GLASS, head), (B, GLASS, head), (B, -OUT+.6, head), (A, -OUT+.6, head))
+    quad('hood soffit', CAST, (.66, .66, .64), (A, -OUT+.6, head), (B, -OUT+.6, head), (B, -OUT, top-HOOD), (A, -OUT, top-HOOD))
+    lip(top)
+
+
+def lip(top):
+    quad('wall hood', CAST, SHADE, (A, -OUT, top-HOOD), (B, -OUT, top-HOOD), (B, -OUT, top-.5), (A, -OUT, top-.5))
+    cuboid('edge beam', A, B, -OUT-.15, -OUT+BEAM, top-.5, top, ARMOURED, PLATING, omit='bklr')
+
+
+def scarp(z, top, rng, kind):
+    """A battered wall of ferrocrete between two buttresses from z to `top`, blind: no window tells a storey. kind:
+    `blank`; `plates` (two slabs of armour hung on it); `slit` (one narrow slit in a deep armoured hood, for a lookout);
+    `intake` (armoured louvres)."""
+    head = top-HOOD-.6
+    foot, crest = -OUT+LEDGE, .7
+    at = lambda height: foot+(crest-foot)*(height-z)/(head-z)  # The leaning wall's y at a height.
+    quad('ledge', CAST, (.80, .80, .77), (A, -OUT+BEAM, z), (B, -OUT+BEAM, z), (B, foot, z), (A, foot, z))
+    quad('wall scarp', CAST, PALE, (A, foot, z), (B, foot, z), (B, at(head), head), (A, at(head), head))
+    middle = (z+head)/2
+    if kind == 'plates':
+        for x0, x1 in ((A+.9, W/2-.35), (W/2+.35, B-.9)):
+            slab(x0, x1, z+1.6, head-1.2, at, ARMOURED, PLATING)
+            for height in (z+3.1, head-2.7):
+                bolts([(x0+1.4, height), (x1-1.4, height)], at(height)-.96, .34)
+    elif kind == 'slit':
+        x0, x1, y = 6.6, W-6.6, foot-.2
+        z0, z1 = middle-1.9, middle+1.9
+        h.profile_x('slit hood', [(crest, z1+.6), (y+.8, z1+.6), (y, z1), (y, middle+.55), (crest, middle+.55)], x0, x1, ARMOURED, PLATING)
+        h.profile_x('slit sill', [(crest, z0), (y+.4, z0), (y, z0+.5), (y, middle-.55), (crest, middle-.55)], x0, x1, ARMOURED, PLATING)
+        for a, b in ((x0, x0+1.1), (x1-1.1, x1)):
+            cuboid('slit cheek', a, b, y+.05, crest, middle-.55, middle+.55, ARMOURED, PLATING, omit='bkt')
+        pane(x0+1.1, x1-1.1, middle-.55, middle+.55, y+1.3, rng, .3)
+    elif kind == 'intake':
+        x0, x1, y = 5.8, W-5.8, foot-.3
+        h.profile_x('intake hood', [(crest, middle+3.6), (y+1.6, middle+3.6), (y, middle+2.6), (y, middle-3.0), (crest, middle-3.0)], x0, x1, ARMOURED, PLATING)
+        for i in range(4):
+            z0 = middle-2.6+1.3*i
+            quad('intake louvre', h.SLATS, (.40, .42, .46), (x0+.9, y-.05, z0), (x1-.9, y-.05, z0), (x1-.9, y-.05, z0+1.0), (x0+.9, y-.05, z0+1.0))
+    hood(top)
+
+
+def glacis(gap=None):
+    """The lowest storey: a blank battered foot, open across `gap` (a porch's width)."""
+    for a, b in ((A, gap[0]), (gap[1], B)) if gap else ((A, B),):
+        quad('wall glacis', CAST, PALE, (a, -5.0, 0), (b, -5.0, 0), (b, -5.0, .8), (a, -5.0, .8))
+        quad('wall glacis', CAST, PALE, (a, -5.0, .8), (b, -5.0, .8), (b, -OUT, STOREY-HOOD), (a, -OUT, STOREY-HOOD))
+    lip(STOREY)
 
 
 def tower(rng, base):
     """A stair core in place of the terraces: a tower's sheer face between the ribs, a slit of glass up it."""
     y = -OUT-.3
     for x0, x1 in ((A, 10.2), (13.8, B)):
-        quad('wall tower', FERRO, PALE, (x0, y, 0), (x1, y, 0), (x1, y, LEVEL), (x0, y, LEVEL))
+        quad('wall tower', CAST, PALE, (x0, y, 0), (x1, y, 0), (x1, y, LEVEL), (x0, y, LEVEL))
     z0 = 8.4 if base else 0
     for x in (10.2, 13.8):
-        quad('tower reveal', FERRO, SHADE, *((x, y, z0), (x, y+1.2, z0), (x, y+1.2, LEVEL), (x, y, LEVEL))[::1 if x < 12 else -1])
+        quad('tower reveal', CAST, SHADE, *((x, y, z0), (x, y+1.2, z0), (x, y+1.2, LEVEL), (x, y, LEVEL))[::1 if x < 12 else -1])
         cuboid('slit frame', x-.25, x+.25, y-.2, y, z0, LEVEL, STEEL, GUNMETAL, omit='bkt', detail=True)
+    # The levels over and under it can be scarps, which stand further in.
+    quad('tower top', CAST, SHADE, (A, y, LEVEL), (B, y, LEVEL), (B, -OUT+LEDGE, LEVEL), (A, -OUT+LEDGE, LEVEL))
+    quad('slit sill', CAST, SHADE, (10.2, y, z0), (13.8, y, z0), (13.8, y+1.2, z0), (10.2, y+1.2, z0))
     count = 2 if base else 3
     for i in range(count):
         a, b = z0+(LEVEL-z0)*i/count, z0+(LEVEL-z0)*(i+1)/count
-        quad('stair glass', h.PALE_GLASS, LOBBY, (10.2, y+1.2, a), (13.8, y+1.2, a), (13.8, y+1.2, b), (10.2, y+1.2, b), light='night')
+        pane(10.2, 13.8, a, b, y+1.2, rng, .2)
         if i:
             cuboid('slit transom', 10.2, 13.8, y+.9, y+1.2, a-.15, a+.15, STEEL, GUN_DARK, omit='klr', detail=True)
     if base:
-        quad('wall tower', FERRO, PALE, (10.2, y, 7.6), (13.8, y, 7.6), (13.8, y, 8.4), (10.2, y, 8.4))
-        quad('blast door', hk.ARMOUR, (1, 1, 1), (10.2, y+.5, 0), (13.8, y+.5, 0), (13.8, y+.5, 7.6), (10.2, y+.5, 7.6))
-        quad('door hazard', hk.HAZARD, (1, 1, 1), (10.2, y-.02, 7.6), (13.8, y-.02, 7.6), (13.8, y-.02, 8.4), (10.2, y-.02, 8.4), detail=True)
-        for x in (10.2, 13.8):
-            quad('tower reveal', FERRO, SHADE, *((x, y, 0), (x, y+.5, 0), (x, y+.5, 7.6), (x, y, 7.6))[::1 if x < 12 else -1])
-        hk.work_light(12, 9.4, y-.02)
+        quad('wall tower', CAST, PALE, (10.2, y, 0), (13.8, y, 0), (13.8, y, z0), (10.2, y, z0))
+
+
+GATE = 4.6, W-4.6  # The porch's width, open in the glacis.
 
 
 def portal(rng):
-    """The way in: a ferrocrete porch standing out of the glacis, a lit hall deep in its mouth under a gunmetal lintel."""
-    x0, x1, y, top = 5.5, 18.5, -5.0, STOREY-HOOD
-    a, b, head = 7.6, 16.4, 6.0
+    """The way in: a porch of concrete standing out of the glacis, two leaves of armour deep in its mouth under a lintel as
+    thick as they are."""
+    (x0, x1), y, top = GATE, -5.0, STOREY-HOOD
+    a, b, head, deep = 6.8, W-6.8, 6.0, -.8
     for p, q, r, s in (((x0, 0), (a, 0), (a, top), (x0, top)), ((b, 0), (x1, 0), (x1, top), (b, top)), ((a, head), (b, head), (b, top), (a, top))):
-        quad('wall porch', FERRO, PALE, *((x, y, z) for x, z in (p, q, r, s)))
+        quad('wall porch', CAST, PALE, *((x, y, z) for x, z in (p, q, r, s)))
     for x, flip in ((x0, False), (x1, True)):
         corners = [(x, y, 0), (x, -OUT+2.2, 0), (x, -OUT+.2, top), (x, y, top)]
-        quad('wall porch', FERRO, SHADE, *(corners if flip else corners[::-1]))
-    quad('porch top', CAST, (.80, .80, .77), (x0, y, top), (x1, y, top), (x1, -OUT, top), (x0, -OUT, top))
-    for x, flip in ((a, True), (b, False)):
-        corners = [(x, y, 0), (x, GLASS, 0), (x, GLASS, head), (x, y, head)]
-        quad('porch reveal', FERRO, SHADE, *(corners if flip else corners[::-1]))
-    quad('porch soffit', CAST, (.55, .55, .53), (a, GLASS, head), (b, GLASS, head), (b, y, head), (a, y, head))
-    quad('porch floor', CAST, KERB, (a, y, .12), (b, y, .12), (b, GLASS, .12), (a, GLASS, .12))
-    lobby((GLASS, a, b, .12, head, True))
-    cuboid('lintel', a-.6, b+.6, y-.2, y, head, head+1.1, STEEL, GUNMETAL, omit='k')
-    bolts([(x, head+.55) for x in (8, 10, 12, 14, 16)], y-.22)
+        quad('wall porch', CAST, SHADE, *(corners if flip else corners[::-1]))
+    quad('porch top', CAST, SHADE, (x0, y, top), (x1, y, top), (x1, -OUT, top), (x0, -OUT, top))
+    jambs('porch reveal', CAST, SHADE, a, b, 0, head, y, deep)
+    quad('porch floor', CAST, KERB, (a, y, .12), (b, y, .12), (b, deep, .12), (a, deep, .12))
+    h.profile_x('lintel', [(-OUT, head), (y-1.6, head), (y-1.6, head+1.3), (y-.4, head+2.4), (-OUT, head+2.4)], a-1.4, b+1.4, ARMOURED, PLATING)
+    quad('door hazard', hk.HAZARD, (1, 1, 1), (a, y-1.64, head+.2), (b, y-1.64, head+.2), (b, y-1.64, head+1.1), (a, y-1.64, head+1.1))
+    for p, q in ((a, W/2-.1), (W/2+.1, b)):
+        cuboid('blast door', p, q, deep-.8, deep, .12, head, ARMOURED, PLATING, omit='kb')
+        for z in (1.0, 3.8):
+            cuboid('door rib', p+.6, q-.6, deep-1.2, deep-.8, z, z+1.2, ARMOURED, BELT, omit='k')
     for x in (a-1.1, b+1.1):
         h.lamp(x, y, 4.8)
 
 
 def castle_bay(rng, kind, base):
-    """Two storeys of the stepped front between two ribs. kind: `strip`, `shutter` (steel shutters across some of its
-    glass), `planted` (its upper ledge a planter), `garden` (both ledges), `core` (a stair tower); on the ground `glacis` (the lower storey a
-    blank battered foot), `louvre` (an armoured vent in it), `entrance` (the portal)."""
-    ribs(base)
+    """A level of the fortress's front between two buttresses: scarp's kinds and `core` (a stair tower); on the ground
+    `glacis` (a blank battered foot), `louvre` (an armoured vent in it), `entrance` (the portal)."""
+    buttress(base)
     if kind == 'core':
         tower(rng, base)
+    elif base:
+        glacis(GATE if kind == 'entrance' else None)
+        if kind == 'entrance':
+            portal(rng)
+        elif kind == 'louvre':
+            cuboid('vent hood', 6, 18, -5.0, -3.0, 2.4, 6.4, ARMOURED, PLATING, omit='bk')
+            quad('vent louvre', h.SLATS, (.42, .45, .50), (6.6, -5.03, 3.0), (17.4, -5.03, 3.0), (17.4, -5.03, 5.8), (6.6, -5.03, 5.8))
+        scarp(STOREY, LEVEL, rng, 'blank')
     else:
-        if base:
-            terrace(0, rng, foot=5.0, gap=(5.5, 18.5) if kind == 'entrance' else None)
-            if kind == 'entrance':
-                portal(rng)
-            elif kind == 'louvre':
-                cuboid('vent hood', 6, 18, -5.0, -3.0, 2.4, 6.4, FERRO, SHADE, omit='bk')
-                quad('vent louvre', h.SLATS, (.42, .45, .50), (6.6, -5.03, 3.0), (17.4, -5.03, 3.0), (17.4, -5.03, 5.8), (6.6, -5.03, 5.8))
-                cuboid('vent frame', 6.3, 17.7, -5.12, -5.0, 2.7, 6.1, STEEL, GUNMETAL, omit='k', detail=True)
-        else:
-            terrace(0, rng, {'shutter': 'shutter', 'garden': 'planted'}.get(kind, 'strip'))
-        terrace(STOREY, rng, {'shutter': 'shutter', 'planted': 'planted', 'garden': 'planted'}.get(kind, 'strip'))
+        scarp(0, LEVEL, rng, kind)
+    aged('base' if base else 'floor')
     k.back_wall(W, 0, LEVEL, depth=3.0)
 
 
-def castle_end(rng, base, top=LEVEL):
-    """A wall's end: a pier of ferrocrete as far out as the ribs, steel at its edges; on the ground it stands battered,
-    on the roof (`top`) it stands on as a stub."""
-    front = -OUT-.5
-    if base:
-        h.profile_x('wall pier', [(GLASS, 0), (-5, 0), (-5, .8), (front, STOREY-HOOD), (front, top), (GLASS, top)], 0, END, FERRO, PALE)
-    else:
-        cuboid('wall pier', 0, END, front, GLASS, 0, top, FERRO, PALE, omit='bk'+('t' if top == LEVEL else ''))
-    for x0, x1 in ((0, 1.2), (END-1.2, END)):
-        cuboid('pier edge', x0, x1, front-.2, front, STOREY if base else 0, top, STEEL, GUNMETAL, omit='bkt')
-    if top != LEVEL:
-        cuboid('pier cap', -.0, END, front-.2, GLASS+.2, top, top+.5, STEEL, GUN_DARK, omit='b')
-    else:
-        k.back_wall(END, 0, LEVEL, depth=3.0)
+def castle_end(rng, base):
+    """A wall's end: a mass of armour as far out as the buttresses, from its battered foot to the roof."""
+    foot = [(-5, 0), (-5, .8), (-PROUD, STOREY+3)] if base else [(-PROUD, 0)]
+    h.profile_x('corner armour', [(GLASS, 0), *foot, (-PROUD, LEVEL), (GLASS, LEVEL)], 0, END, ARMOURED, PLATING)
+    k.back_wall(END, 0, LEVEL, depth=3.0)
 
 
-def exo_end(rng, base, top=LEVEL):
-    """A wall's end: ferrocrete between two columns, the beams across it."""
-    for x0, x1 in ((0, 2.0), (END-2.0, END)):
-        cuboid('column', x0, x1, -1.6, 0, 0, top, STEEL, GUNMETAL, omit='bk'+('t' if top == LEVEL else ''))
-        cuboid('column flange', x0, x1, -1.9, -1.6, 0, top, STEEL, GUN_DARK, omit='bk'+('t' if top == LEVEL else ''))
-    if top == LEVEL:
-        k.facade('wall ferrocrete', [], 0, LEVEL, length=END, colour=PALE, du=6, dv=4.5, key=FERRO)
-        for z0, z1 in ((LEVEL-1.5, LEVEL), (STOREY-.6, STOREY+.3)):
-            cuboid('beam', 2.0, END-2.0, -1.3, 0, z0, z1, STEEL, GUNMETAL, omit='klr')
-        k.back_wall(END, 0, LEVEL, depth=3.0)
-    else:
-        cuboid('edge beam', 2.0, END-2.0, -1.3, .6, 0, 2.0, STEEL, GUNMETAL, omit='blr')
-        cuboid('edge beam flange', 0, END, -1.9, .6, top-.4, top, STEEL, GUN_DARK, omit='b')
+def belt(length):
+    """The roof's edge: one belt of armour round the whole building in two steps, each sloped in, unbroken so that it
+    tells the fortress from above (the hardened building's has gaps between its blocks), a broader shoulder at each corner."""
+    if length != W:
+        h.profile_x('belt foot', [(0, 0), (-PROUD-.6, 0), (-PROUD-.6, 2.4), (0, 2.4)], 0, length, ARMOURED, PLATING)
+        h.profile_x('belt', [(-PROUD-.6, 2.4), (-PROUD-.6, 4.0), (-2.7, 6.0), (4.6, 6.0), (8.0, .2), (0, .2)], 0, length, CAST, BELT)
+        return
+    sweep('belt foot', ARMOURED, PLATING, [(0, 0), (-PROUD, 0), (-PROUD, 2.4)], 0, length)
+    sweep('belt', CAST, BELT, [(-PROUD, 2.4), (-2.9, 3.7), (-1.3, 3.7), (-.3, 5.8), (2.2, 5.8), (4.4, .2)], 0, length)
 
 
 def castle_parapet(rng, kind):
-    """The roof's edge: the last hood's ledge and a leaning parapet under a steel coping, the ribs standing through it."""
-    back = -(OUT-LEDGE)
-    quad('ledge', CAST, (.80, .80, .77), (A, -OUT+BEAM, 0), (B, -OUT+BEAM, 0), (B, back, 0), (A, back, 0))
-    quad('wall upstand', FERRO, PALE, (A, back, 0), (B, back, 0), (B, back+.4, 3.0), (A, back+.4, 3.0))
-    cuboid('coping', A, B, back+.2, .5, 3.0, 3.4, STEEL, GUNMETAL, omit='blr')
-    quad('parapet back', FERRO, SHADE, (B, .3, .2), (A, .3, .2), (A, .3, 3.0), (B, .3, 3.0))
-    ribs(top=4.0)
-    for x0, x1 in ((0, RIB+.5), (W-RIB-.5, W)):
-        quad('rib cap', STEEL, GUN_DARK, (x0, -OUT-.7, 4.0), (x1, -OUT-.7, 4.0), (x1, GLASS, 4.0), (x0, GLASS, 4.0))
+    belt(W)
+    bolts([(x, 1.2) for x in range(2, 24, 4)], -PROUD-.02, .22)
     if kind == 'lamps':
         for x in (6, 18):
-            hk.work_light(x, 1.6, back+.1)
+            hk.work_light(x, 1.2, -PROUD-.05)
+
+
+def exo_end(rng, base):
+    """A wall's end: ferrocrete between two columns, the beams across it."""
+    for x0, x1 in ((0, 2.4), (END-2.4, END)):
+        cuboid('column', x0, x1, -3.4, 0, 0, LEVEL, ARMOURED, PLATING, omit='bkt')
+    k.facade('wall ferrocrete', [], 0, LEVEL, length=END, colour=PALE, du=6, dv=4.5, key=CAST)
+    for z0, z1 in ((LEVEL-1.5, LEVEL), (STOREY-.6, STOREY+.3)):
+        cuboid('beam', 2.4, END-2.4, -1.3, 0, z0, z1, STEEL, GUNMETAL, omit='klr')
+    k.back_wall(END, 0, LEVEL, depth=3.0)
 
 
 # The exoskeleton: ferrocrete walls inside a frame of gunmetal columns, beams and braces.
-COLUMN = 1.0  # Half a column, at each end of a bay.
+COLUMN = 2.4  # Half a column, at each end of a bay.
 
 
-def frame(base=False, top=LEVEL):
+def frame(base=False):
     for x0, x1, omit, f0, f1 in ((0, COLUMN, 'l', 0, COLUMN+.5), (W-COLUMN, W, 'r', W-COLUMN-.5, W)):
-        cuboid('column', x0, x1, -1.6, 0, 0, top, STEEL, GUNMETAL, omit='bkt'+omit)
-        cuboid('column flange', f0, f1, -1.9, -1.6, 0, top, STEEL, GUN_DARK, omit='bt'+omit)
+        cuboid('column', x0, x1, -3.0, 0, 0, LEVEL, ARMOURED, PLATING, omit='bkt'+omit)
+        cuboid('column flange', f0, f1, -3.4, -3.0, 0, LEVEL, ARMOURED, PLATING, omit='bt'+omit)
         if base:
-            c.extrude('column boot', [(1.9, 0), (3.0, 0), (1.9, 3.4)], k.front, f0, f1, STEEL, GUN_DARK)
+            c.extrude('column boot', [(3.4, 0), (4.8, 0), (3.4, 4.6)], k.front, f0, f1, ARMOURED, PLATING)
 
 
 def beam(z0, z1, out=1.3):
@@ -1007,25 +1421,25 @@ def brace(rising, z0=.8, z1=LEVEL-2.3):
 
 
 def band(z0, z1, rng, shutters):
-    """A band of glass deep in the ferrocrete, armoured louvres over some of it."""
-    k.recess('band', 2.8, 21.2, z0, z1, 1.0, SHADE, FERRO)
+    """A band deep in the ferrocrete behind armoured louvres, the odd pane of it open."""
+    k.recess('band', 2.8, 21.2, z0, z1, 1.0, SHADE, CAST)
     strip(z0, z1, rng, shutters, 2.8, 21.2, .95, .4)
 
 
 def vault_door(rng):
     """A round vault door in a ferrocrete portal, its steel collar bolted on."""
     cx, cz, r, y = 12, 4.6, 3.7, -1.3
-    cuboid('wall portal', 5.6, 18.4, y, 0, 0, 9.6, FERRO, PALE, omit='bk')
+    cuboid('wall portal', 5.6, 18.4, y, 0, 0, 9.6, CAST, PALE, omit='bk')
     ring = [(math.cos(math.tau*i/16), math.sin(math.tau*i/16)) for i in range(16)]
     for i, (p, q) in enumerate(zip(ring, ring[1:]+ring[:1])):
         outer, inner = [(cx+(r+.8)*s, cz+(r+.8)*t) for s, t in (p, q)], [(cx+r*s, cz+r*t) for s, t in (p, q)]
         quad('door collar', STEEL, GUNMETAL, (outer[0][0], y-.25, outer[0][1]), (outer[1][0], y-.25, outer[1][1]),
              (inner[1][0], y-.25, inner[1][1]), (inner[0][0], y-.25, inner[0][1]))
         quad('door collar', STEEL, GUN_DARK, (inner[0][0], y-.25, inner[0][1]), (inner[1][0], y-.25, inner[1][1]),
-             (inner[1][0], y+.3, inner[1][1]), (inner[0][0], y+.3, inner[0][1]))
-    add('vault door', hk.ARMOUR, (1, 1, 1), [(cx+r*s, y+.3, cz+r*t) for s, t in ring], [tuple(range(16))])
-    h.disc('door boss', cx, y+.22, cz, 1.2, '-y', STEEL, GUNMETAL, 10)
-    cuboid('door bar', cx-r+.5, cx+r-.5, y+.1, y+.3, cz-.25, cz+.25, STEEL, GUN_DARK, omit='k', detail=True)
+             (inner[1][0], y-.05, inner[1][1]), (inner[0][0], y-.05, inner[0][1]))
+    add('vault door', hk.ARMOUR, (1, 1, 1), [(cx+r*s, y-.05, cz+r*t) for s, t in ring], [tuple(range(16))])
+    h.disc('door boss', cx, y-.2, cz, 1.2, '-y', STEEL, GUNMETAL, 10)
+    cuboid('door bar', cx-r+.5, cx+r-.5, y-.17, y-.05, cz-.25, cz+.25, STEEL, GUN_DARK, omit='k', detail=True)
     bolts([(cx+(r+.4)*s, cz+(r+.4)*t) for s, t in ring[::2]], y-.27)
     for x in (cx-r-1.4, cx+r+1.4):
         h.lamp(x, y, 7.4)
@@ -1033,12 +1447,13 @@ def vault_door(rng):
 
 def exo_bay(rng, kind, base):
     """Two storeys inside the frame: bands of glass in ferrocrete behind the columns and beams. kind: `frame`, `shutter`,
-    `brace-up` and `brace-down`; on the ground `plinth` (a blank lower storey over a battered foot), `vault` (the door)."""
+    `brace-up` and `brace-down`; on the ground `plinth` (a blank lower storey over a battered foot), `vault` (the door), `solid` (the
+    plinth without its glass, against a slope)."""
     frame(base)
-    k.facade('wall ferrocrete', [(2.8, 21.2, 11.4, 15.4)]+([] if base else [(2.8, 21.2, 2.4, 6.4)]), 0, LEVEL, colour=PALE, du=4, dv=4.5, key=FERRO, amount=.7)
-    band(11.4, 15.4, rng, .35 if kind == 'shutter' else .12)
-    if not base:
-        band(2.4, 6.4, rng, .35 if kind == 'shutter' else .12)
+    bands = () if kind == 'solid' else ((11.4, 15.4),) if base else ((11.4, 15.4), (2.4, 6.4))
+    k.facade('wall ferrocrete', [(2.8, 21.2, *span) for span in bands], 0, LEVEL, colour=PALE, du=4, dv=4.5, key=CAST, amount=.7)
+    for z0, z1 in bands:
+        band(z0, z1, rng, 1.0 if kind == 'shutter' else .88)
     beam(LEVEL-1.5, LEVEL)
     beam(STOREY-.6, STOREY+.3, 1.0)
     if kind in ('brace-up', 'brace-down'):
@@ -1047,86 +1462,81 @@ def exo_bay(rng, kind, base):
         if kind == 'vault':
             vault_door(rng)
         else:
-            c.extrude('wall plinth', [(0, 0), (2.4, 0), (1.9, .8), (0, 3.4)], k.front, COLUMN+.5, W-COLUMN-.5, FERRO, SHADE)
+            c.extrude('wall plinth', [(0, 0), (2.4, 0), (1.9, .8), (0, 3.4)], k.front, COLUMN+.5, W-COLUMN-.5, CAST, SHADE)
+    aged('base' if base else 'floor')
     k.back_wall(W, 0, LEVEL, depth=3.0)
 
 
-def exo_edge(rng, kind):
-    """The roof's edge: the columns' heads under a gunmetal edge beam."""
-    frame(top=2.4)
-    cuboid('edge beam', COLUMN, W-COLUMN, -1.3, .6, 0, 2.0, STEEL, GUNMETAL, omit='blr')
-    cuboid('edge beam flange', 0, W, -1.9, .6, 2.0, 2.4, STEEL, GUN_DARK, omit='blr')
-    bolts([(x, 1.0) for x in (4, 8, 12, 16, 20)], -1.32)
-    if kind == 'lamps':
-        for x in (6, 18):
-            hk.work_light(x, .9, -1.34)
+def blast_hatch(rng):
+    """A missile or lift shaft's lid: two leaves of armour in a frame, hazard stripes where they part."""
+    x1, y0, y1 = 11, -5.5, 9.5
+    for a, b, c0, c1 in ((-x1, x1, y0, y0+1.6), (-x1, x1, y1-1.6, y1), (-x1, -x1+1.6, y0+1.6, y1-1.6), (x1-1.6, x1, y0+1.6, y1-1.6)):
+        roof.inside((a, c0), (b, c1))
+        cuboid('hatch frame', a, b, c0, c1, 0, 1.1, ARMOURED, BELT, omit='b')
+    for sx in (-1, 1):
+        a, b = sorted((sx*.25, sx*(x1-1.6)))
+        cuboid('hatch leaf', a, b, y0+1.6, y1-1.6, 0, .6, ARMOURED, PLATING, omit='b')
+        for y in (y0+3.4, (y0+y1)/2, y1-3.4):
+            cuboid('hatch rib', a+.9, b-.9, y-.4, y+.4, .6, 1.0, ARMOURED, BELT, omit='b')
+        a, b = sorted((sx*.3, sx*1.5))
+        h.deck('hatch hazard', a, b, y0+1.7, y1-1.7, .64, hk.HAZARD, (1, 1, 1))
+        for y in (y0+3.4, y1-3.4):
+            cuboid('hatch ram', *sorted((sx*x1, sx*(x1+2.2))), y-.9, y+.9, 0, 1.6, STEEL, GUN_DARK, omit='b')
 
 
-def cowl_yard(rng):
+def silo(rng):
+    """A round shaft under a lid of armour segments, bolted into its collar."""
+    y = 3.0
+    ring = lambda r, z, turn=0: [(r*math.cos(math.tau*(i+turn)/12), y+r*math.sin(math.tau*(i+turn)/12), z) for i in range(12)]
+    for r0, r1, z0, z1, key, colour in ((9.6, 8.8, 0, 1.4, ARMOURED, BELT), (7.4, 6.6, 1.4, 2.2, ARMOURED, PLATING)):
+        add('silo collar', key, colour, ring(r0, z0)+ring(r1, z1), [(i, (i+1) % 12, 12+(i+1) % 12, 12+i) for i in range(12)]+[tuple(range(12, 24))])
+    for i in range(6):
+        t = math.tau*(i+.5)/6
+        dx, dy, sx, sy = math.cos(t), math.sin(t), -math.sin(t)*.32, math.cos(t)*.32
+        low, high = [[(dx*r+s*sx, y+dy*r+s*sy, z) for r, s in ((1.6, -1), (6.4, -1), (6.4, 1), (1.6, 1))] for z in (2.2, 2.7)]
+        add('silo rib', ARMOURED, BELT, low+high, [(4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
+    disc('silo boss', 0, y, 2.75, 1.7, 'z', ARMOURED, BELT, 10)
+    for i in range(12):
+        x, v, z = ring(8.1, 1.45, .5)[i]
+        disc('silo bolt', x, v, z, .32, 'z', STEEL, GUN_DARK, 6, detail=True)
+
+
+def cowl_yard(deck):
     """Three armoured vents on one plinth, their main in front of them."""
-    cuboid('plinth', -15.2, 15.2, 1.6, 13.4, 0, 1.0, FERRO, SHADE, omit='b')
-    for x in (-10, 0, 10):
-        cuboid('vent block', x-3.6, x+3.6, 4.6, 12.0, 1.0, 4.2, h.SLATS, (.42, .45, .50), omit='bt')
-        cowl('vent cowl', x, 8.3, 4.2, 4.4, 1.6, STEEL, GUNMETAL, depth=1.03)
-    cuboid('vent main', -14, 14, 2.4, 3.8, 1.0, 2.6, STEEL, GUN_DARK, omit='b')
-    roof.stain(rng, roof.ASPHALT, -4, -4, 10, .66)
-
-
-def garden_court(rng):
-    """The terraces' planting on the roof: planters of ferrocrete round a paved court."""
-    roof.lying('court', roof.PAVERS, (.96, .96, .95), -9.6, 9.6, -9, 8.2)
-    for x0, x1, y0, y1 in ((-14, 14, 8.4, 13.6), (-14, -9.8, -7, 8.4), (9.8, 14, -7, 8.4)):
-        roof.inside((x0, y0), (x1, y1))
-        cuboid('wall planter', x0, x1, y0, y1, 0, 2.0, FERRO, SHADE, omit='b')
-        quad('planter soil', k.LAWN, k.LAWN_TINT, (x0+.6, y0+.6, 2.1), (x1-.6, y0+.6, 2.1), (x1-.6, y1-.6, 2.1), (x0+.6, y1-.6, 2.1))
-    k.plants(-12, 12, 11, 2.0, rng, size=(2.8, 4.2), spacing=3.4)
-    for y in (-6, 5):
-        cuboid('bench', -8.4, -6.6, y-2.6, y+2.6, 0, 1.1, FERRO, PALE, omit='b')
+    def build(rng):
+        cuboid('plinth', -15.2, 15.2, 1.6, 13.4, 0, 1.0, CAST, SHADE, omit='b')
+        for x in (-10, 0, 10):
+            cuboid('vent block', x-3.6, x+3.6, 4.6, 12.0, 1.0, 4.2, h.SLATS, (.42, .45, .50), omit='bt')
+            cowl('vent cowl', x, 8.3, 4.2, 4.4, 1.6, ARMOURED, BELT, depth=1.03)
+        cuboid('vent main', -14, 14, 2.4, 3.8, 1.0, 2.6, ARMOURED, PLATING, omit='b')
+        roof.stain(rng, deck, -4, -4, 10, .66)
+    return build
 
 
 def castle_brian():
-    terraces, frames = ('strip', 'shutter', 'planted', 'garden'), ('frame', 'shutter', 'brace-up', 'brace-down')
+    scarps, frames = ('blank', 'plates', 'slit', 'plates', 'intake'), ('frame', 'shutter', 'brace-up', 'brace-down')
     pieces = {
-        **{f'terrace-{kind}{twin}': (lambda rng, kind=kind: castle_bay(rng, kind, False)) for kind in terraces for twin in ('', TWIN)},
-        'terrace-core': lambda rng: castle_bay(rng, 'core', False),
-        **{f'terrace-base-{kind}': (lambda rng, kind=kind: castle_bay(rng, kind, True)) for kind in ('glacis', 'louvre', 'entrance', 'core')},
-        **{f'parapet-{kind}': (lambda rng, kind=kind: castle_parapet(rng, kind)) for kind in ('plain', 'lamps')},
-        **{f'frame-{kind}{twin}': (lambda rng, kind=kind: exo_bay(rng, kind, False)) for kind in frames for twin in ('', TWIN)},
-        **{f'frame-base-{kind}': (lambda rng, kind=kind: exo_bay(rng, kind, True)) for kind in ('plinth', 'vault', 'brace-up', 'brace-down')},
-        **{f'edge-{kind}': (lambda rng, kind=kind: exo_edge(rng, kind)) for kind in ('plain', 'lamps')},
+        **bays('terrace', castle_bay, (*scarps, 'core'), ('glacis', 'louvre', 'entrance', 'core')),
+        **bays('frame', exo_bay, frames, ('plinth', 'vault', 'brace-up', 'brace-down', 'solid')),
+        **{f'parapet-{kind}': (lambda rng, kind=kind: castle_parapet(rng, kind)) for kind in ('plain', 'lamps')}, 'parapet-end': lambda rng: belt(END),
         'terrace-end': lambda rng: castle_end(rng, False), 'terrace-base-end': lambda rng: castle_end(rng, True),
-        'parapet-end': lambda rng: castle_end(rng, False, 4.0),
-        'frame-end': lambda rng: exo_end(rng, False), 'frame-base-end': lambda rng: exo_end(rng, True), 'edge-end': lambda rng: exo_end(rng, False, 2.4),
-        'cowls': cowl_yard, 'court': garden_court, 'yard': roof.yard(roof.ASPHALT, unit=(.46, .49, .54), big=True),
-        'house': roof.house(FERRO, PALE, SHADE, roof.ASPHALT), **roof.quiet(roof.ASPHALT, roof.GRAVEL),
-        'margin': roof.margin(roof.ASPHALT, .5, .3),
+        'frame-end': lambda rng: exo_end(rng, False), 'frame-base-end': lambda rng: exo_end(rng, True),
+        'cowls': cowl_yard(SLABS), 'hatch': blast_hatch, 'silo': silo, 'drains': roof.quiet(SLABS, BUNKER)['drains'],
+        'margin': roof.margin(SLABS, 4.4, .3, walk=0),
     }
-    planar = {FERRO: 18.0, CAST: 12.0}
-    slab = {'material': roof.ASPHALT, 'repeat': roof.DECKS[roof.ASPHALT], 'inset': k.OFF_WALL, 'heights': [.3], 'aviationLights': True}
-    roofs = {'parapet': {**slab, 'runs': [edged(k.run(['parapet-plain', 'parapet-lamps', 'parapet-plain'], planar, None, 'parapet-end', margin=MARGIN))]},
-             'edge': {**slab, 'runs': [edged(k.run(['edge-plain', 'edge-lamps', 'edge-plain'], planar, None, 'edge-end', margin=MARGIN))]}}
-    run = lambda prefix, bays, entrance=None: k.run([prefix+bay for bay in bays], planar, entrance and prefix+entrance, prefix+'end', margin=MARGIN)
-    common = {'lone': k.LONE, 'bandEnd': 1.75, 'varyBays': True, 'floors': {'material': CAST, 'repeat': 12.0, 'inset': 3.0, 'heights': [0.05]},
-              'sidewalk': {'material': SIDEWALK, 'repeat': 12.0, 'width': 5.0, 'kerb': .25}}
-    variants = [
-        {'name': 'terraces', 'roof': 'parapet', **common,
-         'fittings': roof.layouts('court', 'section', 'cowls', 'drains', 'house'),
-         'base': [run('terrace-base-', ['glacis', 'louvre', 'glacis', 'core'], 'entrance'), run('terrace-base-', ['louvre', 'glacis', 'glacis'], 'entrance')],
-         'floor': [run('terrace-', [*bays, 'core'] if i % 2 else bays) for i, bays in enumerate(storeys(terraces))]},
-        {'name': 'exoskeleton', 'roof': 'edge', **common,
-         'fittings': roof.layouts('yard', 'section', 'cowls', 'drains'),
-         'base': [run('frame-base-', ['plinth', 'brace-up', 'plinth', 'brace-down'], 'vault'), run('frame-base-', ['brace-down', 'plinth', 'brace-up', 'plinth'], 'vault')],
-         'floor': [run('frame-', bays) for bays in storeys(frames)]},
-    ]
-    return pieces, roofs, variants
+    return kit({CAST: 18.0}, SLABS, 3.0, .3, [
+        ('terraces', 'terrace', (['glacis', 'louvre', 'glacis', 'core'], ['louvre', 'glacis', 'glacis']), 'entrance',
+         [[*run, 'core'] if i % 2 else run for i, run in enumerate(storeys(scarps))], roof.layouts('hatch', 'cowls', 'silo', 'drains'), 'glacis'),
+        ('exoskeleton', 'frame', (['plinth', 'brace-up', 'plinth', 'brace-down'], ['brace-down', 'plinth', 'brace-up', 'plinth']), 'vault',
+         storeys(frames), roof.layouts('silo', 'cowls', 'hatch', 'drains'), 'solid')], pieces, corner=END)
 
 
-KITS = {'civilian': civilian, 'castle-brian': castle_brian}
+KITS = {'civilian': civilian, 'medium': medium, 'heavy': heavy, 'hard': hardened, 'castle-brian': castle_brian}
 
 # -- Light: its walls are hand-made art (art/building_light_00.glb); this builds what stands on its roofs --------
 LIGHT_ROOF = {'margin': roof.margin(roof.GRAVEL, 0, 1.0), 'yard': roof.yard(roof.GRAVEL), 'lantern': roof.lantern,
               'house': roof.house(RENDER, (.86, .76, .52), (.46, .45, .42), roof.GRAVEL), **roof.quiet(roof.GRAVEL, roof.ASPHALT),
-              'fortress-margin': roof.margin(roof.ASPHALT, 2.6, .65, walk=0), 'fortress-post': post,
+              'fortress-margin': roof.margin(roof.ASPHALT, 2.6, .65, walk=0), 'fortress-post': post(roof.ASPHALT),
               'fortress-house': roof.house(BUNKER, hk.RAW, (.84, .82, .78), roof.ASPHALT),
               'fortress-section': roof.quiet(roof.ASPHALT, roof.GRAVEL)['section']}
 
@@ -1142,10 +1552,10 @@ def build(weight):
         k.kit_json.rebased(model['materials'], k.shared.DATA/'models/buildings/standard', art)  # The file opens with its textures.
         write_glb(art/'building_light_roof.glb', levels={0: model})
         return
-    k.KITS[name] = designed(weight) if weight in LOOKS else KITS[weight]()
-    k.build(name, folder='standard', painted=painted)
+    k.KITS[name] = KITS[weight]()
+    k.build(name, folder='standard', painted=painted, decks=DECKS)
 
 
 if __name__ == '__main__' and '--' in sys.argv:
-    for weight in sys.argv[sys.argv.index('--')+1:] or ['light', *LOOKS, *KITS]:
+    for weight in sys.argv[sys.argv.index('--')+1:] or ['light', *KITS]:
         build(weight)

@@ -26,7 +26,7 @@ from civic_habitat import CAST, PAINT, STEEL, add, cuboid
 from theme_kits import LEVEL, W
 
 quad = sb.quad
-PLANKS, FERRO = sb.PLANKS, sb.FERRO
+PLANKS = sb.PLANKS
 TIN = hk.TIN_ROOF  # Corrugated sheet.
 TIN_PAINTED = 'structures/common/corrugated-painted'
 LOUVRE = h.SLATS
@@ -220,7 +220,7 @@ def ribs(base):
 
 def louvre_band(x0, x1, z0, z1, depth=1.6):
     """An armoured louvre deep in the ferrocrete, in a gunmetal frame."""
-    k.recess('louvre', x0, x1, z0, z1, depth, SHADE, FERRO)
+    k.recess('louvre', x0, x1, z0, z1, depth, SHADE, CAST)
     quad('louvre slats', LOUVRE, (.42, .45, .50), (x0, depth-.3, z0), (x1, depth-.3, z0), (x1, depth-.3, z1), (x0, depth-.3, z1))
     for za, zb in ((z1, z1+.4), (z0-.4, z0)):
         cuboid('louvre frame', x0-.4, x1+.4, -.2, 0, za, zb, STEEL, GUNMETAL, omit='k', detail=True)
@@ -234,15 +234,15 @@ def casemate_door(rng):
     (x0, x1, top), y = PORCH, TOE-.6
     a, b, head = 9.6, 14.4, 7.6
     for p, q, r, s in (((x0, 0), (a, 0), (a, top), (x0, top)), ((b, 0), (x1, 0), (x1, top), (b, top)), ((a, head), (b, head), (b, top), (a, top))):
-        quad('wall porch', FERRO, PALE, *((x, y, z) for x, z in (p, q, r, s)))
+        quad('wall porch', CAST, PALE, *((x, y, z) for x, z in (p, q, r, s)))
     for x, flip in ((x0, False), (x1, True)):
         corners = [(x, y, 0), (x, TOE, 0), (x, glacis(top), top), (x, y, top)]
-        quad('wall porch', FERRO, SHADE, *(corners if flip else corners[::-1]))
+        quad('wall porch', CAST, SHADE, *(corners if flip else corners[::-1]))
     quad('porch top', CAST, (.80, .80, .77), (x0, y, top), (x1, y, top), (x1, glacis(top), top), (x0, glacis(top), top))
     for x, flip in ((a, True), (b, False)):
         corners = [(x, y, 0), (x, y+1.0, 0), (x, y+1.0, head), (x, y, head)]
-        quad('door reveal', FERRO, SHADE, *(corners if flip else corners[::-1]))
-    quad('door soffit', FERRO, (.55, .55, .53), (a, y+1.0, head), (b, y+1.0, head), (b, y, head), (a, y, head))
+        quad('door reveal', CAST, SHADE, *(corners if flip else corners[::-1]))
+    quad('door soffit', CAST, (.55, .55, .53), (a, y+1.0, head), (b, y+1.0, head), (b, y, head), (a, y, head))
     quad('blast door', ARMOUR, (1, 1, 1), (a, y+1.0, 0), (b, y+1.0, 0), (b, y+1.0, head), (a, y+1.0, head))
     cuboid('lintel', a-.8, b+.8, y-.25, y, head, head+1.2, STEEL, GUNMETAL, omit='k')
     sb.bolts([(x, head+.6) for x in (9.4, 10.9, 12.4, 13.9, 15.4)], y-.27)
@@ -262,12 +262,12 @@ def casemate_bay(rng, kind, base):
     elif kind == 'slit':
         holes.append((4.0, 20.0, 9.6, 12.4))
     if not base:
-        shifted(lambda: k.facade('wall ferrocrete', holes, 0.0, LEVEL, colour=PALE, du=6, dv=6, key=FERRO, amount=.7), FACE)
+        shifted(lambda: k.facade('wall ferrocrete', holes, 0.0, LEVEL, colour=PALE, du=6, dv=6, key=CAST, amount=.7), FACE)
     else:
         x0, x1, top = PORCH
         parts = ((RIB, x0, 0), (x0, x1, top), (x1, W-RIB, 0)) if kind == 'door' else ((RIB, W-RIB, 0),)
         for a, b, z in parts:
-            quad('wall glacis', FERRO, PALE, (a, glacis(z), z), (b, glacis(z), z), (b, FACE, LEVEL), (a, FACE, LEVEL))
+            quad('wall glacis', CAST, PALE, (a, glacis(z), z), (b, glacis(z), z), (b, FACE, LEVEL), (a, FACE, LEVEL))
         if kind == 'door':
             casemate_door(rng)
         elif kind == 'marked':
@@ -276,14 +276,14 @@ def casemate_bay(rng, kind, base):
         elif kind == 'lamp':
             hk.work_light(12, 10.0, glacis(10.0)-.05)
         elif kind == 'intake':
-            cuboid('intake hood', 7.0, 17.0, TOE-.6, TOE+2.4, 1.0, 5.4, FERRO, SHADE, omit='bk')
+            cuboid('intake hood', 7.0, 17.0, TOE-.6, TOE+2.4, 1.0, 5.4, CAST, SHADE, omit='bk')
             quad('intake louvre', LOUVRE, (.42, .45, .50), (7.6, TOE-.62, 1.6), (16.4, TOE-.62, 1.6), (16.4, TOE-.62, 4.6), (7.6, TOE-.62, 4.6))
             cuboid('intake frame', 7.3, 16.7, TOE-.75, TOE-.6, 1.3, 4.9, STEEL, GUNMETAL, omit='k', detail=True)
     if kind == 'louvre':
         z0, z1 = holes[0][2:]
         shifted(lambda: louvre_band(4.0, 20.0, z0, z1), FACE)
     elif kind == 'slit':
-        shifted(lambda: (k.recess('band', 4.0, 20.0, 9.6, 12.4, 1.2, SHADE, FERRO), sb.strip(9.6, 12.4, rng, .45, 4.0, 20.0, 1.15, .3)), FACE)
+        shifted(lambda: (k.recess('band', 4.0, 20.0, 9.6, 12.4, 1.2, SHADE, CAST), sb.strip(9.6, 12.4, rng, .45, 4.0, 20.0, 1.15, .3)), FACE)
     elif kind == 'lamp' and not base:
         hk.work_light(12, 14.0, FACE-.02)
     k.back_wall(W, 0, LEVEL, depth=2.0)
@@ -297,7 +297,7 @@ def exo_bay(rng, kind, base):
     the ground also `vault` (a round vault door). The columns stand out from the wall and cast shadows at both distances."""
     sb.frame(base)
     holes = [(2.8, 21.2, 11.4, 14.8)] if kind == 'band' else []
-    k.facade('wall ferrocrete', holes, 0, LEVEL, colour=PALE, du=4, dv=4.5, key=FERRO, amount=.7)
+    k.facade('wall ferrocrete', holes, 0, LEVEL, colour=PALE, du=4, dv=4.5, key=CAST, amount=.7)
     if kind == 'band':
         sb.band(11.4, 14.8, rng, .5)
     sb.beam(LEVEL-1.5, LEVEL, 1.2)
@@ -308,13 +308,13 @@ def exo_bay(rng, kind, base):
         if kind == 'vault':
             sb.vault_door(rng)
         else:
-            c.extrude('wall plinth', [(0, 0), (1.4, 0), (1.1, .8), (0, 3.4)], k.front, sb.COLUMN+.5, W-sb.COLUMN-.5, FERRO, SHADE)
+            c.extrude('wall plinth', [(0, 0), (1.4, 0), (1.1, .8), (0, 3.4)], k.front, sb.COLUMN+.5, W-sb.COLUMN-.5, CAST, SHADE)
     k.back_wall(W, 0, LEVEL, depth=3.0)
 
 
 def vent_cowl(rng):
     """An armoured vent: a ferrocrete block under a gunmetal hood."""
-    cuboid('vent block', -4, 4, -3, 3, 0, 3.0, FERRO, SHADE, omit='b')
+    cuboid('vent block', -4, 4, -3, 3, 0, 3.0, CAST, SHADE, omit='b')
     add('vent cowl', STEEL, GUNMETAL, [(-4.6, -3.6, 3.0), (4.6, -3.6, 3.0), (4.6, 3.6, 3.0), (-4.6, 3.6, 3.0), (-3.2, -2.4, 4.4), (3.2, -2.4, 4.4),
                                       (3.2, 2.4, 4.4), (-3.2, 2.4, 4.4)], [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)])
     for wall, a0, a1 in (((0, -3, c.SOUTH), -3.2, 3.2), ((0, 3, c.NORTH), -3.2, 3.2)):
@@ -322,7 +322,7 @@ def vent_cowl(rng):
 
 
 def armoured_hatch(rng):
-    cuboid('hatch kerb', -3, 3, -3, 3, 0, 1.2, FERRO, SHADE, omit='b')
+    cuboid('hatch kerb', -3, 3, -3, 3, 0, 1.2, CAST, SHADE, omit='b')
     h.deck('hatch lid', -2.7, 2.7, -2.7, 2.7, 1.22, STEEL, GUNMETAL)
 
 
@@ -335,7 +335,7 @@ def gunmetal_eave(rng, kind):
     sb.bolts([(x, -.5) for x in (4, 20)], EDGE-.02)
     # No deeper than this: the roof would cut it to slivers over a single hex's gable.
     foot, top = [(6, EDGE-.3), (18, EDGE-.3), (18, 3.0), (6, 3.0)], [(7.4, EDGE+.9), (16.6, EDGE+.9), (16.6, 2.4), (7.4, 2.4)]
-    add('armoured block', FERRO, PALE, [(x, y, .3) for x, y in foot]+[(x, y, 5.0) for x, y in top], [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
+    add('armoured block', CAST, PALE, [(x, y, .3) for x, y in foot]+[(x, y, 5.0) for x, y in top], [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
     add('block lid', STEEL, GUNMETAL, [(x, y, 5.0) for x, y in top], [(0, 1, 2, 3)])
     if kind == 'lamps':
         for x in (3, 21):
@@ -344,7 +344,7 @@ def gunmetal_eave(rng, kind):
 
 def gunmetal_parapet(rng, kind):
     """The flat roof's edge: a ferrocrete parapet out to the edge beam's line under a gunmetal coping."""
-    cuboid('wall parapet', 0, W, EDGE, .6, 0, 3.0, FERRO, PALE, omit='blr')
+    cuboid('wall parapet', 0, W, EDGE, .6, 0, 3.0, CAST, PALE, omit='blr')
     cuboid('edge beam', 0, W, EDGE, .3, -1.4, 0, STEEL, GUNMETAL, omit='lrt')
     cuboid('coping', 0, W, EDGE-.2, .8, 3.0, 3.4, STEEL, GUNMETAL, omit='blr')
     sb.bolts([(x, -.7) for x in (4, 8, 12, 16, 20)], EDGE-.02)
@@ -408,7 +408,7 @@ def civilian():
 
 
 def castle_brian():
-    planar = {FERRO: 18.0}
+    planar = {CAST: 18.0}
     pieces = {
         **bays('casemate', casemate_bay, ('plain', 'marked', 'lamp', 'intake', 'door'), ('plain', 'louvre', 'slit', 'lamp')),
         **bays('exo', exo_bay, ('plain', 'brace-up', 'vault', 'brace-down'), ('band', 'brace-up', 'plain', 'brace-down')),
@@ -419,14 +419,14 @@ def castle_brian():
     fittings = [{'vent-cowl': [[-9, 11, 0]], 'hatch': [[9, -12, 0]]}, {'plant': [[0, 11, 0]], 'hatch': [[0, -14, 0]]}, {'vent-cowl': [[12, 5, 90], [-9, -11, 0]]},
                 {'hatch': [[-10, 11, 0]], 'vent-cowl': [[9, 11, 0]]}, {'plant': [[-11, 0, 90]], 'vent-cowl': [[11, 8, 0]]}, {'hatch': [[-9, -12, 0], [12, 7, 0]]}]
     # The arch keeps its six facets a side far: with three its bands of light moved at the switch.
-    vault = k.vault('arch', 9.0, (1, 1, 1), (FERRO+'#paint', PALE, 18.0), (STEEL, GUNMETAL), rib=(2.2, .9), segments=(6, 3, 2))
+    vault = k.vault('arch', 9.0, (1, 1, 1), (CAST+'#paint', PALE, 18.0), (STEEL, GUNMETAL), rib=(2.2, .9), segments=(6, 3, 2))
     roofs = {'vault': roof(hk.DARK_ROOF, 24.0, ['eave', 'eave-lamps', 'eave'], planar, True, vault),
              'flat': roof(hk.DARK_ROOF, 24.0, ['parapet', 'parapet-lamps', 'parapet'], planar, True)}
     stripe = (HAZARD, (1, 1, 1), 6.0)
     variants = [
         variant('casemate', 'casemate', (['plain', 'marked', 'intake', 'lamp'], ['lamp', 'plain', 'marked', 'intake']),
                 (['louvre', 'plain', 'slit', 'lamp'], ['plain', 'slit', 'plain', 'louvre']), planar, fittings,
-                k.door((ARMOUR, (1, 1, 1), 18.0), (FERRO, PALE, 18.0), jamb=2.6, header=3.0, out=3.0, depth=4.2, recess=1.0, lintel=.8, panel=6.0,
+                k.door((ARMOUR, (1, 1, 1), 18.0), (CAST, PALE, 18.0), jamb=2.6, header=3.0, out=3.0, depth=4.2, recess=1.0, lintel=.8, panel=6.0,
                        section=10.0, seam=(hk.YELLOW, (.75, .70, .55), 6.0), stripe=stripe, stripeHeight=2.0, threshold=DOOR_SILL, apron=6.0), 2.0),
         variant('exoskeleton', 'exo', (['plain', 'brace-up', 'plain', 'brace-down'], ['brace-down', 'plain', 'brace-up', 'plain']),
                 (['band', 'brace-up', 'plain', 'brace-down'], ['brace-down', 'band', 'brace-up', 'plain']), planar, fittings,
