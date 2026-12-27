@@ -1,7 +1,7 @@
 """The bay kits' two far levels, made from a kit's near pieces without any image of their own.
 
 Run after building a near kit, e.g. python far_levels.py building-hard civic/civic
-The far levels use the near one's materials, UVs, paint, light and shadow response. The middle level (a hex under 80
+The far levels use the near one's materials, UVs, paint, light and shadow response. The middle level (made for a hex under 80
 pixels) is the near mesh without what no view shows and what is thinner than half a pixel, its corners joined while
 no surface moves half a pixel and no shade changes visibly (reduced). At the farthest (under 24 pixels) a storey is a pixel or five high: a wall
 bay becomes one face on the storeys' common plane with its windows, bands and doors as flat areas on it (flat), and
@@ -200,9 +200,10 @@ def raised(before, after, parts, views, reach):
 
 
 def lamp(piece, which, run):
-    """A lamp, which collapsing would put out: as it is, but a round one on a wall as the square its front fills."""
+    """A lamp, which collapsing would put out: as it is, but a round one on a wall as the square its front fills. A panel lit at
+    night is a window behind its louvres and keeps its shape."""
     own = {key: value[which] for key, value in piece.items()}
-    if len(which) <= 4 or not run:
+    if len(which) <= 4 or not run or '#night' in own['mat'][0]:
         return own
     low, high = own['pos'].min(axis=(0, 1)), own['pos'].max(axis=(0, 1))
     corners = np.array([[low[0], low[1], low[2]], [high[0], low[1], low[2]], [high[0], low[1], high[2]], [low[0], low[1], high[2]]])
@@ -226,9 +227,9 @@ def reduced(piece, materials, level, run=False, wall=False, box=False, pixel=Non
         faces = np.flatnonzero(((-np.abs(facing) if box else facing) < -1e-9) & solid)
         if len(faces):
             count = np.maximum(count, visible_samples(pos, faces, *view, 3))
-    kept = (count > 1) | glass
-    # A pane lit at night is a window, not a lamp.
+    # A glass pane lit at night is collapsed with its window; a panel behind louvres stays whole, little as shows of it.
     lamps = np.array(['#emission-' in k and 'emission-off' not in k and ('#night' not in k or 'glass' not in k) for k in names])
+    kept = (count > 1) | glass | lamps & np.array(['#night' in k for k in names])
     points = pos.reshape(-1, 3)
     parts = building_lod.connected_pieces(points, np.arange(len(points)).reshape(-1, 3))[::3]
     lattice = np.zeros(len(pos), dtype=bool)
@@ -544,12 +545,13 @@ def far_kit(kit, folder):
         if name not in storeys and name not in edges and points[:, 2].min() == 0 and points[:, 2].max() == LEVEL and points[:, 0].min() > -2 \
                 and round(points[:, 0].max()) in storeys.values():
             storeys[name] = round(points[:, 0].max())
-    middle = {}
+    hulls, author = {}, {}
     if kit == 'building-light':
-        # The default light building's far walls are its author's: they stay.
-        author = read_glb(path, 1, linear_colors=True)
-        middle = {k: p for k, p in piece_triangles(author).items() if k not in fittings} | {k: fortress_hull(k, p) for k, p in near.items() if k.startswith('battlements-')}
-        materials = [m for m in author['materials'] if m['id'] not in {m['id'] for m in materials}]+materials
+        # Its author's far walls are flat pictures of the storeys, well before the real ones: they stay for the farthest level alone.
+        drawn = read_glb(path, 2, linear_colors=True)
+        author = {k: p for k, p in piece_triangles(drawn).items() if (k in storeys or k in edges) and not k.startswith('battlements-')}
+        hulls = {k: fortress_hull(k, p) for k, p in near.items() if k.startswith('battlements-')}
+        materials = [m for m in drawn['materials'] if m['id'] not in {m['id'] for m in materials}]+materials
         model['materials'] = materials
     walls = [(near[name], length) for name, length in storeys.items()]
     plane = storey_plane(walls)
@@ -560,9 +562,9 @@ def far_kit(kit, folder):
     far = {1: {}, 2: {}}
     for name, piece in near.items():
         run, wall = name in storeys or name in edges, name in storeys
-        far[1][name] = middle.get(name) or reduced(piece, materials, 1, run, wall)
-        own = None
-        if wall and kit not in TAPERED and (kit != 'building-light' or name.startswith('battlements-')):
+        far[1][name] = hulls.get(name) or reduced(piece, materials, 1, run, wall)
+        own = author.get(name)
+        if own is None and wall and kit not in TAPERED:
             own = flat(piece, storeys[name], plane, foot if name in ground else plane, materials, name in ground)
         if own is None:
             own = reduced(far[1][name], materials, 2, run, wall)

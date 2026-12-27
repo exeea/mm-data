@@ -13,7 +13,7 @@ UNSEEN = ('glass-', 'base-glass-')  # The frontier greenhouse's grow lights shin
 
 
 class DistantMaterialsTest(unittest.TestCase):
-    def check_levels(self, path, level, prefix=''):
+    def check_levels(self, path, level):
         with path.open('rb') as stream:
             stream.seek(12)
             length, = struct.unpack('<I', stream.read(4))
@@ -25,7 +25,7 @@ class DistantMaterialsTest(unittest.TestCase):
         meshes = {m['name']: m['primitives'] for m in model['meshes']}
         previous = current = 0
         for name, parts in meshes.items():
-            if not name.startswith(prefix) or f'-lod{level}' not in name:
+            if f'-lod{level}' not in name:
                 continue
             source = meshes[name.replace(f'-lod{level}', f'-lod{level-1}')]
             near = {p['material'] for p in source}
@@ -48,12 +48,9 @@ class DistantMaterialsTest(unittest.TestCase):
             with self.subTest(model=model.name):
                 self.check_levels(model, 2)
 
-    def test_fortress_uses_the_same_materials_at_distance(self):
-        self.check_levels(BUILDINGS/'standard/building-light-pieces.glb', 1, 'battlements-')
-
     def test_bay_kits(self):
         for file in BUILDINGS.glob('*/*.json'):
             spec = json.loads(file.read_bytes())
-            if spec.get('style') == 'bays' and file.stem != 'building-light':  # Its far walls are its author's.
+            if spec.get('style') == 'bays':
                 with self.subTest(kit=file.name):
                     self.check_levels(file.parent/spec['pieces'], 1)

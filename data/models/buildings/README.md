@@ -196,14 +196,16 @@ ones are made from the near one with its own materials, tints and lights, withou
 in `civic/civic`; `--out <folder>` writes copies for inspection.
 
 - `lod1` is the near mesh without what no view shows and what is thinner than half a pixel, its corners joined while no
-  surface moves half a pixel and no shade changes visibly. Lamps stay.
+  surface moves half a pixel and no shade changes visibly. Lamps and panels lit at night stay.
 - `lod2` is one flat face a wall bay, with its windows, bands and doors as at most seven areas on it, and the roofs' edges
   and fittings reduced further.
 - Both hide the roof slab's body (`hull`), so walls and roof edges must close the building by themselves.
 - Faces of two looks in one plane flicker: the script sets them apart at all three levels (`tools/face_overlaps.py`).
   It sees each piece alone: a flat roof's `inset` of at least .15 keeps its slab's body out of the plane of the walls under it.
 
-The light building's far walls at `lod1` are hand-made, and its battlements' are fitted to the distant hull there. The
+The light building's walls at `lod2` are hand-made flat pictures, and its battlements' at `lod1` are fitted to the distant
+hull. A `lod1` wall must stand where the near one does: the shadow map can draw it while the near one shows, and a flat
+one 2.4 units before it put whole buildings in shadow at night as the levels changed. The
 fittings on its roofs come from `art/building_light_roof.glb` (`standard_buildings.py light`).
 
 Walls, gun emplacements and turrets' parts are modelled in Blender: `far_modules.py` makes their missing levels the same
