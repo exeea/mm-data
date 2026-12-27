@@ -29,7 +29,8 @@ ROOT = HERE.parents[1]
 DATA = ROOT/'data'
 TEXTURES = DATA/'models/board/textures'
 LEVEL = building_lod.LEVEL
-# Board units a pixel where each far level starts to draw: a hex, 83.125 wide, is 80 and 24 pixels (TreeLod.PROPS).
+# Board units a pixel for which each far level is made: a hex, 83.125 wide, is 80 and 24 pixels. The game takes the
+# first from 100 (TreeLod.PROPS), where it passes as well.
 PIXEL = {1: 83.125/80, 2: 83.125/24}
 # How far, in pixels, a reduced piece's surfaces may move at each level: up to the first, or a later one while it has
 # more than SHARE of the triangles of the level before.

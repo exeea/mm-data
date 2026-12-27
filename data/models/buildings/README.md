@@ -190,7 +190,7 @@ the `shape` of a `gable`, `bow`, `arch` or `plates`, in `segments` facets a side
 
 ### Far levels
 
-A kit draws three levels of detail: the near one, one while a hex is under 80 pixels wide and one under 24. The two far
+A kit draws three levels of detail: the near one, one while a hex is under 100 pixels wide and one under 24. The two far
 ones are made from the near one with its own materials, tints and lights, without any image of their own. Run
 `python tools/buildings/far_levels.py building-hard` after rebuilding that kit in Blender, or give a folder and a name as
 in `civic/civic`; `--out <folder>` writes copies for inspection.

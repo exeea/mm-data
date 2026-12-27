@@ -140,7 +140,7 @@ embedded stencil atlas.
 crane, the port's cranes and vehicles, a mobile structure's tracks and jets) and the site props (`sites.py`: the
 construction materials and the excavation, the orbital gun, the dragon's tooth and the salvage limbs) from the parts in
 `machine_shell.py`, in the shared `structures/common` materials. A machine has 3,900 to 8,500 triangles near and
-keeps its outline and its colours in 660 to 1,920 under 80 pixels and in 290 to 680 under 24. The quay crane, reach
+keeps its outline and its colours in 660 to 1,920 under 100 pixels and in 290 to 680 under 24. The quay crane, reach
 stacker, straddle carrier and yard truck carry the container builder's containers: build them again after it.
 
 ### Old to new
@@ -274,7 +274,7 @@ canopy fascia and pylon signs are a Trim slot. The stamps (`scenery/layouts.json
 ("City maglev": a wagon, a cab and their coupler, the legacy pair) and `scenery/maglev/colony-train` ("Colony
 maglev": cab, cargo car, tanker and heavy transport at 34 px); `train.png` and `colony-train.png` are their
 thumbnails. `tools/board-models/transport/maglev.py` builds them all, in three levels: a car has about 1,600 to
-3,300 triangles near, 270 to 710 under 80 pixels and 90 to 270 under 24.
+3,300 triangles near, 270 to 710 under 100 pixels and 90 to 270 under 24.
 A platform on a fixed-level (elevated) route floats at the route's level; it has no supports of its own.
 
 The Java `BoardSceneryMaglevTest` checks the decoded rows against the sprite facts above, the palette and the
@@ -305,7 +305,7 @@ its nose tip) and carry their own couplers, so coupled vehicles stand half their
 piece. Each vehicle has two colour slots, Body and Trim, in the parked car's convention (`mmColourSlots`), with the
 same twelve livery presets; warning stripes, lamps, glass, ore and running gear are fixed colours.
 `tools/board-models/transport/rail.py` builds them all, in three levels: a vehicle has about 3,700 to 6,600
-triangles near, 520 to 1,180 under 80 pixels and 140 to 420 under 24. The container wagon and the maglev's container
+triangles near, 520 to 1,180 under 100 pixels and 140 to 420 under 24. The container wagon and the maglev's container
 car carry copies of `seaport/yard/container`: run `rail.py container-wagon` and `maglev.py colony-containers` after
 that model changes.
 

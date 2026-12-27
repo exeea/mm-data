@@ -130,7 +130,7 @@ Use the shared `role` field and `export_model()` in [authored_examples.py](autho
   Keep module names, placement, material finishes and tint regions consistent between LODs. Export helpers once,
   outside the visible LOD roots. Stay within 65,535 visible vertices per LOD, including duplicated double-sided faces.
   The game cuts these buildings into hexes and picks their level by the width of a hex on screen (`BoardIndustrial.level`):
-  LOD1 under 80 pixels a hex, LOD2 under 24, so a building of three hexes still covers some 240 and 70 pixels when it changes.
+  LOD1 under 100 pixels a hex, LOD2 under 24, so a building of three hexes still covers some 300 and 70 pixels when it changes.
   A model placed as scenery instead takes its level from its larger side, counting at most five hexes of it (`TreeLod.prop`).
   Shadows are cast by the near level, so a far shape need not enclose it.
   [authored_far.py](authored_far.py) makes both distant levels of the buildings it lists out of the near level in the GLB: run it

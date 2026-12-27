@@ -11,7 +11,8 @@ import heapq
 import numpy as np
 
 STRIDE = 12  # position 3, normal 3, colour 4, uv 2
-# The building's larger side on screen, in pixels, below which each level draws: TreeLod.PROPS.
+# The building's larger side on screen, in pixels, for which each level is made. The game takes the first from 100
+# (TreeLod.PROPS), where it passes as well.
 LEVEL_PIXELS = {1: 80, 2: 24}
 # The merge grid, in those pixels.
 CELL_PIXELS = 1.5

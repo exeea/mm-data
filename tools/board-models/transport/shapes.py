@@ -121,7 +121,7 @@ def rounded(x0, x1, y0, y1, radius, steps=3):
 
 
 class Mesh:
-    """One level of a model: triangles gathered per material. `level` is 0 near, 1 under 80 pixels, 2 under 24."""
+    """One level of a model: triangles gathered per material. `level` is 0 near, 1 under 100 pixels, 2 under 24."""
 
     def __init__(self, level):
         self.level, self.near, self.middle = level, level == 0, level < 2

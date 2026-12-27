@@ -36,7 +36,8 @@ BUILDINGS = ('civic-arena', 'civic-church', 'civic-citadel', 'civic-commercial-c
              'imperial-government-hall', 'imperial-industrial-works', 'imperial-medical-center', 'imperial-transit-terminal',
              'neo-futurist-arena')
 # The game cuts these buildings into hexes, whose width on screen picks the level (BoardIndustrial.level): the units of the
-# largest pixel each level shows at, with TreeLod.PROPS and its 10 % hysteresis.
+# largest pixel each level shows at, with the 10 % hysteresis: made for 80 and 24 pixels a hex. The game takes the first
+# from 100 (TreeLod.PROPS), where it passes as well.
 PIXEL = {1: 83.125/88, 2: 83.125/26.4}
 SAMPLES = {1: 1, 2: 3}  # A pixel's samples along each side.
 PICTURE = 700  # The most samples across a picture: only the HPG is too large for the rest.
