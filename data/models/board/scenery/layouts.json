@@ -2572,8 +2572,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -18.5684,
-        1.76,
+        23.48,
+        24.36,
         0.0
       ],
       "rotation": 0.0,
@@ -2582,51 +2582,51 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -20.1052,
-        28.7636,
+        22.89,
+        -0.34,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -22.3277,
-        -25.3,
+        23.02,
+        -23.88,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        20.703,
-        27.9929,
+        -22.6,
+        -24.28,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        23.014,
-        -25.29,
+        -23.03,
+        0.12,
         0.0
       ],
-      "rotation": 31.903144,
+      "rotation": 31.9,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        21.5,
-        1.78,
+        -22.43,
+        23.76,
         0.0
       ],
-      "rotation": 129.878929,
+      "rotation": 129.88,
       "scale": 0.4
     }
   ],
@@ -2634,8 +2634,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -18.5684,
-        28.76,
+        -23.51,
+        24.49,
         0.0
       ],
       "rotation": 0.0,
@@ -2644,11 +2644,11 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        21.5281,
-        28.76,
+        23.37,
+        23.66,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     }
   ],
@@ -2656,8 +2656,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        14.9676,
-        31.7217,
+        9.9,
+        32.59,
         0.0
       ],
       "rotation": 0.0,
@@ -2666,11 +2666,11 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        34.6451,
-        -3.464,
+        31.66,
+        -8.5,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     }
   ],
@@ -2678,8 +2678,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -18.5568,
-        29.156,
+        31.26,
+        -6.73,
         0.0
       ],
       "rotation": 0.0,
@@ -2688,31 +2688,31 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -4.6933,
-        2.9614,
+        8.97,
+        -6.87,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        31.77,
-        40.5914,
+        -10.2,
+        3.52,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        35.9866,
-        -3.49,
+        -22.28,
+        24.09,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     }
   ],
@@ -2720,8 +2720,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        12.6772,
-        -32.2174,
+        31.91,
+        7.36,
         0.0
       ],
       "rotation": 0.0,
@@ -2730,11 +2730,11 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        34.5897,
-        6.8871,
+        9.11,
+        -32.44,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     }
   ],
@@ -2742,8 +2742,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -18.5049,
-        27.8593,
+        24.77,
+        24.34,
         0.0
       ],
       "rotation": 0.0,
@@ -2752,41 +2752,51 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -10.4113,
-        -3.34,
+        33.21,
+        10.21,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        19.4242,
-        30.322,
+        10.0,
+        -30.68,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        11.7951,
-        -32.6357,
+        -6.44,
+        -16.08,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        35.6037,
-        5.6902,
+        -16.03,
+        2.94,
         0.0
       ],
-      "rotation": 31.903144,
+      "rotation": 31.9,
+      "scale": 0.4
+    },
+    {
+      "asset": "vegetation/tree-broad",
+      "position": [
+        -21.63,
+        23.16,
+        0.0
+      ],
+      "rotation": 129.88,
       "scale": 0.4
     }
   ],
@@ -2794,8 +2804,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        1.7158,
-        4.6557,
+        10.34,
+        -30.34,
         0.0
       ],
       "rotation": 0.0,
@@ -2804,31 +2814,31 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        14.8798,
-        33.5076,
+        -1.53,
+        -11.77,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        13.9789,
-        -32.8295,
+        -2.31,
+        11.29,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        51.3973,
-        6.3415,
+        9.61,
+        30.88,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     }
   ],
@@ -2836,8 +2846,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -18.5684,
-        28.76,
+        9.01,
+        -32.45,
         0.0
       ],
       "rotation": 0.0,
@@ -2846,41 +2856,31 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -17.9346,
-        -8.7195,
+        -11.29,
+        -20.52,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        31.5612,
-        40.5608,
+        -22.95,
+        -0.28,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        11.9558,
-        -33.4799,
+        -23.62,
+        23.67,
         0.0
       ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        52.4984,
-        6.836,
-        0.0
-      ],
-      "rotation": 31.903144,
+      "rotation": -66.07,
       "scale": 0.4
     }
   ],
@@ -2888,8 +2888,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -18.5684,
-        -25.24,
+        22.62,
+        -23.35,
         0.0
       ],
       "rotation": 0.0,
@@ -2898,11 +2898,11 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        21.5281,
-        -25.24,
+        -23.52,
+        -23.71,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     }
   ],
@@ -2910,8 +2910,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -18.5684,
-        28.76,
+        22.95,
+        23.82,
         0.0
       ],
       "rotation": 0.0,
@@ -2920,51 +2920,51 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -20.1052,
-        0.76,
+        22.49,
+        0.51,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -22.3277,
-        -25.24,
+        22.31,
+        -23.75,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        21.1299,
-        28.76,
+        -22.44,
+        -24.59,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        23.014,
-        0.76,
+        -22.92,
+        0.16,
         0.0
       ],
-      "rotation": 31.903144,
+      "rotation": 31.9,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        21.5,
-        -25.24,
+        -23.64,
+        23.58,
         0.0
       ],
-      "rotation": 129.878929,
+      "rotation": 129.88,
       "scale": 0.4
     }
   ],
@@ -2972,8 +2972,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -18.1778,
-        -24.8341,
+        33.18,
+        -9.4,
         0.0
       ],
       "rotation": 0.0,
@@ -2982,41 +2982,51 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -9.7412,
-        8.0107,
+        24.82,
+        -24.02,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        13.1393,
-        32.9753,
+        -21.81,
+        -23.55,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        22.8717,
-        -25.7642,
+        -16.56,
+        -3.49,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        35.7043,
-        -5.7562,
+        -5.93,
+        15.55,
         0.0
       ],
-      "rotation": 31.903144,
+      "rotation": 31.9,
+      "scale": 0.4
+    },
+    {
+      "asset": "vegetation/tree-broad",
+      "position": [
+        9.08,
+        31.7,
+        0.0
+      ],
+      "rotation": 129.88,
       "scale": 0.4
     }
   ],
@@ -3024,8 +3034,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -18.5684,
-        28.76,
+        33.01,
+        -9.22,
         0.0
       ],
       "rotation": 0.0,
@@ -3034,51 +3044,41 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -20.1052,
-        1.76,
+        25.3,
+        -23.66,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -22.3277,
-        -25.24,
+        -22.99,
+        -23.88,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        32.4885,
-        38.443,
+        -23.44,
+        0.02,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        24.1767,
-        -26.5807,
+        -22.82,
+        24.16,
         0.0
       ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        35.7744,
-        -1.6466,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": 31.9,
       "scale": 0.4
     }
   ],
@@ -3086,8 +3086,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -18.2562,
-        -26.7568,
+        -21.74,
+        -23.78,
         0.0
       ],
       "rotation": 0.0,
@@ -3096,31 +3096,31 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -0.7508,
-        1.9002,
+        -10.43,
+        -4.91,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        29.7562,
-        -39.7377,
+        8.09,
+        6.74,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        34.7624,
-        2.7749,
+        30.94,
+        7.32,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     }
   ],
@@ -3128,8 +3128,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -18.5684,
-        28.76,
+        24.26,
+        24.26,
         0.0
       ],
       "rotation": 0.0,
@@ -3138,51 +3138,41 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -20.1052,
-        1.76,
+        33.06,
+        10.08,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -22.3277,
-        -25.24,
+        -23.44,
+        -24.38,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        21.1866,
-        30.5238,
+        -23.49,
+        -0.38,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        21.094,
-        -47.469,
+        -22.67,
+        23.23,
         0.0
       ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        36.1449,
-        5.6621,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": 31.9,
       "scale": 0.4
     }
   ],
@@ -3190,8 +3180,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -18.5684,
-        -25.24,
+        -23.55,
+        -23.72,
         0.0
       ],
       "rotation": 0.0,
@@ -3200,41 +3190,31 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -17.5167,
-        13.1059,
+        -22.79,
+        0.62,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        13.8998,
-        33.5902,
+        -11.89,
+        19.54,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        30.5261,
-        -41.8065,
+        9.32,
+        31.97,
         0.0
       ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        52.4134,
-        6.7365,
-        0.0
-      ],
-      "rotation": 31.903144,
+      "rotation": -66.07,
       "scale": 0.4
     }
   ],
@@ -3242,8 +3222,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -18.5684,
-        1.76,
+        -22.35,
+        -24.68,
         0.0
       ],
       "rotation": 0.0,
@@ -3252,51 +3232,21 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -20.1052,
-        28.76,
+        -22.67,
+        -0.48,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -22.3277,
-        -25.3,
+        -22.32,
+        23.07,
         0.0
       ],
-      "rotation": -164.048426,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        17.591,
-        46.5503,
-        0.0
-      ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        21.2225,
-        -47.2214,
-        0.0
-      ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        51.191,
-        -7.1869,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": -164.05,
       "scale": 0.4
     }
   ],
@@ -3304,8 +3254,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -34.3555,
-        3.537,
+        -9.45,
+        -31.99,
         0.0
       ],
       "rotation": 0.0,
@@ -3314,11 +3264,11 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -13.9241,
-        -31.2178,
+        -32.4,
+        7.85,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     }
   ],
@@ -3326,8 +3276,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -34.9871,
-        3.8764,
+        22.28,
+        24.43,
         0.0
       ],
       "rotation": 0.0,
@@ -3336,41 +3286,51 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -21.4857,
-        28.3015,
+        17.41,
+        2.72,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -13.7222,
-        -30.3267,
+        6.33,
+        -15.5,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        11.422,
-        -5.6832,
+        -9.2,
+        -31.62,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        22.7722,
-        27.9505,
+        -33.74,
+        9.14,
         0.0
       ],
-      "rotation": 31.903144,
+      "rotation": 31.9,
+      "scale": 0.4
+    },
+    {
+      "asset": "vegetation/tree-broad",
+      "position": [
+        -24.37,
+        23.26,
+        0.0
+      ],
+      "rotation": 129.88,
       "scale": 0.4
     }
   ],
@@ -3378,8 +3338,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -34.3555,
-        3.537,
+        31.83,
+        -7.69,
         0.0
       ],
       "rotation": 0.0,
@@ -3388,51 +3348,51 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -13.9241,
-        -31.2178,
+        11.27,
+        -20.34,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -10.5462,
-        19.6211,
+        -9.08,
+        -31.81,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        10.8313,
-        -18.5399,
+        -32.31,
+        7.86,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        15.1952,
-        31.3236,
+        -11.83,
+        19.58,
         0.0
       ],
-      "rotation": 31.903144,
+      "rotation": 31.9,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        34.0819,
-        -2.4781,
+        9.34,
+        31.55,
         0.0
       ],
-      "rotation": 129.878929,
+      "rotation": 129.88,
       "scale": 0.4
     }
   ],
@@ -3440,8 +3400,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -34.9871,
-        3.8764,
+        32.53,
+        -7.52,
         0.0
       ],
       "rotation": 0.0,
@@ -3450,51 +3410,41 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -21.4857,
-        28.3015,
+        11.53,
+        -19.9,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -14.0751,
-        -30.9513,
+        -9.22,
+        -31.1,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        12.3454,
-        -17.6747,
+        -33.37,
+        8.81,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        20.3888,
-        45.5054,
+        -25.04,
+        23.27,
         0.0
       ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        34.0882,
-        -2.4745,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": 31.9,
       "scale": 0.4
     }
   ],
@@ -3502,8 +3452,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -34.0006,
-        3.2413,
+        9.05,
+        -33.04,
         0.0
       ],
       "rotation": 0.0,
@@ -3512,41 +3462,51 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -15.6803,
-        -32.3219,
+        -7.73,
+        -32.63,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -0.1899,
-        12.4311,
+        -32.25,
+        7.46,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        13.2276,
-        -34.9471,
+        -10.42,
+        13.54,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        33.4106,
-        5.6851,
+        10.79,
+        12.59,
         0.0
       ],
-      "rotation": 31.903144,
+      "rotation": 31.9,
+      "scale": 0.4
+    },
+    {
+      "asset": "vegetation/tree-broad",
+      "position": [
+        31.5,
+        8.06,
+        0.0
+      ],
+      "rotation": 129.88,
       "scale": 0.4
     }
   ],
@@ -3554,8 +3514,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -34.9871,
-        3.8764,
+        24.13,
+        24.27,
         0.0
       ],
       "rotation": 0.0,
@@ -3564,51 +3524,51 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -21.4857,
-        28.3015,
+        32.99,
+        9.56,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -15.2492,
-        -31.9866,
+        8.08,
+        -32.89,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        21.1866,
-        30.5238,
+        -7.67,
+        -33.18,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        13.0378,
-        -32.7139,
+        -33.07,
+        8.93,
         0.0
       ],
-      "rotation": 31.903144,
+      "rotation": 31.9,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        36.1449,
-        5.6621,
+        -25.41,
+        23.43,
         0.0
       ],
-      "rotation": 129.878929,
+      "rotation": 129.88,
       "scale": 0.4
     }
   ],
@@ -3616,8 +3576,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -34.3555,
-        3.537,
+        9.12,
+        -33.8,
         0.0
       ],
       "rotation": 0.0,
@@ -3626,51 +3586,41 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -15.6718,
-        -32.3176,
+        -8.77,
+        -32.5,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -11.3,
-        19.1903,
+        -32.72,
+        7.39,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        15.5,
-        30.7899,
+        -11.29,
+        19.7,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        13.0378,
-        -32.7139,
+        9.62,
+        31.42,
         0.0
       ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        51.234,
-        -7.24,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": 31.9,
       "scale": 0.4
     }
   ],
@@ -3678,8 +3628,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -34.9871,
-        3.8764,
+        9.07,
+        -32.67,
         0.0
       ],
       "rotation": 0.0,
@@ -3688,51 +3638,31 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -21.4857,
-        28.3015,
+        -7.55,
+        -33.78,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -15.2492,
-        -31.9866,
+        -32.95,
+        9.19,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        17.591,
-        46.5503,
+        -24.67,
+        23.09,
         0.0
       ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        13.0378,
-        -32.7139,
-        0.0
-      ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        51.2017,
-        -7.2001,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": -66.07,
       "scale": 0.4
     }
   ],
@@ -3740,8 +3670,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -35.6217,
-        2.4052,
+        -31.33,
+        7.27,
         0.0
       ],
       "rotation": 0.0,
@@ -3750,31 +3680,31 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -17.872,
-        -47.0301,
+        -9.59,
+        7.72,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -1.1582,
-        2.3002,
+        9.95,
+        -3.89,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        19.8895,
-        -28.1279,
+        21.03,
+        -23.26,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     }
   ],
@@ -3782,8 +3712,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -34.9871,
-        3.8764,
+        22.83,
+        24.6,
         0.0
       ],
       "rotation": 0.0,
@@ -3792,51 +3722,41 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -21.4857,
-        28.3015,
+        23.48,
+        -0.4,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -19.1526,
-        -48.0821,
+        23.52,
+        -23.56,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        21.1299,
-        28.76,
+        -33.72,
+        9.93,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        23.014,
-        1.76,
+        -25.05,
+        23.34,
         0.0
       ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        21.5,
-        -25.24,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": 31.9,
       "scale": 0.4
     }
   ],
@@ -3844,8 +3764,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -34.3555,
-        3.537,
+        33.43,
+        -9.72,
         0.0
       ],
       "rotation": 0.0,
@@ -3854,51 +3774,41 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -17.8731,
-        -47.0274,
+        24.3,
+        -23.47,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -10.5461,
-        19.6211,
+        -32.9,
+        8.31,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        15.5,
-        30.7899,
+        -11.13,
+        19.28,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        24.1767,
-        -26.5807,
+        9.33,
+        31.8,
         0.0
       ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        35.7869,
-        -1.6384,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": 31.9,
       "scale": 0.4
     }
   ],
@@ -3906,8 +3816,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -34.9871,
-        3.8764,
+        33.29,
+        -9.02,
         0.0
       ],
       "rotation": 0.0,
@@ -3916,51 +3826,31 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -21.4857,
-        28.3015,
+        25.35,
+        -24.04,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -19.1526,
-        -48.0821,
+        -33.69,
+        9.75,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        32.4885,
-        38.443,
+        -24.94,
+        23.43,
         0.0
       ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        24.1767,
-        -26.5807,
-        0.0
-      ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        35.7744,
-        -1.6466,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": -66.07,
       "scale": 0.4
     }
   ],
@@ -3968,8 +3858,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -34.3555,
-        3.537,
+        -32.82,
+        7.4,
         0.0
       ],
       "rotation": 0.0,
@@ -3978,41 +3868,31 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -17.9565,
-        -46.8257,
+        -11.36,
+        19.47,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -0.1776,
-        21.6496,
+        10.92,
+        19.91,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        30.2266,
-        -41.7967,
+        31.87,
+        7.69,
         0.0
       ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        34.0467,
-        5.9367,
-        0.0
-      ],
-      "rotation": 31.903144,
+      "rotation": -66.07,
       "scale": 0.4
     }
   ],
@@ -4020,8 +3900,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -34.9871,
-        3.8764,
+        24.67,
+        23.78,
         0.0
       ],
       "rotation": 0.0,
@@ -4030,51 +3910,31 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -21.4857,
-        28.3015,
+        33.28,
+        9.29,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -19.2287,
-        -47.8738,
+        -33.07,
+        9.08,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        21.1866,
-        30.5238,
+        -24.83,
+        24.27,
         0.0
       ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        21.0888,
-        -47.4788,
-        0.0
-      ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        36.1449,
-        5.6621,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": -66.07,
       "scale": 0.4
     }
   ],
@@ -4082,8 +3942,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -34.3555,
-        3.537,
+        -32.23,
+        7.62,
         0.0
       ],
       "rotation": 0.0,
@@ -4092,51 +3952,21 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -11.5801,
-        18.6803,
+        -12.16,
+        20.14,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -19.2287,
-        -47.8737,
+        8.66,
+        31.46,
         0.0
       ],
-      "rotation": -164.048426,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        15.5,
-        30.7899,
-        0.0
-      ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        21.2173,
-        -47.2315,
-        0.0
-      ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        51.2126,
-        -7.2135,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": -164.05,
       "scale": 0.4
     }
   ],
@@ -4144,8 +3974,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -36.2481,
-        2.4556,
+        -33.61,
+        8.5,
         0.0
       ],
       "rotation": 0.0,
@@ -4154,51 +3984,11 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -23.7304,
-        22.229,
+        -23.79,
+        23.99,
         0.0
       ],
-      "rotation": 97.975799,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        -19.2117,
-        -47.921,
-        0.0
-      ],
-      "rotation": -164.048426,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        32.5568,
-        38.4545,
-        0.0
-      ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        21.2028,
-        -47.26,
-        0.0
-      ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        51.2232,
-        -7.2266,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": 97.98,
       "scale": 0.4
     }
   ],
@@ -4206,8 +3996,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -36.649,
-        -4.031,
+        -32.87,
+        -8.32,
         0.0
       ],
       "rotation": 0.0,
@@ -4216,11 +4006,11 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -13.9794,
-        34.6409,
+        -9.54,
+        32.52,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     }
   ],
@@ -4228,8 +4018,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -37.1201,
-        -3.5326,
+        21.8,
+        24.19,
         0.0
       ],
       "rotation": 0.0,
@@ -4238,31 +4028,31 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -29.587,
-        40.8891,
+        11.1,
+        4.1,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        0.9457,
-        0.5537,
+        -8.56,
+        -6.37,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        21.0277,
-        29.4103,
+        -30.69,
+        -7.33,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     }
   ],
@@ -4270,8 +4060,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -36.2064,
-        -4.0243,
+        31.95,
+        -7.15,
         0.0
       ],
       "rotation": 0.0,
@@ -4280,41 +4070,51 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -15.0016,
-        35.4597,
+        11.47,
+        -12.46,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -0.864,
-        -11.3723,
+        -10.15,
+        -13.24,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        14.5632,
-        30.7811,
+        -30.99,
+        -7.48,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        34.2335,
-        -4.7286,
+        -8.75,
+        32.73,
         0.0
       ],
-      "rotation": 31.903144,
+      "rotation": 31.9,
+      "scale": 0.4
+    },
+    {
+      "asset": "vegetation/tree-broad",
+      "position": [
+        8.12,
+        32.72,
+        0.0
+      ],
+      "rotation": 129.88,
       "scale": 0.4
     }
   ],
@@ -4322,8 +4122,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -36.649,
-        -4.031,
+        32.35,
+        -7.57,
         0.0
       ],
       "rotation": 0.0,
@@ -4332,41 +4132,31 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -29.6242,
-        40.8884,
+        11.85,
+        -19.41,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -2.1639,
-        -20.5868,
+        -11.73,
+        -19.31,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        17.6611,
-        46.3943,
+        -31.9,
+        -7.74,
         0.0
       ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        35.23,
-        -4.4722,
-        0.0
-      ],
-      "rotation": 31.903144,
+      "rotation": -66.07,
       "scale": 0.4
     }
   ],
@@ -4374,8 +4164,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -36.649,
-        -4.031,
+        9.02,
+        -31.28,
         0.0
       ],
       "rotation": 0.0,
@@ -4384,51 +4174,51 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -13.9794,
-        34.6409,
+        -10.86,
+        -19.33,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -12.3281,
-        -18.2269,
+        -31.66,
+        -7.51,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        8.2182,
-        18.4869,
+        -9.96,
+        32.14,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        13.2176,
-        -31.2718,
+        11.15,
+        20.24,
         0.0
       ],
-      "rotation": 31.903144,
+      "rotation": 31.9,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        34.3323,
-        6.4362,
+        31.98,
+        8.12,
         0.0
       ],
-      "rotation": 129.878929,
+      "rotation": 129.88,
       "scale": 0.4
     }
   ],
@@ -4436,8 +4226,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -36.649,
-        -4.031,
+        24.85,
+        23.43,
         0.0
       ],
       "rotation": 0.0,
@@ -4446,51 +4236,41 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -29.587,
-        40.8891,
+        32.96,
+        10.07,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -12.3282,
-        -18.2268,
+        9.73,
+        -31.94,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        21.1866,
-        30.5238,
+        -11.32,
+        -20.1,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        13.2175,
-        -31.2717,
+        -32.03,
+        -8.59,
         0.0
       ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        36.1449,
-        5.6621,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": 31.9,
       "scale": 0.4
     }
   ],
@@ -4498,8 +4278,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -36.649,
-        -4.031,
+        9.46,
+        -32.06,
         0.0
       ],
       "rotation": 0.0,
@@ -4508,51 +4288,41 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -15.0016,
-        35.4597,
+        -11.19,
+        -20.53,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -13.082,
-        -17.7961,
+        -31.79,
+        -8.22,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        14.5632,
-        30.7811,
+        -8.33,
+        32.84,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        13.2175,
-        -31.2717,
+        7.88,
+        32.87,
         0.0
       ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        51.2742,
-        -7.29,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": 31.9,
       "scale": 0.4
     }
   ],
@@ -4560,8 +4330,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -36.649,
-        -4.031,
+        8.85,
+        -32.12,
         0.0
       ],
       "rotation": 0.0,
@@ -4570,51 +4340,21 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -29.6242,
-        40.8884,
+        -11.93,
+        -20.07,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -13.082,
-        -17.7961,
+        -31.98,
+        -7.84,
         0.0
       ],
-      "rotation": -164.048426,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        32.5332,
-        38.4506,
-        0.0
-      ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        13.265,
-        -31.2988,
-        0.0
-      ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        51.2008,
-        -7.1989,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": -164.05,
       "scale": 0.4
     }
   ],
@@ -4622,8 +4362,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -37.381,
-        -3.8978,
+        -24.66,
+        -23.47,
         0.0
       ],
       "rotation": 0.0,
@@ -4632,41 +4372,51 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -13.5979,
-        34.1386,
+        -33.46,
+        -9.89,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -22.5665,
-        -27.6703,
+        -9.01,
+        31.5,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        7.2712,
-        8.1064,
+        5.26,
+        15.82,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        22.0486,
-        -24.7131,
+        17.18,
+        -2.81,
         0.0
       ],
-      "rotation": 31.903144,
+      "rotation": 31.9,
+      "scale": 0.4
+    },
+    {
+      "asset": "vegetation/tree-broad",
+      "position": [
+        21.53,
+        -23.15,
+        0.0
+      ],
+      "rotation": 129.88,
       "scale": 0.4
     }
   ],
@@ -4674,8 +4424,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -37.381,
-        -3.8978,
+        22.83,
+        23.62,
         0.0
       ],
       "rotation": 0.0,
@@ -4684,51 +4434,41 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -29.587,
-        40.8891,
+        22.53,
+        0.58,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -22.5665,
-        -27.6703,
+        23.11,
+        -23.48,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        21.1299,
-        28.76,
+        -24.53,
+        -24.16,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        23.014,
-        1.76,
+        -32.48,
+        -9.48,
         0.0
       ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        21.5,
-        -25.24,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": 31.9,
       "scale": 0.4
     }
   ],
@@ -4736,8 +4476,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -37.381,
-        -3.8978,
+        33.28,
+        -9.96,
         0.0
       ],
       "rotation": 0.0,
@@ -4746,51 +4486,51 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -15.0016,
-        35.4597,
+        24.4,
+        -24.0,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -22.5665,
-        -27.6703,
+        -24.27,
+        -23.75,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        14.5632,
-        30.7811,
+        -32.25,
+        -10.17,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        24.1767,
-        -26.5807,
+        -8.59,
+        32.64,
         0.0
       ],
-      "rotation": 31.903144,
+      "rotation": 31.9,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        35.7869,
-        -1.6384,
+        7.71,
+        33.21,
         0.0
       ],
-      "rotation": 129.878929,
+      "rotation": 129.88,
       "scale": 0.4
     }
   ],
@@ -4798,8 +4538,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -37.381,
-        -3.8978,
+        32.43,
+        -9.03,
         0.0
       ],
       "rotation": 0.0,
@@ -4808,51 +4548,31 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -29.6242,
-        40.8884,
+        24.21,
+        -23.66,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -22.5665,
-        -27.6703,
+        -24.36,
+        -23.59,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        17.6611,
-        46.3943,
+        -32.87,
+        -9.59,
         0.0
       ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        24.1767,
-        -26.5807,
-        0.0
-      ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        35.7869,
-        -1.6384,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": -66.07,
       "scale": 0.4
     }
   ],
@@ -4860,8 +4580,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -37.381,
-        -3.8978,
+        -24.73,
+        -23.94,
         0.0
       ],
       "rotation": 0.0,
@@ -4870,51 +4590,41 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -13.973,
-        34.6372,
+        -32.29,
+        -10.04,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -22.5665,
-        -27.6703,
+        -9.64,
+        31.3,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        8.9719,
-        18.0562,
+        10.96,
+        19.23,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        21.094,
-        -47.469,
+        31.59,
+        8.06,
         0.0
       ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        34.3322,
-        6.4363,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": 31.9,
       "scale": 0.4
     }
   ],
@@ -4922,8 +4632,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -37.381,
-        -3.8978,
+        24.28,
+        23.98,
         0.0
       ],
       "rotation": 0.0,
@@ -4932,51 +4642,31 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -29.587,
-        40.8891,
+        32.21,
+        9.36,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -22.5665,
-        -27.6703,
+        -25.2,
+        -24.68,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        21.1866,
-        30.5238,
+        -33.1,
+        -10.13,
         0.0
       ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        21.0958,
-        -47.4656,
-        0.0
-      ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        36.1449,
-        5.6621,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": -66.07,
       "scale": 0.4
     }
   ],
@@ -4984,8 +4674,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -37.381,
-        -3.8978,
+        -24.06,
+        -24.14,
         0.0
       ],
       "rotation": 0.0,
@@ -4994,51 +4684,31 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -15.0016,
-        35.4597,
+        -32.68,
+        -9.09,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -22.5665,
-        -27.6703,
+        -8.86,
+        33.32,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        14.5632,
-        30.7811,
+        8.22,
+        33.83,
         0.0
       ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        21.2237,
-        -47.219,
-        0.0
-      ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        51.2232,
-        -7.2266,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": -66.07,
       "scale": 0.4
     }
   ],
@@ -5046,8 +4716,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -38.2351,
-        -3.1246,
+        -24.51,
+        -24.1,
         0.0
       ],
       "rotation": 0.0,
@@ -5056,51 +4726,11 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -29.741,
-        40.8857,
+        -32.44,
+        -8.83,
         0.0
       ],
-      "rotation": 97.975799,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        -22.3277,
-        -28.7924,
-        0.0
-      ],
-      "rotation": -164.048426,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        32.5685,
-        38.4565,
-        0.0
-      ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        21.1646,
-        -47.3342,
-        0.0
-      ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        51.2228,
-        -7.2261,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": 97.98,
       "scale": 0.4
     }
   ],
@@ -5108,8 +4738,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -49.8304,
-        6.1873,
+        -9.86,
+        30.27,
         0.0
       ],
       "rotation": 0.0,
@@ -5118,31 +4748,31 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -14.6013,
-        34.7265,
+        1.81,
+        11.16,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -15.3359,
-        -31.331,
+        2.22,
+        -11.49,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        0.6719,
-        1.1525,
+        -9.28,
+        -30.99,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     }
   ],
@@ -5150,8 +4780,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -49.7988,
-        6.1316,
+        22.39,
+        23.88,
         0.0
       ],
       "rotation": 0.0,
@@ -5160,41 +4790,31 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -29.8203,
-        40.8834,
+        22.45,
+        0.35,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -14.0751,
-        -30.9513,
+        11.59,
+        -20.51,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        19.6119,
-        -9.9926,
+        -9.63,
+        -31.42,
         0.0
       ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        23.014,
-        28.76,
-        0.0
-      ],
-      "rotation": 31.903144,
+      "rotation": -66.07,
       "scale": 0.4
     }
   ],
@@ -5202,8 +4822,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -49.8304,
-        6.1873,
+        32.28,
+        -8.25,
         0.0
       ],
       "rotation": 0.0,
@@ -5212,51 +4832,41 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -15.0016,
-        35.4597,
+        11.69,
+        -20.28,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -14.0761,
-        -30.9519,
+        -9.11,
+        -31.14,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        11.5852,
-        -18.1091,
+        -9.06,
+        33.04,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        13.5536,
-        32.2481,
+        8.35,
+        32.62,
         0.0
       ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        34.0882,
-        -2.4745,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": 31.9,
       "scale": 0.4
     }
   ],
@@ -5264,8 +4874,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -49.7988,
-        6.1316,
+        31.92,
+        -7.92,
         0.0
       ],
       "rotation": 0.0,
@@ -5274,51 +4884,21 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -29.8899,
-        40.8811,
+        11.03,
+        -19.47,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -14.1245,
-        -30.9796,
+        -9.45,
+        -31.73,
         0.0
       ],
-      "rotation": -164.048426,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        17.6611,
-        46.3943,
-        0.0
-      ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        12.2859,
-        -17.5831,
-        0.0
-      ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        34.1421,
-        -2.4437,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": -164.05,
       "scale": 0.4
     }
   ],
@@ -5326,8 +4906,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -49.8304,
-        6.1873,
+        9.15,
+        -33.92,
         0.0
       ],
       "rotation": 0.0,
@@ -5336,51 +4916,41 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -13.9794,
-        34.6409,
+        -7.78,
+        -33.22,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -15.2492,
-        -31.9866,
+        -8.64,
+        31.83,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        8.9719,
-        18.0562,
+        12.09,
+        19.44,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        13.0378,
-        -32.7139,
+        32.76,
+        7.92,
         0.0
       ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        34.3322,
-        6.4363,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": 31.9,
       "scale": 0.4
     }
   ],
@@ -5388,8 +4958,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -49.7988,
-        6.1316,
+        24.76,
+        24.55,
         0.0
       ],
       "rotation": 0.0,
@@ -5398,51 +4968,31 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -29.8203,
-        40.8834,
+        32.74,
+        9.89,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -15.2405,
-        -31.9827,
+        9.09,
+        -33.27,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        21.1866,
-        30.5238,
+        -7.77,
+        -32.88,
         0.0
       ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        13.0378,
-        -32.7139,
-        0.0
-      ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        36.1449,
-        5.6621,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": -66.07,
       "scale": 0.4
     }
   ],
@@ -5450,8 +5000,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -49.8304,
-        6.1873,
+        9.06,
+        -33.81,
         0.0
       ],
       "rotation": 0.0,
@@ -5460,51 +5010,31 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -15.0016,
-        35.4597,
+        -8.02,
+        -33.22,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -15.2405,
-        -31.9827,
+        -7.84,
+        33.13,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        14.5632,
-        30.7811,
+        8.03,
+        33.31,
         0.0
       ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        13.0378,
-        -32.7139,
-        0.0
-      ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        51.234,
-        -7.24,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": -66.07,
       "scale": 0.4
     }
   ],
@@ -5512,8 +5042,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -49.8552,
-        6.2314,
+        8.06,
+        -32.41,
         0.0
       ],
       "rotation": 0.0,
@@ -5522,51 +5052,11 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -29.7279,
-        40.8861,
+        -9.22,
+        -32.0,
         0.0
       ],
-      "rotation": 97.975799,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        -7.7386,
-        -30.8455,
-        0.0
-      ],
-      "rotation": -164.048426,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        32.5685,
-        38.4565,
-        0.0
-      ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        15.8617,
-        -32.7827,
-        0.0
-      ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        51.232,
-        -7.2375,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": 97.98,
       "scale": 0.4
     }
   ],
@@ -5574,8 +5064,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -49.7148,
-        5.9857,
+        -8.61,
+        32.04,
         0.0
       ],
       "rotation": 0.0,
@@ -5584,41 +5074,31 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -13.973,
-        34.6372,
+        11.46,
+        19.95,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -19.1609,
-        -48.0598,
+        23.37,
+        0.77,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        15.517,
-        12.4005,
+        22.89,
+        -24.04,
         0.0
       ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        23.014,
-        -25.24,
-        0.0
-      ],
-      "rotation": 31.903144,
+      "rotation": -66.07,
       "scale": 0.4
     }
   ],
@@ -5626,8 +5106,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -49.7097,
-        5.9771,
+        22.36,
+        24.13,
         0.0
       ],
       "rotation": 0.0,
@@ -5636,51 +5116,21 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -29.8203,
-        40.8834,
+        22.33,
+        0.02,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -19.1954,
-        -47.9659,
+        23.67,
+        -24.04,
         0.0
       ],
-      "rotation": -164.048426,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        21.1299,
-        28.76,
-        0.0
-      ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        23.014,
-        -25.29,
-        0.0
-      ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        21.5,
-        1.78,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": -164.05,
       "scale": 0.4
     }
   ],
@@ -5688,8 +5138,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -49.7148,
-        5.9857,
+        33.19,
+        -9.71,
         0.0
       ],
       "rotation": 0.0,
@@ -5698,51 +5148,31 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -15.0016,
-        35.4597,
+        24.91,
+        -22.98,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -19.1609,
-        -48.0598,
+        -9.12,
+        33.23,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        14.5632,
-        30.7811,
+        7.89,
+        32.9,
         0.0
       ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        24.1767,
-        -26.5807,
-        0.0
-      ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        35.7869,
-        -1.6384,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": -66.07,
       "scale": 0.4
     }
   ],
@@ -5750,8 +5180,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -49.7303,
-        6.0123,
+        32.54,
+        -8.43,
         0.0
       ],
       "rotation": 0.0,
@@ -5760,51 +5190,11 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -29.7391,
-        40.8858,
+        24.26,
+        -24.4,
         0.0
       ],
-      "rotation": 97.975799,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        -19.1315,
-        -48.1383,
-        0.0
-      ],
-      "rotation": -164.048426,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        32.561,
-        38.4552,
-        0.0
-      ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        23.014,
-        -28.7925,
-        0.0
-      ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        36.5031,
-        -1.0945,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": 97.98,
       "scale": 0.4
     }
   ],
@@ -5812,8 +5202,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -49.7148,
-        5.9857,
+        -9.53,
+        32.07,
         0.0
       ],
       "rotation": 0.0,
@@ -5822,51 +5212,21 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -13.9794,
-        34.6409,
+        11.17,
+        20.35,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -19.2146,
-        -47.9129,
+        32.02,
+        7.81,
         0.0
       ],
-      "rotation": -164.048426,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        10.1566,
-        17.3792,
-        0.0
-      ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        21.088,
-        -47.4803,
-        0.0
-      ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        34.3612,
-        6.4197,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": -164.05,
       "scale": 0.4
     }
   ],
@@ -5874,8 +5234,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -49.7303,
-        6.0123,
+        24.29,
+        24.08,
         0.0
       ],
       "rotation": 0.0,
@@ -5884,51 +5244,11 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -29.9202,
-        40.88,
+        32.81,
+        8.36,
         0.0
       ],
-      "rotation": 97.975799,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        -19.1838,
-        -47.9976,
-        0.0
-      ],
-      "rotation": -164.048426,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        21.1299,
-        31.1506,
-        0.0
-      ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        21.0738,
-        -47.507,
-        0.0
-      ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        36.9778,
-        4.9245,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": 97.98,
       "scale": 0.4
     }
   ],
@@ -5936,8 +5256,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -49.7264,
-        6.0056,
+        -8.03,
+        32.58,
         0.0
       ],
       "rotation": 0.0,
@@ -5946,51 +5266,11 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -15.9555,
-        35.7701,
+        9.39,
+        31.97,
         0.0
       ],
-      "rotation": 97.975799,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        -19.1838,
-        -47.9976,
-        0.0
-      ],
-      "rotation": -164.048426,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        17.5396,
-        31.9554,
-        0.0
-      ],
-      "rotation": -66.072641,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        21.2028,
-        -47.26,
-        0.0
-      ],
-      "rotation": 31.903144,
-      "scale": 0.4
-    },
-    {
-      "asset": "vegetation/tree-broad",
-      "position": [
-        51.2744,
-        -7.2903,
-        0.0
-      ],
-      "rotation": 129.878929,
+      "rotation": 97.98,
       "scale": 0.4
     }
   ],
@@ -5998,8 +5278,8 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -49.7303,
-        6.0123,
+        20.42,
+        35.22,
         0.0
       ],
       "rotation": 0.0,
@@ -6008,51 +5288,51 @@
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -29.7279,
-        40.8861,
+        41.57,
+        -0.02,
         0.0
       ],
-      "rotation": 97.975799,
+      "rotation": 97.98,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        -19.164,
-        -48.0513,
+        19.92,
+        -35.16,
         0.0
       ],
-      "rotation": -164.048426,
+      "rotation": -164.05,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        32.5685,
-        38.4565,
+        -21.09,
+        -35.93,
         0.0
       ],
-      "rotation": -66.072641,
+      "rotation": -66.07,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        21.2028,
-        -47.26,
+        -41.6,
+        0.18,
         0.0
       ],
-      "rotation": 31.903144,
+      "rotation": 31.9,
       "scale": 0.4
     },
     {
       "asset": "vegetation/tree-broad",
       "position": [
-        51.2232,
-        -7.2266,
+        -20.02,
+        35.67,
         0.0
       ],
-      "rotation": 129.878929,
+      "rotation": 129.88,
       "scale": 0.4
     }
   ],
@@ -8076,8 +7356,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        -14.5,
-        23.5,
+        -20.5,
+        -24.0,
         0.0
       ],
       "rotation": 0.0,
@@ -8086,8 +7366,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        -14.5,
-        0.5,
+        -20.5,
+        0.0,
         0.0
       ],
       "rotation": 0.0,
@@ -8096,8 +7376,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        -14.5,
-        -22.5,
+        -20.5,
+        24.0,
         0.0
       ],
       "rotation": 0.0,
@@ -8106,8 +7386,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        13.5,
-        23.5,
+        20.5,
+        -24.0,
         0.0
       ],
       "rotation": 0.0,
@@ -8116,8 +7396,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        13.5,
-        0.5,
+        20.5,
+        0.0,
         0.0
       ],
       "rotation": 0.0,
@@ -8126,8 +7406,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        13.5,
-        -22.5,
+        20.5,
+        24.0,
         0.0
       ],
       "rotation": 0.0,
@@ -8138,8 +7418,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        -24.059999,
-        -12.48,
+        -29.75,
+        -10.53,
         0.0
       ],
       "rotation": 0.0,
@@ -8148,8 +7428,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        -12.6,
-        7.5,
+        -17.75,
+        10.25,
         0.0
       ],
       "rotation": 0.0,
@@ -8158,8 +7438,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        -1.04,
-        27.459999,
+        -5.75,
+        31.03,
         0.0
       ],
       "rotation": 0.0,
@@ -8168,8 +7448,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        0.2,
-        -26.5,
+        5.75,
+        -31.03,
         0.0
       ],
       "rotation": 0.0,
@@ -8178,8 +7458,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        11.8,
-        -6.5,
+        17.75,
+        -10.25,
         0.0
       ],
       "rotation": 0.0,
@@ -8188,8 +7468,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        23.200001,
-        13.5,
+        29.75,
+        10.53,
         0.0
       ],
       "rotation": 0.0,
@@ -8200,8 +7480,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        -27.5,
-        1.2,
+        -31.03,
+        5.75,
         0.0
       ],
       "rotation": 0.0,
@@ -8210,8 +7490,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        -13.44,
-        -23.01,
+        -10.25,
+        17.75,
         0.0
       ],
       "rotation": 0.0,
@@ -8220,8 +7500,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        -7.43,
-        12.82,
+        10.53,
+        29.75,
         0.0
       ],
       "rotation": 0.0,
@@ -8230,8 +7510,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        6.53,
-        -11.55,
+        -10.53,
+        -29.75,
         0.0
       ],
       "rotation": 0.0,
@@ -8240,8 +7520,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        12.48,
-        24.139999,
+        10.25,
+        -17.75,
         0.0
       ],
       "rotation": 0.0,
@@ -8250,8 +7530,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        26.459999,
-        -0.04,
+        31.03,
+        -5.75,
         0.0
       ],
       "rotation": 0.0,
@@ -8262,8 +7542,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        -23.5,
-        14.5,
+        -24.0,
+        20.5,
         0.0
       ],
       "rotation": 0.0,
@@ -8272,8 +7552,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        -23.5,
-        -13.5,
+        0.0,
+        20.5,
         0.0
       ],
       "rotation": 0.0,
@@ -8282,8 +7562,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        -0.5,
-        14.5,
+        24.0,
+        20.5,
         0.0
       ],
       "rotation": 0.0,
@@ -8292,8 +7572,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        -0.5,
-        -13.5,
+        -24.0,
+        -20.5,
         0.0
       ],
       "rotation": 0.0,
@@ -8302,8 +7582,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        22.5,
-        14.5,
+        0.0,
+        -20.5,
         0.0
       ],
       "rotation": 0.0,
@@ -8312,8 +7592,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        22.5,
-        -13.5,
+        24.0,
+        -20.5,
         0.0
       ],
       "rotation": 0.0,
@@ -8324,8 +7604,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        -27.440001,
-        -0.1,
+        -10.53,
+        29.75,
         0.0
       ],
       "rotation": 0.0,
@@ -8334,8 +7614,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        -13.4,
-        24.129999,
+        10.25,
+        17.75,
         0.0
       ],
       "rotation": 0.0,
@@ -8344,8 +7624,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        -7.45,
-        -11.64,
+        31.03,
+        5.75,
         0.0
       ],
       "rotation": 0.0,
@@ -8354,8 +7634,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        6.51,
-        12.74,
+        -31.03,
+        -5.75,
         0.0
       ],
       "rotation": 0.0,
@@ -8364,8 +7644,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        12.52,
-        -23.1,
+        -10.25,
+        -17.75,
         0.0
       ],
       "rotation": 0.0,
@@ -8374,8 +7654,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        26.52,
-        1.14,
+        10.53,
+        -29.75,
         0.0
       ],
       "rotation": 0.0,
@@ -8386,8 +7666,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        -24.1,
-        13.52,
+        5.75,
+        31.03,
         0.0
       ],
       "rotation": 0.0,
@@ -8396,8 +7676,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        -12.59,
-        -6.42,
+        17.75,
+        10.25,
         0.0
       ],
       "rotation": 0.0,
@@ -8406,8 +7686,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        -1.04,
-        -26.43,
+        29.75,
+        -10.53,
         0.0
       ],
       "rotation": 0.0,
@@ -8416,8 +7696,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        0.2,
-        27.5,
+        -29.75,
+        10.53,
         0.0
       ],
       "rotation": 0.0,
@@ -8426,8 +7706,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        11.8,
-        7.5,
+        -17.75,
+        -10.25,
         0.0
       ],
       "rotation": 0.0,
@@ -8436,8 +7716,8 @@
     {
       "asset": "scenery/parks/pillar",
       "position": [
-        23.200001,
-        -12.37,
+        -5.75,
+        -31.03,
         0.0
       ],
       "rotation": 0.0,
