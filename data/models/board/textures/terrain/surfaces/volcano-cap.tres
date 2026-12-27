@@ -4,7 +4,7 @@
 [ext_resource path="volcano-cap_normal.png" type="Texture" id=3]
 [ext_resource path="volcano-cap_heightmap.png" type="Texture" id=4]
 [resource]
-albedo_color = Color(0.5120000243187, 0.63599997758865, 0.80900001525879, 1.0)
+albedo_color = Color(0.37999999523163, 0.46999999880791, 0.62000000476837, 1.0)
 albedo_texture = ExtResource( 1 )
 metallic = 0.0
 roughness = 1.0

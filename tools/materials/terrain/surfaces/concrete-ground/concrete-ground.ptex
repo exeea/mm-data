@@ -165,18 +165,18 @@
 			},
 			"parameters": {
 				"albedo_color": {
-					"a": 1.0,
-					"b": 1.12999999523163,
-					"g": 1.0,
-					"r": 1.0,
-					"type": "Color"
+					"type": "Color",
+					"r": 0.86,
+					"g": 0.86,
+					"b": 0.95,
+					"a": 1.0
 				},
 				"ao": 1.0,
 				"depth_scale": 0.0124,
 				"emission_energy": 1.0,
 				"flags_transparent": false,
 				"metallic": 0.0,
-				"normal": 0.48,
+				"normal": 0.35,
 				"roughness": 1.0,
 				"size": 10.0,
 				"sss": 0.0

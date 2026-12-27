@@ -547,35 +547,6 @@
         }
       }
     },
-    "Ground110": {
-      "title": "Ground 110",
-      "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/Ground110",
-      "released": "2026-08-22",
-      "method": "photogrammetry",
-      "download": "https://ambientcg.com/get?file=Ground110_1K-PNG.zip",
-      "surfaceMetres": [
-        2.1,
-        2.1
-      ],
-      "files": {
-        "Ground110_1K-PNG_Color.png": {
-          "sha256": "ecbf168756fc3f513d7653b6a59f957e816df2fc07bd7ac194cd2adc82c6bab1"
-        },
-        "Ground110_1K-PNG_Roughness.png": {
-          "sha256": "7a4d0a1d8f58a8c2ecda48e4ededd2587ba0188ebdd2d206acbd69bc865ad882"
-        },
-        "Ground110_1K-PNG_AmbientOcclusion.png": {
-          "sha256": "67531e9ddca726973b312a10d9dc3047e910dbfec9697eeaad9300ffc40e8185"
-        },
-        "Ground110_1K-PNG_NormalGL.png": {
-          "sha256": "ae3239a73b9fe82894e28d7a2d661d1100c164a9e6cfb95f7443da2fc0291258"
-        },
-        "Ground110_1K-PNG_Displacement.png": {
-          "sha256": "ced3a4ee6ea54e59397b6b01fdbfe4b51d5f5c5230d645a22ce13255c494e805"
-        }
-      }
-    },
     "Ground112": {
       "title": "Ground 112",
       "provider": "ambientCG",
@@ -1194,56 +1165,6 @@
         },
         "PaintedMetal012_1K-PNG_NormalGL.png": {
           "sha256": "6ca30b58ae4d9d29b193401b7aede96f7d0da163417b1f220ea82fe7e00cbc81"
-        }
-      }
-    },
-    "Rock023": {
-      "title": "Rock 023",
-      "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/Rock023",
-      "released": "2019-09-29",
-      "method": "photogrammetry",
-      "download": "https://ambientcg.com/get?file=Rock023_1K-PNG.zip",
-      "files": {
-        "Rock023_1K-PNG_Color.png": {
-          "sha256": "075a2f7e2cebc18db09c5e2a3b076fb0d04682ad1583dd766ce4882b975a5b4d"
-        },
-        "Rock023_1K-PNG_Roughness.png": {
-          "sha256": "e9c85ea8e19ed093f7da205ddbca88bde44447d368a1604886ca14c68d8396a7"
-        },
-        "Rock023_1K-PNG_AmbientOcclusion.png": {
-          "sha256": "ca517a08699df2b17e5c70a0997105e275b494f0579acaad5ee31c1cb90aba22"
-        },
-        "Rock023_1K-PNG_NormalGL.png": {
-          "sha256": "08ca9ef7c27db075e416041479acade60d1a7f2b474b262bdb17ebc50b31bfda"
-        },
-        "Rock023_1K-PNG_Displacement.png": {
-          "sha256": "f99a26d2d474f65d6f4e102b64a16bf326ce602b9bd6aac8e5619eaaa3902175"
-        }
-      }
-    },
-    "Rock026": {
-      "title": "Rock 026",
-      "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/Rock026",
-      "released": "2019-10-24",
-      "method": "photogrammetry",
-      "download": "https://ambientcg.com/get?file=Rock026_1K-PNG.zip",
-      "files": {
-        "Rock026_1K-PNG_Color.png": {
-          "sha256": "e4ad1fd86606519ca55f412d3ebb99e1ef590d2a2c53f3ea40406a2d21c33f06"
-        },
-        "Rock026_1K-PNG_Roughness.png": {
-          "sha256": "ee19ef41120a15a92603bc1c0d130f3fb64b6851e31be3deea015752b91f9fe9"
-        },
-        "Rock026_1K-PNG_AmbientOcclusion.png": {
-          "sha256": "a1ba2dcd7565a94ad3dfef7d6fa14de6638fc4139007615bae1346253fece970"
-        },
-        "Rock026_1K-PNG_NormalGL.png": {
-          "sha256": "1d7ea84fcff531b37c92f9c0cce4db9fbea9b427db9a4f1f31874144c90c3390"
-        },
-        "Rock026_1K-PNG_Displacement.png": {
-          "sha256": "a7dbe29bde4c7ed8fd9dc265f6a3115f6fea3442fd0d861bea5c32b6a1567390"
         }
       }
     },
@@ -2487,6 +2408,37 @@
         }
       }
     },
+    "marble_cliff_01": {
+      "title": "Marble Cliff 01",
+      "provider": "Poly Haven",
+      "source": "https://polyhaven.com/a/marble_cliff_01",
+      "released": "2026-04-09",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "surfaceMetres": [
+        4.299,
+        4.299
+      ],
+      "files": {
+        "marble_cliff_01_diff_1k.png": {
+          "sha256": "7258b7bdec390d38bbe686da53c1ee55d27f428e33f7337c2956c99ce66d7a23",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_01/marble_cliff_01_diff_1k.png"
+        },
+        "marble_cliff_01_arm_1k.png": {
+          "sha256": "a2e463020b404997183a5893b8d53203e4db6084576bb88e255071eb60713eaa",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_01/marble_cliff_01_arm_1k.png"
+        },
+        "marble_cliff_01_nor_gl_1k.png": {
+          "sha256": "f17d5f90347e16e20d39e4fbeed71ae84aaa0fff71a431715c328da347f09fa9",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_01/marble_cliff_01_nor_gl_1k.png"
+        },
+        "marble_cliff_01_disp_1k.png": {
+          "sha256": "812e300149c18f9947e945c3c0ade13e554573d052d8872b7e2cab0cea2757b0",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_01/marble_cliff_01_disp_1k.png"
+        }
+      }
+    },
     "marble_cliff_03": {
       "title": "Marble Cliff 03",
       "provider": "Poly Haven",
@@ -2515,6 +2467,37 @@
         "marble_cliff_03_disp_1k.png": {
           "sha256": "c0452d313e05a9cf8da1f7a390f3a0fa619c3849b733a60438cc1c6c9ebca411",
           "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_03/marble_cliff_03_disp_1k.png"
+        }
+      }
+    },
+    "marble_cliff_04": {
+      "title": "Marble Cliff 04",
+      "provider": "Poly Haven",
+      "source": "https://polyhaven.com/a/marble_cliff_04",
+      "released": "2026-05-21",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "surfaceMetres": [
+        12.657,
+        12.656
+      ],
+      "files": {
+        "marble_cliff_04_diff_1k.png": {
+          "sha256": "be0a726cd7330331e5602fe4cd0287d6bf997bad36a14859f8b79379b9896ba8",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_04/marble_cliff_04_diff_1k.png"
+        },
+        "marble_cliff_04_arm_1k.png": {
+          "sha256": "8f4c9eb5395f15619b1f232908dd0efbc62d7de1af49fc79db9720cb932e1faa",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_04/marble_cliff_04_arm_1k.png"
+        },
+        "marble_cliff_04_nor_gl_1k.png": {
+          "sha256": "938129ab7710344d4db1027a945cd6487ddcac02e848ecd47ec3156a3febb65f",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_04/marble_cliff_04_nor_gl_1k.png"
+        },
+        "marble_cliff_04_disp_1k.png": {
+          "sha256": "5a5904c83892a0605ea857a05fb876075ea7d15a002045906e5b32f789c4b2bd",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_04/marble_cliff_04_disp_1k.png"
         }
       }
     },
@@ -2604,37 +2587,6 @@
         "marble_rock_01_disp_1k.png": {
           "sha256": "e64f48ce1ba99610fc9d0392c1eb36c4fbb303c1bc7f4e9f1575b570d6e745ce",
           "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_rock_01/marble_rock_01_disp_1k.png"
-        }
-      }
-    },
-    "marble_rock_03": {
-      "title": "Marble Rock 03",
-      "provider": "Poly Haven",
-      "source": "https://polyhaven.com/a/marble_rock_03",
-      "released": "2026-07-06",
-      "authors": {
-        "Amal Kumar": "All"
-      },
-      "surfaceMetres": [
-        1.798,
-        1.798
-      ],
-      "files": {
-        "marble_rock_03_diff_1k.png": {
-          "sha256": "80c17b566157677b88ea9c39d444bfecb6f42601633521bcf7136e5b905b6766",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_rock_03/marble_rock_03_diff_1k.png"
-        },
-        "marble_rock_03_arm_1k.png": {
-          "sha256": "9f0179c17cec5ee9b4fb4629b2b59b68c5445564e43db9e3f271586f6d336977",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_rock_03/marble_rock_03_arm_1k.png"
-        },
-        "marble_rock_03_nor_gl_1k.png": {
-          "sha256": "f68a147ae652f495a8c9a37f7b415ef6624fe077a1e5c6fb02c7f71a045440a2",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_rock_03/marble_rock_03_nor_gl_1k.png"
-        },
-        "marble_rock_03_disp_1k.png": {
-          "sha256": "c322d0e1641a6d3d7f092ffdd2e5ae3a98295212060a122eaec600da1f91a842",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_rock_03/marble_rock_03_disp_1k.png"
         }
       }
     },
@@ -2935,6 +2887,38 @@
         }
       }
     },
+    "rock_face_03": {
+      "title": "Rock Face 03",
+      "provider": "Poly Haven",
+      "source": "https://polyhaven.com/a/rock_face_03",
+      "released": "2024-02-06",
+      "authors": {
+        "Dario Barresi": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "surfaceMetres": [
+        2.7,
+        2.7
+      ],
+      "files": {
+        "rock_face_03_diff_1k.png": {
+          "sha256": "6f3be181a09c1489e9a355f86810bcfe5e43e4de9f9e21648cef51fa68220f91",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_face_03/rock_face_03_diff_1k.png"
+        },
+        "rock_face_03_arm_1k.png": {
+          "sha256": "eaaa652739e6ba9374251cd639ba855885b189bfc0e80e1a15359b13eb10543a",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_face_03/rock_face_03_arm_1k.png"
+        },
+        "rock_face_03_nor_gl_1k.png": {
+          "sha256": "69cb133b4c6e7d046820bf5d1642dde3bbbaa56e5d4c889992ba251db8cf5218",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_face_03/rock_face_03_nor_gl_1k.png"
+        },
+        "rock_face_03_disp_1k.png": {
+          "sha256": "db8c173dd33a21d6eaa1c16f1f369bde045260a10c0576016d08a3f89f97bbd6",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_face_03/rock_face_03_disp_1k.png"
+        }
+      }
+    },
     "rock_ground": {
       "title": "Rock Ground",
       "provider": "Poly Haven",
@@ -3026,6 +3010,37 @@
         "rock_pitted_mossy_disp_1k.png": {
           "sha256": "cc87ca13c35257bd09c73e00796e4259b0cbb2eeb52a0392166bf02f3145f064",
           "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_pitted_mossy/rock_pitted_mossy_disp_1k.png"
+        }
+      }
+    },
+    "rocks_ground_01": {
+      "title": "Rocks Ground 01",
+      "provider": "Poly Haven",
+      "source": "https://polyhaven.com/a/rocks_ground_01",
+      "released": "2020-08-07",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "surfaceMetres": [
+        2.0,
+        2.0
+      ],
+      "files": {
+        "rocks_ground_01_diff_1k.png": {
+          "sha256": "2a8039b7dc1a565fa4290dd4e6192d291974cb6ce51c86dc97f4a4a884d0d15b",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rocks_ground_01/rocks_ground_01_diff_1k.png"
+        },
+        "rocks_ground_01_arm_1k.png": {
+          "sha256": "19cfb50785e19fe47fec1ef1a765a51d8ec6cf895e78f41b3ab13cd682b6c594",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rocks_ground_01/rocks_ground_01_arm_1k.png"
+        },
+        "rocks_ground_01_nor_gl_1k.png": {
+          "sha256": "f3bce3e8c29e2c0665b6e1f8a8216579d46c3137cd131e0f7098c8a8ed86ec1e",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rocks_ground_01/rocks_ground_01_nor_gl_1k.png"
+        },
+        "rocks_ground_01_disp_1k.png": {
+          "sha256": "dda5ed0351a22441114be5b0ed2fa4444d598573df8913c98de6848f21bd5449",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rocks_ground_01/rocks_ground_01_disp_1k.png"
         }
       }
     },
@@ -3353,37 +3368,6 @@
         "seaside_rock_nor_gl_1k.png": {
           "sha256": "571cc58dcf6504e897e835a918919c7e9c4af1075383b8c8be62af120df326f5",
           "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/seaside_rock/seaside_rock_nor_gl_1k.png"
-        }
-      }
-    },
-    "terrain_red_01": {
-      "title": "Terrain Red 01",
-      "provider": "Poly Haven",
-      "source": "https://polyhaven.com/a/terrain_red_01",
-      "released": "2018-06-18",
-      "authors": {
-        "Rob Tuytel": "All"
-      },
-      "surfaceMetres": [
-        2.0,
-        2.0
-      ],
-      "files": {
-        "terrain_red_01_diff_1k.png": {
-          "sha256": "a5d02aba05ba1380df2002bdb8a09d7a9282b5d890f7d585eab446fb7c8566ae",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/terrain_red_01/terrain_red_01_diff_1k.png"
-        },
-        "terrain_red_01_arm_1k.png": {
-          "sha256": "b2ca2fd353c06cda75e59bbe5a022b90a03e1565a4cc452f366ad5d81e47c417",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/terrain_red_01/terrain_red_01_arm_1k.png"
-        },
-        "terrain_red_01_nor_gl_1k.png": {
-          "sha256": "e97d4fd7fbf8ad65576cf8abc02ff216a77bf071b2f4bc19a91e6b16171709dc",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/terrain_red_01/terrain_red_01_nor_gl_1k.png"
-        },
-        "terrain_red_01_disp_1k.png": {
-          "sha256": "a189f8e9f592bef1620e11ed5b8bb317544c16532228d639f6c937a20dd423b3",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/terrain_red_01/terrain_red_01_disp_1k.png"
         }
       }
     },
@@ -4686,47 +4670,43 @@
       }
     },
     "terrain/surfaces/lunar-cliff": {
-      "asset": "Rock026",
-      "reason": "Rugged pale highland rock with deep hollows.",
+      "asset": "rock_face_03",
+      "reason": "Broad pitted rock with few cracks, like the great boulders at Taurus-Littrow.",
       "maps": {
-        "albedo": "Rock026_1K-PNG_Color.png",
-        "roughness": "Rock026_1K-PNG_Roughness.png",
-        "ao": "Rock026_1K-PNG_AmbientOcclusion.png",
-        "normal": "Rock026_1K-PNG_NormalGL.png",
-        "heightmap": "Rock026_1K-PNG_Displacement.png"
+        "albedo": "rock_face_03_diff_1k.png",
+        "orm": "rock_face_03_arm_1k.png",
+        "normal": "rock_face_03_nor_gl_1k.png",
+        "heightmap": "rock_face_03_disp_1k.png"
       }
     },
     "terrain/surfaces/lunar-debris": {
-      "asset": "Ground110",
-      "reason": "Pale fragments break through the dust mainly at raised rims and steep crater walls.",
+      "asset": "rocks_ground_01",
+      "reason": "Clean angular stones of every size, with no twigs or moss among them.",
       "maps": {
-        "albedo": "Ground110_1K-PNG_Color.png",
-        "roughness": "Ground110_1K-PNG_Roughness.png",
-        "ao": "Ground110_1K-PNG_AmbientOcclusion.png",
-        "normal": "Ground110_1K-PNG_NormalGL.png",
-        "heightmap": "Ground110_1K-PNG_Displacement.png"
+        "albedo": "rocks_ground_01_diff_1k.png",
+        "orm": "rocks_ground_01_arm_1k.png",
+        "normal": "rocks_ground_01_nor_gl_1k.png",
+        "heightmap": "rocks_ground_01_disp_1k.png"
       }
     },
     "terrain/surfaces/lunar-floor": {
-      "asset": "Gravel010",
-      "reason": "Dust with embedded mineral grains in the depressions.",
+      "asset": "dry_ground_rocks",
+      "reason": "Fine grey dust with small embedded stones and no direction, on the floor of the basins.",
       "maps": {
-        "albedo": "Gravel010_1K-PNG_Color.png",
-        "roughness": "Gravel010_1K-PNG_Roughness.png",
-        "ao": "Gravel010_1K-PNG_AmbientOcclusion.png",
-        "normal": "Gravel010_1K-PNG_NormalGL.png",
-        "heightmap": "Gravel010_1K-PNG_Displacement.png"
+        "albedo": "dry_ground_rocks_diff_1k.png",
+        "orm": "dry_ground_rocks_arm_1k.png",
+        "normal": "dry_ground_rocks_nor_gl_1k.png",
+        "heightmap": "dry_ground_rocks_disp_1k.png"
       }
     },
     "terrain/surfaces/lunar-ground": {
-      "asset": "Ground058",
-      "reason": "Fine, neutral regolith carries small chips and preserves the shape of the crater rims.",
+      "asset": "rock_ground",
+      "reason": "Crumbly regolith: grit, clods and small stones, legible in sun and shade.",
       "maps": {
-        "albedo": "Ground058_1K-PNG_Color.png",
-        "roughness": "Ground058_1K-PNG_Roughness.png",
-        "ao": "Ground058_1K-PNG_AmbientOcclusion.png",
-        "normal": "Ground058_1K-PNG_NormalGL.png",
-        "heightmap": "Ground058_1K-PNG_Displacement.png"
+        "albedo": "rock_ground_diff_1k.png",
+        "orm": "rock_ground_arm_1k.png",
+        "normal": "rock_ground_nor_gl_1k.png",
+        "heightmap": "rock_ground_disp_1k.png"
       }
     },
     "terrain/surfaces/mars-cap": {
@@ -4750,13 +4730,13 @@
       }
     },
     "terrain/surfaces/mars-floor": {
-      "asset": "terrain_red_01",
-      "reason": "Muted iron-red scree on the floor of the basins.",
+      "asset": "dry_ground_rocks",
+      "reason": "Red dust with small embedded stones on the floor of the basins.",
       "maps": {
-        "albedo": "terrain_red_01_diff_1k.png",
-        "orm": "terrain_red_01_arm_1k.png",
-        "normal": "terrain_red_01_nor_gl_1k.png",
-        "heightmap": "terrain_red_01_disp_1k.png"
+        "albedo": "dry_ground_rocks_diff_1k.png",
+        "orm": "dry_ground_rocks_arm_1k.png",
+        "normal": "dry_ground_rocks_nor_gl_1k.png",
+        "heightmap": "dry_ground_rocks_disp_1k.png"
       }
     },
     "terrain/surfaces/mars-ground": {
@@ -4855,14 +4835,13 @@
       }
     },
     "terrain/surfaces/temperate-cliff": {
-      "asset": "Rock023",
-      "reason": "Level beds of grey rock broken by upright joints.",
+      "asset": "marble_cliff_04",
+      "reason": "Broad jointed faces and ledges of grey rock.",
       "maps": {
-        "albedo": "Rock023_1K-PNG_Color.png",
-        "roughness": "Rock023_1K-PNG_Roughness.png",
-        "ao": "Rock023_1K-PNG_AmbientOcclusion.png",
-        "normal": "Rock023_1K-PNG_NormalGL.png",
-        "heightmap": "Rock023_1K-PNG_Displacement.png"
+        "albedo": "marble_cliff_04_diff_1k.png",
+        "orm": "marble_cliff_04_arm_1k.png",
+        "normal": "marble_cliff_04_nor_gl_1k.png",
+        "heightmap": "marble_cliff_04_disp_1k.png"
       }
     },
     "terrain/surfaces/temperate-debris": {
@@ -4948,13 +4927,13 @@
       }
     },
     "terrain/surfaces/volcano-cliff": {
-      "asset": "marble_rock_03",
-      "reason": "Angular jointed blocks with dark seams, tinted to cooled basalt.",
+      "asset": "marble_cliff_01",
+      "reason": "Upright joints read as columns of cooled basalt.",
       "maps": {
-        "albedo": "marble_rock_03_diff_1k.png",
-        "orm": "marble_rock_03_arm_1k.png",
-        "normal": "marble_rock_03_nor_gl_1k.png",
-        "heightmap": "marble_rock_03_disp_1k.png"
+        "albedo": "marble_cliff_01_diff_1k.png",
+        "orm": "marble_cliff_01_arm_1k.png",
+        "normal": "marble_cliff_01_nor_gl_1k.png",
+        "heightmap": "marble_cliff_01_disp_1k.png"
       }
     },
     "terrain/surfaces/volcano-floor": {

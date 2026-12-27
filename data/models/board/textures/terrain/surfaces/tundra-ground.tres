@@ -4,7 +4,7 @@
 [ext_resource path="tundra-ground_normal.png" type="Texture" id=3]
 [ext_resource path="tundra-ground_heightmap.png" type="Texture" id=4]
 [resource]
-albedo_color = Color(0.9200000166893, 0.93000000715256, 1.23000001907349, 1.0)
+albedo_color = Color(0.9200000166893, 0.93999999761581, 1.0, 1.0)
 albedo_texture = ExtResource( 1 )
 metallic = 0.0
 roughness = 1.0

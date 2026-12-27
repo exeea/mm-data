@@ -4,7 +4,7 @@
 [ext_resource path="concrete-ground_normal.png" type="Texture" id=3]
 [ext_resource path="concrete-ground_heightmap.png" type="Texture" id=4]
 [resource]
-albedo_color = Color(1.0, 1.0, 1.12999999523163, 1.0)
+albedo_color = Color(0.86000001430511, 0.86000001430511, 0.94999998807907, 1.0)
 albedo_texture = ExtResource( 1 )
 metallic = 0.0
 roughness = 1.0
@@ -14,7 +14,7 @@ ao_enabled = true
 ao_texture = ExtResource( 2 )
 ao_texture_channel = 0
 normal_enabled = true
-normal_scale = 0.48
+normal_scale = 0.35
 normal_texture = ExtResource( 3 )
 heightmap_enabled = true
 heightmap_scale = 0.31

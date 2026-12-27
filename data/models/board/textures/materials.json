@@ -39,7 +39,7 @@
     },
     "terrain/surfaces/concrete-ground": {
       "pixels": 1024,
-      "metres": 12.0
+      "metres": 1.5
     },
     "terrain/surfaces/desert-ground": {
       "pixels": 1024,
@@ -63,7 +63,7 @@
     },
     "terrain/surfaces/fungus-ground": {
       "pixels": 1024,
-      "metres": 22.0
+      "metres": 40.0
     },
     "terrain/surfaces/fungus-debris": {
       "pixels": 1024,
@@ -75,7 +75,7 @@
     },
     "terrain/surfaces/temperate-cliff": {
       "pixels": 1024,
-      "metres": 12.0
+      "metres": 12.66
     },
     "terrain/surfaces/grassland-ground": {
       "pixels": 1024,
@@ -95,15 +95,15 @@
     },
     "terrain/surfaces/lunar-ground": {
       "pixels": 1024,
-      "metres": 12.0
+      "metres": 8.0
     },
     "terrain/surfaces/lunar-cliff": {
       "pixels": 1024,
-      "metres": 12.0
+      "metres": 14.0
     },
     "terrain/surfaces/lunar-debris": {
       "pixels": 1024,
-      "metres": 12.0
+      "metres": 6.0
     },
     "terrain/surfaces/mars-cliff": {
       "pixels": 1024,
@@ -120,6 +120,10 @@
     "terrain/surfaces/biome-mud": {
       "pixels": 512,
       "metres": 64.0
+    },
+    "terrain/surfaces/mud-ground": {
+      "pixels": 1024,
+      "metres": 16.0
     },
     "terrain/surfaces/arid-debris": {
       "pixels": 1024,
@@ -151,7 +155,7 @@
     },
     "terrain/surfaces/temperate-debris": {
       "pixels": 1024,
-      "metres": 12.0
+      "metres": 5.0
     },
     "terrain/surfaces/snow-ground": {
       "pixels": 1024,
@@ -187,7 +191,7 @@
     },
     "terrain/surfaces/volcano-cliff": {
       "pixels": 1024,
-      "metres": 12.0
+      "metres": 20.0
     },
     "terrain/surfaces/volcano-ground": {
       "pixels": 1024,
@@ -219,7 +223,7 @@
     },
     "terrain/surfaces/lunar-floor": {
       "pixels": 1024,
-      "metres": 12.0
+      "metres": 10.0
     },
     "terrain/surfaces/rock-floor": {
       "pixels": 1024,
@@ -255,6 +259,7 @@
     "scenery/timber-bark",
     "scenery/timber-endgrain",
     "scenery/tunnel-portal",
+    "structures/buildings/armour-deck",
     "structures/buildings/building-light-far",
     "structures/buildings/debug-panels",
     "structures/buildings/fortress-concrete",
@@ -270,6 +275,7 @@
     "structures/buildings/light-sidewalk",
     "structures/buildings/light-walls",
     "structures/buildings/tower-glass",
+    "structures/buildings/window-glass",
     "structures/common/aluminium-plate",
     "structures/common/barbed-wire",
     "structures/common/bridge-concrete",

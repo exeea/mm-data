@@ -4,7 +4,7 @@
 [ext_resource path="volcano-ground_normal.png" type="Texture" id=3]
 [ext_resource path="volcano-ground_heightmap.png" type="Texture" id=4]
 [resource]
-albedo_color = Color(0.99000000953674, 1.08000004291534, 1.17999994754791, 1.0)
+albedo_color = Color(0.83999997377396, 0.87999999523163, 0.93999999761581, 1.0)
 albedo_texture = ExtResource( 1 )
 metallic = 0.0
 roughness = 1.0

@@ -4,7 +4,7 @@
 [ext_resource path="temperate-debris_normal.png" type="Texture" id=3]
 [ext_resource path="temperate-debris_heightmap.png" type="Texture" id=4]
 [resource]
-albedo_color = Color(1.04999995231628, 1.08000004291534, 1.12999999523163, 1.0)
+albedo_color = Color(1.163, 1.2, 1.284, 1.0)
 albedo_texture = ExtResource( 1 )
 metallic = 0.0
 roughness = 1.0

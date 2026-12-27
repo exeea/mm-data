@@ -4,7 +4,7 @@
 [ext_resource path="tropical-ground_normal.png" type="Texture" id=3]
 [ext_resource path="tropical-ground_heightmap.png" type="Texture" id=4]
 [resource]
-albedo_color = Color(1.30999994277954, 1.54999995231628, 1.64999997615814, 1.0)
+albedo_color = Color(1.51999998092651, 1.67999994754791, 1.58000004291534, 1.0)
 albedo_texture = ExtResource( 1 )
 metallic = 0.0
 roughness = 1.0

@@ -7,16 +7,22 @@
 			"to_port": 0
 		},
 		{
-			"from": "Roughness",
+			"from": "Orm",
 			"from_port": 0,
-			"to": "Material",
-			"to_port": 2
+			"to": "Channels",
+			"to_port": 0
 		},
 		{
-			"from": "Ao",
+			"from": "Channels",
 			"from_port": 0,
 			"to": "Material",
 			"to_port": 5
+		},
+		{
+			"from": "Channels",
+			"from_port": 1,
+			"to": "Material",
+			"to_port": 2
 		},
 		{
 			"from": "Normal",
@@ -67,7 +73,7 @@
 			"type": "image"
 		},
 		{
-			"name": "Roughness",
+			"name": "Orm",
 			"node_position": {
 				"x": 0.0,
 				"y": 320.0
@@ -76,31 +82,26 @@
 				"clamp": false,
 				"filter": true,
 				"fix_ar": false,
-				"image": "%PROJECT_PATH%/../../../../../data/models/board/textures/terrain/surfaces/lunar-debris_roughness.png"
+				"image": "%PROJECT_PATH%/../../../../../data/models/board/textures/terrain/surfaces/lunar-debris_orm.png"
 			},
 			"seed_int": 0,
 			"type": "image"
 		},
 		{
-			"name": "Ao",
+			"name": "Channels",
 			"node_position": {
-				"x": 0.0,
-				"y": 640.0
+				"x": 365.0,
+				"y": 320.0
 			},
-			"parameters": {
-				"clamp": false,
-				"filter": true,
-				"fix_ar": false,
-				"image": "%PROJECT_PATH%/../../../../../data/models/board/textures/terrain/surfaces/lunar-debris_ao.png"
-			},
+			"parameters": {},
 			"seed_int": 0,
-			"type": "image"
+			"type": "decompose"
 		},
 		{
 			"name": "Normal",
 			"node_position": {
 				"x": 0.0,
-				"y": 960.0
+				"y": 640.0
 			},
 			"parameters": {
 				"clamp": false,
@@ -115,7 +116,7 @@
 			"name": "NormalGL",
 			"node_position": {
 				"x": 365.0,
-				"y": 960.0
+				"y": 640.0
 			},
 			"parameters": {
 				"op": 0.0
@@ -127,7 +128,7 @@
 			"name": "Heightmap",
 			"node_position": {
 				"x": 0.0,
-				"y": 1280.0
+				"y": 960.0
 			},
 			"parameters": {
 				"clamp": false,
@@ -142,7 +143,7 @@
 			"name": "Depth",
 			"node_position": {
 				"x": 365.0,
-				"y": 1280.0
+				"y": 960.0
 			},
 			"parameters": {
 				"clamp": false,
@@ -160,14 +161,14 @@
 			"name": "Material",
 			"node_position": {
 				"x": 830.0,
-				"y": 480.0
+				"y": 320.0
 			},
 			"parameters": {
 				"albedo_color": {
 					"a": 1.0,
-					"b": 1.25300002098084,
-					"g": 1.10199999809265,
-					"r": 1.01900005340576,
+					"b": 0.828,
+					"g": 0.788,
+					"r": 0.759,
 					"type": "Color"
 				},
 				"ao": 1.0,
@@ -191,7 +192,7 @@
 							{
 								"file_name": "$(path_prefix).tres",
 								"prompt_overwrite": false,
-								"template": "[gd_resource type=\"StandardMaterial3D\" load_steps=6 format=2]\n\n[ext_resource path=\"$(file_prefix)_albedo.png\" type=\"Texture\" id=1]\n[ext_resource path=\"$(file_prefix)_roughness.png\" type=\"Texture\" id=2]\n[ext_resource path=\"$(file_prefix)_ao.png\" type=\"Texture\" id=3]\n[ext_resource path=\"$(file_prefix)_normal.png\" type=\"Texture\" id=4]\n[ext_resource path=\"$(file_prefix)_heightmap.png\" type=\"Texture\" id=5]\n\n[resource]\nalbedo_color = Color($(param:albedo_color.r), $(param:albedo_color.g), $(param:albedo_color.b), $(param:albedo_color.a))\nalbedo_texture = ExtResource( 1 )\nmetallic = $(param:metallic)\nroughness = $(param:roughness)\nroughness_texture = ExtResource( 2 )\nroughness_texture_channel = 0\nao_enabled = true\nao_texture = ExtResource( 3 )\nao_texture_channel = 0\nnormal_enabled = true\nnormal_scale = $(param:normal)\nnormal_texture = ExtResource( 4 )\nheightmap_enabled = true\nheightmap_scale = $(expr:25.0*$(param:depth_scale))\nheightmap_deep_parallax = true\nheightmap_min_layers = 8\nheightmap_max_layers = 32\nheightmap_texture = ExtResource( 5 )\n\nmetadata/mmDryness = $(param:dryness)",
+								"template": "[gd_resource type=\"StandardMaterial3D\" load_steps=5 format=2]\n\n[ext_resource path=\"$(file_prefix)_albedo.png\" type=\"Texture\" id=1]\n[ext_resource path=\"$(file_prefix)_orm.png\" type=\"Texture\" id=2]\n[ext_resource path=\"$(file_prefix)_normal.png\" type=\"Texture\" id=3]\n[ext_resource path=\"$(file_prefix)_heightmap.png\" type=\"Texture\" id=4]\n\n[resource]\nalbedo_color = Color($(param:albedo_color.r), $(param:albedo_color.g), $(param:albedo_color.b), $(param:albedo_color.a))\nalbedo_texture = ExtResource( 1 )\nmetallic = $(param:metallic)\nroughness = $(param:roughness)\nroughness_texture = ExtResource( 2 )\nroughness_texture_channel = 1\nao_enabled = true\nao_texture = ExtResource( 2 )\nao_texture_channel = 0\nnormal_enabled = true\nnormal_scale = $(param:normal)\nnormal_texture = ExtResource( 3 )\nheightmap_enabled = true\nheightmap_scale = $(expr:25.0*$(param:depth_scale))\nheightmap_deep_parallax = true\nheightmap_min_layers = 8\nheightmap_max_layers = 32\nheightmap_texture = ExtResource( 4 )\n\nmetadata/mmDryness = $(param:dryness)",
 								"type": "template"
 							}
 						]
@@ -430,7 +431,7 @@
 		}
 	],
 	"parameters": {},
-	"project_thumbnail": "UklGRgoFAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSJQCAAANoCNteyJJevXrV9HAMpNX7Q9UrMd4gGEea5ksZmYGi3n3AG12ZIzVFT0X4BmrrOXdqqiUUlooyNIJImICmFOsBzh//bn89tcvAK6K1C9SVmbLdb1uM1Y0ZXysX6yVaIx1aRmvObyDqe3OZd3edRt/+PQkGmqR5K945gZIFWIwJFLELu3cv/LMWWPifFry8D0QxFomGoxAjK2Dj374ZtIwjxtd9BN4dcwrksL6lzZvGzg/mxtu+gavDeo0msLNn+xZdX4WN7z2PXyHuo36S5fvP+L8NB1teo/QZoEuNIv7VzVMkvKibwgtFqqhubxnIHFC4id8mwWrv/STbYn/q38Y32Hhzt+8+U0NIOUV96BkqLz04VmJSHwa38jB+PWPPCtRymtuQMlSObhyUmx1GN/Iw/jOvk+tNzuwZGrZ+UPJFlI2kpY2rnEdVTZU9rqCHln3+nSRfITusfObmHwMl43XR7LuyLkVJh9Du0n2vzXbyWSTzGj8l3TIeRh/GV+WTDbJDOBYN0o2UY5Bv0fOfSius/lYCljbuBQlk2iP/YErf9hZ2Uwq+z2u4tN9nWSySA3/FVXUkysHg2YR9HO0JPLsI+uTySA1xq8QIerZD18KmkHQx9ASCObNzTd7tzDfKY4az/9N2vbJpUEXFNo/34lJE6IO9iw3gy4ktKo70JLJwa3eXzS9W4BvV9fhRkz37sj9y5d6NTWl0Pn5DtyQWb1b3fPJzXg1NaTQ0OJO3JDZvQ62bX5pPUFkjhidjh87io6YN0h688NHD7ZIFWIwJFLEWgmfv4wxJfNH9OwzK/t3LlkmGozAse+/BPWJWoPIyU9/2Hhdr3tZp81oODjWL/4AjSV1xyi2XCv6x8bSZBz5v6tKZgdWUDggUAIAAHAOAJ0BKjAAMAA+kTyYSSWjIiEqtV1QsBIJQBmWqQdO89VZL08bsi8ybEG8qdoL+ot+r+tfsNfscj1J+PGVudy8RY3HocV9cCK2ShOKyEKESswj72bst7n767YjLj0jlkDb1dtorlfufr6+QLGuUTsFm6AJ4rP/KnL768AA/v6Icmqe2Lseu7pDa5+gdP8JCsCPEnipzJCm1kGR4Jk0/SxiwhMmluI6biE/skgS4HV8mcvNYHtfSe9Qrg2nCN7wyqOFfNvutfXb91hKoquE1jbTik5K3oqIuUhwx+y3+zsymb0/ZAxfQAujyJsIPg+ExHCgjWnZmMg5GLbz+9VeeMP3xLDmwTHA8Tf3lf6EFCHM5P5Johg5nlLX7bScP17SI0hHh+lbK0ydBm1jBJI/CEQV0+HZE9/7kCFbVidhIfS4OtxMHzyGRyEmZfXPm1J1164x9DRA4g0HNFtK8GwqPXvSD5o+2wrAT8ZuCR7U8zMjWecx4Ng2HR8BuqOSYbQSIIW8d4v8NJFVcszZn1fnX/2czqC0vwXaL5wQekogUkco3uXyKC+DKOsPnr3/pOYXo5tcvrgT+/kg1CRg5XcENgJv3ThyVw1xlekRdxsBh2kGoQyEDUb6ZmjBwOFb5/0dqt7W+MPlqh8Z8pYVGnO2oW/ictWxWoPx3VzO4ggAdfxyRlrTpxN+7fNkW+S3e3WaZv91FcTRzmqVnpC7mBW+i6mRt9XDLXt2dq99DBBJWn8JQK7ymNJ0pfmh56uD5OdsteGtf+jUnMYR9W0BF/sAAAA=",
+	"project_thumbnail": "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",
 	"seed_int": 0,
 	"shortdesc": "",
 	"type": "graph"

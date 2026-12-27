@@ -4,7 +4,7 @@
 [ext_resource path="scatter-stone_normal.png" type="Texture" id=3]
 [ext_resource path="scatter-stone_heightmap.png" type="Texture" id=4]
 [resource]
-albedo_color = Color(1.01999998092651, 1.11000001430511, 1.22000002861023, 1.0)
+albedo_color = Color(1.012, 1.158, 1.371, 1.0)
 albedo_texture = ExtResource( 1 )
 metallic = 0.0
 roughness = 1.0

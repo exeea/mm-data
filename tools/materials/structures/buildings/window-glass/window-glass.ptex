@@ -1,0 +1,143 @@
+{
+	"connections": [
+		{
+			"from": "Mottle",
+			"from_port": 0,
+			"to": "Colour",
+			"to_port": 0
+		},
+		{
+			"from": "Colour",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 0
+		},
+		{
+			"from": "Roughness",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 2
+		},
+		{
+			"from": "Metallic",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 1
+		}
+	],
+	"label": "Graph",
+	"longdesc": "",
+	"name": "tower-glass",
+	"node_position": {
+		"x": 0.0,
+		"y": 0.0
+	},
+	"nodes": [
+		{
+			"export_paths": {},
+			"name": "Material",
+			"node_position": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"parameters": {
+				"albedo_color": {
+					"a": 1.0,
+					"b": 1.0,
+					"g": 1.0,
+					"r": 1.0,
+					"type": "Color"
+				},
+				"ao": 1.0,
+				"depth_scale": 0.5,
+				"emission_energy": 1.0,
+				"flags_transparent": false,
+				"metallic": 1.0,
+				"normal": 1.0,
+				"roughness": 1.0,
+				"size": 8.0,
+				"sss": 0.0
+			},
+			"seed_int": 0,
+			"type": "material"
+		},
+		{
+			"name": "Mottle",
+			"node_position": {
+				"x": -650.0,
+				"y": -100.0
+			},
+			"parameters": {
+				"folds": 0.0,
+				"iterations": 3.0,
+				"noise": 1.0,
+				"offset": 0.0,
+				"persistence": 0.5,
+				"scale_x": 2.0,
+				"scale_y": 3.0
+			},
+			"seed_int": 0,
+			"type": "fbm2"
+		},
+		{
+			"name": "Colour",
+			"node_position": {
+				"x": -400.0,
+				"y": -100.0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 2,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.583999991416931,
+							"g": 0.577000021934509,
+							"pos": 0.3,
+							"r": 0.550999999046326
+						},
+						{
+							"a": 1.0,
+							"b": 0.680000007152557,
+							"g": 0.671000003814697,
+							"pos": 0.7,
+							"r": 0.643999993801117
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"type": "colorize"
+		},
+		{
+			"name": "Roughness",
+			"node_position": {
+				"x": -400.0,
+				"y": 60.0
+			},
+			"parameters": {
+				"color": 0.1
+			},
+			"seed_int": 0,
+			"type": "uniform_greyscale"
+		},
+		{
+			"name": "Metallic",
+			"node_position": {
+				"x": -300.0,
+				"y": 240.0
+			},
+			"parameters": {
+				"color": 0.55
+			},
+			"seed": -30884.0,
+			"type": "uniform_greyscale"
+		}
+	],
+	"parameters": {},
+	"project_thumbnail": "UklGRkwEAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSJQCAAANoCNteyJJevXrV9HAMpNX7Q9UrMd4gGEea5ksZmYGi3n3AG12ZIzVFT0X4BmrrOXdqqiUUlooyNIJImICmFOsBzh//bn89tcvAK6K1C9SVmbLdb1uM1Y0ZXysX6yVaIx1aRmvObyDqe3OZd3edRt/+PQkGmqR5K945gZIFWIwJFLELu3cv/LMWWPifFry8D0QxFomGoxAjK2Dj374ZtIwjxtd9BN4dcwrksL6lzZvGzg/mxtu+gavDeo0msLNn+xZdX4WN7z2PXyHuo36S5fvP+L8NB1teo/QZoEuNIv7VzVMkvKibwgtFqqhubxnIHFC4id8mwWrv/STbYn/q38Y32Hhzt+8+U0NIOUV96BkqLz04VmJSHwa38jB+PWPPCtRymtuQMlSObhyUmx1GN/Iw/jOvk+tNzuwZGrZ+UPJFlI2kpY2rnEdVTZU9rqCHln3+nSRfITusfObmHwMl43XR7LuyLkVJh9Du0n2vzXbyWSTzGj8l3TIeRh/GV+WTDbJDOBYN0o2UY5Bv0fOfSius/lYCljbuBQlk2iP/YErf9hZ2Uwq+z2u4tN9nWSySA3/FVXUkysHg2YR9HO0JPLsI+uTySA1xq8QIerZD18KmkHQx9ASCObNzTd7tzDfKY4az/9N2vbJpUEXFNo/34lJE6IO9iw3gy4ktKo70JLJwa3eXzS9W4BvV9fhRkz37sj9y5d6NTWl0Pn5DtyQWb1b3fPJzXg1NaTQ0OJO3JDZvQ62bX5pPUFkjhidjh87io6YN0h688NHD7ZIFWIwJFLEWgmfv4wxJfNH9OwzK/t3LlkmGozAse+/BPWJWoPIyU9/2Hhdr3tZp81oODjWL/4AjSV1xyi2XCv6x8bSZBz5v6tKZgdWUDggkgEAAHALAJ0BKjAAMAA+jTiYR6UjIqEx1mwAoBGJaQDKQAvXRSrAbj3tZfHvyAKAqeyhUOJct+mvOuaJ/cCft0ssFZZPc+75Sk/dFMVnTptV4Xrv1bo1VflfSVRqJFwfZY5d3qdAqAAA/v5JJ3yjjBXiip8+8u4/mWF4zqo/U/KXvG+OwH3T34pNpPYOV1owZkP1CKa//xHG/IBjkB+tdKYJEwYH7NQtoGoHmpk45nx4mopDVzMrzJ0H2M0013Vp+nZS2K8ckew9ydpAt/aMu8v4HVJ5S9Z1Dq18kewM/P/VMStREIbM1yCPnt6XWcvd101hkMKgs3r+rxELjut69kk1e4WGjewkt/mpmI3Hj6YlPmtNaDsijB+sldlxj/GuPAg4AtkgSYrSmW2C0tsvIcfHPJN/RN3K531MWE/depEoCFTDdJlxQZuv/D2K9cxTMYKayCByoYZv+xrRdZbbRxBmOMfebFFct5spfsZn1SQGTgGRNmUxSA1GC+xHo2LSwesxJGFCUHLMU+CRrnfwRHXCokwAAA==",
+	"seed_int": 0,
+	"shortdesc": "",
+	"type": "graph"
+}

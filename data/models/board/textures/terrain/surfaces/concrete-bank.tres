@@ -4,7 +4,7 @@
 [ext_resource path="concrete-bank_normal.png" type="Texture" id=3]
 [ext_resource path="concrete-bank_heightmap.png" type="Texture" id=4]
 [resource]
-albedo_color = Color(1.04999995231628, 1.0900000333786, 1.1599999666214, 1.0)
+albedo_color = Color(0.89999997615814, 0.9200000166893, 0.97000002861023, 1.0)
 albedo_texture = ExtResource( 1 )
 metallic = 0.0
 roughness = 1.0
