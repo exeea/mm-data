@@ -34,6 +34,9 @@ for asset, entry in features.items():
             budgets = (1600, 300, 96, 2)
         elif asset.startswith('vegetation/cactus'):
             budgets = (3600, 950, 420, 12)
+        elif asset == 'vegetation/foliage-jungle-2':
+            # The wide clump's low fronds keep their arch at the far level (build_trees.py).
+            budgets = (1600, 410, 176, 12)
         elif asset.startswith('vegetation/tree-dead'):
             budgets = (12000, 1800, 180, 12)
         elif entry.get('source') == 'tools/board-models/foliage/build_forest.py':

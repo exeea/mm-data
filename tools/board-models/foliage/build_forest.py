@@ -32,9 +32,13 @@ BUDGETS = (32000, 10000, 2600)
 # fewer. A far twig is thicker and paler: thinner than a pixel, a dark one breaks up into specks on the snow.
 WINTER = (dict(branches=600, least=.045, fans=1000, twigs=3, radius=.045, shade=.62, laden=750, wide=.09),
           dict(branches=130, least=.09, fans=330, twigs=2, radius=.14, shade=1.2, laden=260, wide=.15),
-          dict(branches=40, least=.14, fans=140, twigs=2, radius=.19, shade=1.2, laden=110, wide=.18))
-# The cover at which a texel of the bare crown's distant quad is drawn: a lower one fills the gaps between its twigs.
-BARE = .3
+          dict(branches=40, least=.14, fans=140, twigs=2, radius=.33, shade=1.2, laden=110, wide=.33))
+# The cover at which a texel of the bare crown's distant quad is drawn, so that it hides as much as the far level does:
+# twigs crowd together in a slim crown and stand apart in a forked one (VulkanCanopyCheck measures the switch).
+BARE = .39
+BARE_FORMS = {**dict.fromkeys(('birch-snow', 'birch-tall-snow', 'birch-young-snow', 'tree-slender-snow',
+                               'orchard-upright-snow', 'orchard-vase-snow', 'foliage-snow-3'), .43),
+              **dict.fromkeys(('birch-forked-snow', 'tree-forked-snow'), .35)}
 WINTER_SHRUBS = ('foliage-snow', 'foliage-snow-2', 'foliage-snow-3')
 APPLES = dict(id='fruit', diffuse=[1, 1, 1], roughness=1, metallic=0, textures=[
     dict(id='fruit', type=role, filename=f'../textures/vegetation/apple-skin_{suffix}.png')
@@ -415,7 +419,7 @@ def quad(mesh, stem, bare):
     shipped = BOARD / f'vegetation/{stem}.glb'
     level = billboard(mesh, stem, read_glb(shipped, 3) if not bare and shipped.exists() else None)
     if bare:
-        level['materials'][0]['alphaTest'] = BARE
+        level['materials'][0]['alphaTest'] = BARE_FORMS.get(stem, BARE)
     return level
 
 

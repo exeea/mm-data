@@ -75,8 +75,8 @@ CONIFERS = {
 # covers the crown even when the horizontal branches turn edge-on. The renderer projects the last mesh at load time.
 CONIFER_LEVELS = (
     dict(spiral=0, skip=0, width=1, sprays=True, sides=6, rings=7, core=3, leader=2, core_width=1.1),
-    dict(spiral=0, skip=6, width=1.1, sprays=False, sides=5, rings=3, core=2, leader=1, core_width=1.6),
-    dict(spiral=.3, skip=0, width=2.1, sprays=False, sides=4, rings=2, core=2, leader=1, core_width=2.1))
+    dict(spiral=0, skip=6, width=1.55, sprays=False, sides=5, rings=3, core=2, leader=1, core_width=1.6),
+    dict(spiral=.3, skip=0, width=2.8, sprays=False, sides=4, rings=2, core=2, leader=1, core_width=2.1))
 
 # Broadleaf trees: the fork's height and the crown ellipsoid's centre height, horizontal and vertical radii as shares
 # of the height; trunk radius at the foot; limbs, their angle from the vertical (degrees) and how far above their
@@ -120,8 +120,8 @@ DRY = {
 # (shares of the reach), the leaflets' fold (degrees: up in a V, or hanging below 0) and the card's width over its
 # reach, dead fronds hanging under the crown and their tint, the radius of a frond's bare stalk where it leaves the
 # trunk (a share of the crown's radius) and the `root` V where the scan's leaflets begin: below it lies only its
-# hairline stem. palm is a date palm, palm-bent a coconut palm. The far levels' fewer fronds are wider, to keep the
-# crown's cover.
+# hairline stem. palm is a date palm, palm-bent a coconut palm. The far levels' fewer fronds are wider (`mid_spread`,
+# `far_spread`), to keep the crown's cover.
 PALMS = {
     'palm': dict(seed=31, stalk=.27, root=.70, crown=.76, curve=(.054, .045), trunk=1.03, top=.76, fronds=32, reach=.48, elevations=(83, 6),
                  sag=(.08, .82), fold=18, width=.43, mid_spread=1.04, dead=7, dry=(1.16, .88, .57),
@@ -150,7 +150,7 @@ PALMS = {
                            fronds=36, reach=.62, elevations=(84, 10), sag=(.15, .95), fold=18, width=.58, dead=4, natural=True,
                            dry=(.95, .8, .55), cutout='fern', bark_role='bark', bark_maps=('albedo', 'normal', 'orm'),
                            bark=(.4, .35, .3), leaves=(.791, .916, .678), winter=False,
-                           kept_crown={0: dict(segments=5)}),
+                           kept_crown={0: dict(segments=5)}, mid_spread=1.7),
 }
 PALM_LEVELS = (dict(fronds=1, segments=3, fold=True, dead=1, sides=8, rings=10, width=1),
                dict(fronds=.55, segments=2, fold=False, dead=.5, sides=6, rings=4, width=1.15),
@@ -200,7 +200,10 @@ def variants(plants):
 
 DRY, PALMS = variants(DRY), variants(PALMS)
 # The sword fern's photograph is a yellower green than the other ferns'.
-PALMS['foliage-jungle-3'].update(cutout='fern-tall', leaves=(.66, .88, .68))
+PALMS['foliage-jungle-3'].update(cutout='fern-tall', leaves=(.66, .88, .68), far_spread=2.2)
+# The wide clump's low fronds keep their arch at the far level: a straight card would lie on the ground.
+PALMS['foliage-jungle-2'].update(budgets=(1300, 240, 176), far_spread=1.65,
+                                 kept_crown={0: dict(segments=5), 2: dict(segments=2)})
 SPECIES = {**CONIFERS, **DRY, **PALMS, **CACTI}
 
 
@@ -1371,19 +1374,21 @@ class Tree:
 
     # Levels
 
-    def fit(self):
-        """Scale the level to the common height, its foot at the origin; nothing reaches below the ground (a leaning
-        trunk's first ring tilts with it)."""
-        scale = self.spec.get('height', HEIGHT) / max(self.vertices[i] for i in range(2, len(self.vertices), 12))
+    def fit(self, scale):
+        """Scale the level to the common height, or by the near level's `scale`, its foot at the origin; nothing reaches
+        below the ground (a leaning trunk's first ring tilts with it) or above that height (a coarse level's straight
+        young frond)."""
+        height = self.spec.get('height', HEIGHT)
+        self.scale = scale = scale or height / max(self.vertices[i] for i in range(2, len(self.vertices), 12))
         # A shrub's footprint can spread wider than its height alone gives (`xy`), to cover as level-one woods.
         spread = self.spec.get('xy', 1)
         for i in range(0, len(self.vertices), 12):
             for c in range(3):
                 self.vertices[i + c] *= scale * (spread if c < 2 else 1)
-            self.vertices[i + 2] = max(0.0, self.vertices[i + 2])
+            self.vertices[i + 2] = min(height, max(0.0, self.vertices[i + 2]))
 
 
-def grow(kind, spec, index, thinning, snow):
+def grow(kind, spec, index, thinning, snow, scale):
     # Saguaros and mature palms share one seed: the same arms and fronds at every distance; so do a plant's levels
     # that keep its near crown.
     kept = spec.get('kept_crown', {}).get(index)
@@ -1404,29 +1409,30 @@ def grow(kind, spec, index, thinning, snow):
             else:
                 # Reuse the hidden collar's triangles. The open date palm still shows its dry skirt.
                 skirt = level['dead'] if spec['cutout'] == 'date-palm-frond' else 0
-                level = dict(level, fronds=.8, width=1.43, collar=False, dead=skirt)
+                level = dict(level, fronds=.8, width=spec.get('far_spread', 1.43), collar=False, dead=skirt)
         tree.palm(level, thinning)
     elif kind == 'cactus':
         tree.cactus(CACTUS_LEVELS[index], thinning)
     else:
         level = BROADLEAF_LEVELS[index]
         tree.broadleaf({**level, **spec['near']} if index == 0 and 'near' in spec else level, thinning)
-    tree.fit()
+    tree.fit(scale)
     return tree
 
 
-def model(name, index):
+def model(name, index, scale=None):
+    """The level's model and the scale that fitted it."""
     kind, snow = family(name), species(name) != name
     spec = SPECIES[species(name)]
     # A crown over its level's budget loses branches or clumps until it fits.
     thinning = 1.0
-    tree = grow(kind, spec, index, thinning, snow)
+    tree = grow(kind, spec, index, thinning, snow, scale)
     budget = spec.get('budgets', BUDGETS[kind])[index]
     while sum(map(len, tree.parts.values())) // 3 > budget:
         thinning *= .95
         if thinning < .1:
             raise ValueError(f'{name}-lod{index} cannot fit {budget} triangles')
-        tree = grow(kind, spec, index, thinning, snow)
+        tree = grow(kind, spec, index, thinning, snow, scale)
     vertices = list(tree.vertices)
     tint = spec['leaves']
     if spec.get('winter', True):
@@ -1449,11 +1455,16 @@ def model(name, index):
                                      'vertices': vertices, 'parts': parts}],
             'nodes': [{'id': asset, 'parts': [{'meshpartid': part['id'], 'materialid': material['id']}
                                               for part, (_, material) in zip(parts, roles)]}],
-            'materials': [material for _, material in roles]}
+            'materials': [material for _, material in roles]}, tree.scale
 
 
 def build(name, board):
-    levels = {index: model(name, index) for index in range(3)}
+    levels, scale = {}, None
+    for index in range(3):
+        levels[index], fitted = model(name, index, scale)
+        if SPECIES[species(name)].get('natural'):
+            # The levels share one crown. Fitted alone, a level without its tallest frond would stretch out of place.
+            scale = fitted
     # Keep the fitted quad until prepare_tree_lods refreshes its bounds.
     shipped = BOARD / f'vegetation/{name}.glb'
     if shipped.exists():

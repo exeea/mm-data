@@ -72,8 +72,8 @@
       },
       {
         "node": "tree-snow-lod2",
-        "triangles": 1898,
-        "vertices": 2925
+        "triangles": 1906,
+        "vertices": 2941
       },
       {
         "node": "tree-snow-lod3",
@@ -213,8 +213,8 @@
       },
       {
         "node": "tree-broad-snow-lod2",
-        "triangles": 1978,
-        "vertices": 3008
+        "triangles": 1982,
+        "vertices": 3016
       },
       {
         "node": "tree-broad-snow-lod3",
@@ -269,8 +269,8 @@
       },
       {
         "node": "tree-slender-snow-lod2",
-        "triangles": 1904,
-        "vertices": 2919
+        "triangles": 1910,
+        "vertices": 2931
       },
       {
         "node": "tree-slender-snow-lod3",
@@ -325,8 +325,8 @@
       },
       {
         "node": "birch-snow-lod2",
-        "triangles": 1900,
-        "vertices": 2922
+        "triangles": 1906,
+        "vertices": 2934
       },
       {
         "node": "birch-snow-lod3",
@@ -381,8 +381,8 @@
       },
       {
         "node": "willow-snow-lod2",
-        "triangles": 1850,
-        "vertices": 2826
+        "triangles": 1864,
+        "vertices": 2854
       },
       {
         "node": "willow-snow-lod3",
@@ -849,23 +849,23 @@
   },
   "vegetation/foliage-snow": {
     "mesh": "vegetation/foliage-snow.glb",
-    "triangles": 20838,
-    "vertices": 26801,
+    "triangles": 20898,
+    "vertices": 26834,
     "lods": [
       {
         "node": "foliage-snow-lod0",
-        "triangles": 20838,
-        "vertices": 26801
+        "triangles": 20898,
+        "vertices": 26834
       },
       {
         "node": "foliage-snow-lod1",
-        "triangles": 5824,
-        "vertices": 7162
+        "triangles": 5836,
+        "vertices": 7169
       },
       {
         "node": "foliage-snow-lod2",
-        "triangles": 1636,
-        "vertices": 2495
+        "triangles": 1644,
+        "vertices": 2511
       },
       {
         "node": "foliage-snow-lod3",
@@ -932,8 +932,8 @@
       },
       {
         "node": "orchard-round-snow-lod2",
-        "vertices": 3356,
-        "triangles": 2256
+        "vertices": 3364,
+        "triangles": 2260
       },
       {
         "node": "orchard-round-snow-lod3",
@@ -988,8 +988,8 @@
       },
       {
         "node": "orchard-spreading-snow-lod2",
-        "vertices": 3416,
-        "triangles": 2306
+        "vertices": 3432,
+        "triangles": 2314
       },
       {
         "node": "orchard-spreading-snow-lod3",
@@ -1044,8 +1044,8 @@
       },
       {
         "node": "orchard-upright-snow-lod2",
-        "vertices": 3408,
-        "triangles": 2306
+        "vertices": 3428,
+        "triangles": 2316
       },
       {
         "node": "orchard-upright-snow-lod3",
@@ -1100,8 +1100,8 @@
       },
       {
         "node": "orchard-vase-snow-lod2",
-        "vertices": 3394,
-        "triangles": 2284
+        "vertices": 3406,
+        "triangles": 2290
       },
       {
         "node": "orchard-vase-snow-lod3",
@@ -1156,8 +1156,8 @@
       },
       {
         "node": "orchard-leaning-snow-lod2",
-        "vertices": 3328,
-        "triangles": 2228
+        "vertices": 3352,
+        "triangles": 2240
       },
       {
         "node": "orchard-leaning-snow-lod3",
@@ -1212,8 +1212,8 @@
       },
       {
         "node": "orchard-young-snow-lod2",
-        "vertices": 3116,
-        "triangles": 2032
+        "vertices": 3132,
+        "triangles": 2040
       },
       {
         "node": "orchard-young-snow-lod3",
@@ -1269,8 +1269,8 @@
       },
       {
         "node": "tree-forked-snow-lod2",
-        "triangles": 1938,
-        "vertices": 2944
+        "triangles": 1950,
+        "vertices": 2968
       },
       {
         "node": "tree-forked-snow-lod3",
@@ -1325,8 +1325,8 @@
       },
       {
         "node": "tree-layered-snow-lod2",
-        "triangles": 1902,
-        "vertices": 2922
+        "triangles": 1910,
+        "vertices": 2938
       },
       {
         "node": "tree-layered-snow-lod3",
@@ -1381,8 +1381,8 @@
       },
       {
         "node": "birch-tall-snow-lod2",
-        "triangles": 1848,
-        "vertices": 2859
+        "triangles": 1850,
+        "vertices": 2863
       },
       {
         "node": "birch-tall-snow-lod3",
@@ -1437,8 +1437,8 @@
       },
       {
         "node": "birch-spreading-snow-lod2",
-        "triangles": 1944,
-        "vertices": 2953
+        "triangles": 1954,
+        "vertices": 2973
       },
       {
         "node": "birch-spreading-snow-lod3",
@@ -1493,8 +1493,8 @@
       },
       {
         "node": "birch-young-snow-lod2",
-        "triangles": 1810,
-        "vertices": 2831
+        "triangles": 1812,
+        "vertices": 2835
       },
       {
         "node": "birch-young-snow-lod3",
@@ -1549,8 +1549,8 @@
       },
       {
         "node": "willow-broad-snow-lod2",
-        "triangles": 1906,
-        "vertices": 2896
+        "triangles": 1912,
+        "vertices": 2908
       },
       {
         "node": "willow-broad-snow-lod3",
@@ -2126,18 +2126,18 @@
     "lods": [
       {
         "node": "foliage-snow-2-lod0",
-        "triangles": 20742,
-        "vertices": 26653
+        "triangles": 20802,
+        "vertices": 26686
       },
       {
         "node": "foliage-snow-2-lod1",
-        "triangles": 5832,
-        "vertices": 7141
+        "triangles": 5844,
+        "vertices": 7148
       },
       {
         "node": "foliage-snow-2-lod2",
-        "triangles": 1636,
-        "vertices": 2493
+        "triangles": 1642,
+        "vertices": 2505
       },
       {
         "node": "foliage-snow-2-lod3",
@@ -2146,26 +2146,26 @@
       }
     ],
     "source": "tools/board-models/foliage/build_shrubs.py",
-    "triangles": 20742,
-    "vertices": 26653
+    "triangles": 20802,
+    "vertices": 26686
   },
   "vegetation/foliage-snow-3": {
     "mesh": "vegetation/foliage-snow-3.glb",
     "lods": [
       {
         "node": "foliage-snow-3-lod0",
-        "triangles": 20030,
-        "vertices": 25810
+        "triangles": 20090,
+        "vertices": 25843
       },
       {
         "node": "foliage-snow-3-lod1",
-        "triangles": 5788,
-        "vertices": 7083
+        "triangles": 5800,
+        "vertices": 7090
       },
       {
         "node": "foliage-snow-3-lod2",
-        "triangles": 1640,
-        "vertices": 2496
+        "triangles": 1646,
+        "vertices": 2508
       },
       {
         "node": "foliage-snow-3-lod3",
@@ -2174,8 +2174,8 @@
       }
     ],
     "source": "tools/board-models/foliage/build_shrubs.py",
-    "triangles": 20030,
-    "vertices": 25810
+    "triangles": 20090,
+    "vertices": 25843
   },
   "vegetation/foliage-volcano-2": {
     "mesh": "vegetation/foliage-volcano-2.glb",
@@ -2248,8 +2248,8 @@
       },
       {
         "node": "foliage-jungle-2-lod2",
-        "triangles": 96,
-        "vertices": 95
+        "triangles": 176,
+        "vertices": 135
       },
       {
         "node": "foliage-jungle-2-lod3",
@@ -2936,23 +2936,23 @@
   "vegetation/willow-arching-snow": {
     "mesh": "vegetation/willow-arching-snow.glb",
     "source": "tools/board-models/foliage/build_forest.py",
-    "triangles": 23814,
-    "vertices": 31312,
+    "triangles": 23874,
+    "vertices": 31345,
     "lods": [
       {
         "node": "willow-arching-snow-lod0",
-        "triangles": 23814,
-        "vertices": 31312
+        "triangles": 23874,
+        "vertices": 31345
       },
       {
         "node": "willow-arching-snow-lod1",
-        "triangles": 6784,
-        "vertices": 8356
+        "triangles": 6796,
+        "vertices": 8363
       },
       {
         "node": "willow-arching-snow-lod2",
-        "triangles": 1832,
-        "vertices": 2832
+        "triangles": 1842,
+        "vertices": 2852
       },
       {
         "node": "willow-arching-snow-lod3",
@@ -3048,23 +3048,23 @@
   "vegetation/birch-mature-snow": {
     "mesh": "vegetation/birch-mature-snow.glb",
     "source": "tools/board-models/foliage/build_forest.py",
-    "triangles": 25438,
-    "vertices": 33825,
+    "triangles": 25498,
+    "vertices": 33858,
     "lods": [
       {
         "node": "birch-mature-snow-lod0",
-        "triangles": 25438,
-        "vertices": 33825
+        "triangles": 25498,
+        "vertices": 33858
       },
       {
         "node": "birch-mature-snow-lod1",
-        "triangles": 7432,
-        "vertices": 8994
+        "triangles": 7444,
+        "vertices": 9001
       },
       {
         "node": "birch-mature-snow-lod2",
-        "triangles": 1966,
-        "vertices": 2981
+        "triangles": 1976,
+        "vertices": 3001
       },
       {
         "node": "birch-mature-snow-lod3",
@@ -3104,23 +3104,23 @@
   "vegetation/birch-forked-snow": {
     "mesh": "vegetation/birch-forked-snow.glb",
     "source": "tools/board-models/foliage/build_forest.py",
-    "triangles": 22062,
-    "vertices": 30600,
+    "triangles": 22122,
+    "vertices": 30633,
     "lods": [
       {
         "node": "birch-forked-snow-lod0",
-        "triangles": 22062,
-        "vertices": 30600
+        "triangles": 22122,
+        "vertices": 30633
       },
       {
         "node": "birch-forked-snow-lod1",
-        "triangles": 7272,
-        "vertices": 8828
+        "triangles": 7284,
+        "vertices": 8835
       },
       {
         "node": "birch-forked-snow-lod2",
-        "triangles": 1902,
-        "vertices": 2907
+        "triangles": 1908,
+        "vertices": 2919
       },
       {
         "node": "birch-forked-snow-lod3",
