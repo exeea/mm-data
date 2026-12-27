@@ -20,6 +20,7 @@ import random
 import sys
 from pathlib import Path
 
+import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
@@ -30,6 +31,7 @@ import hangar_kits as hk
 import roof_fittings as roof
 import theme_kits as k
 import weathering
+from building_lod import collapsed
 from civic_habitat import CAST, PAINT, PANELS, SLATS, STEEL, add, cuboid, disc, round_prism
 from glb_geometry import write_glb
 from theme_kits import LEVEL, W
@@ -68,7 +70,7 @@ def lobby(patch):
         a, b = x0+(x1-x0)*i/count, x0+(x1-x0)*(i+1)/count
         add('lobby glass', WINDOW, LOBBY, [(a, y, z0), (b, y, z0), (b, y, z1), (a, y, z1)], [(0, 1, 2, 3)], light='night')
         if i:
-            cuboid('lobby mullion', a-.15, a+.15, y-.2, y, z0, z1, STEEL, DARK, omit='bk', detail=True)
+            cuboid('lobby mullion', a-.15, a+.15, y-.2, y, z0, z1, STEEL, DARK, omit='bkt', detail=True)
     if z1-z0 > 9:
         cuboid('lobby transom', x0, x1, y-.2, y, z0+7.6, z0+8.0, STEEL, DARK, omit='klr', detail=True)
 
@@ -80,7 +82,7 @@ def glazing(rng, lit):
 
 
 def panes(patch, rng, lit, pitch=4.4, trim=DARK):
-    """A window's panes between mullions in a frame, the blinds of some let down."""
+    """A window's panes between mullions in a frame, the blinds of some let down. What the opening's head hides is left out."""
     y, x0, x1, z0, z1, whole = patch
     count = max(1, round((x1-x0)/pitch))
     for i in range(count):
@@ -92,10 +94,10 @@ def panes(patch, rng, lit, pitch=4.4, trim=DARK):
             add('window blind', PAINT, rng.choice(BLINDS), [(a, y, foot), (b, y, foot), (b, y, z1), (a, y, z1)], [(0, 1, 2, 3)],
                 light='night' if light == 'night' else None)
         if i:
-            cuboid('window mullion', a-.14, a+.14, y-.3, y, z0, z1, STEEL, trim, omit='bk', detail=True)
-    for a, b, omit in ((x0, x0+.24, 'bkl'), (x1-.24, x1, 'bkr')):
+            cuboid('window mullion', a-.14, a+.14, y-.3, y, z0, z1, STEEL, trim, omit='bkt', detail=True)
+    for a, b, omit in ((x0, x0+.24, 'bklt'), (x1-.24, x1, 'bkrt')):
         cuboid('window frame', a, b, y-.35, y, z0, z1, STEEL, trim, omit=omit, detail=True)
-    for a, b, omit in ((z0, z0+.26, 'bklr'), (z1-.26, z1, 'tklr')):
+    for a, b, omit in ((z0, z0+.26, 'bklr'), (z1-.26, z1, 'tbklr')):
         cuboid('window frame', x0, x1, y-.35, y, a, b, STEEL, trim, omit=omit, detail=True)
 
 
@@ -125,6 +127,7 @@ def loggia(patch, rng):
 
 # -- Weather ----------------------------------------------------------------------------------------------
 STONE = WHITE, ASHLAR, GRANITE, PANELS, CAST, BUNKER  # What soot and rain show on.
+SHIFT = .05  # How far a joined face's shade may leave what its corners had, as the eye sees it.
 SKYWARD = [(math.sqrt(t)*math.cos(2.39996*i), math.sqrt(t)*math.sin(2.39996*i), math.sqrt(1-t)) for i, t in ((i, (i+.5)/20) for i in range(20))]
 
 
@@ -198,11 +201,15 @@ def aged(module):
                 else:
                     done.append((key, [m, a, b], n))
         triangles = done
-    for key, corners, n in triangles:
-        b = h.bins[key]
+    # A cut only stays where the shade needs it: `shift` is what the eye can lose of it.
+    keys = [key for key, _, _ in triangles]
+    shaded = np.array([[[shade(corner, n)] for corner in corners] for _, corners, n in triangles])
+    left, corners, shaded = collapsed(np.array([corners for _, corners, _ in triangles]), keys, .002, True, colours=shaded**.45, shift=SHIFT)
+    for t, points, shades in zip(left, corners.tolist(), (shaded[:, :, 0]**(1/.45)).tolist()):
+        b = h.bins[keys[t]]
         b['f'].append(tuple(range(len(b['v']), len(b['v'])+3)))
-        b['v'] += corners
-        b['w'] += [shade(corner, n) for corner in corners]
+        b['v'] += points
+        b['w'] += shades
 
 
 # What stands together on these roofs besides roof_fittings' own clusters.
@@ -925,7 +932,7 @@ def stone_pier(x0, x1, front, z0, z1, courses=False, omit=''):
     cuboid('pier joint', x0+(0 if 'l' in omit else .3), x1-(0 if 'r' in omit else .3), -front+.35, INNER, z0, z1, ASHLAR, tuple(.6*v for v in PIER), omit='bkt'+omit)
     for i in range(count):
         a, b = z0+(z1-z0)*i/count, z0+(z1-z0)*(i+1)/count
-        cuboid('wall pier', x0, x1, -front, INNER, a+.18, b-.18, ASHLAR, PIER, omit='k'+omit)
+        cuboid('wall pier', x0, x1, -front, INNER, a+.18, b-.18, ASHLAR, PIER, omit='bk'+omit)
 
 
 def tall_window(x0, x1, z0, z1, rng, lit=.5):
@@ -1095,7 +1102,7 @@ def bunker_storey(z, rng, kind='shutters'):
         return
     holes = ((a+.7, W/2-.7), (W/2+.7, b-.7)) if kind == 'vent' else ((a+1.2, b-1.2),)
     panel('wall apron', BUNKER, CONCRETE, a, b, z, z+9, -APRON, [(*hole, foot, head) for hole in holes])
-    cuboid('sill course', a, b, -APRON-.5, -APRON, foot-.9, foot-.2, BUNKER, CONCRETE_SHADE, omit='klr')
+    cuboid('sill course', a, b, -APRON-.5, -APRON, foot-.9, foot-.2, BUNKER, CONCRETE_SHADE, omit='bklr')
     for i, (x0, x1) in enumerate(holes):
         jambs('embrasure', BUNKER, CONCRETE_SHADE, x0, x1, foot, head, -APRON, DEEP)
         sweep('embrasure', BUNKER, CONCRETE_SHADE, [(-APRON, foot), (DEEP, foot)], x0, x1)

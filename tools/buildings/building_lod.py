@@ -6,6 +6,8 @@ one with the most surface around it, so a piece stays on its own surface and nev
 pieces plan and height merge apart, so walls stay upright and floors level. A piece too thin to cover a pixel goes and
 leaves its colour on the surface around it, so that a far level keeps the overall look: dark seat rows darken the bowl.
 """
+import heapq
+
 import numpy as np
 
 STRIDE = 12  # position 3, normal 3, colour 4, uv 2
@@ -18,6 +20,8 @@ CELL_PIXELS = 1.5
 MAX_CELL = {1: 12, 2: 32}
 # Windows and lamps merge on a finer grid and never go: at night they are all that reads of a far building.
 LIT_CELL = .25
+LEVEL = 18.0  # A kit's storey's height.
+ENDS = .06  # How far past its ends a bay's faces may stand (face_overlaps.LIFT).
 # A piece narrower than this many cells across its second largest side goes altogether.
 THIN_CELLS = .5
 
@@ -245,3 +249,165 @@ def simplify(modules, level, lit):
         vertices.extend(merged[used].ravel().tolist())
         parts[key] = (inverse.ravel()+offset).tolist()
     return [module for module in result if module[2]], cell
+
+
+def unit(v):
+    length = np.linalg.norm(v)
+    return v/length if length > 1e-12 else v*0
+
+
+def collapsed(pos, keys, tolerance, run, box=False, colours=None, shift=0.0):
+    """Joins corners along edges, each into its neighbour, while none leaves a surface it lay on (nor the line between two
+    keys' surfaces) by more than tolerance and none of its surfaces turns over: the triangles left and their corners.
+
+    run: a piece laid along a wall keeps its ends' and its storey's corners on them, so that it meets the next one;
+    box: a module of its own keeps those on its box's sides there. colours (N,3,C): its corners' colours, of which no point
+    of it that had one loses more than `shift`; the triangles' corners then come with their colours, as a third result.
+    """
+    points = pos.reshape(-1, 3)
+    _, first, ids = np.unique(np.round(points, 3), axis=0, return_index=True, return_inverse=True)
+    points, tri = points[first], ids.reshape(-1, 3).copy()
+    normal = np.cross(pos[:, 1]-pos[:, 0], pos[:, 2]-pos[:, 0])
+    area = np.linalg.norm(normal, axis=1)
+    normal /= np.maximum(area, 1e-12)[:, None]
+    alive = (area > 1e-9) & (tri[:, 0] != tri[:, 1]) & (tri[:, 1] != tri[:, 2]) & (tri[:, 0] != tri[:, 2])
+    planes, faces, edges = [{} for _ in points], [set() for _ in points], {}
+
+    def plane(row):
+        """A plane's own name, whichever way it faces."""
+        return tuple(np.round(row*(1 if row[np.argmax(np.abs(row[:3]))] > 0 else -1), 2).tolist())
+
+    def painted(a, b, ts):
+        if colours is None:
+            return False
+        ends = np.array([[colours[t][tri[t].tolist().index(v)] for v in (a, b)] for t in ts])
+        return np.abs(ends-ends[0]).max() > shift
+
+    def on(v, n, at):
+        row = np.append(n, -n@at)
+        planes[v][plane(row)] = row
+
+    for t in np.flatnonzero(alive).tolist():
+        for k in range(3):
+            a, b = int(tri[t, k]), int(tri[t, (k+1) % 3])
+            on(a, normal[t], points[a])
+            faces[a].add(t)
+            edges.setdefault((min(a, b), max(a, b)), []).append(t)
+    for (a, b), ts in edges.items():
+        # Also where a sheet's front and back meet (a fence's border) or a surface's paint changes across the edge.
+        if len(ts) == 1 or len({keys[t] for t in ts}) > 1 or (normal[ts]@normal[ts[0]] < -.99).any() or painted(a, b, ts):
+            for t in ts:
+                side = unit(np.cross(points[b]-points[a], normal[t]))
+                on(a, side, points[a])
+                on(b, side, points[a])
+    rows = [np.array(list(p.values())).reshape(-1, 4) for p in planes]
+    fixed = np.isclose(points, points.min(axis=0), atol=.002) | np.isclose(points, points.max(axis=0), atol=.002) if box \
+        else np.zeros((len(points), 3), dtype=bool)
+    if run:
+        fixed[:, 0] = np.isclose(points[:, 0], 0, atol=ENDS) | np.isclose(points[:, 0], np.round(points[:, 0].max()), atol=ENDS)
+        fixed[:, 2] = np.isclose(points[:, 2], 0, atol=.002) | np.isclose(points[:, 2], LEVEL, atol=.002)
+    age, heap = [0]*len(points), []
+
+    def offer(u):
+        for v in {w for t in faces[u] for w in tri[t].tolist()}-{u}:
+            for a, b in ((u, v), (v, u)):
+                p, q = points[a], points[b]
+                if (fixed[a] & (np.abs(p-q) > .002)).any():
+                    continue
+                moved = float(np.abs(rows[a][:, :3]@q+rows[a][:, 3]).max())
+                if moved <= tolerance:
+                    # Of equals the shorter edge, and on a wall the corner further out stays.
+                    heapq.heappush(heap, (round(moved, 3)+1e-4*float(np.linalg.norm(p-q))+(1e-3*(q[1]-p[1]) if run else 0),
+                                          a, b, age[a], age[b]))
+
+    def turns(t, u, v):
+        c = [points[v if w == u else w] for w in tri[t].tolist()]
+        across = np.cross(c[1]-c[0], c[2]-c[0])
+        size = np.linalg.norm(across)
+        return size < 1e-6 or across@normal[t] < .35*size
+
+    if colours is not None:
+        shades = np.asarray(colours, dtype=float).tolist()
+        planar = [tuple(row) for row in np.round(normal, 2).tolist()]
+        known = [[] for _ in tri]  # The colours lost so far, each in the triangle it lies in: (point, colour).
+
+    def recoloured(u, v):
+        """What joining u into v does to the colours round it: each surface's triangles with their new colours at v and the
+        lost colours each takes in, or None where a colour would shift too far."""
+        surfaces, result = {}, []
+        for t in faces[u]:
+            colour = shades[t][tri[t].tolist().index(u)]
+            surfaces.setdefault((keys[t], planar[t], *(round(c, 3) for c in colour)), []).append(t)
+        for own in surfaces.values():
+            gone = [t for t in own if v in tri[t]]
+            stay = [t for t in own if v not in tri[t]]
+            if not stay:
+                continue
+            at = shades[own[0]][tri[own[0]].tolist().index(u)]
+            to = shades[gone[0]][tri[gone[0]].tolist().index(v)] if gone else at
+            shapes = []
+            for t in stay:
+                corners = [v if w == u else w for w in tri[t].tolist()]
+                a, b, c = points[corners]
+                p, q = b-a, c-a
+                pp, pq, qq = float(p@p), float(p@q), float(q@q)
+                shapes.append((t, a, p, q, pp, pq, qq, pp*qq-pq*pq,
+                               [to if w == v else colour for w, colour in zip(corners, shades[t])], []))
+            for point, colour in [(points[u], at), *(seen for t in own for seen in known[t])]:
+                best = None
+                for shape in shapes:
+                    _, a, p, q, pp, pq, qq, size, corners, _ = shape
+                    if size < 1e-12:
+                        continue
+                    r = point-a
+                    rp, rq = float(r@p), float(r@q)
+                    s, k = (qq*rp-pq*rq)/size, (pp*rq-pq*rp)/size
+                    inside = min(s, k, 1-s-k)
+                    if best is None or inside > best[0]:
+                        best = inside, s, k, shape
+                _, s, k, shape = best
+                s, k = max(0, s), max(0, k)
+                s, k = s/max(1, s+k), k/max(1, s+k)
+                if any(abs(x+(y-x)*s+(z-x)*k-c) > shift for x, y, z, c in zip(*shape[8], colour)):
+                    return None
+                shape[9].append((point, colour))
+            result += [(shape[0], shape[8], shape[9]) for shape in shapes]
+        return result
+
+    for u in range(len(points)):
+        offer(u)
+    while heap:
+        _, u, v, before, after = heapq.heappop(heap)
+        if age[u] != before or age[v] != after or not faces[u] or any(v not in tri[t] and turns(t, u, v) for t in faces[u]):
+            continue
+        if colours is not None:
+            changed = recoloured(u, v)
+            if changed is None:
+                continue
+            for t, corners, lost in changed:
+                shades[t], known[t] = corners, lost
+        around = {u, v}
+        for t in list(faces[u]):
+            corners = tri[t].tolist()
+            around.update(corners)
+            if v in corners:
+                alive[t] = False
+                for w in corners:
+                    faces[w].discard(t)
+            else:
+                tri[t][tri[t] == u] = v
+                faces[v].add(t)
+        faces[u] = set()
+        rows[v] = np.array(list({plane(row): row for row in np.vstack((rows[u], rows[v]))}.values()))
+        for w in around:
+            age[w] += 1
+        for w in around:
+            if faces[w]:
+                offer(w)
+    # A part gone flat lies there twice, once a side: each side once.
+    once = {}
+    for t in np.flatnonzero(alive).tolist():
+        c = points[tri[t]]
+        once.setdefault((frozenset(tri[t].tolist()), *np.round(unit(np.cross(c[1]-c[0], c[2]-c[0]))).tolist()), t)
+    left = np.array(sorted(once.values()), dtype=int)
+    return (left, points[tri[left]]) if colours is None else (left, points[tri[left]], np.array(shades)[left])

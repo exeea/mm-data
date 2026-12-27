@@ -196,7 +196,7 @@ ones are made from the near one with its own materials, tints and lights, withou
 in `civic/civic`; `--out <folder>` writes copies for inspection.
 
 - `lod1` is the near mesh without what no view shows and what is thinner than half a pixel, its corners joined while no
-  surface moves half a pixel. Lamps stay.
+  surface moves half a pixel and no shade changes visibly. Lamps stay.
 - `lod2` is one flat face a wall bay, with its windows, bands and doors as at most seven areas on it, and the roofs' edges
   and fittings reduced further.
 - Both hide the roof slab's body (`hull`), so walls and roof edges must close the building by themselves.

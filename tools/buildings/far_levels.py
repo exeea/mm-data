@@ -3,11 +3,10 @@
 Run after building a near kit, e.g. python far_levels.py building-hard civic/civic
 The far levels use the near one's materials, UVs, paint, light and shadow response. The middle level (a hex under 80
 pixels) is the near mesh without what no view shows and what is thinner than half a pixel, its corners joined while
-no surface moves half a pixel (reduced). At the farthest (under 24 pixels) a storey is a pixel or five high: a wall
+no surface moves half a pixel and no shade changes visibly (reduced). At the farthest (under 24 pixels) a storey is a pixel or five high: a wall
 bay becomes one face on the storeys' common plane with its windows, bands and doors as flat areas on it (flat), and
 everything else joins its corners further.
 """
-import heapq
 import json
 import math
 import sys
@@ -29,13 +28,14 @@ from tres import read_material  # noqa: E402
 ROOT = HERE.parents[1]
 DATA = ROOT/'data'
 TEXTURES = DATA/'models/board/textures'
-LEVEL = 18.0  # A storey's height.
+LEVEL = building_lod.LEVEL
 # Board units a pixel where each far level starts to draw: a hex, 83.125 wide, is 80 and 24 pixels (TreeLod.PROPS).
 PIXEL = {1: 83.125/80, 2: 83.125/24}
 # How far, in pixels, a reduced piece's surfaces may move at each level: up to the first, or a later one while it has
 # more than SHARE of the triangles of the level before.
 TOLERANCES = {1: (.5, .7, .9), 2: (.3, .45, .6)}
-SHARE = .45
+SHARE = .3
+SHIFT = {1: .15, 2: .15}  # How far, as seen (gamma encoded), a corner that goes may shift the colour where it was.
 FEW = {1: 16, 2: 8}  # A piece of no more triangles than this stays as it is.
 THIN = .4  # A connected part thinner than this many pixels goes, but a lamp.
 LATTICE = .04  # Together showing this share of a piece, such parts (braces, slats) keep their widest faces at the middle level.
@@ -44,7 +44,6 @@ CELL = .5  # A flat bay's areas are found on cells this large (units),
 AREAS = 7  # at most this many on its face,
 AREA = 7.0  # each showing at least this much more of the piece (square units; about half a pixel),
 STEP = .12  # and each this far in front of the one before.
-ENDS = .06  # How far past its ends a bay's faces may stand (face_overlaps.LIFT).
 ISO = math.radians(90-54.73561)  # The iso camera's elevation over the horizon (BoardCamera.ISOMETRIC_TILT).
 TAPERED = ('mobile-structure',)  # Kits whose storeys lean in to the roof: no common plane, every bay keeps its shape.
 TURRET = (4.8, .2)  # A bay standing this far out of the storeys' plane over this share of its face keeps its shape.
@@ -128,119 +127,18 @@ def visible_samples(pos, facing, forward, right, up, scale):
     return np.bincount(winner+1, minlength=len(pos)+1)[1:]
 
 
-def unit(v):
-    length = np.linalg.norm(v)
-    return v/length if length > 1e-12 else v*0
-
-
-def collapsed(pos, keys, tolerance, run, box=False):
-    """Joins corners along edges, each into its neighbour, while none leaves a surface it lay on (nor the line between two
-    keys' surfaces) by more than tolerance and none of its surfaces turns over: the triangles left and their corners.
-
-    run: a piece laid along a wall keeps its ends' and its storey's corners on them, so that it meets the next one;
-    box: a module of its own keeps those on its box's sides there.
-    """
-    points = pos.reshape(-1, 3)
-    _, first, ids = np.unique(np.round(points, 3), axis=0, return_index=True, return_inverse=True)
-    points, tri = points[first], ids.reshape(-1, 3).copy()
-    normal = np.cross(pos[:, 1]-pos[:, 0], pos[:, 2]-pos[:, 0])
-    area = np.linalg.norm(normal, axis=1)
-    normal /= np.maximum(area, 1e-12)[:, None]
-    alive = (area > 1e-9) & (tri[:, 0] != tri[:, 1]) & (tri[:, 1] != tri[:, 2]) & (tri[:, 0] != tri[:, 2])
-    planes, faces, edges = [{} for _ in points], [set() for _ in points], {}
-
-    def plane(row):
-        """A plane's own name, whichever way it faces."""
-        return tuple(np.round(row*(1 if row[np.argmax(np.abs(row[:3]))] > 0 else -1), 2).tolist())
-
-    def on(v, n, at):
-        row = np.append(n, -n@at)
-        planes[v][plane(row)] = row
-
-    for t in np.flatnonzero(alive).tolist():
-        for k in range(3):
-            a, b = int(tri[t, k]), int(tri[t, (k+1) % 3])
-            on(a, normal[t], points[a])
-            faces[a].add(t)
-            edges.setdefault((min(a, b), max(a, b)), []).append(t)
-    for (a, b), ts in edges.items():
-        # Also where a sheet's front and back meet: a fence's border.
-        if len(ts) == 1 or len({keys[t] for t in ts}) > 1 or (normal[ts]@normal[ts[0]] < -.99).any():
-            for t in ts:
-                side = unit(np.cross(points[b]-points[a], normal[t]))
-                on(a, side, points[a])
-                on(b, side, points[a])
-    rows = [np.array(list(p.values())).reshape(-1, 4) for p in planes]
-    fixed = np.isclose(points, points.min(axis=0), atol=.002) | np.isclose(points, points.max(axis=0), atol=.002) if box \
-        else np.zeros((len(points), 3), dtype=bool)
-    if run:
-        fixed[:, 0] = np.isclose(points[:, 0], 0, atol=ENDS) | np.isclose(points[:, 0], np.round(points[:, 0].max()), atol=ENDS)
-        fixed[:, 2] = np.isclose(points[:, 2], 0, atol=.002) | np.isclose(points[:, 2], LEVEL, atol=.002)
-    age, heap = [0]*len(points), []
-
-    def offer(u):
-        for v in {w for t in faces[u] for w in tri[t].tolist()}-{u}:
-            for a, b in ((u, v), (v, u)):
-                p, q = points[a], points[b]
-                if (fixed[a] & (np.abs(p-q) > .002)).any():
-                    continue
-                moved = float(np.abs(rows[a][:, :3]@q+rows[a][:, 3]).max())
-                if moved <= tolerance:
-                    # Of equals the shorter edge, and on a wall the corner further out stays.
-                    heapq.heappush(heap, (round(moved, 3)+1e-4*float(np.linalg.norm(p-q))+(1e-3*(q[1]-p[1]) if run else 0),
-                                          a, b, age[a], age[b]))
-
-    def turns(t, u, v):
-        c = [points[v if w == u else w] for w in tri[t].tolist()]
-        across = np.cross(c[1]-c[0], c[2]-c[0])
-        size = np.linalg.norm(across)
-        return size < 1e-6 or across@normal[t] < .35*size
-
-    for u in range(len(points)):
-        offer(u)
-    while heap:
-        _, u, v, before, after = heapq.heappop(heap)
-        if age[u] != before or age[v] != after or not faces[u] or any(v not in tri[t] and turns(t, u, v) for t in faces[u]):
-            continue
-        around = {u, v}
-        for t in list(faces[u]):
-            corners = tri[t].tolist()
-            around.update(corners)
-            if v in corners:
-                alive[t] = False
-                for w in corners:
-                    faces[w].discard(t)
-            else:
-                tri[t][tri[t] == u] = v
-                faces[v].add(t)
-        faces[u] = set()
-        rows[v] = np.array(list({plane(row): row for row in np.vstack((rows[u], rows[v]))}.values()))
-        for w in around:
-            age[w] += 1
-        for w in around:
-            if faces[w]:
-                offer(w)
-    # A part gone flat lies there twice, once a side: each side once.
-    once = {}
-    for t in np.flatnonzero(alive).tolist():
-        c = points[tri[t]]
-        once.setdefault((frozenset(tri[t].tolist()), *np.round(unit(np.cross(c[1]-c[0], c[2]-c[0]))).tolist()), t)
-    left = np.array(sorted(once.values()), dtype=int)
-    return left, points[tri[left]]
-
-
-def carried(piece, which, new):
-    """The triangles `which` of a piece with their corners moved to `new`: their UVs and colours run on over their planes,
-    a flat face takes its own normal and a round one the nearest of its corners' normals."""
+def carried(piece, which, new, shades):
+    """The triangles `which` of a piece with their corners moved to `new` and in their colours there (`shades`, as seen):
+    their UVs run on over their planes, a flat face takes its own normal and a round one the nearest of its corners' normals."""
     pos, uv, col, nrm = (piece[key][which] for key in ('pos', 'uv', 'col', 'nrm'))
     result = {'pos': new, 'nrm': np.empty_like(nrm), 'col': np.empty_like(col), 'uv': np.empty_like(uv), 'mat': piece['mat'][which]}
     for i in range(len(which)):
         sides = pos[i, 1:]-pos[i, 0]
         along = (new[i]-pos[i, 0])@np.linalg.pinv(sides)
         result['uv'][i] = uv[i, 0]+along@(uv[i, 1:]-uv[i, 0])
-        result['col'][i] = np.clip(col[i, 0]+along@(col[i, 1:]-col[i, 0]), col[i].min(axis=0), col[i].max(axis=0))
-        if (nrm[i]@unit(np.cross(*sides))).min() > .99:
-            result['nrm'][i] = unit(np.cross(new[i, 1]-new[i, 0], new[i, 2]-new[i, 0]))
+        result['col'][i] = np.column_stack((shades[i]**(1/.45), col[i, :, 3]))
+        if (nrm[i]@building_lod.unit(np.cross(*sides))).min() > .99:
+            result['nrm'][i] = building_lod.unit(np.cross(new[i, 1]-new[i, 0], new[i, 2]-new[i, 0]))
         else:
             nearest = np.linalg.norm(new[i][:, None]-pos[i][None], axis=2).argmin(axis=1)
             result['nrm'][i] = nrm[i][nearest]
@@ -294,7 +192,7 @@ def raised(before, after, parts, views, reach):
         for part in buried.tolist():
             if (parts[1] == part).any():
                 facing = outward[parts[0] == part]
-                result[parts[1] == part] = after[parts[1] == part]+step*unit(facing.sum(axis=0))
+                result[parts[1] == part] = after[parts[1] == part]+step*building_lod.unit(facing.sum(axis=0))
         if not len(buried):
             break
     return result
@@ -343,14 +241,14 @@ def reduced(piece, materials, level, run=False, wall=False, box=False, pixel=Non
     slight = lattice & (level == 1 and count[lattice].sum() > LATTICE*count.sum())
     shining = lamps & kept & (level == 1 and (run or box or lamps.sum() <= 12))
     which = np.flatnonzero(kept & ~cards & ~shining)
-    keys = [(names[i], *np.round(piece['col'][i, :, :3].mean(axis=0)*5).tolist()) for i in which]
+    keys, tones = names[which].tolist(), np.clip(piece['col'][which][..., :3], 0, None)**.45
     lit = [(lamp(piece, np.flatnonzero(shining & (parts == part)), run), part) for part in np.unique(parts[shining])]
-    left = which
+    left, shades = which, None
     for tolerance in TOLERANCES[level] if len(which) else ():
-        left, new = collapsed(pos[which], keys, tolerance*pixel, run, box)
+        left, new, shades = building_lod.collapsed(pos[which], keys, tolerance*pixel, run, box, tones, SHIFT[level])
         if len(left) <= SHARE*solid.sum():
             break
-    result = [carried(piece, which[left], new)] if len(left) else []
+    result = [carried(piece, which[left], new, shades)] if len(left) else []
     result += [own for own, _ in lit]
     if result:
         views = [frame(e, a) for e, a in (((12, 0), (35, -40), (35, 40), (60, 0)) if wall else ((35, 45), (35, 135), (35, 225), (35, 315), (89.9, 0)))]
@@ -504,7 +402,7 @@ def flat(piece, length, plane, foot, materials, ground):
         t = max(like, key=lambda i: np.linalg.norm(np.cross(pos[i, 1]-pos[i, 0], pos[i, 2]-pos[i, 0])))
         uv = piece['uv'][t, 0]+(corners-pos[t, 0])@np.linalg.pinv(pos[t, 1:]-pos[t, 0])@(piece['uv'][t, 1:]-piece['uv'][t, 0])
         order = [[0, 1, 2], [0, 2, 3]]
-        result.append({'pos': corners[order], 'uv': uv[order], 'nrm': np.tile(unit(np.cross(corners[1]-corners[0], corners[3]-corners[0])), (2, 3, 1)),
+        result.append({'pos': corners[order], 'uv': uv[order], 'nrm': np.tile(building_lod.unit(np.cross(corners[1]-corners[0], corners[3]-corners[0])), (2, 3, 1)),
                        'col': np.tile(np.append(colour, 1), (2, 3, 1)), 'mat': np.array([names[k]]*2)})
     if cards.any():
         result.append(leaves(piece, cards, CARDS[2]))
