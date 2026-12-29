@@ -132,7 +132,8 @@ The cargo crate uses its original model coordinates and a painted steel scan. Th
 metal, ribs, labels and warning bands.
 
 Keep the handmade artwork in `structures/buildings` intact. These projects are `light-cornices`,
-`light-walls`, `light-frames` and `fortress-far`.
+`light-walls`, `light-frames` and `fortress-far`. The light building's art is ochre; its graphs take the colour out
+(`NeutralAlbedo`), so a building's tint gives it its colour like every other.
 The two light-kit distant sheets also keep their original geometry-derived images. Other migrated distant
 buildings select the visible panels of the near model with their original UVs, glazing, tint and window lights.
 See [building tools](../buildings/README-authored.md).

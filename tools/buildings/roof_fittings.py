@@ -24,7 +24,7 @@ REACH = 19.3
 GRAVEL, ASPHALT = 'roads/gravel', 'roads/asphalt'
 DECKS = {GRAVEL: 30.0, ASPHALT: 36.0}  # The decks without a grain, their repeats: a patch on them needs no matching seam.
 # What tints a deck, sRGB; any other shows its material as it is. (A kit's roof slab carries it as its `tint`.)
-TONES = {CAST: (.83, .84, .85), 'structures/buildings/fortress-concrete': (.77, .78, .79)}
+TONES = {CAST: (.83, .84, .85), 'structures/buildings/fortress-concrete': (.77, .78, .79), GRAVEL: (.90, .935, 1.0)}
 PAVERS = 'structures/buildings/light-sidewalk'  # Slabs of 3 by 3 units.
 FLAT = .12  # What lies flat stands this far over what it lies on; where dirt ends it dips under it (SUNK): no edge shows.
 SUNK = -.05

@@ -6,6 +6,7 @@
     "flat": {
       "material": "roads/gravel",
       "repeat": 30.0,
+      "tint": "#e6efff",
       "inset": 0.15,
       "heights": [1.0],
       "aviationLights": true,

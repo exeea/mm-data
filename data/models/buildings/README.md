@@ -222,6 +222,8 @@ Every surface is a board material (Material Maker projects in `tools/materials/s
 
 - A building's tint is colour slot 0 of its appearance; it multiplies only materials marked `mmBuildingPaint`. A mixed
   atlas's `.tres` sets `metadata/mmPaintMask` to protect its unpainted regions. Connected hexes share the tint.
+- Untinted walls are neutral. From light to Castle Brian they darken with the weight; civilian ones are patched together
+  from render, brick and boards.
 - `.board2` stores rotation, tint, footprint and kit variant under `components.building.appearance`.
 - A window `.tres` carries `metadata/mmEmission = "night"`; a model's material overrides it with `mmEmission`
   (`always`, `night`, `off`, `blink`). Mixed wall and window atlases emit only through their window mask.

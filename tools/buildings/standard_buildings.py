@@ -7,7 +7,7 @@ Writes data/models/buildings/standard/building-<weight>-pieces.glb and building-
 
 A weight is told by its walls and by its roof, at any distance, without its colour:
 - civilian: thin walls, small windows, stairs and porches; a felt roof without a parapet, laundry and huts on it;
-- light (hand-made art): bands of windows between bands of ochre wall; a gravel roof;
+- light (hand-made art): bands of windows between bands of pale wall, the palest of all; a gravel roof;
 - medium: a grid of concrete, beams as strong as columns, wide windows deep in it; a pale roof with a rail, courts and plants;
 - heavy: stone piers over the whole height, dark walls between them; a dark roof in a broad ring of pale stone;
 - hardened: battered concrete, embrasures under visors of armour; a parapet of teeth;
@@ -1542,7 +1542,7 @@ KITS = {'civilian': civilian, 'medium': medium, 'heavy': heavy, 'hard': hardened
 
 # -- Light: its walls are hand-made art (art/building_light_00.glb); this builds what stands on its roofs --------
 LIGHT_ROOF = {'margin': roof.margin(roof.GRAVEL, 0, 1.0), 'yard': roof.yard(roof.GRAVEL), 'lantern': roof.lantern,
-              'house': roof.house(RENDER, (.86, .76, .52), (.46, .45, .42), roof.GRAVEL), **roof.quiet(roof.GRAVEL, roof.ASPHALT),
+              'house': roof.house(RENDER, (.78, .77, .74), (.46, .45, .42), roof.GRAVEL), **roof.quiet(roof.GRAVEL, roof.ASPHALT),
               'fortress-margin': roof.margin(roof.ASPHALT, 2.6, .65, walk=0), 'fortress-post': post(roof.ASPHALT),
               'fortress-house': roof.house(BUNKER, hk.RAW, (.84, .82, .78), roof.ASPHALT),
               'fortress-section': roof.quiet(roof.ASPHALT, roof.GRAVEL)['section']}
