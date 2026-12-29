@@ -141,12 +141,12 @@ The lunar structures retain procedural deck panels, trim, glass, markers and lam
 frames use original plates. See the [dome projects](structures/lunar/dome-cladding/README.md).
 The glass keeps its premultiplied transparency and the roof retains its own panel spacing.
 
-The lunar habitat uses the original [roof](structures/lunar/habitat-roof/habitat-roof.ptex),
-[pier](structures/lunar/habitat-pier/habitat-pier.ptex) and
-[wall](structures/lunar/habitat-wall/habitat-wall.ptex) studies. The roof repeats its access panels,
-vents and striped edge on the board axes. The wall has two storeys of cladding with three window
-bays per repeat. Its albedo alpha keeps the glass free of building paint. The night emission map
-controls both rows of windows.
+The lunar habitat's [roof](structures/lunar/habitat-roof/habitat-roof.ptex),
+[wide roof](structures/lunar/hall-roof/hall-roof.ptex), [frame](structures/lunar/habitat-pier/habitat-pier.ptex) and
+[armour](structures/lunar/habitat-wall/habitat-wall.ptex) are own patterns in a shader node, worn by two ambientCG scans
+(`structures/lunar/sources` and `structures/common/weathered-paint`). The armour carries no windows or colours: the kit's
+pieces do, and its windows light at night by their own glow. [Lamp glass](structures/lunar/lamp-glass/lamp-glass.ptex)
+is one lamp to a tile with a night emission map.
 
 `vegetation/apple-skin` is procedural: its spherical field blends red blush and yellow-green
 ground colour, fine longitudinal striation and pale lenticels without a UV seam. It supplies
@@ -171,8 +171,7 @@ patches with stable offsets and orientations in world coordinates. They share th
 height, roughness and normal detail. Directional road markings, fitted panels and model UVs stay aligned.
 The game checks the catalogue in `GpuBoardMaterialsTest`. Reload assets in the tuning panel to check changes.
 
-`roads/colony-slabs` uses concrete with the joints, metal braces, drains and kerb lighting placed by the
-road shader. U runs across the width and V follows the course. `roads/markings` generates its own fine
+`roads/colony-slabs` draws its slabs, joints, drains and borders; the road shader places its guide lamps. U runs across the width and V follows the course. `roads/markings` generates its own fine
 grain in Material Maker. The renderer masks and tints it for lines, arrows and junctions. Edit
 `terrain/surfaces/concrete-ground` for pavement and the exposed concrete base beneath a poured road.
 Bridge deck edges, parapets, arch rings and recessed spandrels use `structures/common/cast-concrete`.

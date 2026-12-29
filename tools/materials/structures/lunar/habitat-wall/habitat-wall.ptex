@@ -1,799 +1,173 @@
 {
-	"connections": [
-		{
-			"from": "AlbedoSource",
-			"from_port": 0,
-			"to": "AlbedoPNG8",
-			"to_port": 0
-		},
-		{
-			"from": "AlbedoPNG8",
-			"from_port": 0,
-			"to": "Material",
-			"to_port": 0
-		},
-		{
-			"from": "OrmSource",
-			"from_port": 0,
-			"to": "OrmPNG8",
-			"to_port": 0
-		},
-		{
-			"from": "OrmPNG8",
-			"from_port": 0,
-			"to": "Orm",
-			"to_port": 0
-		},
-		{
-			"from": "Orm",
-			"from_port": 0,
-			"to": "Material",
-			"to_port": 5
-		},
-		{
-			"from": "Orm",
-			"from_port": 1,
-			"to": "Material",
-			"to_port": 2
-		},
-		{
-			"from": "Orm",
-			"from_port": 2,
-			"to": "Material",
-			"to_port": 1
-		},
-		{
-			"from": "NormalSource",
-			"from_port": 0,
-			"to": "NormalPNG8",
-			"to_port": 0
-		},
-		{
-			"from": "NormalPNG8",
-			"from_port": 0,
-			"to": "NormalForMaterial",
-			"to_port": 0
-		},
-		{
-			"from": "NormalForMaterial",
-			"from_port": 0,
-			"to": "Material",
-			"to_port": 4
-		},
-		{
-			"from": "EmissionSource",
-			"from_port": 0,
-			"to": "Material",
-			"to_port": 3
-		},
-		{
-			"from": "WallPaintMask",
-			"from_port": 0,
-			"to": "Material",
-			"to_port": 7
-		}
-	],
-	"label": "Cast concrete",
-	"longdesc": "",
-	"name": "habitat-wall",
-	"node_position": {
-		"x": 0.0,
-		"y": 0.0
-	},
-	"nodes": [
-		{
-			"export_paths": {},
-			"name": "Material",
-			"node_position": {
-				"x": 1600.0,
-				"y": 0.0
-			},
-			"parameters": {
-				"albedo_color": {
-					"a": 1.0,
-					"b": 1.0,
-					"g": 1.0,
-					"r": 1.0,
-					"type": "Color"
-				},
-				"ao": 1.0,
-				"depth_scale": 0.5,
-				"emission_energy": 1.0,
-				"flags_transparent": false,
-				"metallic": 1.0,
-				"normal": 1.0,
-				"roughness": 1.0,
-				"size": 9.0,
-				"sss": 0.0
-			},
-			"seed_int": 0,
-			"seed_locked": true,
-			"type": "material"
-		},
-		{
-			"name": "AlbedoSource",
-			"node_position": {
-				"x": 0.0,
-				"y": 0.0
-			},
-			"parameters": {
-				"clamp": false,
-				"filter": true,
-				"fix_ar": false,
-				"image": "%PROJECT_PATH%/sources/albedo.png"
-			},
-			"seed_int": 0,
-			"seed_locked": true,
-			"type": "image"
-		},
-		{
-			"connections": [
-				{
-					"from": "gen_inputs",
-					"from_port": 0,
-					"to": "RGBValidRange",
-					"to_port": 0
-				},
-				{
-					"from": "RGBValidRange",
-					"from_port": 0,
-					"to": "RGBCodes",
-					"to_port": 0
-				},
-				{
-					"from": "RGBCodes",
-					"from_port": 0,
-					"to": "RGBNearestCode",
-					"to_port": 0
-				},
-				{
-					"from": "RGBNearestCode",
-					"from_port": 0,
-					"to": "RGBBinCenter",
-					"to_port": 0
-				},
-				{
-					"from": "RGBBinCenter",
-					"from_port": 0,
-					"to": "RGBPNGValue",
-					"to_port": 0
-				},
-				{
-					"from": "RGBPNGValue",
-					"from_port": 0,
-					"to": "gen_outputs",
-					"to_port": 0
-				}
-			],
-			"label": "Albedo PNG8 storage",
-			"longdesc": "",
-			"name": "AlbedoPNG8",
-			"node_position": {
-				"x": 500.0,
-				"y": 0.0
-			},
-			"nodes": [
-				{
-					"name": "gen_inputs",
-					"node_position": {
-						"x": 0.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"ports": [
-						{
-							"group_size": 0.0,
-							"name": "Unencoded numeric value",
-							"type": "rgb"
-						}
-					],
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "ios"
-				},
-				{
-					"name": "gen_outputs",
-					"node_position": {
-						"x": 1800.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"ports": [
-						{
-							"group_size": 0.0,
-							"name": "PNG bin center",
-							"type": "rgb"
-						}
-					],
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "ios"
-				},
-				{
-					"name": "RGBValidRange",
-					"node_position": {
-						"x": 250.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": true,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 0.0,
-						"d_in2_y": 0.0,
-						"d_in2_z": 0.0,
-						"op": 0.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBCodes",
-					"node_position": {
-						"x": 500.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": false,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 255.0,
-						"d_in2_y": 255.0,
-						"d_in2_z": 255.0,
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBNearestCode",
-					"node_position": {
-						"x": 750.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": false,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 0.0,
-						"d_in2_y": 0.0,
-						"d_in2_z": 0.0,
-						"op": 8.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBBinCenter",
-					"node_position": {
-						"x": 1000.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": false,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 0.5,
-						"d_in2_y": 0.5,
-						"d_in2_z": 0.5,
-						"op": 0.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBPNGValue",
-					"node_position": {
-						"x": 1250.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": true,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 255.0,
-						"d_in2_y": 255.0,
-						"d_in2_z": 255.0,
-						"op": 3.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				}
-			],
-			"parameters": {},
-			"seed_int": 0,
-			"seed_locked": true,
-			"shortdesc": "",
-			"type": "graph"
-		},
-		{
-			"name": "OrmSource",
-			"node_position": {
-				"x": 0.0,
-				"y": 250.0
-			},
-			"parameters": {
-				"clamp": false,
-				"filter": true,
-				"fix_ar": false,
-				"image": "%PROJECT_PATH%/sources/orm.png"
-			},
-			"seed_int": 0,
-			"seed_locked": true,
-			"type": "image"
-		},
-		{
-			"connections": [
-				{
-					"from": "gen_inputs",
-					"from_port": 0,
-					"to": "RGBValidRange",
-					"to_port": 0
-				},
-				{
-					"from": "RGBValidRange",
-					"from_port": 0,
-					"to": "RGBCodes",
-					"to_port": 0
-				},
-				{
-					"from": "RGBCodes",
-					"from_port": 0,
-					"to": "RGBNearestCode",
-					"to_port": 0
-				},
-				{
-					"from": "RGBNearestCode",
-					"from_port": 0,
-					"to": "RGBBinCenter",
-					"to_port": 0
-				},
-				{
-					"from": "RGBBinCenter",
-					"from_port": 0,
-					"to": "RGBPNGValue",
-					"to_port": 0
-				},
-				{
-					"from": "RGBPNGValue",
-					"from_port": 0,
-					"to": "gen_outputs",
-					"to_port": 0
-				}
-			],
-			"label": "ORM PNG8 storage",
-			"longdesc": "",
-			"name": "OrmPNG8",
-			"node_position": {
-				"x": 500.0,
-				"y": 250.0
-			},
-			"nodes": [
-				{
-					"name": "gen_inputs",
-					"node_position": {
-						"x": 0.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"ports": [
-						{
-							"group_size": 0.0,
-							"name": "Unencoded numeric value",
-							"type": "rgb"
-						}
-					],
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "ios"
-				},
-				{
-					"name": "gen_outputs",
-					"node_position": {
-						"x": 1800.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"ports": [
-						{
-							"group_size": 0.0,
-							"name": "PNG bin center",
-							"type": "rgb"
-						}
-					],
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "ios"
-				},
-				{
-					"name": "RGBValidRange",
-					"node_position": {
-						"x": 250.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": true,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 0.0,
-						"d_in2_y": 0.0,
-						"d_in2_z": 0.0,
-						"op": 0.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBCodes",
-					"node_position": {
-						"x": 500.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": false,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 255.0,
-						"d_in2_y": 255.0,
-						"d_in2_z": 255.0,
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBNearestCode",
-					"node_position": {
-						"x": 750.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": false,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 0.0,
-						"d_in2_y": 0.0,
-						"d_in2_z": 0.0,
-						"op": 8.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBBinCenter",
-					"node_position": {
-						"x": 1000.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": false,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 0.5,
-						"d_in2_y": 0.5,
-						"d_in2_z": 0.5,
-						"op": 0.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBPNGValue",
-					"node_position": {
-						"x": 1250.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": true,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 255.0,
-						"d_in2_y": 255.0,
-						"d_in2_z": 255.0,
-						"op": 3.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				}
-			],
-			"parameters": {},
-			"seed_int": 0,
-			"seed_locked": true,
-			"shortdesc": "",
-			"type": "graph"
-		},
-		{
-			"name": "Orm",
-			"node_position": {
-				"x": 1000.0,
-				"y": 250.0
-			},
-			"parameters": {},
-			"seed_int": 0,
-			"seed_locked": true,
-			"type": "decompose"
-		},
-		{
-			"name": "NormalSource",
-			"node_position": {
-				"x": 0.0,
-				"y": 600.0
-			},
-			"parameters": {
-				"clamp": false,
-				"filter": true,
-				"fix_ar": false,
-				"image": "%PROJECT_PATH%/sources/normal.png"
-			},
-			"seed_int": 0,
-			"seed_locked": true,
-			"type": "image"
-		},
-		{
-			"connections": [
-				{
-					"from": "gen_inputs",
-					"from_port": 0,
-					"to": "RGBValidRange",
-					"to_port": 0
-				},
-				{
-					"from": "RGBValidRange",
-					"from_port": 0,
-					"to": "RGBCodes",
-					"to_port": 0
-				},
-				{
-					"from": "RGBCodes",
-					"from_port": 0,
-					"to": "RGBNearestCode",
-					"to_port": 0
-				},
-				{
-					"from": "RGBNearestCode",
-					"from_port": 0,
-					"to": "RGBBinCenter",
-					"to_port": 0
-				},
-				{
-					"from": "RGBBinCenter",
-					"from_port": 0,
-					"to": "RGBPNGValue",
-					"to_port": 0
-				},
-				{
-					"from": "RGBPNGValue",
-					"from_port": 0,
-					"to": "gen_outputs",
-					"to_port": 0
-				}
-			],
-			"label": "Normal PNG8 storage",
-			"longdesc": "",
-			"name": "NormalPNG8",
-			"node_position": {
-				"x": 500.0,
-				"y": 600.0
-			},
-			"nodes": [
-				{
-					"name": "gen_inputs",
-					"node_position": {
-						"x": 0.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"ports": [
-						{
-							"group_size": 0.0,
-							"name": "Unencoded numeric value",
-							"type": "rgb"
-						}
-					],
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "ios"
-				},
-				{
-					"name": "gen_outputs",
-					"node_position": {
-						"x": 1800.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"ports": [
-						{
-							"group_size": 0.0,
-							"name": "PNG bin center",
-							"type": "rgb"
-						}
-					],
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "ios"
-				},
-				{
-					"name": "RGBValidRange",
-					"node_position": {
-						"x": 250.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": true,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 0.0,
-						"d_in2_y": 0.0,
-						"d_in2_z": 0.0,
-						"op": 0.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBCodes",
-					"node_position": {
-						"x": 500.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": false,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 255.0,
-						"d_in2_y": 255.0,
-						"d_in2_z": 255.0,
-						"op": 2.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBNearestCode",
-					"node_position": {
-						"x": 750.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": false,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 0.0,
-						"d_in2_y": 0.0,
-						"d_in2_z": 0.0,
-						"op": 8.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBBinCenter",
-					"node_position": {
-						"x": 1000.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": false,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 0.5,
-						"d_in2_y": 0.5,
-						"d_in2_z": 0.5,
-						"op": 0.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				},
-				{
-					"name": "RGBPNGValue",
-					"node_position": {
-						"x": 1250.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"clamp": true,
-						"d_in1_x": 0.0,
-						"d_in1_y": 0.0,
-						"d_in1_z": 0.0,
-						"d_in2_x": 255.0,
-						"d_in2_y": 255.0,
-						"d_in2_z": 255.0,
-						"op": 3.0
-					},
-					"seed_int": 0,
-					"seed_locked": true,
-					"type": "math_v3"
-				}
-			],
-			"parameters": {},
-			"seed_int": 0,
-			"seed_locked": true,
-			"shortdesc": "",
-			"type": "graph"
-		},
-		{
-			"name": "NormalForMaterial",
-			"node_position": {
-				"x": 1000.0,
-				"y": 600.0
-			},
-			"parameters": {
-				"op": 0.0
-			},
-			"seed_int": 0,
-			"seed_locked": true,
-			"type": "normal_map_convert"
-		},
-		{
-			"name": "EmissionSource",
-			"node_position": {
-				"x": -700.0,
-				"y": 520.0
-			},
-			"parameters": {
-				"clamp": false,
-				"filter": true,
-				"fix_ar": false,
-				"image": "%PROJECT_PATH%/sources/emission.png"
-			},
-			"seed_int": 0,
-			"type": "image"
-		},
-		{
-			"name": "WallPaintMask",
-			"node_position": {
-				"x": 1000.0,
-				"y": 700.0
-			},
-			"parameters": {},
-			"seed": 37796.0,
-			"shader_model": {
-				"code": "",
-				"global": "",
-				"inputs": [],
-				"name": "Wall panels only (exclude glazing, frames and seam)",
-				"outputs": [
-					{
-						"f": "(step(99.0, mod($uv.y*512.0,256.0))*step(mod($uv.y*512.0,256.0),251.0)) * (step(22.0,$uv.x*512.0)*step($uv.x*512.0,164.0)+step(190.0,$uv.x*512.0)*step($uv.x*512.0,335.0)+step(362.0,$uv.x*512.0)*step($uv.x*512.0,504.0))",
-						"type": "f"
-					}
-				],
-				"parameters": []
-			},
-			"type": "shader"
-		}
-	],
-	"parameters": {},
-	"project_thumbnail": "UklGRtYEAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSJQCAAANoCNteyJJevXrV9HAMpNX7Q9UrMd4gGEea5ksZmYGi3n3AG12ZIzVFT0X4BmrrOXdqqiUUlooyNIJImICmFOsBzh//bn89tcvAK6K1C9SVmbLdb1uM1Y0ZXysX6yVaIx1aRmvObyDqe3OZd3edRt/+PQkGmqR5K945gZIFWIwJFLELu3cv/LMWWPifFry8D0QxFomGoxAjK2Dj374ZtIwjxtd9BN4dcwrksL6lzZvGzg/mxtu+gavDeo0msLNn+xZdX4WN7z2PXyHuo36S5fvP+L8NB1teo/QZoEuNIv7VzVMkvKibwgtFqqhubxnIHFC4id8mwWrv/STbYn/q38Y32Hhzt+8+U0NIOUV96BkqLz04VmJSHwa38jB+PWPPCtRymtuQMlSObhyUmx1GN/Iw/jOvk+tNzuwZGrZ+UPJFlI2kpY2rnEdVTZU9rqCHln3+nSRfITusfObmHwMl43XR7LuyLkVJh9Du0n2vzXbyWSTzGj8l3TIeRh/GV+WTDbJDOBYN0o2UY5Bv0fOfSius/lYCljbuBQlk2iP/YErf9hZ2Uwq+z2u4tN9nWSySA3/FVXUkysHg2YR9HO0JPLsI+uTySA1xq8QIerZD18KmkHQx9ASCObNzTd7tzDfKY4az/9N2vbJpUEXFNo/34lJE6IO9iw3gy4ktKo70JLJwa3eXzS9W4BvV9fhRkz37sj9y5d6NTWl0Pn5DtyQWb1b3fPJzXg1NaTQ0OJO3JDZvQ62bX5pPUFkjhidjh87io6YN0h688NHD7ZIFWIwJFLEWgmfv4wxJfNH9OwzK/t3LlkmGozAse+/BPWJWoPIyU9/2Hhdr3tZp81oODjWL/4AjSV1xyi2XCv6x8bSZBz5v6tKZgdWUDggHAIAANANAJ0BKjAAMAA+kT6ZSCWjoqEquqwAsBIJZwDKu35KsCVBITPpEf4Hky+fP977gf8j/of+l63n67ewB+mxGk0nJr4Jm8tOcMkM3tR3WE5S+7n/HAXXjsTWX5wPfdbEE8oyCVd//jrKQefkV5U6LPEEy49Rlo6AAP78qPtgOaO3huBuqDib1Gkmv8RYZQPJiYuovny9ckcbpG/jH3NgdE+XUD9zjxFNal4AYb2d0YQnm3lzqtTjq7qqzkBGx3t+manjf9aWI85c9/qGTb/8OQVm9wYlOSsWHjKVHk3DMmoLX/8rxG75yT09xmL9VM84DZ/x3H+UkAghslycl1zl30oWi/2BBXeOOr2gmX2BSryWUEEifD3xn6ZeJ6QtqPuCL9sUS95d0SKCG/z/5CqIKI2L+c/rRqyBcK+MZXa+Njgo8B7yj0VkYRAd/U8wCbeXgv7ytES1mCar+vF/8uT+dupIPXfNlEQH/+GpmRCRG5gJMRDI/wpdO3qAA9pHzqcv8TH8ikPG9pN8VV30leEsR/puM75yjwKKQ0HafYVweNy+WvNcgN5cs5lhj6zHa5FL88bo3lrVqbhrb2gF7ARJwZwFrfhtfk5QuY0tj3/IZdWauocBRS3+U7zngqtZDME+xw5DfFt6vk9qwxPFm6mQB2y5oqV4SCF5iGN612+6oTEdjaeCs7GB5nEvDz2t12BeviEvw7o726aKbMmAAA==",
-	"seed_int": 0,
-	"shortdesc": "",
-	"type": "graph"
+ "connections": [
+  {
+   "from": "Scan0",
+   "from_port": 0,
+   "to": "Plating",
+   "to_port": 0
+  },
+  {
+   "from": "Scan1",
+   "from_port": 0,
+   "to": "Plating",
+   "to_port": 1
+  },
+  {
+   "from": "Plating",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 0
+  },
+  {
+   "from": "Plating",
+   "from_port": 1,
+   "to": "Material",
+   "to_port": 1
+  },
+  {
+   "from": "Plating",
+   "from_port": 2,
+   "to": "Material",
+   "to_port": 2
+  },
+  {
+   "from": "Plating",
+   "from_port": 3,
+   "to": "Material",
+   "to_port": 4
+  },
+  {
+   "from": "Plating",
+   "from_port": 4,
+   "to": "Material",
+   "to_port": 5
+  }
+ ],
+ "label": "Graph",
+ "longdesc": "",
+ "name": "habitat-wall",
+ "node_position": {
+  "x": 0,
+  "y": 0
+ },
+ "nodes": [
+  {
+   "name": "Scan0",
+   "type": "image",
+   "node_position": {
+    "x": -400,
+    "y": 0
+   },
+   "parameters": {
+    "clamp": false,
+    "filter": true,
+    "fix_ar": false,
+    "image": "%PROJECT_PATH%/../../../structures/lunar/sources/MetalPlates014_1K-PNG_Color.png"
+   },
+   "seed_int": 0
+  },
+  {
+   "name": "Scan1",
+   "type": "image",
+   "node_position": {
+    "x": -400,
+    "y": 200
+   },
+   "parameters": {
+    "clamp": false,
+    "filter": true,
+    "fix_ar": false,
+    "image": "%PROJECT_PATH%/../../../../../data/models/board/textures/structures/common/weathered-paint_metallic.png"
+   },
+   "seed_int": 0
+  },
+  {
+   "name": "Plating",
+   "type": "shader",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {},
+   "seed_int": 0,
+   "shader_model": {
+    "code": "",
+    "global": "",
+    "instance": "\nfloat $(name)_hash(vec2 p) { vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }\nfloat $(name)_noise(vec2 p, float n) {\n    vec2 i=floor(p*n), f=fract(p*n); f=f*f*(3.0-2.0*f);\n    return mix(mix($(name)_hash(mod(i,n)), $(name)_hash(mod(i+vec2(1,0),n)),f.x),\n               mix($(name)_hash(mod(i+vec2(0,1),n)), $(name)_hash(mod(i+vec2(1,1),n)),f.x),f.y);\n}\nfloat $(name)_fbm(vec2 p, float n) { return .5*$(name)_noise(p,n)+.27*$(name)_noise(p+.37,n*2.)+.15*$(name)_noise(p+.71,n*4.)+.08*$(name)_noise(p+.13,n*8.); }\n// A plate's outline with cut corners: the distance to it, negative inside.\nfloat $(name)_cut(vec2 d, vec2 r, float c) { vec2 q=abs(d)-r; return max(max(q.x,q.y),(q.x+q.y+c)*.7071); }\nfloat $(name)_round(vec2 d, vec2 r, float c) { vec2 q=abs(d)-r+c; return length(max(q,vec2(0)))+min(max(q.x,q.y),0.0)-c; }\nfloat $(name)_in(float d, float w) { return 1.0-smoothstep(-w,w,d); }\n// Rivets a pitch apart along a rectangle's edge line: the height of a round head.\nfloat $(name)_rivets(vec2 d, vec2 r, float pitch, float size) {\n    vec2 n=max(vec2(1),floor(2.*r/pitch+.5)), s=2.*r/n, c=(floor((d+r)/s+.5))*s-r;\n    c=clamp(c,-r,r);\n    vec2 a=d-vec2(c.x,sign(d.y)*r.y), b=d-vec2(sign(d.x)*r.x,c.y);\n    float e=min(length(a),length(b))/size;\n    return sqrt(max(0.,1.-e*e));\n}\nstruct $(name)_S { float h; vec3 c; float r; float m; float o; };\n\n$(name)_S $(name)_pattern(vec2 uv) {\n    vec2 u=fract(uv), p=u*36.;\n    float steel=dot($steel(u),vec3(.3333))/.576, fine=dot($steel(fract(u.yx*2.)),vec3(.3333))/.576, chip=$chips(fract(u*1.)).r;\n    float broad=$(name)_fbm(u,4.), grit=$(name)_noise(u,450.), rub=$(name)_fbm(u+.11,40.);\n    float h=0., edge=-9., seam=0., id=.5;   // Its seams and rivets are the pieces' own: they stretch with their walls.\n    vec3 c=vec3(.585,.583,.575)*(.94+.12*id); float rough=.58, metal=0., occ=mix(.6,1.,smoothstep(.0,.5,-edge));\n    float bare=.55*chip*smoothstep(.50,.64,rub)*smoothstep(.48,.66,broad);\n    c=mix(c,vec3(.44,.44,.435)*(.75+.5*rub),bare*.8); metal=bare*.6; rough=mix(rough,.42,bare); h-=.025*bare;\n    // Grime run down from the seams, dust thrown up from below; both faint.\n    float run=$(name)_noise(vec2(u.x,.5),190.)*.6+$(name)_noise(vec2(u.x,.2),70.)*.4; float fall=mod(p.y,18.)/18.;\n    c*=1.-.07*smoothstep(.50,.85,run)*(1.-fall)*(1.-bare); c*=1.-.22*smoothstep(.5,.8,$(name)_fbm(u+.6,8.));\n    c*=mix(1.,steel,.8)*mix(1.,fine,.45)*(.97+.06*grit); rough=clamp(rough+(1.-steel)*.45,.25,.95);\n    c=mix(c,vec3(.055),seam*.9); metal*=1.-seam;\n    return $(name)_S(h,c,rough,metal,occ);\n}\n\nvec3 $(name)_albedo(vec2 uv) {\n    vec3 c=vec3(0); float e=.25/1024.0;\n    c+=$(name)_pattern(uv+vec2(-e,-e)).c+$(name)_pattern(uv+vec2(e,-e)).c+$(name)_pattern(uv+vec2(-e,e)).c+$(name)_pattern(uv+vec2(e,e)).c;\n    return pow(clamp(c*.25,0.,1.),vec3(1./2.2));\n}\nvec3 $(name)_normal(vec2 uv) {\n    float e=.75/1024.0, k=1.0/36.0;\n    float dx=($(name)_pattern(uv+vec2(e,0)).h-$(name)_pattern(uv-vec2(e,0)).h)/(2.0*e);\n    float dy=($(name)_pattern(uv+vec2(0,e)).h-$(name)_pattern(uv-vec2(0,e)).h)/(2.0*e);\n    vec3 n=normalize(vec3(-dx*k,dy*k,1.0));\n    return n*vec3(-0.5,0.5,-0.5)+vec3(0.5);\n}\n",
+    "name": "habitat-wall",
+    "parameters": [],
+    "inputs": [
+     {
+      "default": "vec3(0.5)",
+      "label": "Steel",
+      "name": "steel",
+      "type": "rgb",
+      "function": true
+     },
+     {
+      "default": "vec3(0.0)",
+      "label": "Chips",
+      "name": "chips",
+      "type": "rgb",
+      "function": true
+     }
+    ],
+    "outputs": [
+     {
+      "rgb": "$(name)_albedo($uv)",
+      "type": "rgb"
+     },
+     {
+      "f": "$(name)_pattern($uv).m",
+      "type": "f"
+     },
+     {
+      "f": "$(name)_pattern($uv).r",
+      "type": "f"
+     },
+     {
+      "rgb": "$(name)_normal($uv)",
+      "type": "rgb"
+     },
+     {
+      "f": "$(name)_pattern($uv).o",
+      "type": "f"
+     }
+    ]
+   }
+  },
+  {
+   "export_paths": {},
+   "name": "Material",
+   "node_position": {
+    "x": 500,
+    "y": 0
+   },
+   "parameters": {
+    "albedo_color": {
+     "a": 1.0,
+     "b": 1.0,
+     "g": 1.0,
+     "r": 1.0,
+     "type": "Color"
+    },
+    "ao": 1.0,
+    "depth_scale": 0.5,
+    "emission_energy": 1.0,
+    "flags_transparent": false,
+    "metallic": 1.0,
+    "normal": 1.0,
+    "roughness": 1.0,
+    "size": 10.0,
+    "sss": 0.0
+   },
+   "seed": 51340.0,
+   "type": "material"
+  }
+ ],
+ "parameters": {},
+ "seed": 0,
+ "seed_int": 0,
+ "shortdesc": "",
+ "type": "graph"
 }

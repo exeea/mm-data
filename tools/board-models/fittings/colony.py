@@ -2,11 +2,8 @@
 along +y."""
 import math
 
-from shapes import (AMBER_LAMP, CHEQUER, COMMON, CONCRETE, DARK, GALVANISED, GREY, HAZARD, LAMP, LIT_PANE, PAINT, PALE, RED_LAMP, bent,
+from shapes import (COMMON, CONCRETE, DARK, GALVANISED, GREY, HAZARD, LAMP, PAINT, PALE, RED_LAMP, bent,
                      fan, finish, flange, lattice, louvre, tint, unit, vessel)
-
-SHELL = tint(PALE, .78, .77, .74)
-FRAME = tint(GREY, .44, .46, .49)
 
 
 def facing(x0, x1, y, z0, z1):
@@ -18,85 +15,6 @@ def section(p, look, outline, y0, y1, **how):
     """A section (x, z), from its left foot over its top to its right foot, run along y; `bevel` cuts its front edge."""
     with p.at(0, y0, 0, tilt=-90):
         p.prism(look, [(x, -z) for x, z in outline], 0, y1-y0, **how)
-
-
-def arch(half, tall, cut):
-    """The section of a pressure module: upright, its shoulders cut."""
-    return [(-half, 0), (-half, tall-cut), (-half+cut, tall), (half-cut, tall), (half, tall-cut), (half, 0)]
-
-
-def airlock(p):
-    """A pressure door against a facade: a ribbed module, its double door in a striped frame, plant on its roof."""
-    door = tint(PAINT, .36, .42, .47)
-    section(p, SHELL, arch(4.95, 10.4, 1.7), 0, 8.0)
-    for y0, y1, upto in ((0, .9, 2), (3.9, 4.6, 1)):
-        section(p, tint(SHELL, .66, .65, .62), arch(5.5, 10.95, 1.95), y0, y1, bevel=.15, upto=upto)
-    section(p, tint(SHELL, .66, .65, .62), arch(5.5, 10.95, 1.95), 7.5, 9.0, bevel=.35)
-    for x in (-3.3, 2.5):  # The door's striped frame, the door in its recess.
-        p.box(HAZARD, x, x+.8, 8.95, 9.3, 0, 7.6, .06, omit='fb')
-    p.box(HAZARD, -3.3, 3.3, 8.95, 9.3, 7.6, 8.4, .06, omit='fb')
-    p.quad(tint(DARK, .06), facing(-2.5, 2.5, 9.03, 0, 7.6))
-    for x0, x1 in ((-2.42, -.07), (.07, 2.42)):
-        p.box(door, x0, x1, 9.0, 9.18, .3, 7.45, .1, omit='fb')
-        p.box(tint(door, .30, .35, .40), x0+.35, x1-.35, 9.18, 9.26, 1.0, 3.0, .05, omit='f', upto=0)
-        p.quad(LIT_PANE, facing(x0+.5, x1-.5, 9.21, 5.2, 6.6), upto=2)
-    with p.at(0, 9.18, 4.1, tilt=-90):  # The hand wheel.
-        p.lathe(tint(PAINT, .58, .16, .08), [(.85, 0), (.85, .2), (.62, .2), (.62, 0)], 14, caps='', upto=1)
-        p.lathe(GALVANISED, [(.2, 0), (.2, .24)], 8, upto=0)
-        for a in (0, 60, 120):
-            c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
-            p.strip(GALVANISED, (-.7*c, -.7*s, .1), (.7*c, .7*s, .1), (0, 0, 1), .14, .08, upto=0)
-    p.box(CHEQUER, -3.3, 3.3, 9.0, 9.9, 0, .32, .08, omit='bf')
-    for x in (-4.5, 4.5):  # Bumper posts.
-        p.lathe(tint(PAINT, .66, .50, .12), [(.34, 0), (.34, 2.2), (.2, 2.45)], 10, x, 9.5, upto=1)
-    p.box(DARK, -1.1, 1.1, 9.0, 9.6, 8.95, 9.45, .08, omit='bf', upto=1)
-    p.quad(LAMP, facing(-.95, .95, 9.62, 9.0, 9.35), upto=1)
-    p.lathe(AMBER_LAMP, [(.3, 9.45), (.3, 9.75), (.15, 9.9)], 8, -3.9, 9.25, upto=1)
-    p.box(tint(DARK, .3), -4.3, -3.5, 9.0, 9.55, 9.1, 9.45, omit='bf', upto=1)
-    # On the roof a hatch and a vent, down the sides louvres and a pipe.
-    p.lathe(tint(GALVANISED, .56, .57, .59), [(1.75, 10.4), (1.75, 10.75), (1.5, 10.95)], 18, 1.0, 6.0)
-    p.tube(DARK, bent([(.2, 6.0, 10.95), (.2, 6.0, 11.2), (1.8, 6.0, 11.2), (1.8, 6.0, 10.95)], .15), .08, 4, upto=0)
-    p.lathe(tint(GALVANISED, .56, .57, .59), [(.55, 10.4), (.55, 10.85), (.95, 10.85), (.95, 11.05), (.3, 11.25)], 12, -1.9, 2.4, upto=2)
-    for x in (-4.98, 4.98):
-        ys = (1.5, 3.4) if x > 0 else (3.4, 1.5)
-        louvre(p, [(x, ys[0], 3.2), (x, ys[1], 3.2), (x, ys[1], 6.4), (x, ys[0], 6.4)], 8)
-        p.tube(GALVANISED, bent([(x*1.05, 5.9, 0), (x*1.05, 5.9, 7.2), (x*.93, 5.9, 7.2)], .4), .24, 8, caps=False, upto=1)
-
-
-def vehicle_gate(p):
-    """A vehicle gate one vehicle wide against a facade: a sectional blast door between striped posts, lamps on its
-    lintel, plant on its roof. The board stretches its depth to the road's end."""
-    rib, door = tint(SHELL, .66, .65, .62), tint(PAINT, .54, .57, .58)
-    section(p, SHELL, arch(11.4, 13.2, 2.2), 0, 9.0)
-    section(p, rib, arch(12, 13.9, 2.5), 0, .9, bevel=.2)
-    section(p, rib, arch(12, 13.9, 2.5), 4.2, 5.0, bevel=.15, upto=1)
-    section(p, rib, arch(12, 13.9, 2.5), 8.4, 10.0, bevel=.45)
-    p.quad(tint(DARK, .06), facing(-8.3, 8.3, 10.03, 0, 11.3), upto=1)
-    p.box(door, -8.1, 8.1, 9.9, 10.22, .15, 11.1, .12, omit='bf')
-    for k in range(1, 6):  # The door's sections, their stiffeners, a row of panes.
-        p.strip(tint(DARK, .10), (8.05, 10.22, .15+k*1.825), (-8.05, 10.22, .15+k*1.825), (0, 1, 0), .2, .02, upto=1)
-    for k in range(6):
-        for x in (-6.1, -2.05, 2.05, 6.1):
-            if k == 3:
-                p.quad(LIT_PANE, facing(x-1.35, x+1.35, 10.26, 6.05, 7.05), upto=1)
-            else:
-                p.box(tint(door, .47, .50, .51), x-1.6, x+1.6, 10.22, 10.32, .55+k*1.825, 1.55+k*1.825, .06, omit='f', upto=0)
-    for x in (-9.5, 8.3):
-        p.box(HAZARD, x, x+1.2, 9.95, 10.6, 0, 11.3, .12, omit='bf')
-    p.box(HAZARD, -9.5, 9.5, 9.95, 10.6, 11.3, 12.4, .12, omit='f')
-    for x in (-6.2, 0, 6.2):
-        p.box(DARK, x-1.0, x+1.0, 9.95, 10.5, 12.4, 13.0, .08, omit='bf', upto=1)
-        p.quad(LAMP, facing(x-.85, x+.85, 10.53, 12.5, 12.9), upto=1)
-    for x in (-10.6, 10.6):  # Bumper posts.
-        p.lathe(tint(PAINT, .66, .50, .12), [(.4, 0), (.4, 2.8), (.2, 3.05)], 10, x, 10.15, upto=1)
-    for x in (-5.4, 5.4):
-        p.box(tint(GALVANISED, .56, .57, .59), x-1.7, x+1.7, 1.6, 3.6, 13.2, 14.3, .12, omit='b', keep=p.level < 2)
-        louvre(p, facing(x-1.4, x+1.4, 3.63, 13.35, 14.15), 3)
-        p.box(tint(GALVANISED, .66, .67, .69), x-1.9, x+1.9, 1.4, 3.8, 14.3, 14.5, .05, keep=True)
-    p.lathe(tint(GALVANISED, .56, .57, .59), [(1.6, 13.2), (1.6, 13.55), (1.35, 13.75)], 18, 0, 6.6, upto=1)
-    for x in (-11.43, 11.43):
-        ys = (1.6, 3.6) if x > 0 else (3.6, 1.6)
-        louvre(p, [(x, ys[0], 3.2), (x, ys[1], 3.2), (x, ys[1], 7.2), (x, ys[0], 7.2)], 10)
 
 
 def ladder_cage(p):
@@ -244,5 +162,5 @@ def wall_tanks(p):
     p.tube(steel, [(0, .65, .5), (0, .65, 2.6)], .16, 6, caps=False, upto=0)
 
 
-COLONY = {'airlock': airlock, 'ladder-cage': ladder_cage, 'light-mast': light_mast, 'pipe-run': pipe_run, 'radiator': radiator,
-          'vehicle-gate': vehicle_gate, 'vent-unit': vent_unit, 'wall-tanks': wall_tanks}
+COLONY = {'ladder-cage': ladder_cage, 'light-mast': light_mast, 'pipe-run': pipe_run, 'radiator': radiator,
+          'vent-unit': vent_unit, 'wall-tanks': wall_tanks}

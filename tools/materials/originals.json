@@ -3585,16 +3585,6 @@
         "heightmap": "Asphalt015_1K-PNG_Displacement.png"
       }
     },
-    "roads/colony-slabs": {
-      "asset": "Concrete046",
-      "reason": "Light precast concrete at the original 10.8 m pitch. Edge rails, crossed inlay and the four luminous guide studs follow the existing curved road phase.",
-      "maps": {
-        "albedo": "Concrete046_1K-PNG_Color.png",
-        "roughness": "Concrete046_1K-PNG_Roughness.png",
-        "normal": "Concrete046_1K-PNG_NormalGL.png",
-        "heightmap": "Concrete046_1K-PNG_Displacement.png"
-      }
-    },
     "roads/dirt": {
       "asset": "Ground088",
       "reason": "Compacted dusty earth with no baked-in driving direction.",

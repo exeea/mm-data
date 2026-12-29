@@ -43,8 +43,6 @@ top. A kit that changes shape with its connections tags its nodes after the modu
   not; both tags of a two-tag node must hold.
 - A node tagged for all six directions is a whole-hex piece: it stands alone, in place of its module's other pieces,
   for exactly those connections.
-- A corner roof node with two `end-` tags may have a `-bend` twin, drawn where the hex connects only across the two
-  hexsides opposite it, so a roof's plating can mitre along a 60-degree bend.
 - A piece stacks through the levels where its tags hold: a base on the ground (a floor where it starts higher), then
   its own roof where it stops.
 - A symmetric kit tags `n` only (one-tag pieces) or `n` and `ne` (corner pieces, in all four link/end states); the
@@ -91,7 +89,7 @@ One JSON spec per pieces GLB (`GeneratedKit`). A field the style does not know i
 
 | Field | Meaning |
 | --- | --- |
-| `style` | `bays` (`BayKit`) or `habitat` (`HabitatKit`) |
+| `style` | `bays` (`BayKit`) |
 | `pieces` | the pieces GLB beside the file |
 | `variants` | the kit's named looks, the first the default. Editor: Variant; stored as the appearance's `kitVariant`; an unknown name draws the first |
 | `shared` | written like a variant and lying under every variant: objects merge key by key, other values replace. A role's object (`base`, `floor`, `top`) lies under each of that role's runs |
@@ -119,7 +117,8 @@ axes only at corners inside a wider building.
 | `hull` | its far level is a closed outer hull ([Far levels](#far-levels)): past the near level no roof body is laid |
 
 A roof has the slab fields of `floors`, its own `runs`, and optionally `underlay` (a surface just under a glass roof),
-`fittings`, `aviationLights` and `vault`.
+`fittings`, `aviationLights` and `vault`; `way`, a direction on the board that a flat roof's plates follow whatever a hex's links; and `trench`
+(`towards`, `from`, `depth`): each hex's part more than `from` units off its middle that way lies `depth` lower.
 
 | Run field | Meaning |
 | --- | --- |
@@ -146,18 +145,6 @@ the game turns the layout the way the building runs. `{"square": [...], "angled"
 The standard buildings' layouts are clusters (`roof_fittings.py`): one plant yard, a garden court or bare roof with its
 drains, sections of other tones and walks, so that the hexes of a wide roof differ. A layout is a model of its own beside the
 roof's pieces, and a second one drawn in for a compact building by itself.
-
-### `habitat` variants
-
-`name`; board `materials` by role (`wall`, `roof`, `pier`, `concrete`); `cornerRadius` and `cornerSegments`; the roof:
-a `parapet` (`height`, `width`), an `eave` (the rounded edge: `radius` and `segments` per level of detail) or a
-`vault`; `skirt`; `piers`, their roof `tops` and `footings` (a `joint` and a `corner` piece each); the Angled `lone`
-hex and single link band; the `storeys` above the ground (`windows` lit or dim, `shift`); `fittings` per
-footprint; and `hull`, as a bays kit's: its far level is a closed outer hull, with no wall or roof body (but under a
-parapet), its near level alone enterable. In the pieces GLB a pier stands on its storey's floor at the wall line and is
-stretched to the storey; a pier top likewise on the roof; a footing, hatch or vent stands as modelled. The lunar
-habitat's round fittings are eight-sided prisms round the near ones at its far level (`lunar_habitat_far.py` writes
-them into the pieces GLB's `lod1`).
 
 ### Vaults
 
@@ -226,7 +213,7 @@ A kit's variants and roofs are those its JSON lists.
 | `civic/civic`, `utopia/utopia`, `frontier/frontier` | bays | `theme_kits.py`; their far levels `far_levels.py` |
 | `imperial/imperial` | bays | `imperial_kit.py`; its far levels `far_levels.py` |
 | `heritage/heritage` | bays | `heritage_kit.py`; its far levels `far_levels.py` |
-| `lunar_habitat/lunar_habitat` | habitat | the JSON alone; its pieces GLB's far round fittings `lunar_habitat_far.py` |
+| `lunar_habitat/lunar_habitat` | bays | `lunar_habitat/kit.py`; its roof machinery, gates and doors `lunar_habitat/objects.py` |
 | `mobile/mobile-structure` | bays | `mobile_structures.py`; its far levels `far_levels.py mobile/mobile-structure` |
 
 Every surface is a board material (Material Maker projects in `tools/materials/structures/`).
@@ -238,7 +225,7 @@ Every surface is a board material (Material Maker projects in `tools/materials/s
 - `.board2` stores rotation, tint, footprint and kit variant under `components.building.appearance`.
 - A window `.tres` carries `metadata/mmEmission = "night"`; a model's material overrides it with `mmEmission`
   (`always`, `night`, `off`, `blink`). Mixed wall and window atlases emit only through their window mask.
-- `"aviationLights": true` (a bays roof, a habitat variant) stands `fittings/aviation-light.glb` on every outer corner
+- `"aviationLights": true` (a roof's) stands `fittings/aviation-light.glb` on every outer corner
   of a roof 7 levels high or more (`ConnectedKit.LIT_LEVELS`), each roof twin's lights a node of their own
   (`<twin>-aol`).
 - A unit on a generated kit's roof stands on the roof's own surface (parts keyed `<material>#deck`), up to half a

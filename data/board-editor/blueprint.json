@@ -3461,6 +3461,216 @@
       "section": "buildings/rooftop"
     },
     {
+      "id": "scenery/roofs/beam-joint",
+      "label": "Hall beam, joint",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/cable-trunk",
+      "label": "Trench cables",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/catwalk",
+      "label": "Roof walkway",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/channel-bridge",
+      "label": "Channel cover plate",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/conduit",
+      "label": "Roof conduit",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/drive-wheel",
+      "label": "Drive wheel",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/gable-plant",
+      "label": "Plant, slanted end",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/gable-yard",
+      "label": "Roof deck, slanted end",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/cask-ring",
+      "label": "Generator drum, seven lamps",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/cask-slit",
+      "label": "Generator drum, one lamp",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/cask-slit-short",
+      "label": "Generator drum, one lamp, short",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/rim-cone",
+      "label": "Roof edge cone",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/rim-pipes",
+      "label": "Roof edge pipes",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/hatch-row",
+      "label": "Hatches and light",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/hood-row",
+      "label": "Air hoods",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/intake-deck",
+      "label": "Air intake deck",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/landing-deck",
+      "label": "Landing deck",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/light-bay",
+      "label": "Roof strip with a light",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/machine-block",
+      "label": "Machine block",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/plant-slim",
+      "label": "Plant, slim",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/plate-deck",
+      "label": "Crew block roof",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/pump-set",
+      "label": "Pump house",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/radar-table",
+      "label": "Radar turntable",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/rim-housing",
+      "label": "Roof edge exhaust",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/service-field",
+      "label": "Service tray",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/sky-cabin",
+      "label": "Roof cabin with skylight",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/slat-deck",
+      "label": "Ribbed roof deck",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/solar-bay",
+      "label": "Roof strip with solar panels",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/space-dish",
+      "label": "Radar dish, large",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/transfer-block",
+      "label": "Transfer block",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/trench-end",
+      "label": "Trench end",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/trench-kerb",
+      "label": "Trench kerb",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/valley-spine",
+      "label": "Pipe spine",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/vault-light",
+      "label": "Hall beam with a light",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
+      "id": "scenery/roofs/vent-run",
+      "label": "Roof duct",
+      "kind": "prop",
+      "section": "buildings/rooftop"
+    },
+    {
       "id": "scenery/roofs/radar-station",
       "label": "Radar station",
       "kind": "prop",
@@ -3541,6 +3751,12 @@
     {
       "id": "scenery/colony/vehicle-gate",
       "label": "Vehicle gate",
+      "kind": "prop",
+      "section": "buildings/colony"
+    },
+    {
+      "id": "scenery/colony/blast-door",
+      "label": "Blast door",
       "kind": "prop",
       "section": "buildings/colony"
     },

@@ -1,0 +1,173 @@
+{
+ "connections": [
+  {
+   "from": "Scan0",
+   "from_port": 0,
+   "to": "Plating",
+   "to_port": 0
+  },
+  {
+   "from": "Scan1",
+   "from_port": 0,
+   "to": "Plating",
+   "to_port": 1
+  },
+  {
+   "from": "Plating",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 0
+  },
+  {
+   "from": "Plating",
+   "from_port": 1,
+   "to": "Material",
+   "to_port": 1
+  },
+  {
+   "from": "Plating",
+   "from_port": 2,
+   "to": "Material",
+   "to_port": 2
+  },
+  {
+   "from": "Plating",
+   "from_port": 3,
+   "to": "Material",
+   "to_port": 4
+  },
+  {
+   "from": "Plating",
+   "from_port": 4,
+   "to": "Material",
+   "to_port": 5
+  }
+ ],
+ "label": "Graph",
+ "longdesc": "",
+ "name": "hall-roof",
+ "node_position": {
+  "x": 0,
+  "y": 0
+ },
+ "nodes": [
+  {
+   "name": "Scan0",
+   "type": "image",
+   "node_position": {
+    "x": -400,
+    "y": 0
+   },
+   "parameters": {
+    "clamp": false,
+    "filter": true,
+    "fix_ar": false,
+    "image": "%PROJECT_PATH%/../../../structures/lunar/sources/MetalPlates014_1K-PNG_Color.png"
+   },
+   "seed_int": 0
+  },
+  {
+   "name": "Scan1",
+   "type": "image",
+   "node_position": {
+    "x": -400,
+    "y": 200
+   },
+   "parameters": {
+    "clamp": false,
+    "filter": true,
+    "fix_ar": false,
+    "image": "%PROJECT_PATH%/../../../../../data/models/board/textures/structures/common/weathered-paint_metallic.png"
+   },
+   "seed_int": 0
+  },
+  {
+   "name": "Plating",
+   "type": "shader",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {},
+   "seed_int": 0,
+   "shader_model": {
+    "code": "",
+    "global": "",
+    "instance": "\nfloat $(name)_hash(vec2 p) { vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }\nfloat $(name)_noise(vec2 p, float n) {\n    vec2 i=floor(p*n), f=fract(p*n); f=f*f*(3.0-2.0*f);\n    return mix(mix($(name)_hash(mod(i,n)), $(name)_hash(mod(i+vec2(1,0),n)),f.x),\n               mix($(name)_hash(mod(i+vec2(0,1),n)), $(name)_hash(mod(i+vec2(1,1),n)),f.x),f.y);\n}\nfloat $(name)_fbm(vec2 p, float n) { return .5*$(name)_noise(p,n)+.27*$(name)_noise(p+.37,n*2.)+.15*$(name)_noise(p+.71,n*4.)+.08*$(name)_noise(p+.13,n*8.); }\n// A plate's outline with cut corners: the distance to it, negative inside.\nfloat $(name)_cut(vec2 d, vec2 r, float c) { vec2 q=abs(d)-r; return max(max(q.x,q.y),(q.x+q.y+c)*.7071); }\nfloat $(name)_round(vec2 d, vec2 r, float c) { vec2 q=abs(d)-r+c; return length(max(q,vec2(0)))+min(max(q.x,q.y),0.0)-c; }\nfloat $(name)_in(float d, float w) { return 1.0-smoothstep(-w,w,d); }\n// Rivets a pitch apart along a rectangle's edge line: the height of a round head.\nfloat $(name)_rivets(vec2 d, vec2 r, float pitch, float size) {\n    vec2 n=max(vec2(1),floor(2.*r/pitch+.5)), s=2.*r/n, c=(floor((d+r)/s+.5))*s-r;\n    c=clamp(c,-r,r);\n    vec2 a=d-vec2(c.x,sign(d.y)*r.y), b=d-vec2(sign(d.x)*r.x,c.y);\n    float e=min(length(a),length(b))/size;\n    return sqrt(max(0.,1.-e*e));\n}\nstruct $(name)_S { float h; vec3 c; float r; float m; float o; };\n\nconst vec4 $(name)_P[12]=vec4[12](vec4(18.00,13.50,18.00,13.50),\n vec4(54.00,13.50,18.00,13.50),\n vec4(90.00,13.50,18.00,13.50),\n vec4(18.00,40.50,18.00,13.50),\n vec4(54.00,40.50,18.00,13.50),\n vec4(90.00,40.50,18.00,13.50),\n vec4(18.00,67.50,18.00,13.50),\n vec4(54.00,67.50,18.00,13.50),\n vec4(90.00,67.50,18.00,13.50),\n vec4(18.00,94.50,18.00,13.50),\n vec4(54.00,94.50,18.00,13.50),\n vec4(90.00,94.50,18.00,13.50));\nconst vec2 $(name)_K[12]=vec2[12](vec2(0.0,0.030),vec2(2.0,-0.020),vec2(0.0,-0.050),vec2(0.0,-0.030),vec2(0.0,0.050),vec2(3.0,0.000),vec2(4.0,0.020),vec2(0.0,-0.040),vec2(0.0,0.040),vec2(0.0,0.000),vec2(5.0,-0.020),vec2(0.0,0.030));\n$(name)_S $(name)_pattern(vec2 uv) {\n    vec2 u=fract(uv), p=u*108.;\n    float steel=dot($steel(fract(u*2.)),vec3(.3333))/.576, fine=dot($steel(fract(u*4.)),vec3(.3333))/.576, chip=$chips(fract(u*3.)).r;\n    float broad=$(name)_fbm(u,7.), grit=$(name)_noise(u,1350.);\n    int at=0; vec2 d=vec2(0); float edge=1e3;\n    for (int i=0;i<12;i++) {\n        vec4 r=$(name)_P[i]; vec2 q=mod(p-r.xy+54.0,108.)-54.0; float e=$(name)_cut(q,r.zw-.13,.9);\n        if (e<edge) { edge=e; at=i; d=q; }\n    }\n    vec4 plate=$(name)_P[at]; float kind=$(name)_K[at].x, tone=$(name)_K[at].y; vec2 r=plate.zw-.13;\n    float id=$(name)_hash(plate.xy);\n    // The painted plate: a bevelled edge, rivets, weathered enamel.\n    float top=smoothstep(0.,.42,-edge), h=.55*top;\n    vec3 paint=mix(vec3(.330,.326,.262),vec3(.352,.330,.270),id)*(1.+tone*1.6);\n    vec3 c=paint; float rough=.62, metal=0., occ=1., seam=1.-smoothstep(.0,.05,-edge);\n    float rivet=$(name)_rivets(d,r-.95,3.1,.21);\n    h+=.16*rivet; float under=smoothstep(.0,.9,-edge);\n    float shade=1.-.35*(1.-smoothstep(.0,.28,abs(length(vec2(rivet))-.02)))*step(.001,rivet);\n    vec2 q; float e2; vec3 dark=vec3(.085,.088,.080), bright=vec3(.46,.455,.385);\n    if (kind==1.) {          // A sunk tray in a pale frame, its floor ribbed.\n        e2=$(name)_cut(d,r-2.1,1.6);\n        float frame=$(name)_in(e2,.05)-$(name)_in(e2+.62,.05), floor_=$(name)_in(e2+.70,.04);\n        h+=.22*frame-1.05*floor_;\n        float rib=smoothstep(.30,.36,abs(fract((d.x+d.y*0.)/1.7)-.5));\n        h+=floor_*.16*rib;\n        c=mix(c,bright*(1.+tone),frame); c=mix(c,vec3(.135,.135,.118)*(.86+.3*rib),floor_);\n        occ-=.45*floor_*(1.-smoothstep(.0,1.3,-(e2+.70))); rough=mix(rough,.8,floor_);\n    } else if (kind==2.) {   // An access hatch: a rounded lid in its gasket, a sunk handle, four latches.\n        vec2 lid=min(r-2.3,vec2(4.4,3.6)); vec2 o=(r-2.3-lid)*vec2(id>.5?.6:-.6,.2); q=d-o;\n        e2=$(name)_round(q,lid,.7);\n        float gasket=$(name)_in(abs(e2)-.17,.04), body=$(name)_in(e2+.17,.05);\n        h+=-.5*gasket+.24*body*smoothstep(0.,.4,-e2-.17);\n        c=mix(c,dark*.6,gasket); c=mix(c,paint*1.09,body);\n        float grip=$(name)_in($(name)_round(q-vec2(0,-lid.y*.45),vec2(1.15,.42),.2),.05); h-=.5*grip; c=mix(c,dark*.7,grip); occ-=.4*grip;\n        float bar=$(name)_in($(name)_round(q-vec2(0,-lid.y*.45),vec2(1.15,.10),.08),.04); h+=.45*bar; c=mix(c,vec3(.30),bar);\n        vec2 s=abs(q)-vec2(lid.x,lid.y*.55); float latch=$(name)_in($(name)_round(s,vec2(.42,.36),.08),.04); h+=.3*latch; c=mix(c,dark*1.7,latch);\n        vec2 k=abs(q)-lid-vec2(.75); float mark=$(name)_in(max(max(k.x,k.y),-min(k.x+1.1,k.y+1.1)-.32+1.1-1.1),.05)*step(0.,max(k.x+.45,k.y+.45));\n        c=mix(c,vec3(.62,.36,.035),mark*(1.-body)*(1.-gasket)*.85*step(-.55,min(k.x,k.y)*-1.+-.55+.55));\n    } else if (kind==3.) {   // A louvred vent in its flange.\n        vec2 v=min(r-2.0,vec2(5.6,3.3)); q=d-vec2((r.x-2.0-v.x)*(id>.5?.7:-.7),0.);\n        e2=$(name)_cut(q,v,.8);\n        float flange=$(name)_in(e2-.75,.05)-$(name)_in(e2,.05), well=$(name)_in(e2,.05);\n        float s=fract(q.y/.94); h+=.2*flange+well*(-.95+.8*s); c=mix(c,paint*1.10,flange);\n        c=mix(c,mix(dark*.35,paint*.80,smoothstep(.18,.62,s)),well); occ-=.55*well*(1.-smoothstep(.1,.7,s)); rough=mix(rough,.7,well);\n        h+=.13*$(name)_rivets(q,v+.38,2.4,.17);\n    } else if (kind==4.) {   // A second plate bolted on the first, its corners cut.\n        e2=$(name)_cut(d,r-1.75,2.2); float on=$(name)_in(e2,.05);\n        h+=.42*on*smoothstep(0.,.36,-e2); c=mix(c,paint*1.075,on); occ-=.32*(1.-on)*(1.-smoothstep(0.,.8,e2));\n        h+=.16*$(name)_rivets(d,r-2.75,2.6,.2)*on;\n        float slot=$(name)_in($(name)_round(abs(d)-vec2(r.x*.42,0.),vec2(.16,min(2.2,r.y*.35)),.15),.04); h-=.4*slot; c=mix(c,dark*.8,slot);\n    } else if (kind==5.) {   // A walkway grating over a dark well.\n        e2=$(name)_round(d,r-1.7,.3); float frame=$(name)_in(e2,.05)-$(name)_in(e2+.5,.05), well=$(name)_in(e2+.5,.05);\n        vec2 g=abs(fract(d/vec2(.62,1.9))-.5); float bar=max(smoothstep(.27,.33,g.x),smoothstep(.41,.44,g.y));\n        h+=.2*frame+well*(-.8+.75*bar); c=mix(c,bright*.8,frame); c=mix(c,mix(dark*.25,vec3(.20,.20,.185),bar),well); occ-=.5*well*(1.-bar);\n        metal=well*bar*.5; rough=mix(rough,.5,well*bar);\n    } else if (kind==6.) {   // A plate with a worn warning edge.\n        float band=$(name)_in(abs(d.y-(r.y-1.75))-.62,.04)*$(name)_in(abs(d.x)-(r.x-1.8),.04);\n        float s=smoothstep(.0,.06,abs(fract((d.x+d.y)/2.5)-.5)-.25);\n        vec3 stripe=mix(vec3(.55,.33,.03),vec3(.055),s); float worn=smoothstep(.42,.60,$(name)_fbm(u+.3,60.)+.25*(1.-chip));\n        c=mix(c,stripe,band*mix(.35,.93,worn));\n    }\n    // Wear: chips to primer and bare metal along the edges, scratches, dirt in the seams, settled regolith.\n    float ring=smoothstep(-.95,-.12,edge)*(1.-seam), rub=$(name)_fbm(u+.11,90.);\n    float bare=smoothstep(.60,.72,rub*.75+ring*.42+.10*chip); bare=max(bare*ring,.75*chip*smoothstep(.55,.75,broad)*smoothstep(.5,.62,rub));\n    c=mix(c,vec3(.40,.395,.37)*(.8+.4*rub),bare*.75); metal=max(metal,bare*.55); rough=mix(rough,.45,bare); h-=.03*bare;\n    float dirt=exp(min(0.,edge)/1.1)*smoothstep(.25,.75,$(name)_fbm(u+.5,21.))+.55*smoothstep(.50,.80,$(name)_fbm(u+.21,13.));\n    c*=1.-.42*dirt*(1.-bare); \n    float dust=smoothstep(.48,.78,broad)*(.55+.45*grit);\n    c=mix(c,vec3(.335,.330,.318),.34*dust); rough=mix(rough,.9,.6*dust);\n    c*=mix(1.,steel,.85)*mix(1.,fine,.55)*(.965+.07*grit)*shade; rough=clamp(rough+(1.-steel)*.5,.25,.95);\n    c=mix(c,vec3(.030,.030,.027),seam); h*=1.-seam; occ=min(occ,mix(.42,1.,under)); metal*=1.-seam;\n    h+=.012*(steel-1.)*4.;\n    return $(name)_S(h,c,rough,metal,clamp(occ,0.,1.));\n}\n\nvec3 $(name)_albedo(vec2 uv) {\n    vec3 c=vec3(0); float e=.25/2048.0;\n    c+=$(name)_pattern(uv+vec2(-e,-e)).c+$(name)_pattern(uv+vec2(e,-e)).c+$(name)_pattern(uv+vec2(-e,e)).c+$(name)_pattern(uv+vec2(e,e)).c;\n    return pow(clamp(c*.25,0.,1.),vec3(1./2.2));\n}\nvec3 $(name)_normal(vec2 uv) {\n    float e=.75/2048.0, k=1.0/108.0;\n    float dx=($(name)_pattern(uv+vec2(e,0)).h-$(name)_pattern(uv-vec2(e,0)).h)/(2.0*e);\n    float dy=($(name)_pattern(uv+vec2(0,e)).h-$(name)_pattern(uv-vec2(0,e)).h)/(2.0*e);\n    vec3 n=normalize(vec3(-dx*k,dy*k,1.0));\n    return n*vec3(-0.5,0.5,-0.5)+vec3(0.5);\n}\n",
+    "name": "hall-roof",
+    "parameters": [],
+    "inputs": [
+     {
+      "default": "vec3(0.5)",
+      "label": "Steel",
+      "name": "steel",
+      "type": "rgb",
+      "function": true
+     },
+     {
+      "default": "vec3(0.0)",
+      "label": "Chips",
+      "name": "chips",
+      "type": "rgb",
+      "function": true
+     }
+    ],
+    "outputs": [
+     {
+      "rgb": "$(name)_albedo($uv)",
+      "type": "rgb"
+     },
+     {
+      "f": "$(name)_pattern($uv).m",
+      "type": "f"
+     },
+     {
+      "f": "$(name)_pattern($uv).r",
+      "type": "f"
+     },
+     {
+      "rgb": "$(name)_normal($uv)",
+      "type": "rgb"
+     },
+     {
+      "f": "$(name)_pattern($uv).o",
+      "type": "f"
+     }
+    ]
+   }
+  },
+  {
+   "export_paths": {},
+   "name": "Material",
+   "node_position": {
+    "x": 500,
+    "y": 0
+   },
+   "parameters": {
+    "albedo_color": {
+     "a": 1.0,
+     "b": 1.0,
+     "g": 1.0,
+     "r": 1.0,
+     "type": "Color"
+    },
+    "ao": 1.0,
+    "depth_scale": 0.5,
+    "emission_energy": 1.0,
+    "flags_transparent": false,
+    "metallic": 1.0,
+    "normal": 1.0,
+    "roughness": 1.0,
+    "size": 11.0,
+    "sss": 0.0
+   },
+   "seed": 51340.0,
+   "type": "material"
+  }
+ ],
+ "parameters": {},
+ "seed": 0,
+ "seed_int": 0,
+ "shortdesc": "",
+ "type": "graph"
+}

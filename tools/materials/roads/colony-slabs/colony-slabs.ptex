@@ -1,438 +1,173 @@
 {
-	"connections": [
-		{
-			"from": "Albedo",
-			"from_port": 0,
-			"to": "Material",
-			"to_port": 0
-		},
-		{
-			"from": "Roughness",
-			"from_port": 0,
-			"to": "Material",
-			"to_port": 2
-		},
-		{
-			"from": "Normal",
-			"from_port": 0,
-			"to": "NormalGL",
-			"to_port": 0
-		},
-		{
-			"from": "NormalGL",
-			"from_port": 0,
-			"to": "Material",
-			"to_port": 4
-		},
-		{
-			"from": "Heightmap",
-			"from_port": 0,
-			"to": "Depth",
-			"to_port": 1
-		},
-		{
-			"from": "Depth",
-			"from_port": 0,
-			"to": "Material",
-			"to_port": 6
-		}
-	],
-	"label": "colony-slabs",
-	"longdesc": "",
-	"name": "colony-slabs",
-	"node_position": {
-		"x": 0.0,
-		"y": 0.0
-	},
-	"nodes": [
-		{
-			"name": "Albedo",
-			"node_position": {
-				"x": 0.0,
-				"y": 0.0
-			},
-			"parameters": {
-				"clamp": false,
-				"filter": true,
-				"fix_ar": false,
-				"image": "%PROJECT_PATH%/../../../../data/models/board/textures/roads/colony-slabs_albedo.png"
-			},
-			"seed_int": 0,
-			"type": "image"
-		},
-		{
-			"name": "Roughness",
-			"node_position": {
-				"x": 0.0,
-				"y": 320.0
-			},
-			"parameters": {
-				"clamp": false,
-				"filter": true,
-				"fix_ar": false,
-				"image": "%PROJECT_PATH%/../../../../data/models/board/textures/roads/colony-slabs_roughness.png"
-			},
-			"seed_int": 0,
-			"type": "image"
-		},
-		{
-			"name": "Normal",
-			"node_position": {
-				"x": 0.0,
-				"y": 640.0
-			},
-			"parameters": {
-				"clamp": false,
-				"filter": true,
-				"fix_ar": false,
-				"image": "%PROJECT_PATH%/../../../../data/models/board/textures/roads/colony-slabs_normal.png"
-			},
-			"seed_int": 0,
-			"type": "image"
-		},
-		{
-			"name": "NormalGL",
-			"node_position": {
-				"x": 365.0,
-				"y": 640.0
-			},
-			"parameters": {
-				"op": 0.0
-			},
-			"seed_int": 0,
-			"type": "normal_map_convert"
-		},
-		{
-			"name": "Heightmap",
-			"node_position": {
-				"x": 0.0,
-				"y": 960.0
-			},
-			"parameters": {
-				"clamp": false,
-				"filter": true,
-				"fix_ar": false,
-				"image": "%PROJECT_PATH%/../../../../data/models/board/textures/roads/colony-slabs_heightmap.png"
-			},
-			"seed_int": 0,
-			"type": "image"
-		},
-		{
-			"name": "Depth",
-			"node_position": {
-				"x": 365.0,
-				"y": 960.0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 1.0,
-				"default_in2": 0.0,
-				"op": 1.0
-			},
-			"seed_int": 0,
-			"type": "math"
-		},
-		{
-			"export": {},
-			"export_last_target": "Godot/Godot 4 Original Maps",
-			"export_paths": {},
-			"name": "Material",
-			"node_position": {
-				"x": 830.0,
-				"y": 320.0
-			},
-			"parameters": {
-				"albedo_color": {
-					"a": 1.0,
-					"b": 0.5,
-					"g": 0.49,
-					"r": 0.48,
-					"type": "Color"
-				},
-				"ao": 1.0,
-				"curb": 0.098,
-				"depth_scale": 0.01412,
-				"emission_energy": 1.6,
-				"flags_transparent": false,
-				"metallic": 0.0,
-				"normal": 0.69,
-				"pad": 0.224,
-				"roughness": 0.93,
-				"size": 10.0,
-				"sss": 0.0,
-				"stud": 0.036
-			},
-			"seed_int": 0,
-			"shader_model": {
-				"code": "",
-				"exports": {
-					"Godot/Godot 4 Original Maps": {
-						"export_extension": "tres",
-						"files": [
-							{
-								"file_name": "$(path_prefix).tres",
-								"prompt_overwrite": false,
-								"template": "[gd_resource type=\"StandardMaterial3D\" load_steps=5 format=2]\n\n[ext_resource path=\"$(file_prefix)_albedo.png\" type=\"Texture\" id=1]\n[ext_resource path=\"$(file_prefix)_roughness.png\" type=\"Texture\" id=2]\n[ext_resource path=\"$(file_prefix)_normal.png\" type=\"Texture\" id=3]\n[ext_resource path=\"$(file_prefix)_heightmap.png\" type=\"Texture\" id=4]\n\n[resource]\nalbedo_color = Color($(param:albedo_color.r), $(param:albedo_color.g), $(param:albedo_color.b), $(param:albedo_color.a))\nalbedo_texture = ExtResource( 1 )\nmetallic = $(param:metallic)\nroughness = $(param:roughness)\nroughness_texture = ExtResource( 2 )\nroughness_texture_channel = 0\nnormal_enabled = true\nnormal_scale = $(param:normal)\nnormal_texture = ExtResource( 3 )\nheightmap_enabled = true\nheightmap_scale = $(expr:25.0*$(param:depth_scale))\nheightmap_deep_parallax = true\nheightmap_min_layers = 8\nheightmap_max_layers = 32\nheightmap_texture = ExtResource( 4 )\nemission_enabled = true\nemission = Color(1, 1, 1, 1)\nemission_energy = $(param:emission_energy)\nemission_operator = 0\nmetadata/mmFittings = Vector4(22, $(param:curb), $(param:pad), $(param:stud))\n",
-								"type": "template"
-							}
-						]
-					}
-				},
-				"global": "",
-				"inputs": [
-					{
-						"default": "vec3(1.0)",
-						"group_size": 7.0,
-						"label": "",
-						"name": "albedo_tex",
-						"type": "rgb"
-					},
-					{
-						"default": "$metallic",
-						"label": "",
-						"name": "metallic_tex",
-						"type": "f"
-					},
-					{
-						"default": "1.0",
-						"label": "",
-						"name": "roughness_tex",
-						"type": "f"
-					},
-					{
-						"default": "vec3(0.0)",
-						"label": "",
-						"name": "emission_tex",
-						"type": "rgb"
-					},
-					{
-						"default": "vec3(0.5)",
-						"label": "",
-						"name": "normal_tex",
-						"type": "rgb"
-					},
-					{
-						"default": "1.0",
-						"label": "",
-						"name": "ao_tex",
-						"type": "f"
-					},
-					{
-						"default": "0.0",
-						"label": "",
-						"name": "depth_tex",
-						"type": "f"
-					},
-					{
-						"default": "1.0",
-						"label": "",
-						"name": "opacity_tex",
-						"type": "f"
-					},
-					{
-						"default": "0.0",
-						"label": "",
-						"name": "sss_tex",
-						"type": "f"
-					}
-				],
-				"instance": "",
-				"longdesc": "PBR material with maps generated as static images",
-				"name": "Static PBR Material",
-				"outputs": [
-					{
-						"rgba": "vec4($albedo_tex($uv), $opacity_tex($uv))",
-						"type": "rgba"
-					},
-					{
-						"rgb": "vec3($ao_tex($uv), $roughness_tex($uv), $metallic_tex($uv))",
-						"type": "rgb"
-					},
-					{
-						"rgb": "$emission_tex($uv)",
-						"type": "rgb"
-					},
-					{
-						"rgb": "$normal_tex($uv)*vec3(-1.0, 1.0, -1.0)+vec3(1.0, 0.0, 1.0)",
-						"type": "rgb"
-					},
-					{
-						"f": "clamp($depth_tex($uv), 0.0, 1.0)",
-						"type": "f"
-					},
-					{
-						"f": "$sss_tex($uv)",
-						"type": "f"
-					},
-					{
-						"rgba": "vec4(vec3($metallic_tex($uv)), 1.0-$roughness_tex($uv))",
-						"type": "rgba"
-					},
-					{
-						"rgb": "$normal_tex($uv)*vec3(-1.0, 1.0, -1.0)+vec3(1.0, 0.0, 1.0)",
-						"type": "rgb"
-					},
-					{
-						"f": "1.0-$depth_tex($uv)",
-						"type": "f"
-					},
-					{
-						"f": "$ao_tex($uv)",
-						"type": "f"
-					},
-					{
-						"rgb": "$normal_tex($uv)*vec3(-1.0)+vec3(1.0)",
-						"type": "rgb"
-					},
-					{
-						"rgba": "vec4($metallic_tex($uv), $ao_tex($uv), 1.0, 1.0-$roughness_tex($uv))",
-						"type": "rgba"
-					},
-					{
-						"f": "$metallic_tex($uv)",
-						"type": "f"
-					},
-					{
-						"f": "$roughness_tex($uv)",
-						"type": "f"
-					}
-				],
-				"parameters": [
-					{
-						"default": {
-							"a": 1.0,
-							"b": 1.0,
-							"g": 1.0,
-							"r": 1.0
-						},
-						"label": "Albedo",
-						"name": "albedo_color",
-						"type": "color"
-					},
-					{
-						"control": "None",
-						"default": 1.0,
-						"label": "Metallic",
-						"max": 1.0,
-						"min": 0.0,
-						"name": "metallic",
-						"step": 0.01,
-						"type": "float"
-					},
-					{
-						"control": "None",
-						"default": 1.0,
-						"label": "Roughness",
-						"max": 1.0,
-						"min": 0.0,
-						"name": "roughness",
-						"step": 0.01,
-						"type": "float"
-					},
-					{
-						"control": "None",
-						"default": 1.0,
-						"label": "Emission",
-						"max": 1.0,
-						"min": 0.0,
-						"name": "emission_energy",
-						"step": 0.01,
-						"type": "float"
-					},
-					{
-						"control": "None",
-						"default": 1.0,
-						"label": "Normal",
-						"max": 10.0,
-						"min": 0.0,
-						"name": "normal",
-						"step": 0.01,
-						"type": "float"
-					},
-					{
-						"control": "None",
-						"default": 1.0,
-						"label": "Ambient occlusion",
-						"max": 1.0,
-						"min": 0.0,
-						"name": "ao",
-						"step": 0.01,
-						"type": "float"
-					},
-					{
-						"control": "None",
-						"default": 0.5,
-						"label": "Depth",
-						"max": 1.0,
-						"min": 0.0,
-						"name": "depth_scale",
-						"step": 0.01,
-						"type": "float"
-					},
-					{
-						"default": false,
-						"label": "Transparency",
-						"name": "flags_transparent",
-						"type": "boolean"
-					},
-					{
-						"control": "None",
-						"default": 0.0,
-						"label": "Subsurf. scatter.",
-						"max": 1.0,
-						"min": 0.0,
-						"name": "sss",
-						"step": 0.01,
-						"type": "float"
-					},
-					{
-						"default": 11.0,
-						"first": 6.0,
-						"label": "Size",
-						"last": 13.0,
-						"name": "size",
-						"type": "size"
-					},
-					{
-						"control": "None",
-						"default": 0.5,
-						"label": "Curb",
-						"max": 1.0,
-						"min": 0.0,
-						"name": "curb",
-						"step": 0.0001,
-						"type": "float"
-					},
-					{
-						"control": "None",
-						"default": 0.5,
-						"label": "Pad",
-						"max": 1.0,
-						"min": 0.0,
-						"name": "pad",
-						"step": 0.0001,
-						"type": "float"
-					},
-					{
-						"control": "None",
-						"default": 0.5,
-						"label": "Stud",
-						"max": 1.0,
-						"min": 0.0,
-						"name": "stud",
-						"step": 0.0001,
-						"type": "float"
-					}
-				],
-				"preview_shader": "shader_type spatial;\nrender_mode blend_mix,cull_back,diffuse_burley,specular_schlick_ggx\n$if $(connected:opacity_tex) and $(param:flags_transparent)\n,depth_prepass_alpha\n$fi\n;\n\nuniform sampler2D texture_albedo : source_color; // $output(0)\nuniform sampler2D texture_emission : hint_default_black; // $output(2)\nuniform sampler2D texture_normal : hint_normal; // $output(3)\nuniform sampler2D texture_orm : hint_default_white; // $output(1)\nuniform sampler2D texture_subsurface_scattering : hint_default_white; // $output(5)\nuniform sampler2D texture_depth : hint_default_black; // $output(4)\nuniform int depth_min_layers = 64;\nuniform int depth_max_layers = 64;\nuniform vec2 depth_flip = vec2(1.0);\n\nuniform vec3 uv1_scale;\nuniform vec3 uv1_offset;\n\n$definitions\n\nvoid vertex() {\n\tUV=UV*uv1_scale.xy+uv1_offset.xy;\n}\n\nvoid fragment() {\n\tvec2 base_uv = UV;\n\tint texture_size = textureSize(texture_albedo, 0).x;\n\tif (texture_size < 256) {\n\t\tbase_uv = floor(float(texture_size)*base_uv+0.5)/float(texture_size);\n\t}\n$if $(connected:depth_tex)\n\t{\n$begin_generate\n\t\tfloat depth_scale = 0.2*$depth_scale;\n$end_generate\n\t\tvec3 view_dir = normalize(normalize(-VERTEX)*mat3(TANGENT*depth_flip.x,-BINORMAL*depth_flip.y,NORMAL));\n\t\tfloat num_layers = mix(float(depth_max_layers),float(depth_min_layers), abs(dot(vec3(0.0, 0.0, 1.0), view_dir)));\n\t\tfloat layer_depth = 1.0 / num_layers;\n\t\tfloat current_layer_depth = 0.0;\n\t\tvec2 P = view_dir.xy * depth_scale;\n\t\tvec2 delta = P / num_layers / dot(VIEW, NORMAL);\n\t\tvec2  ofs = base_uv;\n\t\tfloat depth = textureLod(texture_depth, ofs,0.0).r;\n\t\tfloat current_depth = 0.0;\n\t\twhile(current_depth < depth) {\n\t\t\tofs -= delta;\n\t\t\tdepth = textureLod(texture_depth, ofs,0.0).r;\n\t\t\tcurrent_depth += layer_depth;\n\t\t}\n\t\tvec2 prev_ofs = ofs + delta;\n\t\tfloat after_depth  = depth - current_depth;\n\t\tfloat before_depth = textureLod(texture_depth, prev_ofs, 0.0).r - current_depth + layer_depth;\n\t\tfloat weight = after_depth / (after_depth - before_depth);\n\t\tofs = mix(ofs,prev_ofs,weight);\n\t\tbase_uv=ofs;\n\t}\n$fi\n$begin_generate\n\tvec4 albedo_tex = texture(texture_albedo, base_uv);\n\tALBEDO = $albedo_color.rgb * mix(pow((albedo_tex + vec4(0.055))/vec4(1.055), vec4(2.4)), albedo_tex/vec4(12.92), lessThan(albedo_tex, vec4(0.04045))).rgb;\n\tvec4 orm_tex = texture(texture_orm, base_uv);\n\tMETALLIC = $metallic*orm_tex.b;\n\tROUGHNESS = $roughness*orm_tex.g;\n\tSPECULAR = 0.5;\n\tNORMAL_MAP = texture(texture_normal, base_uv).rgb;\n\tNORMAL_MAP_DEPTH = $normal;\n\tvec3 emission_tex = texture(texture_emission, base_uv).rgb;\n\tEMISSION = emission_tex*$emission_energy;\n\tAO = orm_tex.r;\n\tAO_LIGHT_AFFECT = $ao;\n$if $(connected:opacity_tex) and $(param:flags_transparent)\n\tALPHA = albedo_tex.a;\n$fi\n$if $(connected:sss_tex)\n\tfloat sss_tex = texture(texture_subsurface_scattering, base_uv).r;\n\tSSS_STRENGTH=$sss*sss_tex;\n$fi\n$end_generate\n}\n",
-				"shortdesc": "Static PBR Material"
-			},
-			"type": "material_export"
-		}
-	],
-	"parameters": {},
-	"project_thumbnail": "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",
-	"seed_int": 0,
-	"shortdesc": "",
-	"type": "graph"
+ "connections": [
+  {
+   "from": "Scan0",
+   "from_port": 0,
+   "to": "Plating",
+   "to_port": 0
+  },
+  {
+   "from": "Scan1",
+   "from_port": 0,
+   "to": "Plating",
+   "to_port": 1
+  },
+  {
+   "from": "Plating",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 0
+  },
+  {
+   "from": "Plating",
+   "from_port": 1,
+   "to": "Material",
+   "to_port": 1
+  },
+  {
+   "from": "Plating",
+   "from_port": 2,
+   "to": "Material",
+   "to_port": 2
+  },
+  {
+   "from": "Plating",
+   "from_port": 3,
+   "to": "Material",
+   "to_port": 4
+  },
+  {
+   "from": "Plating",
+   "from_port": 4,
+   "to": "Material",
+   "to_port": 5
+  }
+ ],
+ "label": "Graph",
+ "longdesc": "",
+ "name": "colony-slabs",
+ "node_position": {
+  "x": 0,
+  "y": 0
+ },
+ "nodes": [
+  {
+   "name": "Scan0",
+   "type": "image",
+   "node_position": {
+    "x": -400,
+    "y": 0
+   },
+   "parameters": {
+    "clamp": false,
+    "filter": true,
+    "fix_ar": false,
+    "image": "%PROJECT_PATH%/../../structures/lunar/sources/MetalPlates014_1K-PNG_Color.png"
+   },
+   "seed_int": 0
+  },
+  {
+   "name": "Scan1",
+   "type": "image",
+   "node_position": {
+    "x": -400,
+    "y": 200
+   },
+   "parameters": {
+    "clamp": false,
+    "filter": true,
+    "fix_ar": false,
+    "image": "%PROJECT_PATH%/../../../../data/models/board/textures/structures/common/weathered-paint_metallic.png"
+   },
+   "seed_int": 0
+  },
+  {
+   "name": "Plating",
+   "type": "shader",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {},
+   "seed_int": 0,
+   "shader_model": {
+    "code": "",
+    "global": "",
+    "instance": "\nfloat $(name)_hash(vec2 p) { vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }\nfloat $(name)_noise(vec2 p, float n) {\n    vec2 i=floor(p*n), f=fract(p*n); f=f*f*(3.0-2.0*f);\n    return mix(mix($(name)_hash(mod(i,n)), $(name)_hash(mod(i+vec2(1,0),n)),f.x),\n               mix($(name)_hash(mod(i+vec2(0,1),n)), $(name)_hash(mod(i+vec2(1,1),n)),f.x),f.y);\n}\nfloat $(name)_fbm(vec2 p, float n) { return .5*$(name)_noise(p,n)+.27*$(name)_noise(p+.37,n*2.)+.15*$(name)_noise(p+.71,n*4.)+.08*$(name)_noise(p+.13,n*8.); }\n// A plate's outline with cut corners: the distance to it, negative inside.\nfloat $(name)_cut(vec2 d, vec2 r, float c) { vec2 q=abs(d)-r; return max(max(q.x,q.y),(q.x+q.y+c)*.7071); }\nfloat $(name)_round(vec2 d, vec2 r, float c) { vec2 q=abs(d)-r+c; return length(max(q,vec2(0)))+min(max(q.x,q.y),0.0)-c; }\nfloat $(name)_in(float d, float w) { return 1.0-smoothstep(-w,w,d); }\n// Rivets a pitch apart along a rectangle's edge line: the height of a round head.\nfloat $(name)_rivets(vec2 d, vec2 r, float pitch, float size) {\n    vec2 n=max(vec2(1),floor(2.*r/pitch+.5)), s=2.*r/n, c=(floor((d+r)/s+.5))*s-r;\n    c=clamp(c,-r,r);\n    vec2 a=d-vec2(c.x,sign(d.y)*r.y), b=d-vec2(sign(d.x)*r.x,c.y);\n    float e=min(length(a),length(b))/size;\n    return sqrt(max(0.,1.-e*e));\n}\nstruct $(name)_S { float h; vec3 c; float r; float m; float o; };\n\n$(name)_S $(name)_pattern(vec2 uv) {\n    vec2 u=vec2(clamp(uv.x,.0005,.9995),fract(uv.y)); float x=abs(u.x-.5)*30., s=min(u.y,1.-u.y)*36., e=15.-x;\n    vec2 g=vec2(u.x*30.,u.y*36.)/18.;\n    float steel=dot($steel(fract(g)),vec3(.3333))/.576, fine=dot($steel(fract(g.yx*2.+.3)),vec3(.3333))/.576, chip=$chips(fract(g)).r;\n    float broad=$(name)_noise(u,5.)*.6+$(name)_noise(u+.37,11.)*.4, rub=$(name)_noise(u+.11,40.)*.6+$(name)_noise(u+.4,90.)*.4;\n    vec3 pale=vec3(.300,.292,.230), khaki=vec3(.236,.230,.182), dark=vec3(.074,.073,.063);\n    float inner=12.2, m=18.-s, line=min(min(s-1.3,m),inner-x);   // Two long plain covers a period; `line` the distance to the nearest seam.\n    vec3 c=khaki*(.97+.06*$(name)_hash(vec2(floor(u.y*2.),7.))); float h=0., rough=.64, metal=0., occ=1.;\n    float plate=min(min(s-3.6,m-5.2),10.2-x);      // A shallow pressed field on each.\n    h+=.07*smoothstep(-.12,.12,plate); c*=1.+.035*smoothstep(-.1,.1,plate); c*=1.-.16*(1.-smoothstep(.05,.16,abs(plate)));\n    float a=11.4-x, g3=min(min(a,s-2.0),(3.4-a-(s-2.0))*.7071);     // A small gusset in each corner by the collar.\n    float in_=smoothstep(-.05,.05,g3); c=mix(c,pale,.75*in_); h+=.05*in_; c*=1.-.22*(1.-smoothstep(.06,.15,abs(g3)));\n    float grille=min(4.6-x,3.9-m);                 // A narrow grille over the middle joint: a few ribs, no wider than bends allow.\n    if (grille>0.) {\n        float t=fract(m/1.3+.5), top=smoothstep(.12,.36,t)*(1.-smoothstep(.64,.88,t));\n        h=-.32+.36*top; c=mix(vec3(.125,.122,.100),khaki*1.02,top); occ=mix(.7,1.,top); line=9.;\n    }\n    float frame=1.-smoothstep(.10,.20,abs(grille)); c*=1.-.38*frame; h-=.1*frame;\n    float seam=1.-smoothstep(.09,.16,line); h=mix(h,-.35,seam); c=mix(c,dark,.8*seam); occ=min(occ,mix(1.,.65,1.-smoothstep(.0,.8,line)));\n    if (s<1.3) {              // The collar over the joint, its halves bolted.\n        float rise=smoothstep(.0,.30,1.3-s); h=.30*rise; c=vec3(.262,.255,.203); occ=1.;\n        float gap=1.-smoothstep(.09,.16,s); h-=.4*gap; c=mix(c,dark,.8*gap);\n        vec2 q=vec2(mod(x+1.4,2.8)-1.4,s-.72); float bolt=1.-smoothstep(.18,.24,length(q)); h+=.12*bolt; c=mix(c,vec3(.17),bolt*.6);\n    }\n    if (x>inner-.35) {        // The rail along the edge: pale, on a dark gutter, clamped at the collars.\n        float d=x-inner; float on=smoothstep(.0,.07,d-.25); h=mix(-.45,.55*smoothstep(.25,.7,d)*(1.-smoothstep(2.35,2.8,d)*.8),on);\n        c=mix(dark*.8,pale*1.12,on); occ=mix(.6,1.,on); rough=.6;\n        float cut_=1.-smoothstep(.08,.15,abs(mod(s+.0,9.)-4.5)); h-=.3*cut_*on; c=mix(c,dark*1.6,.8*cut_*on);\n        float clamp_=(1.-smoothstep(1.7,1.8,s))*on; c=mix(c,vec3(.16,.158,.145),clamp_); h+=.2*clamp_;\n        float edge_=smoothstep(2.35,2.55,d); c*=1.-.35*edge_;\n    }\n    float bare=chip*smoothstep(.45,.6,rub)*.7; c=mix(c,vec3(.30,.295,.275),bare*.6*step(.05,c.r)); metal=bare*.4; rough=mix(rough,.45,bare);\n    float dust=smoothstep(.45,.75,broad); c=mix(c,vec3(.24,.236,.226),.22*dust); rough=mix(rough,.9,.5*dust);\n    c*=mix(1.,steel,.9)*mix(1.,fine,.6); rough=clamp(rough+(1.-steel)*.4,.3,.95);\n    return $(name)_S(h,max(c,vec3(.006)),rough,metal,clamp(occ,0.,1.));\n}\n\nvec3 $(name)_albedo(vec2 uv) {\n    vec3 c=vec3(0); float e=.25/1024.0;\n    c+=$(name)_pattern(uv+vec2(-e,-e)).c+$(name)_pattern(uv+vec2(e,-e)).c+$(name)_pattern(uv+vec2(-e,e)).c+$(name)_pattern(uv+vec2(e,e)).c;\n    return pow(clamp(c*.25,0.,1.),vec3(1./2.2));\n}\nvec3 $(name)_normal(vec2 uv) {\n    float e=.75/1024.0, k=1.0/33.0;\n    float dx=($(name)_pattern(uv+vec2(e,0)).h-$(name)_pattern(uv-vec2(e,0)).h)/(2.0*e);\n    float dy=($(name)_pattern(uv+vec2(0,e)).h-$(name)_pattern(uv-vec2(0,e)).h)/(2.0*e);\n    vec3 n=normalize(vec3(-dx*k,dy*k,1.0));\n    return n*vec3(-0.5,0.5,-0.5)+vec3(0.5);\n}\n",
+    "name": "colony-slabs",
+    "parameters": [],
+    "inputs": [
+     {
+      "default": "vec3(0.5)",
+      "label": "Steel",
+      "name": "steel",
+      "type": "rgb",
+      "function": true
+     },
+     {
+      "default": "vec3(0.0)",
+      "label": "Chips",
+      "name": "chips",
+      "type": "rgb",
+      "function": true
+     }
+    ],
+    "outputs": [
+     {
+      "rgb": "$(name)_albedo($uv)",
+      "type": "rgb"
+     },
+     {
+      "f": "$(name)_pattern($uv).m",
+      "type": "f"
+     },
+     {
+      "f": "$(name)_pattern($uv).r",
+      "type": "f"
+     },
+     {
+      "rgb": "$(name)_normal($uv)",
+      "type": "rgb"
+     },
+     {
+      "f": "$(name)_pattern($uv).o",
+      "type": "f"
+     }
+    ]
+   }
+  },
+  {
+   "export_paths": {},
+   "name": "Material",
+   "node_position": {
+    "x": 500,
+    "y": 0
+   },
+   "parameters": {
+    "albedo_color": {
+     "a": 1.0,
+     "b": 0.84,
+     "g": 0.885,
+     "r": 0.865,
+     "type": "Color"
+    },
+    "ao": 1.0,
+    "depth_scale": 0.5,
+    "emission_energy": 1.0,
+    "flags_transparent": false,
+    "metallic": 1.0,
+    "normal": 1.0,
+    "roughness": 1.0,
+    "size": 10.0,
+    "sss": 0.0
+   },
+   "seed": 51340.0,
+   "type": "material"
+  }
+ ],
+ "parameters": {},
+ "seed": 0,
+ "seed_int": 0,
+ "shortdesc": "",
+ "type": "graph"
 }

@@ -1,39 +1,12 @@
 {
-  "style": "habitat",
+  "style": "bays",
   "pieces": "lunar_habitat-pieces.glb",
   "shared": {
-    "materials": {
-      "wall": "structures/lunar/habitat-wall",
-      "roof": "structures/lunar/habitat-roof",
-      "pier": "structures/lunar/habitat-pier",
-      "concrete": "structures/lunar/regolith-concrete"
-    },
-    "aviationLights": true,
-    "hull": true,
-    "skirt": {"height": 3.0, "out": 2.4},
-    "piers": {"joint": "pier", "corner": "pier-corner"},
-    "tops": {"joint": "pier-top", "corner": "pier-corner-top"},
-    "footings": {"joint": "footing", "corner": "footing-corner"},
-    "lone": {"halfLength": 34.25, "bandEnd": 1.75},
-    "storeys": [{"windows": "lit"}, {"windows": "dim"}, {"windows": "lit", "shift": 0.3333333333}],
-    "fittings": {
-      "square": [
-        {"hatch-box": [[0.0, 0.0]], "vent-box": [[-9.0, 18.0], [9.0, -16.0]]},
-        {"hatch-box": [[6.0, -10.0]], "vent-box": [[-10.0, 14.0]]},
-        {"vent-box": [[0.0, -14.0], [0.0, 0.0], [0.0, 14.0]]},
-        {},
-        {"vent-box": [[12.0, 8.0]]},
-        {"hatch-box": [[-10.0, -6.0]], "vent-box": [[8.0, 16.0]]}
-      ],
-      "angled": [
-        {"hatch-round": [[0.0, 0.0]], "vent-drum": [[0.0, 10.0], [-8.660254, -5.0], [8.660254, -5.0]]},
-        {"vent-drum": [[7.763139, -1.25], [-1.763139, -1.25], [3.0, -9.5]]},
-        {"hatch-round": [[-4.0, 3.0]]},
-        {},
-        {"vent-drum": [[5.0, 5.0]]},
-        {"hatch-round": [[-3.0, -5.0]], "vent-drum": [[6.0, 4.0]]}
-      ]
-    },
+    "planar": {"structures/lunar/habitat-wall": 36.0, "structures/lunar/habitat-pier": 12.0},
+    "bay": 24.0,
+    "lone": [[-20.78125, -34.25], [20.78125, -34.25], [20.78125, 34.25], [-20.78125, 34.25]],
+    "bandEnd": 1.75,
+    "cornerSegments": 1,
     "largeDoor": {
       "leaf": {"material": "structures/common/sectional-door", "repeat": 12.0, "tint": "#6b7585"},
       "frame": {"material": "structures/lunar/habitat-pier", "repeat": 18.0, "tint": "#ffffff"},
@@ -62,37 +35,356 @@
       "section": 12.0,
       "stripeHeight": 1.4,
       "apron": 3.0
-    }
+    },
+    "floors": {"material": "structures/lunar/regolith-concrete", "repeat": 18.0, "inset": 2.2, "heights": [0.05]},
+    "fittings": [{}]
   },
   "roofs": {
-    "eave": {"eave": {"radius": 6.0, "segments": [6, 3]}},
-    "parapet": {"parapet": {"height": 4.2, "width": 3.2}},
+    "deck": {
+      "material": "structures/lunar/habitat-roof",
+      "repeat": 90.0,
+      "tint": "#fff6e2",
+      "inset": 7.9,
+      "heights": [4.5],
+      "way": [0.0, 1.0],
+      "aviationLights": true,
+      "runs": [
+        {
+          "bays": ["rim-plain", "rim-tray", "rim-tray", "rim-lamp", "rim-tray", "rim-tray"],
+          "round": {"piece": "rim-corner", "length": 12.0},
+          "margin": 0.01,
+          "ends": {"piece": "rim-end", "length": 8.0}
+        },
+        {
+          "bays": ["rim-plain", "rim-tray", "rim-tray", "rim-block", "rim-tray", "rim-tray"],
+          "round": {"piece": "rim-corner", "length": 12.0},
+          "margin": 0.01,
+          "ends": {"piece": "rim-end", "length": 8.0}
+        }
+      ]
+    },
+    "pit": {
+      "material": "structures/lunar/habitat-roof",
+      "repeat": 48.0,
+      "tint": "#fff6e2",
+      "inset": 7.9,
+      "heights": [0.6],
+      "way": [0.0, 1.0],
+      "aviationLights": true,
+      "runs": [
+        {
+          "bays": ["rim-plain", "rim-tray", "rim-tray", "rim-lamp", "rim-tray", "rim-tray"],
+          "round": {"piece": "rim-corner", "length": 12.0},
+          "margin": 0.01,
+          "ends": {"piece": "rim-end", "length": 8.0}
+        },
+        {
+          "bays": ["rim-plain", "rim-tray", "rim-tray", "rim-block", "rim-tray", "rim-tray"],
+          "round": {"piece": "rim-corner", "length": 12.0},
+          "margin": 0.01,
+          "ends": {"piece": "rim-end", "length": 8.0}
+        }
+      ]
+    },
+    "wide": {
+      "material": "structures/lunar/hall-roof",
+      "repeat": 108.0,
+      "tint": "#fff6e2",
+      "inset": 7.9,
+      "heights": [4.5],
+      "way": [-0.8660254, 0.5],
+      "aviationLights": true,
+      "runs": [
+        {
+          "bays": ["rim-plain", "rim-tray", "rim-tray", "rim-lamp", "rim-tray", "rim-tray"],
+          "round": {"piece": "rim-corner", "length": 12.0},
+          "margin": 0.01,
+          "ends": {"piece": "rim-end", "length": 8.0}
+        },
+        {
+          "bays": ["rim-plain", "rim-tray", "rim-tray", "rim-block", "rim-tray", "rim-tray"],
+          "round": {"piece": "rim-corner", "length": 12.0},
+          "margin": 0.01,
+          "ends": {"piece": "rim-end", "length": 8.0}
+        }
+      ]
+    },
+    "wide-north": {
+      "material": "structures/lunar/hall-roof",
+      "repeat": 108.0,
+      "tint": "#fff6e2",
+      "inset": 7.9,
+      "heights": [4.5],
+      "way": [-0.8660254, 0.5],
+      "aviationLights": true,
+      "runs": [
+        {
+          "bays": ["rim-plain", "rim-tray", "rim-tray", "rim-lamp", "rim-tray", "rim-tray"],
+          "round": {"piece": "rim-corner", "length": 12.0},
+          "margin": 0.01,
+          "ends": {"piece": "rim-end", "length": 8.0}
+        },
+        {
+          "bays": ["rim-plain", "rim-tray", "rim-tray", "rim-block", "rim-tray", "rim-tray"],
+          "round": {"piece": "rim-corner", "length": 12.0},
+          "margin": 0.01,
+          "ends": {"piece": "rim-end", "length": 8.0}
+        }
+      ],
+      "trench": {"towards": [-0.5, -0.8660254], "from": 20.7846, "depth": 12.5}
+    },
+    "wide-south": {
+      "material": "structures/lunar/hall-roof",
+      "repeat": 108.0,
+      "tint": "#fff6e2",
+      "inset": 7.9,
+      "heights": [4.5],
+      "way": [-0.8660254, 0.5],
+      "aviationLights": true,
+      "runs": [
+        {
+          "bays": ["rim-plain", "rim-tray", "rim-tray", "rim-lamp", "rim-tray", "rim-tray"],
+          "round": {"piece": "rim-corner", "length": 12.0},
+          "margin": 0.01,
+          "ends": {"piece": "rim-end", "length": 8.0}
+        },
+        {
+          "bays": ["rim-plain", "rim-tray", "rim-tray", "rim-block", "rim-tray", "rim-tray"],
+          "round": {"piece": "rim-corner", "length": 12.0},
+          "margin": 0.01,
+          "ends": {"piece": "rim-end", "length": 8.0}
+        }
+      ],
+      "trench": {"towards": [0.5, 0.8660254], "from": 20.7846, "depth": 12.5}
+    },
+    "fill": {
+      "material": "roads/gravel",
+      "repeat": 30.0,
+      "tint": "#7b7978",
+      "inset": 10.0,
+      "heights": [3.4],
+      "aviationLights": true,
+      "runs": [
+        {
+          "bays": ["shelter-kerb"],
+          "round": {"piece": "shelter-kerb-corner", "length": 12.0},
+          "margin": 0.01,
+          "ends": {"piece": "shelter-kerb-end", "length": 8.0}
+        }
+      ]
+    },
     "vault": {
+      "material": "structures/lunar/habitat-roof",
+      "repeat": 48.0,
+      "inset": 0.0,
+      "heights": [0.3],
       "vault": {
         "shape": "arch",
         "rise": 9.0,
         "segments": [6, 3],
-        "gable": {"material": "structures/lunar/colony-panel", "repeat": 18.0, "tint": "#ffffff"},
-        "trim": {"material": "structures/lunar/habitat-pier", "repeat": 18.0, "tint": "#ffffff"},
+        "gable": {"material": "structures/lunar/habitat-wall", "repeat": 36.0, "tint": "#fff6e2"},
+        "trim": {"material": "structures/lunar/habitat-pier", "repeat": 12.0, "tint": "#ffffff"},
         "verge": 0.9,
         "ribPitch": 24.0,
         "ribWidth": 2.4,
         "ribHeight": 0.6,
-        "tint": "#ffffff"
-      }
+        "tint": "#fff6e2"
+      },
+      "runs": [{"bays": ["lid"], "round": {"piece": "lid-corner", "length": 12.0}}]
     }
   },
   "variants": [
-    {"name": "rounded", "roof": "eave", "cornerRadius": 10.0, "cornerSegments": 6},
-    {"name": "parapet", "roof": "parapet", "cornerRadius": 6.0, "cornerSegments": 4},
+    {
+      "name": "habitat",
+      "roof": "deck",
+      "base": [
+        {
+          "bays": ["base-plain", "base-window", "base-plain", "base-vent"],
+          "round": {"piece": "base-corner", "length": 12.0}
+        },
+        {
+          "bays": ["base-window", "base-plain", "base-window", "base-plain"],
+          "round": {"piece": "base-corner", "length": 12.0}
+        }
+      ],
+      "floor": [
+        {"bays": ["window", "window", "plain", "window"], "round": {"piece": "corner", "length": 12.0}},
+        {"bays": ["window", "plain", "window", "vent"], "round": {"piece": "corner", "length": 12.0}}
+      ],
+      "cornerRadius": 8.0
+    },
+    {
+      "name": "hall",
+      "roof": "wide",
+      "base": [
+        {
+          "bays": ["base-plain", "base-window", "base-plain", "base-vent"],
+          "round": {"piece": "base-corner", "length": 12.0}
+        },
+        {
+          "bays": ["base-window", "base-plain", "base-window", "base-plain"],
+          "round": {"piece": "base-corner", "length": 12.0}
+        }
+      ],
+      "floor": [
+        {"bays": ["window", "window", "plain", "window"], "round": {"piece": "corner", "length": 12.0}},
+        {"bays": ["window", "plain", "window", "vent"], "round": {"piece": "corner", "length": 12.0}}
+      ],
+      "cornerRadius": 8.0
+    },
+    {
+      "name": "hall-north",
+      "roof": "wide-north",
+      "base": [
+        {
+          "bays": ["base-plain", "base-window", "base-plain", "base-vent"],
+          "round": {"piece": "base-corner", "length": 12.0}
+        },
+        {
+          "bays": ["base-window", "base-plain", "base-window", "base-plain"],
+          "round": {"piece": "base-corner", "length": 12.0}
+        }
+      ],
+      "floor": [
+        {"bays": ["window", "window", "plain", "window"], "round": {"piece": "corner", "length": 12.0}},
+        {"bays": ["window", "plain", "window", "vent"], "round": {"piece": "corner", "length": 12.0}}
+      ],
+      "cornerRadius": 8.0
+    },
+    {
+      "name": "hall-south",
+      "roof": "wide-south",
+      "base": [
+        {
+          "bays": ["base-plain", "base-window", "base-plain", "base-vent"],
+          "round": {"piece": "base-corner", "length": 12.0}
+        },
+        {
+          "bays": ["base-window", "base-plain", "base-window", "base-plain"],
+          "round": {"piece": "base-corner", "length": 12.0}
+        }
+      ],
+      "floor": [
+        {"bays": ["window", "window", "plain", "window"], "round": {"piece": "corner", "length": 12.0}},
+        {"bays": ["window", "plain", "window", "vent"], "round": {"piece": "corner", "length": 12.0}}
+      ],
+      "cornerRadius": 8.0
+    },
+    {
+      "name": "armoured",
+      "roof": "deck",
+      "base": [
+        {
+          "bays": ["base-armour-plate", "base-armour-slit", "base-armour-vent", "base-armour-slit"],
+          "round": {"piece": "base-armour-corner", "length": 12.0}
+        },
+        {
+          "bays": ["base-armour-slit", "base-armour-plate", "base-armour-slit", "base-armour-plate"],
+          "round": {"piece": "base-armour-corner", "length": 12.0}
+        }
+      ],
+      "floor": [
+        {
+          "bays": ["armour-slit", "armour-plate", "armour-slit", "armour-vent"],
+          "round": {"piece": "armour-corner", "length": 12.0}
+        },
+        {
+          "bays": ["armour-slot", "armour-slit", "armour-plate", "armour-slit"],
+          "round": {"piece": "armour-corner", "length": 12.0}
+        },
+        {
+          "bays": ["armour-slit", "armour-vent", "armour-slit", "armour-slot"],
+          "round": {"piece": "armour-corner", "length": 12.0}
+        },
+        {
+          "bays": ["armour-plate", "armour-slit", "armour-slot", "armour-slit"],
+          "round": {"piece": "armour-corner", "length": 12.0}
+        }
+      ],
+      "cornerRadius": 8.0
+    },
+    {
+      "name": "machinery",
+      "roof": "pit",
+      "base": [
+        {
+          "bays": ["base-armour-plate", "base-armour-slit", "base-armour-vent", "base-armour-slit"],
+          "round": {"piece": "base-armour-corner", "length": 12.0}
+        },
+        {
+          "bays": ["base-armour-slit", "base-armour-plate", "base-armour-slit", "base-armour-plate"],
+          "round": {"piece": "base-armour-corner", "length": 12.0}
+        }
+      ],
+      "floor": [
+        {
+          "bays": ["armour-slit", "armour-plate", "armour-slit", "armour-vent"],
+          "round": {"piece": "armour-corner", "length": 12.0}
+        },
+        {
+          "bays": ["armour-slot", "armour-slit", "armour-plate", "armour-slit"],
+          "round": {"piece": "armour-corner", "length": 12.0}
+        },
+        {
+          "bays": ["armour-slit", "armour-vent", "armour-slit", "armour-slot"],
+          "round": {"piece": "armour-corner", "length": 12.0}
+        },
+        {
+          "bays": ["armour-plate", "armour-slit", "armour-slot", "armour-slit"],
+          "round": {"piece": "armour-corner", "length": 12.0}
+        }
+      ],
+      "cornerRadius": 8.0
+    },
+    {
+      "name": "shelter",
+      "roof": "fill",
+      "base": [
+        {
+          "bays": ["base-shelter-slab", "base-shelter-slit"],
+          "round": {"piece": "base-shelter-corner", "length": 12.0}
+        }
+      ],
+      "floor": [
+        {
+          "bays": ["shelter-slab", "shelter-slit", "shelter-ribbed", "shelter-slit"],
+          "round": {"piece": "shelter-corner", "length": 12.0}
+        },
+        {
+          "bays": ["shelter-slit", "shelter-slab", "shelter-slit", "shelter-slot"],
+          "round": {"piece": "shelter-corner", "length": 12.0}
+        },
+        {
+          "bays": ["shelter-ribbed", "shelter-slit", "shelter-slot", "shelter-slit"],
+          "round": {"piece": "shelter-corner", "length": 12.0}
+        },
+        {
+          "bays": ["shelter-slit", "shelter-ribbed", "shelter-slit", "shelter-slab"],
+          "round": {"piece": "shelter-corner", "length": 12.0}
+        }
+      ],
+      "cornerRadius": 12.0
+    },
     {
       "name": "hangar",
       "class": "hangar",
-      "roof": "parapet",
+      "roof": "deck",
       "vaulted": "vault",
-      "cornerRadius": 6.0,
-      "cornerSegments": 4,
-      "materials": {"wall": "structures/lunar/colony-panel"}
+      "base": [
+        {
+          "bays": ["base-plain", "base-window", "base-plain", "base-vent"],
+          "round": {"piece": "base-corner", "length": 12.0}
+        },
+        {
+          "bays": ["base-window", "base-plain", "base-window", "base-plain"],
+          "round": {"piece": "base-corner", "length": 12.0}
+        }
+      ],
+      "floor": [
+        {"bays": ["window", "window", "plain", "window"], "round": {"piece": "corner", "length": 12.0}},
+        {"bays": ["window", "plain", "window", "vent"], "round": {"piece": "corner", "length": 12.0}}
+      ],
+      "cornerRadius": 8.0
     }
   ]
 }
