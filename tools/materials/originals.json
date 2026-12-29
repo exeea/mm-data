@@ -547,31 +547,6 @@
         }
       }
     },
-    "Ground112": {
-      "title": "Ground 112",
-      "provider": "ambientCG",
-      "source": "https://ambientcg.com/a/Ground112",
-      "released": "2026-09-28",
-      "method": "photogrammetry",
-      "download": "https://ambientcg.com/get?file=Ground112_1K-PNG.zip",
-      "files": {
-        "Ground112_1K-PNG_Color.png": {
-          "sha256": "9b2ac7ff6b6d0298342d8ca52bb51a7c5d5faa7d7d483fccbe7225772e9b3937"
-        },
-        "Ground112_1K-PNG_Roughness.png": {
-          "sha256": "df06b9a5bd2bef970d8cc230bfb469c895503d7376c1e68d7e6a454a96b9b784"
-        },
-        "Ground112_1K-PNG_AmbientOcclusion.png": {
-          "sha256": "994cc14a378d6f4c22e694663769da8a22548c8e34439f18f4eadda41d682bb1"
-        },
-        "Ground112_1K-PNG_NormalGL.png": {
-          "sha256": "7d898750ef8806cca1d57a6597f3a95c63d1ad6ed9748a1424f483ce941f4ce1"
-        },
-        "Ground112_1K-PNG_Displacement.png": {
-          "sha256": "104f45eb18f18801f9f48b28b635e7eeece8ca43f3c2a11b3e6e09135443a150"
-        }
-      }
-    },
     "Ice001": {
       "title": "Ice 001",
       "provider": "ambientCG",
@@ -1610,6 +1585,37 @@
         "brick_wall_001_nor_gl_1k.png": {
           "sha256": "0b51c30896a1706d8a5bb24448bcff791ec2e51458a90fef9498e61f74de9efe",
           "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brick_wall_001/brick_wall_001_nor_gl_1k.png"
+        }
+      }
+    },
+    "brown_mud_dry": {
+      "title": "Brown Mud Dry",
+      "provider": "Poly Haven",
+      "source": "https://polyhaven.com/a/brown_mud_dry",
+      "released": "2018-07-06",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "surfaceMetres": [
+        1.3,
+        1.3
+      ],
+      "files": {
+        "brown_mud_dry_diff_1k.png": {
+          "sha256": "2e2ae48facfb3e5f682329b11b12aee6e2e02a733c4c2f44a4baca9ae0432ae1",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brown_mud_dry/brown_mud_dry_diff_1k.png"
+        },
+        "brown_mud_dry_arm_1k.png": {
+          "sha256": "87da1bd7db2d1c92ef3f2569e22d436d4d78b4986f82cfcb4a8f9a4486d3f5fd",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brown_mud_dry/brown_mud_dry_arm_1k.png"
+        },
+        "brown_mud_dry_nor_gl_1k.png": {
+          "sha256": "725f8a314d112c0581bdd88d2ef990f6e0821cc072860bd207ff7fa2879411c8",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brown_mud_dry/brown_mud_dry_nor_gl_1k.png"
+        },
+        "brown_mud_dry_disp_1k.png": {
+          "sha256": "8097421e9ab89d9cfcdfee1049c3a6959987b43dfd97948e43ebe3ccdb40ed49",
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brown_mud_dry/brown_mud_dry_disp_1k.png"
         }
       }
     },
@@ -4814,14 +4820,13 @@
       }
     },
     "terrain/surfaces/temperate-bank": {
-      "asset": "Ground112",
-      "reason": "Exposed earthy cut with angular inclusions.",
+      "asset": "brown_mud_dry",
+      "reason": "Dry, crumbling earth with small stones, natural brown and unlike the pale rock of the cliffs.",
       "maps": {
-        "albedo": "Ground112_1K-PNG_Color.png",
-        "roughness": "Ground112_1K-PNG_Roughness.png",
-        "ao": "Ground112_1K-PNG_AmbientOcclusion.png",
-        "normal": "Ground112_1K-PNG_NormalGL.png",
-        "heightmap": "Ground112_1K-PNG_Displacement.png"
+        "albedo": "brown_mud_dry_diff_1k.png",
+        "orm": "brown_mud_dry_arm_1k.png",
+        "normal": "brown_mud_dry_nor_gl_1k.png",
+        "heightmap": "brown_mud_dry_disp_1k.png"
       }
     },
     "terrain/surfaces/temperate-cliff": {

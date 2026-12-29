@@ -163,7 +163,7 @@
     },
     "terrain/surfaces/temperate-bank": {
       "pixels": 1024,
-      "metres": 12.0
+      "metres": 7.0
     },
     "terrain/surfaces/concrete-mulch": {
       "pixels": 1024,
