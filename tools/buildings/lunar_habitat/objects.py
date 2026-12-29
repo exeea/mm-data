@@ -189,19 +189,23 @@ def twin_pipes(p):
     for y in (-19,13,33): p.box(steel,-4.4,4.4,y-.7,y+.7,.2,2.6,.2,upto=1)
 
 def vehicle_gate(p):
-    """The lock where a corridor meets a building: an armoured housing with cut shoulders, collars round it, a blast door in its dark mouth. The board stretches its depth to the road's end."""
+    """The lock where a corridor meets a building: an armoured housing with cut shoulders, collars round it, one door as wide as its mouth that lifts in sections between striped posts. The board stretches its depth to the road's end."""
     def body(half,tall,c): return [(-half,0),(half,0),(half,tall-c),(half-c*.9,tall),(-half+c*.9,tall),(-half,tall-c)]
+    door=tint(PAINT,.54,.57,.58); rows,first,tall=5,.35,2.12
     with p.at(turn=180):       # Drawn as a facade, looking along +y once turned.
         armour(p,PLATE,body(11.2,13.4,4.4),0,9.2)
         for y0,y1,look,more in ((-.1,1.2,GUN,1.0),(4.0,5.2,GUN,.7),(8.0,9.9,GUN,1.0)): armour(p,look,body(11.2+more,13.4+more,4.4+more*.4),-y0,y1,.25,upto=2)
-        armour(p,PLATE,[(-7.4,12.2),(7.4,12.2),(6.0,13.9),(-6.0,13.9)],-8.6,10.35,.2,upto=1)
-        armour(p,BLACK,body(8.8,11.0,2.6),-9.9,9.93,0,walls=False)
-        for x0,x1 in ((-8.0,-.15),(.15,8.0)):
-            armour(p,tint(PLATE,.60,.60,.55),cut(x0,x1,.3,9.6,.8),-9.93,10.2,.15)
-            armour(p,tint(PLATE,.46,.46,.42),cut(x0+1.2,x1-1.2,1.2,3.9,.4),-10.2,10.3,.06,upto=0); p.quad(WINDOW,[(x0+1.5,-10.24,6.1),(x1-1.5,-10.24,6.1),(x1-1.5,-10.24,7.7),(x0+1.5,-10.24,7.7)],upto=2)
-        p.box(HAZARD,-8.6,8.6,-10.35,-9.9,0,.9,.06,omit='kb'); 
-        for x in (-10.6,10.6): p.box(HAZARD,x-.8,x+.8,-10.3,-9.85,.8,8.2,.08,omit='kb'); p.box(GUN,x-1.1,x+1.1,-10.9,-9.8,0,1.0,.2,omit='kb')
-        p.box(GUN,-3.4,3.4,-10.75,-9.9,11.5,12.7,.12,omit='k'); p.box(AMBER,-2.8,2.8,-10.9,-10.7,11.8,12.4,.06,omit='k')
+        armour(p,BLACK,rect(-8.3,8.3,0,11.0),-9.9,9.93,0,walls=False)
+        for k in range(rows):  # The door's sections with a dark joint between them, their stiffening panels, one row of panes.
+            z=first+k*tall; armour(p,door,rect(-8.2,8.2,z,z+tall-.16),-9.93,10.2,.14,keep=p.level<2)
+            for x in (-6.0,-2.0,2.0,6.0):
+                if k==3: p.quad(WINDOW,[(x-1.45,-10.24,z+.5),(x+1.45,-10.24,z+.5),(x+1.45,-10.24,z+1.5),(x-1.45,-10.24,z+1.5)],upto=2)
+                else: onto(p,tint(door,.47,.50,.51),rect(x-1.7,x+1.7,z+.42,z+1.54),10.2,10.34,.14,upto=0)
+        p.box(GUN,-8.3,8.3,-10.45,-9.9,0,.3,.08,omit='kb')
+        for x in (-8.9,8.9): p.box(HAZARD,x-.6,x+.6,-10.4,-9.85,0,11.0,.1,omit='kb')
+        p.box(HAZARD,-9.5,9.5,-10.4,-9.85,11.0,12.1,.1,omit='k')
+        p.box(GUN,-3.4,3.4,-10.2,-9.9,12.4,13.5,.12,omit='k'); p.box(AMBER,-2.8,2.8,-10.3,-10.15,12.65,13.25,.06,omit='k')
+        for x in (-10.7,10.7): p.prism(YELLOW,[(x+.45*math.cos(math.tau*k/8),-10.4+.2*math.sin(math.tau*k/8)) for k in range(8)],0,3.0,.08,upto=1)      # Bumper posts: round once the board has stretched the depth.
         if p.level<2:
             for x in (-4.4,4.4): p.box(GUN,x-2.0,x+2.0,-7.2,-5.9,13.3,14.1,.15); p.box(tint(PLATE,.8,.78,.68),x-2.2,x+2.2,-3.4,-1.8,13.3,14.2,.2)
 
