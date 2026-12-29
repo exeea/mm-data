@@ -13,7 +13,7 @@ from mathutils import Matrix, Vector
 import authored_examples as shared
 import civic_buildings as civic
 from glb_geometry import display, write_glb
-from hpg_headquarters import mesh, box, prism, beam, cylinder, outline_band
+from authored_shapes import mesh, box, prism, beam, cylinder, outline_band
 
 NAME = 'civic-citadel'
 SCENE = 'Civic citadel'

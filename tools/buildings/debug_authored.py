@@ -9,7 +9,7 @@ import bpy
 from mathutils import Vector
 
 import authored_examples as shared
-from hpg_headquarters import mesh, prism, inset_outline
+from authored_shapes import mesh, prism, inset_outline
 
 NAME = 'debug-authored'
 SCENE = 'Debug authored building'

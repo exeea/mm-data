@@ -1,1080 +1,634 @@
-"""Reference-scale HPG headquarters. Run build() through Blender MCP.
+"""The HPG headquarters of the HPG Complex map sheets: its halls and machinery under the great dish (hpg_dish.py).
 
-Z up, 18 units per level, 83.125 x 72 per hex. Only the closed architectural
-envelopes belong to building_volumes; the reflector and machinery are decoration.
-The original Blender scene is preserved. Rebuilds replace only this script's scene.
+Run: blender -b --factory-startup --python hpg_headquarters.py   (some ten minutes, nearly all of them for drop_hidden)
+Writes data/models/buildings/authored/hpg-headquarters.glb: the near level, the `building_volumes` the game reads floors and
+heights from, and the `building_surfaces` sheet of the dish that units walk on. Then, from the repository's root,
+    python tools/face_overlaps.py --fix hpg-headquarters
+    python tools/buildings/authored_far.py hpg-headquarters
+part its coplanar faces and make its two far levels. The same output each run.
+
+Z 0 is the lawn, 18 units a level, 2.77 units a metre in plan. A level printed on the sheets is a height over the board: the
+lawn is their level 3. The origin is the middle of hex 0117 of the HPG Heliport sheet (3317 of the whole map).
 """
 import math
-import re
 import sys
 from pathlib import Path
 
-import bpy
-from mathutils import Matrix, Vector
+import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-import authored_examples as shared
-from glb_geometry import linear
-from lunar_equipment import generator_ring
+sys.path[:0] = [str(HERE.parent), str(HERE)]
+import hpg_dish  # noqa: E402
+from glb_geometry import write_glb  # noqa: E402
+from hpg_kit import (BLACK, BRONZE, BROWN, CONC, CORE, DECK, DIM, GREY, GRILLE, LIGHT, PALE, PIER, SAGE, SOOT, STEEL, TEAL, WALL,  # noqa: E402
+                     WARM, Part, cut, drop_hidden, frame, helper_model, inset, level_model, mirrored, tint, triangles, unit)
+from shapes import bent  # noqa: E402
 
 NAME = 'hpg-headquarters'
-SCENE = 'HPG reference facility'
-# Shared Material Maker finishes. Pigments are display-space sRGB, matching the
-# shared GLB writer, and never above 1.
-# Colours follow the battlemat: warm mottled dish, pale concrete decks, darker hall
-# roof, slate fins and machinery, blue cells. Large faces avoid the fully metallic
-# finishes, whose low reflectance reads near black under the board's light.
-DISH = 'structures/buildings/fortress-concrete'
-CONCRETE = shared.CONCRETE
-MACHINE = 'structures/common/painted-steel'
-SATIN = shared.STEEL
-STEEL = 'structures/common/steel'
-GRILLE = 'structures/common/grille'
-FLAT = shared.FLAT
-CONCRETE_REPEAT = 54
-# On CONCRETE.
-CLADDING = (.847, .847, .831)
-ARMOUR = (.742, .742, .719)
-BAND = (.662, .662, .63)
-RECESS = (.404, .404, .388)
-ROOF = (.565, .565, .533)
-MID_DECK = (.678, .678, .646)
-PALE_DECK = (.847, .847, .847)
-BANK_FLOOR = (.404, .404, .388)
-# On DISH.
-PLATE = (1, 1, 1)
-PLATE_ALT = (.93, .93, .92)
-PLATE_LOW = (.72, .72, .70)
-BACKING = (.70, .70, .68)
-# On MACHINE.
-SLATE = (.50, .51, .52)
-SLATE_DARK = (.36, .37, .38)
-HOUSING = (.23, .24, .25)
-# On STEEL, whose atlas already holds its dark alloy colour: these only tint it.
-DARK = (.564111, .607735, .621461)
-TRIM = (.697036, .763647, .784305)
-ALLOY = (1, 1, 1)
-STEEL_CYAN = (.218202, .720091, .961738)
-# On SATIN.
-SATIN_ALLOY = (.626210, .646077, .634253)
-# On FLAT.
-CYAN = (.128354, .423583, .565728)
-# Emission of the generators' core, display-space RGB.
-REACTOR_BLUE = (.08,.50,.90)
-# The large bank's deck: its volume is two levels, so the game draws a floor at z 18, which a lower deck would lie under.
-BANK_TOP = 18.3
-BANK_OUTLINE = [(100,-60),(215,-60),(220,-80),(220,-218),(202,-236),(150,-236),(146,-250),(112,-250),(98,-236),(98,-80)]
-# Centres along Y, read off the battlemat's crop.
-LARGE_GENERATORS = (-113,-147,-181)
-SMALL_GENERATORS = (-107,-125,-143,-161)
-DISH_CENTER = Vector((-110,-10,342))
-DISH_NORMAL = Vector((-.82,-.10,.565)).normalized()
-DISH_RIGHT = Vector((DISH_NORMAL.y,-DISH_NORMAL.x,0)).normalized()
-# Spins the reflector pattern about its axis, placing the short fins and boom nodes
-# near the battlemat's and keeping all four booms apart when seen from above.
-DISH_SPIN = math.radians(15)
-APEX_Z = 370
-BOOM_WIDTH = 19
-BOOM_DEPTH = 11
-BOOM_BAY = 24
+OUTPUT = HERE.parents[1]/'data/models/buildings/authored'/(NAME+'.glb')
 
 
-def mesh(name, verts, faces, key=CONCRETE, colour=CLADDING, detail=False, helper=False):
-    data = bpy.data.meshes.new(name)
-    data.from_pydata(verts, [], faces)
-    data.update()
-    obj = bpy.data.objects.new(name, data)
-    bpy.context.scene.collection.objects.link(obj)
-    return shared.finish(obj, key, colour, detail, helper)
+# -- Outlines (counter-clockwise): both the drawn walls and the volumes the game reads ----------------------------
+
+def stadium(x, y, r, to, n=20):
+    """A round tower that runs straight on to the line y = to."""
+    if y > 0:
+        return [(x-r, to), (x+r, to)]+[(x+r*math.cos(t), y+r*math.sin(t)) for t in np.linspace(0, math.pi, n)]
+    return [(x+r, to), (x-r, to)]+[(x-r*math.cos(t), y-r*math.sin(t)) for t in np.linspace(0, math.pi, n)]
 
 
-def prism(name, outline, bottom, top, key=CONCRETE, colour=CLADDING, detail=False, helper=False, caps=True):
-    if sum(a[0]*b[1]-a[1]*b[0] for a,b in zip(outline,outline[1:]+outline[:1])) < 0:
-        outline = list(reversed(outline))
-    n = len(outline)
-    v = [(x,y,z) for z in (bottom,top) for x,y in outline]
-    f = [tuple(reversed(range(n))),tuple(range(n,n*2))] if caps else []
-    f += [(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]
-    return mesh(name,v,f,key,colour,detail,helper)
+HALL = [(-631, -21), (-579, -68), (-579, -85), (-501, -126), (-66, -126), (-45, -100), (-45, 103), (-75, 126), (-501, 126), (-579, 85), (-579, 68),
+        (-631, 21)]
+NORTH_DECK = [(-581, 84), (-501, 122), (-95, 122), (-95, 146), (-108, 172), (-576, 172), (-581, 167)]
+SOUTH_DECK = [(-576, -177), (-108, -177), (-95, -151), (-95, -122), (-501, -122), (-581, -84), (-581, -172)]
+NORTH_TOWER, SOUTH_TOWER = stadium(-440, 181, 34, 124), stadium(-440, -181, 34, -124)
+DARK = [(-62, -88), (-50, -100), (36, -100), (45, -91), (45, -58), (68, -58), (68, 58), (45, 58), (45, 90), (33, 103), (-50, 103), (-62, 91)]
+EAST = [(68, -70), (222, -70), (241, -88), (284, -88), (302, -66), (348, -66), (372, -97), (414, -97), (447, -50), (447, 42), (407, 90), (356, 90),
+        (326, 58), (68, 58)]
+RADAR = cut(207, 293, 22, 128, 12)
+WEST_WING, EAST_WING, ANNEX, POD = cut(190, 208, 28, 126, 6), cut(292, 324, 28, 126, 8), cut(230, 284, 126, 168, 8), cut(113, 192, 50, 106, 9)
+TURRET, NECK = cut(357, 411, 114, 168, 13), [(364, 86), (404, 86), (404, 116), (364, 116)]
+GENERATORS = [(108, -198), (228, -198), (231, -195), (231, -66), (108, -66)]
+SMALL_BANK = [(231, -190), (286, -190), (293, -183), (293, -90), (231, -90)]
+SOUTH_ANNEX, STORE = cut(100, 160, -243, -202, 7), cut(158, 213, -229, -198, 5)
+# Each with its height in levels.
+VOLUMES = [(HALL, 3), (NORTH_DECK, 1), (SOUTH_DECK, 1), (NORTH_TOWER, 2), (SOUTH_TOWER, 2), (DARK, 5), (EAST, 2), (RADAR, 4), (WEST_WING, 1),
+           (EAST_WING, 1), (ANNEX, 1), (POD, 1), (TURRET, 2), (NECK, 2), (GENERATORS, 2), (SMALL_BANK, 1), (SOUTH_ANNEX, 2), (STORE, 1)]
 
 
-def box(name, pos, size, key=CONCRETE, colour=CLADDING, detail=False):
-    x,y,z=pos; w,d,h=size
-    o=prism(name,[(x-w/2,y-d/2),(x+w/2,y-d/2),(x+w/2,y+d/2),(x-w/2,y+d/2)],z-h/2,z+h/2,key,colour,detail)
-    return o
-
-
-def beam(name,a,b,width,depth=None,key=STEEL,colour=TRIM,detail=False):
-    a,b=Vector(a),Vector(b)
-    obj=box(name,(0,0,0),(width,depth or width,(b-a).length),key,colour,detail=detail)
-    obj.matrix_world=Matrix.Translation((a+b)/2) @ (b-a).to_track_quat('Z','Y').to_matrix().to_4x4()
-    return obj
-
-
-def cylinder(name,a,b,radius,key=STEEL,colour=ALLOY,sides=16,detail=False,caps=True):
-    a,b=Vector(a),Vector(b)
-    outline=[(radius*math.cos(i*math.tau/sides),radius*math.sin(i*math.tau/sides)) for i in range(sides)]
-    obj=prism(name,outline,-(b-a).length/2,(b-a).length/2,key,colour,detail,caps=caps)
-    obj['uv_projection']='cylinder'
-    for face in obj.data.polygons:
-        face.use_smooth=len(face.vertices)==4
-    obj.matrix_world=Matrix.Translation((a+b)/2) @ (b-a).to_track_quat('Z','Y').to_matrix().to_4x4()
-    return obj
-
-
-def outline_box(x0,x1,y0,y1,ch=8):
-    return [(x0+ch,y0),(x1-ch,y0),(x1,y0+ch),(x1,y1-ch),(x1-ch,y1),(x0+ch,y1),(x0,y1-ch),(x0,y0+ch)]
-
-
-def inset_outline(poly,distance,closed=True):
-    """Parallel left-hand contour, with mitered joins and square ends for open paths."""
-    result=[]
-    for i,(before,point,after) in enumerate(zip(poly[-1:]+poly[:-1],poly,poly[1:]+poly[:1])):
-        p=Vector(point);a=(p-Vector(before)).normalized();b=(Vector(after)-p).normalized()
-        if not closed and i==0:a=b
-        if not closed and i==len(poly)-1:b=a
-        n1=Vector((-a.y,a.x));n2=Vector((-b.y,b.x));bisector=n1+n2
-        result.append(tuple(p+bisector*(distance/max(.001,bisector.dot(n1)))))
-    return result
-
-
-def outline_band(name,path,z,height,width,offset=0,key=CONCRETE,colour=CLADDING,closed=True,profile=None):
-    """One closed solid with shared corner vertices, including every miter joint."""
-    if closed and sum(a[0]*b[1]-a[1]*b[0] for a,b in zip(path,path[1:]+path[:1]))<0:path=list(reversed(path))
-    outer=inset_outline(path,-offset-width/2,closed)
-    inner=inset_outline(path,-offset+width/2,closed)
-    n=len(path)
-    verts=[(x,y,zz+(profile(x,y) if profile else 0))
-           for contour,zz in ((outer,z-height/2),(inner,z-height/2),(outer,z+height/2),(inner,z+height/2)) for x,y in contour]
-    faces=[]
-    for i in range(n if closed else n-1):
-        j=(i+1)%n
-        faces += [(i,j,2*n+j,2*n+i),(n+j,n+i,3*n+i,3*n+j),
-                  (2*n+i,2*n+j,3*n+j,3*n+i),(j,i,n+i,n+j)]
-    if not closed:faces += [(0,2*n,3*n,n),(n-1,2*n-1,4*n-1,3*n-1)]
-    return mesh(name,verts,faces,key,colour)
-
-
-def border_courses(path,height,closed=False):
-    for z,width,depth in ((3,4,5),(height-3,4,4),(height+1,3,4)):
-        outline_band('layered border course',path,z,depth,width,1.2,closed=closed)
-
-
-def envelope(name,poly,height,colour=CLADDING,parapet=True,volume_height=None,roof=ROOF):
-    """Hollow walls and a thin roof, plus one watertight gameplay helper."""
-    if sum(a[0]*b[1]-a[1]*b[0] for a,b in zip(poly,poly[1:]+poly[:1]))<0:poly=list(reversed(poly))
-    inner=inset_outline(poly,3)
-    for i,(a,b) in enumerate(zip(poly,poly[1:]+poly[:1])):
-        prism(name+' wall', [a,b,inner[(i+1)%len(poly)],inner[i]],0,height,CONCRETE,colour)['building_paint']=True
-    prism(name+' roof',inner,height-2,height,CONCRETE,roof)
-    prism('volume '+name,poly,0,height if volume_height is None else volume_height,FLAT,(.25,.8,.6),helper=True)
-    if parapet:
-        outline_band(name+' parapet',poly,height+2,4,4,colour=BAND)
-
-
-def tapered_envelope(name,base,roof,height):
-    """Hollow sloped walls with matching closed gameplay geometry and flat roof."""
-    if sum(a[0]*b[1]-a[1]*b[0] for a,b in zip(base,base[1:]+base[:1]))<0:
-        base=list(reversed(base));roof=list(reversed(roof))
-    n=len(base);inner_base=inset_outline(base,3);inner_roof=inset_outline(roof,3)
-    vertices=[(*p,z) for contour,z in ((base,0),(roof,height),(inner_base,0),(inner_roof,height)) for p in contour]
-    faces=[]
+def solid(outline, height):
+    """A closed block: (points, triangles facing outwards)."""
+    n, top = len(outline), triangles(outline)
+    faces = [tuple(i+n for i in t) for t in top]+[t[::-1] for t in top]
     for i in range(n):
-        j=(i+1)%n
-        faces += [(i,j,n+j,n+i),(2*n+j,2*n+i,3*n+i,3*n+j),
-                  (n+i,n+j,3*n+j,3*n+i),(j,i,2*n+i,2*n+j)]
-    mesh(name+' sloped walls',vertices,faces,CONCRETE,CLADDING)['building_paint']=True
-    prism(name+' flat roof',inner_roof,height-2,height,CONCRETE,PALE_DECK)
-    helper_faces=[tuple(reversed(range(n))),tuple(range(n,n*2))]
-    helper_faces += [(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]
-    obj=mesh('volume '+name,[(*p,z) for contour,z in ((base,0),(roof,height)) for p in contour],helper_faces,FLAT,(.25,.8,.6),helper=True)
-    obj['reference_tapered']=True
-    for z in (3,8,height-4,height+1):
-        contour=[tuple(Vector(a).lerp(Vector(b),min(z,height)/height)) for a,b in zip(base,roof)]
-        outline_band('operations stepped molding',contour,z,3,3,.5)
-    # Real relief follows the slope; panels do not float on vertical proxy walls.
-    for i in range(n):
-        j=(i+1)%n;a,b=Vector(base[i]),Vector(base[j]);c,d=Vector(roof[i]),Vector(roof[j])
-        direction=(b-a).normalized();outward=Vector((direction.y,-direction.x))
-        def at(t,z,offset=0):
-            p=(a+(b-a)*t).lerp(c+(d-c)*t,z/height)+outward*offset
-            return (p.x,p.y,z)
-        count=max(1,round((b-a).length/23))
-        for k in range(count):
-            t0=(k+.16)/count;t1=(k+.84)/count
-            mesh('sloped recessed cassette',[at(t0,11,.5),at(t1,11,.5),at(t1,27,.5),at(t0,27,.5)],[(0,1,2,3)],CONCRETE,RECESS)
-            mesh('sloped inset panel',[at(t0+.07/count,13,1),at(t1-.07/count,13,1),at(t1-.07/count,25,1),at(t0+.07/count,25,1)],[(0,1,2,3)],CONCRETE,ARMOUR)['building_paint']=True
-            beam('sloped wall rib',at(k/count,4,.6),at(k/count,32,.6),3,3,CONCRETE,CLADDING)
-    outline_band('operations roof inset seam',roof,height+.2,1,1.5,-6,colour=RECESS)
-
-
-def ring(name,r0,r1,z,height,key=STEEL,colour=TRIM,sides=96,detail=False,curve=False):
-    # Fine enough to keep the sub-unit circular silhouette error, with room in
-    # the rigid vertex budget for distinct UVs on the machined edge faces.
-    sides = 56 if sides >= 80 else max(12, 4 * round(sides * .625 / 4))
-    verts=[]
-    for radius,offset in ((r0,0),(r1,0),(r1,height),(r0,height)):
-        for i in range(sides):
-            a=math.tau*i/sides
-            verts.append((radius*math.cos(a),radius*math.sin(a),z+offset+(dish_z(radius) if curve else 0)))
-    faces=[]
-    for j in range(4):
-        for i in range(sides):
-            k=(i+1)%sides
-            faces.append((j*sides+i,j*sides+k,((j+1)%4)*sides+k,((j+1)%4)*sides+i))
-    obj=mesh(name,verts,faces,key,colour,detail)
-    obj['uv_projection']='planar'
-    for face in obj.data.polygons:face.use_smooth=True
-    return obj
-
-
-def fan(x,y,z,r=9):
-    cylinder('fan well',(x,y,z),(x,y,z+1),r,MACHINE,SLATE_DARK,12)
-    for k in range(5):
-        a=k*math.tau/5
-        beam('fan blade',(x+2*math.cos(a),y+2*math.sin(a),z+1.2),(x+(r-1)*math.cos(a+.35),y+(r-1)*math.sin(a+.35),z+1.2),2,1,STEEL,ALLOY,True)
-    cylinder('fan hub',(x,y,z+1),(x,y,z+2),2,STEEL,TRIM,8,True)
-
-
-def vent(x,y,z,w,h,side=1):
-    box('recessed louvre',(x,y,z),(w,2,h),GRILLE,(.55,.59,.60))
-    for dz in range(0,int(h),4):
-        box('louvre blades',(x,y+side*1.3,z-h/2+dz+1),(w-3,1.2,1.4),STEEL,ALLOY,detail=True)
-
-
-def facade(a,b,height):
-    """Layered inset armour and grille piers along an oblique end wall."""
-    a,b=Vector((*a,0)),Vector((*b,0));axis=(b-a).normalized()
-    normal=Vector((axis.y,-axis.x,0))
-    count=max(1,round((b-a).length/30))
-    for i in range(count):
-        c=a+(b-a)*(i+.5)/count+normal*1.15
-        width=(b-a).length/count-6
-        for z,w,h,offset,key,col in [(height*.48,width,height*.66,0,CONCRETE,RECESS),(height*.49,width-5,height*.55,1.4,CONCRETE,ARMOUR)]:
-            p=c+normal*offset
-            o=box('chamfered end armour',(0,0,0),(w,2.5,h),key,col)
-            o['building_paint']=col==ARMOUR
-            matrix=Matrix(((axis.x,-normal.x,0),(axis.y,-normal.y,0),(0,0,1))).to_4x4()
-            o.matrix_world=Matrix.Translation(Vector((p.x,p.y,z))) @ matrix
-        if i%2==0:
-            for shift in (-6,0,6):
-                p=c+axis*shift+normal*3.4
-                beam('endwall grille flute',(p.x,p.y,14),(p.x,p.y,height-14),2,2,STEEL,ALLOY,True)
-
-
-def reference_hex(column, joined_row):
-    """Source map1717 is the anchor. Lower maprow01 is joinedrow18."""
-    return ((column-17)*62.34375, -(joined_row-17)*72-((column-1)&1)*36)
-
-
-def edge_details(a,b,height,teeth=True):
-    """Layered parapet, recessed skirt and pilasters on one exposed edge."""
-    a,b=Vector((*a,0)),Vector((*b,0));length=(b-a).length
-    if length<5:return
-    axis=(b-a)/length;normal=Vector((axis.y,-axis.x,0))
-    rotation=Matrix(((axis.x,-normal.x,0),(axis.y,-normal.y,0),(0,0,1))).to_4x4()
-    def panel(name,p,z,size,key,colour,detail=False):
-        o=box(name,(0,0,0),size,key,colour,detail)
-        o['building_paint']=colour==ARMOUR
-        o.matrix_world=Matrix.Translation(p+Vector((0,0,z))) @ rotation
-    count=max(1,round(length/21))
-    for i in range(count):
-        center=a+(b-a)*(i+.5)/count
-        panel('border recessed cassette',center+normal*.9,height*.5,(length/count-6,2,max(5,height-10)),CONCRETE,RECESS)
-        panel('border inset armour',center+normal*2.1,height*.5,(length/count-10,2,max(3,height-14)),CONCRETE,ARMOUR)
-        p=a+(b-a)*i/count
-        panel('border buttress',p+normal*3,height*.5,(4.5,7,height+1),CONCRETE,CLADDING)
-        if teeth:
-            panel('parapet merlon',p+normal*2,height+3.5,(8,7,7),CONCRETE,CLADDING)
-        if i%2==0:
-            panel('border inset vent grille',center+normal*3.4,height*.5,(8,1,max(3,height-15)),GRILLE,(.55,.59,.60))
-
-
-def main_wing():
-    axis=0
-    x7,x9,x16=(reference_hex(c,17)[0] for c in (7,9,16))
-    poly=[(x7,-36),(x9,-108),(x16,-108),(0,-72),(0,72),(x16,108),(x9,108),(x7,36)]
-    envelope('command hall',poly,54)
-    facade(poly[0],poly[1],54);facade(poly[-2],poly[-1],54);facade(poly[-1],poly[0],54)
-    # Position source-map landmarks FIRST. Each opposite pair shares a hex column;
-    # their two-column spacing and five-row separation are exact, not eyeballed.
-    for side,row in ((1,14),(-1,19)):
-        edge=axis+side*108;gallery_edge=axis+side*168
-        # The 0815 / 0801 / 0802 terraces extend beside the chamfered nose.
-        # Their footprint was absent when the gallery was a strip starting at09.
-        # The southern gallery meets the service court at exactly X=-57: no
-        # coplanar overlap and no open slot between the two level-one roofs.
-        front=-577.7632 if side==1 else -575.5962
-        shoulder_x=front-15
-        shoulder_y=36+(shoulder_x-x7)*72/(x9-x7)
-        end=0 if side==1 else -57
-        apron=[(shoulder_x,side*shoulder_y),(x9,edge),(end,edge),(end,gallery_edge),
-               (front+8,gallery_edge),(front,side*160),(front,side*80)]
-        if side==-1:
-            apron=[(shoulder_x,-shoulder_y),(x9,-108),(end,-108),(end,-168),
-                   (-480.9137,-168),(-480.9137,-180),(-570.262,-180),(front,-173.3333),(front,-96.6667)]
-            apron.reverse()
-        envelope('north gallery' if side==1 else 'south gallery',apron,18,ARMOUR,False,roof=MID_DECK)
-        # Trace the exposed outer border, leaving the wall against the hall open.
-        exposed=[(end,gallery_edge),(front+8,gallery_edge),(front,side*160),
-                 (front,side*80),(shoulder_x,side*shoulder_y)]
-        if side==-1:
-            exposed=[(shoulder_x,-shoulder_y),(front,-96.6667),(front,-173.3333),
-                     (-570.262,-180),(-480.9137,-180),(-480.9137,-168),(end,-168)]
-        border_courses(exposed,18)
-        for a,b in zip(exposed,exposed[1:]):edge_details(a,b,18)
-        for column in (10,12,14):
-            x,cap_y=reference_hex(column,row)
-            arm=[(x-30,edge),(x+30,edge)]+[(x+36*math.cos(-math.pi/6+k*math.pi/9),cap_y+side*36*math.sin(-math.pi/6+k*math.pi/9)) for k in range(13)]
-            envelope('hex %02d%02d service arm'%(column,row if row<=17 else row-17),arm,36,CLADDING)
-            cylinder('arm terminal',(x,cap_y,36),(x,cap_y,39),28,STEEL,TRIM,24)
-            fan(x,cap_y,39,18)
-            for zz in (6,28):
-                outline_band('arm layered fascia',arm,zz,3,3,colour=BAND)
-            for k in range(13):
-                angle=-math.pi/6+k*math.pi/9
-                cx=x+36.5*math.cos(angle);cy=cap_y+side*36.5*math.sin(angle)
-                beam('rounded bay vertical rib',(cx,cy,5),(cx,cy,31),2.5,3,CONCRETE,CLADDING,True)
-            for r,z in ((29,37.5),(25,38.8)):
-                o=ring('terminal concentric rim',r-1.5,r+1,z,1.5,STEEL,ALLOY,32)
-                o.location=(x,cap_y,0)
-            bridge_y=(edge+cap_y)/2
-            box('arm bridge inset',(x,bridge_y,37),(39,47,2),CONCRETE,RECESS)
-            for dx in (-12,0,12):
-                box('bridge cables',(x+dx,bridge_y,38.4),(2.5,41,1),STEEL,ALLOY,detail=True)
-            box('rooftop air handling',(x,edge-side*16,57.5),(43,20,7),MACHINE,SLATE)
-            for dx in (-11,11): fan(x+dx,edge-side*16,61,7)
-        # Bay centers sit in the intervening source columns11,13,15.
-        for column in (11,13,15):
-            x=reference_hex(column,17)[0]
-            box('gallery bay shadow',(x,edge+side*2,30),(65,2,22),CONCRETE,RECESS)
-            for dx in (-31,31): box('bay pilaster',(x+dx,edge+side*5,29),(5,8,25),CONCRETE,CLADDING)
-            box('bay lintel',(x,edge+side*6,43),(69,9,5),CONCRETE,ARMOUR)
-            for xx in (-20,0,20): box('bay service door',(x+xx,edge+side*4,26),(13,1,16),STEEL,TRIM)
-        for column in range(9,17):
-            x=reference_hex(column,17)[0]
-            for dx in (0,31.171875):
-                xx=x+dx
-                if xx>x16: continue
-                box('fortified vertical pier',(xx,edge+side*2,32),(8,8,41),CONCRETE,CLADDING)
-                box('battlement',(xx,edge+side*2,57),(12,8,9),CONCRETE,CLADDING)
-        for z in (20,44):
-            box('continuous string course',((x9+x16)/2,edge+side*2,z),(x16-x9,6,4),CONCRETE,BAND)
-    # The miniature's hex markings locate tabletop pieces; the game model has
-    # a continuous roof supplied by the command-hall envelope above.
-    for x in (x7+22,x7+38,x7+54):
-        box('front air intake',(x,axis,56),(8,30,4),MACHINE,SLATE_DARK)
-        for yy in (-9,0,9): box('front louvre',(x,axis+yy,58),(8,2,1),STEEL,ALLOY,detail=True)
-    # Broad shoulders and the flat front have the same layered fortified rim.
-    nose=[poly[-2],poly[-1],poly[0],poly[1]]
-    border_courses(nose,54)
-    for z in (8,47):outline_band('endwall cornice',nose,z,3,3,.8,closed=False)
-    for a,b in ((poly[0],poly[1]),(poly[-2],poly[-1]),(poly[-1],poly[0])):
-        edge_details(a,b,54)
-
-
-def small_radar():
-    """Hex 2116: tiled receiver with a driven azimuth/elevation cradle."""
-    x,y=reference_hex(21,16)
-    n=Vector((-.55,-.30,.78)).normalized();u=Vector((.30,-.55,0)).normalized();v=n.cross(u)
-    center=Vector((x,y,58))
-    frame=Matrix.Translation(center) @ Matrix(((u.x,v.x,n.x),(u.y,v.y,n.y),(u.z,v.z,n.z))).to_4x4()
-    cylinder('secondary radar turntable',(x,y,18),(x,y,24),39,STEEL,TRIM,32)
-    cylinder('secondary azimuth race',(x,y,24),(x,y,27),32,STEEL,DARK,24)
-    cylinder('secondary radar pedestal',(x,y,27),(x,y,38),23,MACHINE,SLATE,12)
-    for i in range(8):
-        angle=i*math.tau/8
-        cylinder('azimuth retaining bolt',(x+35*math.cos(angle),y+35*math.sin(angle),24),
-                 (x+35*math.cos(angle),y+35*math.sin(angle),25.3),1.7,STEEL,ALLOY,6,True)
-    for side in (-1,1):
-        foot=Vector((x,y,28))+u*side*26
-        pivot=center+u*side*46-n*6
-        beam('secondary armoured yoke',foot,pivot,9,12,MACHINE,SLATE)
-        cylinder('secondary elevation bearing',pivot-u*6,pivot+u*6,8,STEEL,TRIM,12)
-        cylinder('secondary bearing cap',pivot+u*side*6,pivot+u*side*8,5.7,STEEL,ALLOY,12)
-    rear=Vector((x,y,31))-Vector((n.x,n.y,0))*23
-    actuator=frame @ Vector((0,20,-9))
-    cylinder('elevation actuator body',rear,rear.lerp(actuator,.7),4.5,STEEL,DARK,10)
-    cylinder('elevation actuator piston',rear.lerp(actuator,.58),actuator,2.6,SATIN,SATIN_ALLOY,10)
-    start=len(shared.objects)
-    # A shallow curved backing supports twelve separate receiver cartridges.
-    verts=[];faces=[]
-    for j in range(9):
-        xx=-42+j*10.5
-        for yy in (-33,33): verts.append((xx,yy,xx*xx/420))
-    for j in range(8): faces.append((j*2,(j+1)*2,(j+1)*2+1,j*2+1))
-    o=mesh('secondary radar backing',verts,faces,GRILLE,(.45,.49,.51))
-    mod=o.modifiers.new('Receiver backing','SOLIDIFY');mod.thickness=5
-    # Create the edge faces before UV projection; inherited front-face UVs
-    # otherwise collapse the solidified rim to a line in exported normal maps.
-    bpy.context.view_layer.update()
-    evaluated=o.evaluated_get(bpy.context.evaluated_depsgraph_get())
-    closed=evaluated.to_mesh().copy();evaluated.to_mesh_clear()
-    old=o.data;o.modifiers.clear();o.data=closed;bpy.data.meshes.remove(old)
-    rim=[(-43+j*10.75,-34) for j in range(9)]+[(43-j*10.75,34) for j in range(9)]
-    outline_band('secondary receiver continuous frame',rim,2,7,5,key=STEEL,colour=TRIM,profile=lambda x,y:x*x/420)
-    for xx in (-43,43):
-        for yy in (-30,30):
-            cylinder('receiver captive fastener',(xx,yy,9),(xx,yy,10.5),2,STEEL,ALLOY,8,True)
-    for xx in (-30,-10,10,30):
-        for yy in (-21,0,21):
-            cartridge=len(shared.objects)
-            carrier=prism('receiver cartridge',outline_box(-9,9,-9,9,1.5),0,1.8,STEEL,TRIM,True)
-            for face in carrier.data.polygons:face.use_smooth=False
-            mesh('receiver ceramic face',[(-7.4,-7.4,1.81),(7.4,-7.4,1.81),(7.4,7.4,1.81),(-7.4,7.4,1.81)],[(0,1,2,3)],SATIN,SATIN_ALLOY,True)
-            for slot in (-3.5,3.5):
-                mesh('receiver etched waveguide',[(-6,slot-.55,1.82),(6,slot-.55,1.82),(6,slot+.55,1.82),(-6,slot+.55,1.82)],[(0,1,2,3)],STEEL,DARK,True)
-            placement=Matrix.Translation(Vector((xx,yy,xx*xx/420-.45))) @ Matrix.Rotation(-math.atan(xx/210),4,'Y')
-            bpy.context.view_layer.update()
-            for obj in shared.objects[cartridge:]:obj.matrix_world=placement @ obj.matrix_world
-    for yy in (-22,-11,0,11,22):
-        beam('receiver rear cooling rib',(-36,yy,-5),(36,yy,-5),2,4,STEEL,TRIM,True)
-    box('receiver processing pack',(0,0,-9),(29,24,7),MACHINE,SLATE)
-    cylinder('receiver cable socket',(0,-14,-9),(0,-22,-9),4,STEEL,ALLOY,10,True)
-    bpy.context.view_layer.update()
-    for obj in shared.objects[start:]: obj.matrix_world=frame @ obj.matrix_world
-
-
-def relay_head(x,y):
-    """Hex 2315: armoured optical/subspace relay, with a recessed emitter and cooling stack."""
-    for i in range(6):
-        angle=(i*2+.5)*math.tau/12
-        radial=Vector((math.cos(angle),math.sin(angle),0));tangent=Vector((-radial.y,radial.x,0))
-        surface=Vector((x,y,0))+radial*26.4
-        mesh('relay base vent recess',[surface+tangent*dx+Vector((0,0,z)) for dx,z in ((-7,10),(7,10),(7,29),(-7,29))],[(0,1,2,3)],STEEL,DARK,True)
-        for z in (14,19,24):
-            mesh('relay base vent blade',[surface+radial*.3+tangent*dx+Vector((0,0,zz)) for dx,zz in ((-6,z),(6,z),(6,z+1.2),(-6,z+1.2))],[(0,1,2,3)],STEEL,ALLOY,True)
-    cylinder('relay bearing plinth',(x,y,36),(x,y,40),28,STEEL,TRIM,24)
-    cylinder('relay drive gasket',(x,y,40),(x,y,42),23,STEEL,DARK,16)
-    cylinder('relay azimuth motor',(x,y,42),(x,y,47),18,MACHINE,SLATE,12)
-    n=Vector((-.66,-.20,.72)).normalized();u=Vector((.20,-.66,0)).normalized();v=n.cross(u)
-    center=Vector((x,y,58))
-    for side in (-1,1):
-        pivot=center+u*side*18
-        beam('relay mounting cheek',Vector((x,y,43))+u*side*13,pivot,7,9,MACHINE,SLATE)
-        cylinder('relay trunnion',pivot-u*3,pivot+u*3,6,STEEL,ALLOY,12)
-    start=len(shared.objects)
-    head=box('relay angular shroud',(0,0,-2),(30,28,20),MACHINE,SLATE)
-    chamfer=head.modifiers.new('Machined shroud corners','BEVEL');chamfer.width=3;chamfer.segments=1
-    for face in head.data.polygons:face.use_smooth=False
-    collar=ring('relay emitter armoured collar',10.5,16,7,5,STEEL,TRIM,16)
-    lip=ring('relay recessed aperture lip',8.5,11.5,8,2.2,STEEL,ALLOY,16)
-    # Machined annular faces must stay flat; smoothing across the thickness makes
-    # a square-edged collar look like an inflated tyre.
-    for obj in (collar,lip):
-        for face in obj.data.polygons:
-            if abs(face.normal.z)>.9:face.use_smooth=False
-    cylinder('relay dark optical well',(0,0,7.4),(0,0,8.1),9.7,STEEL,DARK,16)
-    cylinder('relay blue emitter',(0,0,8.2),(0,0,8.5),6.8,FLAT,CYAN,16)
-    focus=ring('relay inner focus ring',3.2,4.1,8.7,.8,STEEL,ALLOY,12,True)
-    for face in focus.data.polygons:
-        if abs(face.normal.z)>.9:face.use_smooth=False
-    for i in range(4):
-        angle=(i+.5)*math.pi/2
-        cylinder('relay collar bolt',(13*math.cos(angle),13*math.sin(angle),12),
-                 (13*math.cos(angle),13*math.sin(angle),13.3),1.5,STEEL,ALLOY,6,True)
-    for z in (-15,-12,-9):
-        cylinder('relay stacked cooling fin',(0,0,z),(0,0,z+1.2),15,STEEL,TRIM,12,True)
-    for side in (-1,1):
-        for z in (-3,1,5):box('relay side cooling slot',(side*15.2,0,z),(1.4,15,1.2),STEEL,DARK,detail=True)
-    frame=Matrix.Translation(center) @ Matrix(((u.x,v.x,n.x),(u.y,v.y,n.y),(u.z,v.z,n.z))).to_4x4()
-    bpy.context.view_layer.update()
-    for obj in shared.objects[start:]:obj.matrix_world=frame @ obj.matrix_world
-
-
-def ring_parts(lod,slit,deep):
-    """The prop's own arch as (kind, mesh) in prop units."""
-    scene=bpy.context.scene;before=set(scene.objects)
-    generator_ring(lod,slit=slit,deep=deep,printed=False)
-    bpy.context.view_layer.update()
-    deps=bpy.context.evaluated_depsgraph_get();parts=[]
-    for obj in [o for o in scene.objects if o not in before]:
-        data=bpy.data.meshes.new_from_object(obj.evaluated_get(deps));data.transform(obj.matrix_world)
-        parts.append((obj['kind'],data))
-        old=obj.data;bpy.data.objects.remove(obj,do_unlink=True);bpy.data.meshes.remove(old)
-    return parts
-
-
-def generator_units():
-    """Seven generator-ring arches in the battlemat's two columns; the small ones are always the LOD1 slit geometry."""
-    # Stretched flatter than the prop, so their cuts need more depth in prop units to read as deep.
-    large,small=ring_parts(0,False,.95),ring_parts(1,True,.75)
-    units=[(large,172,y,BANK_TOP,(40.5/10.5,13/3,9/3.6)) for y in LARGE_GENERATORS]
-    units += [(small,258,y,5,(19/10.5,6.5/3,5.8/3.6)) for y in SMALL_GENERATORS]
-    placed=[]
-    for parts,x,y,z,(sx,sy,sz) in units:
-        for kind,data in parts:
-            part=data.copy();part.transform(Matrix.Translation((x,y,z)) @ Matrix.Diagonal((sx,sy,sz,1)))
-            obj=bpy.data.objects.new('generator ring',part);bpy.context.scene.collection.objects.link(obj)
-            if kind=='core':
-                shared.finish(obj,FLAT,CYAN);shared.emissive(obj,REACTOR_BLUE)
-            else:
-                shared.finish(obj,MACHINE,HOUSING)
-            placed.append(obj)
-    for parts in (large,small):
-        for _,data in parts:bpy.data.meshes.remove(data)
-    return placed
-
-
-def low_shaft(x,y0,y1,z,half,height):
-    """The visible top of a low half-round shaft along Y; both ends and its underside are buried."""
-    arc=[(x-half*math.cos(k*math.pi/6),z+height*math.sin(k*math.pi/6)) for k in range(7)]
-    obj=mesh('generator shaft',[(px,y,pz) for y in (y0,y1) for px,pz in arc],
-             [(k,k+1,k+8,k+7) for k in range(6)],MACHINE,HOUSING)
-    for face in obj.data.polygons:face.use_smooth=True
-
-
-def wall_stub(x0,x1,y,z,radius):
-    """Pointed fitting out of a bank's outer wall."""
-    cylinder('generator wall stub',(x0,y,z),(x1,y,z),radius,MACHINE,SLATE,6)
-    cylinder('generator wall stub tip',(x1,y,z),(x1+math.copysign(4,x1-x0),y,z),radius*.5,MACHINE,SLATE,6)
-
-
-def bank_floor():
-    """The large bank's dark machine floor inside its lighter frame, with a darker line between them."""
-    outline=list(reversed(BANK_OUTLINE))
-    prism('bank floor line',inset_outline(outline,8),BANK_TOP,BANK_TOP+.06,MACHINE,(.22,.23,.24))
-    prism('bank floor',inset_outline(outline,10),BANK_TOP,BANK_TOP+.12,MACHINE,(.33,.34,.35))
-
-
-def shaft_terminal():
-    """The chamfered block the large shaft ends in against the building, framed around a dark grille."""
-    prism('generator shaft terminal',outline_box(138,206,-92,-61,9),BANK_TOP,BANK_TOP+7,MACHINE,SLATE)
-    prism('generator shaft terminal grille',outline_box(146,198,-87,-66,6),BANK_TOP+7,BANK_TOP+7.3,GRILLE,(.30,.32,.33))
-
-
-def power_plant():
-    """The battlemat's power plant, read off its crop: three large and four small arches threaded on low shafts,
-    with feeds into thin pipes on saddles, end feet, wall stubs, and the two blocks the large bank's lines end in."""
-    bank_floor()
-    for x,y0,y1 in ((119.5,-192,-162),(119.5,-150,-112),(119.5,-104,-74)):
-        box('bank floor panel',(x,(y0+y1)/2,BANK_TOP+.2),(19,y1-y0,.1),MACHINE,(.40,.41,.42))
-    generator_units()
-    low_shaft(172,-205,-90,BANK_TOP,15,4.2)
-    shaft_terminal()
-    z=BANK_TOP-12
-    box('generator shaft housing',(179.5,-218,17+z),(49,26,10),MACHINE,SLATE_DARK)
-    box('generator shaft housing grille',(179.5,-218,22.3+z),(43,20,.6),GRILLE,(.55,.59,.60))
-    for y in LARGE_GENERATORS:
-        box('generator end foot',(212.5,y,13.2+z),(10,14,2.4),MACHINE,SLATE_DARK)
-        # Into the arch short of its outer cut.
-        cylinder('generator feed',(141,y,13.8+z),(121,y,13.8+z),1.4,MACHINE,SLATE,6)
-        for x in (121,129):
-            cylinder('generator feed collar',(x-2.4,y,13.8+z),(x+2.4,y,13.8+z),2.4,STEEL,TRIM,6,True)
-    for x in (121,129):
-        cylinder('generator pipe',(x,-63,13.8+z),(x,-206,13.8+z),1.2,MACHINE,SLATE,6)
-    # The mains end in a flange on the deck's kerb, through which they reach the building.
-    box('generator pipe flange',(125,-62.6,13.8+z),(14,1.2,4.4),MACHINE,SLATE_DARK)
-    for y in (-92,-130,-164,-198):
-        box('generator pipe saddle',(125,y,12.7+z),(14,3,1.4),MACHINE,SLATE_DARK)
-    box('generator switchgear',(126.5,-221.5,18+z),(47,33,12),MACHINE,SLATE)
-    box('generator switchgear inset',(126.5,-221.5,24.2+z),(22,18,.5),MACHINE,SLATE_DARK)
-    for x in (114,139):
-        box('generator switchgear window',(x,-235,24.2+z),(10,4,.5),FLAT,CYAN)
-    for y in (-130,-163):
-        wall_stub(101,92,y,8,2.6)
-    low_shaft(258,-173,-88,5,6.5,2.6)
-    box('generator shaft end',(258,-174.5,6.9),(16,5,3.8),MACHINE,SLATE_DARK)
-    for y in SMALL_GENERATORS:
-        for x in (237.5,277):
-            box('generator end foot',(x,y,5.7),(5,8,1.4),MACHINE,SLATE)
-    for x,y in ((238,-107),(234,-125),(230,-143)):
-        # Each thin pipe leaves the wall, stands on one saddle and enters its own arch short of the slit.
-        cylinder('generator pipe',(x,-89,6),(x,y,6),.8,MACHINE,SLATE,6)
-        cylinder('generator pipe',(x,y,6),(243,y,6),.8,MACHINE,SLATE,6)
-        box('generator pipe saddle',(x,(y-92)/2,5.3),(3,2.4,.6),MACHINE,SLATE_DARK)
-    for y in (-124,-143,-162):
-        wall_stub(278,290,y,3.4,2)
-
-
-def rear_wing():
-    # Joined-map outline. These lobes, the cross platform and the unequal banks
-    # deliberately remain separate envelopes instead of one bounding rectangle.
-    # Green base / red upper outline from the user's corrected overlay. Mirroring
-    # on Y=0 removes only the drawing's pen-width asymmetry. It does not move the
-    # source hex lattice or substitute a generic bounding shape.
-    # The corrected crop has89px per72-unit row (it was resized after capture).
-    # Its upper/lower ink is mirrored at233.5px;2317 supplies the X origin.
-    def traced(points):
-        return [(reference_hex(23,17)[0]+(x-133.5)*62.34375/77,(233.5-y)*72/89) for x,y in points]
-    right_base=traced([(44,152),(96,152),(117,118),(176,118),(194,152),(251,182),
-                       (251,285),(194,315),(176,349),(117,349),(96,315),(44,315)])
-    right_roof=traced([(44,164),(100,164),(119,127),(170,127),(188,164),(222,182),
-                       (222,285),(188,303),(170,340),(119,340),(100,303),(44,303)])
-    base_join_y=right_base[0][1];roof_join_y=right_roof[0][1]
-    base=[(130,47),(177,47),(200,27),(270,27),(292,base_join_y)]+right_base+[
-        (292,-base_join_y),(270,-90),(213,-90),(187,-70),(162,-70),(151,-83),(130,-83)]
-    roof=[(134,43),(175,43),(201,23),(272,23),(294,roof_join_y)]+right_roof+[
-        (294,-roof_join_y),(268,-86),(215,-86),(189,-66),(160,-66),(149,-79),(134,-79)]
-    tapered_envelope('operations lobes',base,roof,36)
-    envelope('central connecting rooms',outline_box(58,140,-57,42,6),54,ARMOUR)
-    # Five rear heat-exchanger cassettes follow the sloped flat back. Their fins
-    # are separate relief, not changes to the gameplay footprint.
-    back_x,upper_x=right_base[5][0],right_roof[5][0]
-    for y in (-32,-16,0,16,32):
-        box('rear heatsink recess',(back_x-6,y,15),(9,13,24),CONCRETE,RECESS)
-        for z in (5,10,15,20,25):
-            x=back_x+(upper_x-back_x)*z/36
-            box('rear heatsink fin',(x+5.5,y,z),(14,13,2.3),STEEL,TRIM,True)
-        for side in (-1,1):
-            beam('heatsink cassette rail',(back_x+5,y+side*7,4),(upper_x+11,y+side*7,29),2,2,MACHINE,SLATE)
-    for x,y in ((175,-20),(223,-43),(246,-43),(372,29),(372,-52),(422,-15)):
-        box('service roof hatch',(x,y,37),(14,20,2),STEEL,TRIM)
-    for x in (312,324,336): box('east lobe raised conduit',(x,-20,37.5),(5,55,3),MACHINE,SLATE)
-    for y in (-39,-24,-9,6,21): box('connector roof duct',(114,y,56),(34,7,4),STEEL,TRIM)
-
-    platform=[(185,130),(225,130),(225,170),(270,170),(270,130),(312,130),(312,50),(290,25),(207,25),(185,50)]
-    envelope('secondary radar control platform',platform,18,ARMOUR,roof=PALE_DECK)
-    # The low control apron at1916/2016 joins the narrow connector to the
-    # secondary radar. It must not inherit the adjacent operations roof height.
-    control_apron=[(110,42),(140,42),(140,47),(187.64,47),(185,50),(185,98),(128,98),(110,80)]
-    envelope('1916 control apron',control_apron,18,ARMOUR,False,roof=PALE_DECK)
-    border_courses([(185,98),(128,98),(110,80),(110,42)],18)
-    for a,b in (((185,98),(128,98)),((128,98),(110,80)),((110,80),(110,42))):
-        edge_details(a,b,18)
-    box('control apron access hatch',(132,73,19),(21,27,2),MACHINE,SLATE)
-    box('control apron skylight',(164,74,19),(14,19,2),STEEL,STEEL_CYAN)
-    outline_band('control platform skirt',platform,6,4,3)
-    for x,y in ((203,94),(294,94),(247,154)):
-        box('control access hatch',(x,y,19.5),(20,23,3),MACHINE,SLATE)
-    small_radar()
-
-    envelope('main power bank',BANK_OUTLINE,BANK_TOP,ARMOUR,volume_height=36,roof=ARMOUR)
-    small=[(225,-90),(275,-90),(280,-100),(280,-174),(270,-185),(230,-185),(225,-174)]
-    envelope('auxiliary power bank',small,5,ARMOUR,volume_height=18,roof=BANK_FLOOR)
-    power_plant()
-    # The small northeastern station is different from the rectangular secondary radar.
-    envelope('north turret neck',outline_box(359,389,right_roof[2][1],135,4),36,ARMOUR,False)
-    # Open the connector at each building and bury the side curbs beneath the
-    # bearing plinth. A closed curb here would cross the roof and fight its cap.
-    for xx in (359,389):
-        outline_band('relay connector side curb',[(xx+(4 if xx==359 else -4),right_roof[2][1]),
-                     (xx,right_roof[2][1]+4),(xx,135)],37.5,3,3,
-                     key=STEEL,colour=TRIM,closed=False)
-    x,y=reference_hex(23,15)
-    poly=[(x+27*math.cos(k*math.tau/12),y+27*math.sin(k*math.tau/12)) for k in range(12)]
-    envelope('north service turret',poly,36,CLADDING,False)
-    relay_head(x,y)
-
-
-def pedestal():
-    poly=[(72*math.cos(math.pi/8+i*math.tau/8),72*math.sin(math.pi/8+i*math.tau/8)) for i in range(8)]
-    # The support above the actual central roof is part of the radar prop, not twelve floors.
-    envelope('transmitter pedestal',poly,216,ARMOUR,False,volume_height=54)
-    for z in (8,65,134):
-        belt=cylinder('pedestal octagonal belt',(0,0,z),(0,0,z+7),76,CONCRETE,CLADDING,8)
-        belt.rotation_euler.z=math.pi/8
-        for face in belt.data.polygons:face.use_smooth=False
-    for i in range(8):
-        a=math.pi/8+i*math.tau/8
-        x,y=72*math.cos(a),72*math.sin(a)
-        beam('pedestal corner column',(x,y,0),(x,y,215),8,8,CONCRETE,CLADDING)
-    # Exposed triangular frame panels on the tall transmitter tower.
-    for sign in (-1,1):
-        y=sign*67
-        box('tower panel recess',(0,y,162),(41,2,64),CONCRETE,RECESS)
-        for x in (-17,17): beam('tower frame',(x,y+sign*2,135),(x,y+sign*2,195),3,3,STEEL,ALLOY)
-        beam('tower diagonal',(-17,y+sign*2,135),(17,y+sign*2,192),3,3,STEEL,ALLOY)
-        beam('tower diagonal',(17,y+sign*2,135),(-17,y+sign*2,192),3,3,STEEL,ALLOY)
-    # Front cable throat and low service court, not a hole in the generated envelope.
-    envelope('transmitter service court',outline_box(-57,57,-147,-62,10),18,ARMOUR,roof=MID_DECK)
-    cylinder('conduit mouth',(0,-66,45),(0,-73,45),27,MACHINE,SLATE_DARK,24)
-    for x in range(-18,19,6):
-        conduit=outline_band('transmitter conduit',[(-72.5,43),(-90,19.75),(-134,19.75)],0,3.5,3.5,key=STEEL,colour=ALLOY,closed=False)
-        conduit.matrix_world=Matrix.Translation(Vector((x,0,0))) @ Matrix(((0,0,1),(1,0,0),(0,1,0))).to_4x4()
-    # Heavy dark crown under the mount, as the art's neck and the battlemat's dark block.
-    flare=cone('pedestal crown flare',196,212,72,98,MACHINE,SLATE_DARK,8)
-    crown=cylinder('pedestal crown',(0,0,212),(0,0,226),98,MACHINE,SLATE_DARK,8)
-    for obj in (flare,crown):
-        obj.rotation_euler.z=math.pi/8
-        for face in obj.data.polygons:face.use_smooth=False
-    cylinder('azimuth bearing',(0,0,226),(0,0,235),84,MACHINE,SLATE,32)
-    # Fork carries the tilted reflector from behind its center.
-    n,u=DISH_NORMAL,DISH_RIGHT
-    center=DISH_CENTER-n*45
-    base=Vector((center.x*.4,center.y*.4,250))
-    beam('dish mount base',base-u*92,base+u*92,120,30,MACHINE,SLATE_DARK)
-    for sign in (-1,1):
-        beam('dish mount fork',base+u*sign*64,center+u*sign*64,36,64,MACHINE,SLATE)
-    cylinder('elevation axle',center-u*86,center+u*86,18,STEEL,DARK,24)
-    for sign in (-1,1): cylinder('elevation hub',center+u*sign*82,center+u*sign*92,30,STEEL,ALLOY,24)
-
-
-def dish_z(r):
-    return 54*(r/300)**2
-
-
-def polar_panel(name,shape,offset=1,thickness=2,key=DISH,colour=PLATE,detail=False):
-    """A curved, closed plate; polygon coordinates are (radius, angle)."""
-    verts=[]
-    for dz in (offset,offset+thickness):
-        verts += [(r*math.cos(t),r*math.sin(t),dish_z(r)+dz) for r,t in shape]
-    n=len(shape)
-    # Inputs follow CCW order in the plane.
-    faces=[tuple(reversed(range(n))),tuple(range(n,n*2))]
-    faces += [(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]
-    return mesh(name,verts,faces,key,colour,detail)
-
-
-def sector(r0,r1,a,b,segments=8):
-    return [(r0,a)] + [(r1,a+(b-a)*i/segments) for i in range(segments+1)] + [(r0,b)] + [(r0,a+(b-a)*i/segments) for i in range(segments-1,0,-1)]
-
-
-def polar(r,a,z=0,side=0):
-    """Reflector-frame point at radius r and angle a, moved side units along the tangent."""
-    return Vector((r*math.cos(a)-side*math.sin(a),r*math.sin(a)+side*math.cos(a),z))
-
-
-def cone(name,z0,z1,r0,r1,key=STEEL,colour=DARK,sides=12):
-    """Tapered section on the reflector axis."""
-    verts=[(r*math.cos(i*math.tau/sides),r*math.sin(i*math.tau/sides),z) for z,r in ((z0,r0),(z1,r1)) for i in range(sides)]
-    faces=[tuple(reversed(range(sides))),tuple(range(sides,sides*2))]
-    faces += [(i,(i+1)%sides,(i+1)%sides+sides,i+sides) for i in range(sides)]
-    obj=mesh(name,verts,faces,key,colour)
-    obj['uv_projection']='cylinder'
-    for face in obj.data.polygons:face.use_smooth=len(face.vertices)==4
-    return obj
-
-
-def web(name,points,half,a,key=MACHINE,colour=SLATE_DARK):
-    """Triangular plate in the radial plane at angle a; points are (radius,z)."""
-    (r0,z0),(r1,z1),(r2,z2)=points
-    if (r1-r0)*(z2-z0)-(z1-z0)*(r2-r0)<0:points=list(reversed(points))
-    verts=[(r,side*half,z) for side in (-1,1) for r,z in points]
-    obj=mesh(name,verts,[(0,1,2),(5,4,3),(0,3,4,1),(1,4,5,2),(2,5,3,0)],key,colour)
-    obj.rotation_euler.z=a
-    return obj
-
-
-def ribbed_barrel(name,z0,z1,radius,ribs,key=STEEL,colour=DARK):
-    cylinder(name,(0,0,z0),(0,0,z1),radius,key,colour,10)
-    step=(z1-z0)/ribs
-    for i in range(ribs):
-        cylinder(name+' collar',(0,0,z0+step*(i+.2)),(0,0,z0+step*(i+.7)),radius+2.4,key,colour,8)
-
-
-def radial_arm(a):
-    """Slate arm from the hub to one fin, tapered and ridged so its two top faces catch the light apart."""
-    points=[(28,22,16),(132,dish_z(132)+13,28),(206,dish_z(206)+13,26),(297,dish_z(297)+10,18)]
-    for (r0,z0,w0),(r1,z1,w1) in zip(points,points[1:]):
-        verts=[(r,y,z+dz) for r,z,w in ((r0,z0,w0),(r1,z1,w1)) for y,dz in ((w/2,-5),(w/2,5-w*.12),(0,5),(-w/2,5-w*.12),(-w/2,-5))]
-        faces=[(4,3,2,1,0),(5,6,7,8,9)]+[(i,(i+1)%5,(i+1)%5+5,i+5) for i in range(5)]
-        mesh('radial arm',verts,faces,MACHINE,SLATE).rotation_euler.z=a
-    for r,z,width in points[1:3]:
-        beam('radial arm clamp',polar(r-5,a,z),polar(r+5,a,z),width+8,15,MACHINE,SLATE_DARK)
-
-
-def boom(a,side):
-    """Open lattice boom from a rim node to the apex collar, with its foot and service conduits."""
-    foot,top=polar(286,a,80),polar(38,a,APEX_Z)
-    along=top-foot;axis=along.normalized();tangent=polar(0,a,0,1)
-    normal=axis.cross(tangent)
-    corners=[tangent*s*BOOM_WIDTH/2+normal*t*BOOM_DEPTH/2 for s,t in ((-1,-1),(1,-1),(1,1),(-1,1))]
-    bays=round(along.length/BOOM_BAY)
-    def station(corner,i):
-        return foot+along*i/bays+corners[corner]
-    for corner in range(4):
-        beam('boom chord',station(corner,0),station(corner,bays),4,4,MACHINE,SLATE_DARK)
-    # Each face zigzags in the opposite phase to the face behind it, so looking
-    # through the open boom reads as the X bracing the references draw.
-    for i in range(bays):
-        for c0,c1 in ((0,1),(2,3),(1,2),(3,0)):
-            p,q=(c0,c1) if i%2==0 else (c1,c0)
-            # Open three-sided members, whose ends are buried in the chords.
-            cylinder('boom lacing',station(p,i),station(q,i+1),1.7,MACHINE,SLATE_DARK,3,True,caps=False)
-    beam('boom foot block',foot-axis*8,foot+axis*22,BOOM_WIDTH+8,BOOM_DEPTH+8,MACHINE,SLATE_DARK)
-    beam('boom head block',top-axis*22,top+axis*6,BOOM_WIDTH+4,BOOM_DEPTH+6,MACHINE,SLATE_DARK)
-    web('boom foot gusset',[(190,dish_z(190)+3),(294,dish_z(294)+3),(294,88)],BOOM_WIDTH/2+6,a)
-    o=box('boom foot saddle',(297,0,64),(24,42,26),MACHINE,SLATE);o.rotation_euler.z=a
-    # Two thin conduits leave the foot, stand off from the boom and rejoin it.
-    join=foot+along*.3+tangent*side*BOOM_WIDTH/2
-    for offset in (0,6):
-        points=[polar(258-offset,a,dish_z(258)+20,side*(12+offset)),polar(208-offset,a,88,side*(32+offset)),join+axis*offset]
-        for p,q in zip(points,points[1:]):
-            cylinder('boom conduit',p,q,1.5,STEEL,DARK,3,True)
-
-
-def feed():
-    """Hub spike and apex head: stepped, ribbed barrels on the reflector axis."""
-    cylinder('central feed socket',(0,0,0),(0,0,18),46,MACHINE,SLATE_DARK,24)
-    cone('feed collar',18,32,36,15,sides=16)
-    ribbed_barrel('hub spike barrel',32,112,8.5,6)
-    cylinder('hub spike band',(0,0,112),(0,0,118),12,STEEL,ALLOY,12)
-    cone('hub spike nose',118,146,10,4.5)
-    cylinder('hub spike tip',(0,0,146),(0,0,151),2.4,STEEL,ALLOY,8)
-    for i in range(8):
-        web('hub feed vane',[(58,7),(15,30),(10,60)],1.6,(i+.5)*math.tau/8,STEEL,DARK)
-    ring('apex collar',27,33,APEX_Z-4,8,MACHINE,SLATE,32)
-    for i in range(4):
-        a=(i+.5)*math.tau/4
-        beam('apex collar spoke',polar(14,a,APEX_Z),polar(30,a,APEX_Z),6,5,MACHINE,SLATE_DARK)
-    cylinder('apex drum',(0,0,APEX_Z-36),(0,0,APEX_Z+36),19,STEEL,DARK,16)
-    cone('apex shoulder',APEX_Z+36,APEX_Z+48,19,8,sides=16)
-    ribbed_barrel('apex spike barrel',APEX_Z+48,APEX_Z+84,6.5,4)
-    cone('apex spike',APEX_Z+84,APEX_Z+142,5.5,3.8,sides=10)
-    cone('apex spike tip',APEX_Z+142,APEX_Z+154,5,1.6,STEEL,ALLOY,8)
-    ribbed_barrel('apex tail barrel',APEX_Z-72,APEX_Z-36,11,3)
-    cone('apex tail nose',APEX_Z-84,APEX_Z-72,5,11)
-    for i in range(3):
-        web('apex tail vane',[(4,APEX_Z-66),(13,APEX_Z-82),(3,APEX_Z-125)],1.6,i*math.tau/3+.4,STEEL,DARK)
-
-
-def on_dish(parts):
-    """Moves parts modelled in the reflector's own frame onto it."""
-    n,u=DISH_NORMAL,DISH_RIGHT
-    v=n.cross(u)
-    rot=Matrix(((u.x,v.x,n.x),(u.y,v.y,n.y),(u.z,v.z,n.z))).to_4x4()
-    frame=Matrix.Translation(DISH_CENTER) @ rot @ Matrix.Rotation(DISH_SPIN,4,'Z')
-    bpy.context.view_layer.update()
-    for obj in parts:
-        obj.matrix_world=frame @ obj.matrix_world
-        obj['hpg_part']='reflector'
-        if obj.get('uv_projection') != 'cylinder':
-            obj['uv_projection']='planar'
-
-
-def reflector():
-    start=len(shared.objects)
-    # Keep the circular silhouette fine, with eight radial steps across the
-    # shallow bowl (maximum chord error 0.22 units). This leaves the vertex
-    # budget for hard architectural edges rather than invisible subdivisions.
-    verts=[];faces=[];sides=96;rings=8
-    for offset in (0,-5):
-        verts.append((0,0,offset))
-        for ring_index in range(1,rings+1):
-            r=ring_index*300/rings
-            verts.extend((r*math.cos(i*math.tau/sides),r*math.sin(i*math.tau/sides),dish_z(r)+offset) for i in range(sides))
-    layer=1+rings*sides
-    front=[(0,1+i,1+(i+1)%sides) for i in range(sides)]
-    for ring_index in range(rings-1):
-        a=1+ring_index*sides;b=a+sides
-        front.extend((a+i,b+i,b+(i+1)%sides,a+(i+1)%sides) for i in range(sides))
-    faces.extend(front);faces.extend(tuple(layer+i for i in reversed(f)) for f in front)
-    rim=1+(rings-1)*sides
-    faces.extend((rim+i,layer+rim+i,layer+rim+(i+1)%sides,rim+(i+1)%sides) for i in range(sides))
-    obj=mesh('backed parabolic reflector',verts,faces,DISH,BACKING)
-    for face in obj.data.polygons:face.use_smooth=True
-    for i in range(16):
-        a,b=i*math.tau/16+.012,(i+1)*math.tau/16-.012
-        # Repeated shield plates have notched inner shoulders and broken outer edges.
-        shape=[(209,a),(282,a),(291,a+.018),(291,b-.018),(282,b),(209,b),(209,b-.055),(224,b-.055),(224,a+.055),(209,a+.055)]
-        polar_panel('outer reflector shield',shape,1,2,colour=PLATE if i%2 else PLATE_ALT)
-        polar_panel('inner reflector tile',sector(86,172,a+.012,b-.012,3),1,2)
-        # T-shaped etched detail makes the face read as the supplied industrial pattern.
-        mid=(a+b)/2
-        polar_panel('outer stepped track',[(236,a+.025),(247,a+.025),(247,mid-.035),(277,mid-.035),(277,mid+.035),(247,mid+.035),(247,b-.025),(236,b-.025)],2.8,4.6,DISH,PLATE_LOW)
-        o=polar_panel('raised stepped armour',[(241,a+.035),(244,a+.035),(244,mid-.047),(281,mid-.047),(281,mid+.047),(244,mid+.047),(244,b-.035),(241,b-.035)],7.5,2,DISH,PLATE_ALT,True)
-        for face in o.data.polygons:face.use_smooth=False
-    for r,w,h,z,sides in ((56,7,7,4,48),(80,3,4,4,48),(112,3,3,2.5,64),(140,3,3,2.5,64),(180,4,7,4,96),(199,4,7,4,96)):
-        ring('concentric reflector rail',r-w/2,r+w/2,z,h,DISH,PLATE_LOW if r in (112,140,180,199) else PLATE_ALT,sides,curve=True)
-    ring('reflector rim',295,303,-10,19,DISH,PLATE_ALT,96,curve=True)
-    for i in range(8):
-        a=i*math.tau/8
-        radial_arm(a)
-        for r0,r1 in ((57,177),(202,296)):
-            polar_panel('radial rear stiffener',sector(r0,r1,a-.023,a+.023,1),-16,8,MACHINE,SLATE_DARK)
-        # Eight alternating arrowhead fins, widest near the rim, with a dark ribbed inset.
-        # The four short ones sit on the boom nodes.
-        length,wide,tip=(100,27,15) if i%2==0 else (46,21,13)
-        end=295+length
-        outline=[(295,-12),(318,-wide),(end-8,-tip),(end,-tip+6),(end,tip-6),(end-8,tip),(318,wide),(295,12)]
-        o=prism('reflector perimeter fin',outline,51,57,MACHINE,SLATE);o.rotation_euler.z=a
-        inset=[(310,-8),(320,-wide+5),(end-11,-tip+4.5),(end-5,-tip+8),(end-5,tip-8),(end-11,tip-4.5),(320,wide-5),(310,8)]
-        o=prism('fin inset',inset,57,58,MACHINE,SLATE_DARK);o.rotation_euler.z=a
-        for y in (-8,-4,0,4,8) if i%2==0 else (-5,0,5):
-            o=mesh('fin longitudinal rib',[(324,y-.6,58.2),(end-12,y-.6,58.2),(end-12,y+.6,58.2),(324,y+.6,58.2)],[(0,1,2,3)],MACHINE,SLATE,True)
-            o.rotation_euler.z=a
-        o=box('fin mounting saddle',(299,0,55),(17,31,10),MACHINE,SLATE);o.rotation_euler.z=a
-        if i%2:boom(a,1 if i in (3,5) else -1)
-    feed()
-    cone('rear hub housing',-62,-1,72,110,MACHINE,SLATE_DARK,24)
-    on_dish(shared.objects[start:])
-
-
-def preview_materials():
-    """Use the shared Material Maker preview and export the same authored UVs."""
-    bpy.context.view_layer.update()
-    for obj in shared.objects:
-        shared.project_uvs(obj)
-        # The default 18-unit repeat reads as a lattice across these long spans.
-        if obj['board_material'] in (CONCRETE, DISH):
-            for corner in obj.data.uv_layers.active.data:
-                corner.uv *= 18/CONCRETE_REPEAT
-
-
-def studio():
-    scene=bpy.context.scene
-    scene.render.engine='CYCLES';scene.cycles.samples=24;scene.cycles.use_denoising=True
-    scene.render.resolution_x=1600;scene.render.resolution_y=1000;scene.render.resolution_percentage=100
-    scene.render.image_settings.file_format='PNG'
-    scene.view_settings.view_transform='AgX';scene.view_settings.exposure=-.5
-    world=bpy.data.worlds.new('HPG studio');world.use_nodes=True;world.node_tree.nodes['Background'].inputs[0].default_value=(.18,.21,.25,1);world.node_tree.nodes['Background'].inputs[1].default_value=.35;scene.world=world
-    for name,pos,power,size in [('key',(-500,-850,1300),22000000,850),('fill',(700,-100,800),13000000,700),('rim',(0,700,1000),25000000,600)]:
-        data=bpy.data.lights.new('HPG '+name,'AREA');data.energy=power;data.shape='DISK';data.size=size
-        o=bpy.data.objects.new('HPG '+name,data);scene.collection.objects.link(o);o.location=pos;o.rotation_euler=(Vector((0,0,140))-o.location).to_track_quat('-Z','Y').to_euler()
-    data=bpy.data.cameras.new('HPG review camera');data.type='ORTHO';data.clip_end=10000
-    camera=bpy.data.objects.new('HPG review camera',data);scene.collection.objects.link(camera);scene.camera=camera
-    camera.location=(-1500,-1300,1150);data.ortho_scale=1600
-    camera.rotation_euler=(Vector((-35,0,220))-camera.location).to_track_quat('-Z','Y').to_euler()
-    # A presentation surface, never included in exported geometry or helper volumes.
-    ground=mesh('Review ground',[(-3000,-3000,-1),(3000,-3000,-1),(3000,3000,-1),(-3000,3000,-1)],[(0,1,2,3)],FLAT,(.12,.15,.18))
-    shared.objects.remove(ground)
-    ground['review_only']=True
-    # Real model-unit hex grid for judging scale, not a decorative mesh in the asset.
-    edges=set()
-    for col in range(-12,13):
-        for row in range(-7,8):
-            cx=col*62.34375;cy=row*72+(col%2)*36
-            pts=[(cx+41.5625*math.cos(k*math.tau/6),cy+36*math.sin(k*math.tau/6)/math.sin(math.pi/3),-.6) for k in range(6)]
-            for a,b in zip(pts,pts[1:]+pts[:1]):
-                pair=tuple(sorted((tuple(round(v,3) for v in a),tuple(round(v,3) for v in b))))
-                if pair not in edges:
-                    edges.add(pair)
-    verts=[];faces=[]
-    for a,b in edges:
-        av,bv=Vector(a),Vector(b);normal=Vector((-(bv-av).y,(bv-av).x,0)).normalized()*.24
-        start=len(verts);verts += [av+normal,av-normal,bv-normal,bv+normal];faces.append(tuple(start+i for i in range(4)))
-    grid=mesh('Review hex grid',verts,faces,FLAT,(.29,.35,.38));shared.objects.remove(grid);grid['review_only']=True
-
-
-def reference_setup():
-    """Register the supplied raster to the real hex lattice, correcting its joined seam."""
-    path=HERE/'references/hpg-joined-map.png'
-    img=bpy.data.images.load(str(path),check_existing=True)
-    img.pack()
-    correction=bpy.data.images.load(str(HERE/'references/hpg-right-outline.png'),check_existing=True)
-    correction.pack()
-    guide=bpy.data.objects.new('Right end green-base red-roof reference',None)
-    bpy.context.scene.collection.objects.link(guide);guide.empty_display_type='IMAGE';guide.data=correction
-    guide.empty_display_size=294*62.34375/77
-    guide.scale.y=(72/89)/(62.34375/77)
-    guide.location=(reference_hex(23,17)[0]+(147-133.5)*62.34375/77,(233.5-202.5)*72/89,-3)
-    guide.hide_render=True;guide.hide_set(True)
-    sx,sy=62.34375/93.5,72/108
-    material=bpy.data.materials.new('Calibrated HPG reference');material.use_nodes=True
-    nodes=material.node_tree.nodes;nodes.clear()
-    tex=nodes.new('ShaderNodeTexImage');tex.image=img
-    shader=nodes.new('ShaderNodeEmission');shader.inputs['Strength'].default_value=1
-    output=nodes.new('ShaderNodeOutputMaterial')
-    material.node_tree.links.new(tex.outputs['Color'],shader.inputs['Color'])
-    material.node_tree.links.new(shader.outputs[0],output.inputs['Surface'])
-    for name,top,bottom,origin_x in [('upper',0,474,972.5),('lower',474,1020,969.25)]:
-        x0,x1=-origin_x*sx,(1737-origin_x)*sx
-        y0,y1=(420-bottom)*sy,(420-top)*sy
-        o=mesh('Reference '+name,[(x0,y0,-2),(x1,y0,-2),(x1,y1,-2),(x0,y1,-2)],[(0,1,2,3)],FLAT,(1,1,1))
-        shared.objects.remove(o);o.data.materials.clear();o.data.materials.append(material)
-        uv=o.data.uv_layers.new(name='Reference pixels')
-        coords=[(0,1-bottom/1020),(1,1-bottom/1020),(1,1-top/1020),(0,1-top/1020)]
-        for loop in o.data.loops: uv.data[loop.index].uv=coords[loop.vertex_index]
-        o['reference_layer']=True;o['reference_units_per_pixel']=(sx,sy);o.hide_render=True
-
-    def ink(name,colour):
-        mat=bpy.data.materials.new(name);mat.diffuse_color=(*colour,1);mat.use_nodes=True
-        n=mat.node_tree.nodes;n.clear();em=n.new('ShaderNodeEmission');em.inputs[0].default_value=(*colour,1)
-        out=n.new('ShaderNodeOutputMaterial');mat.node_tree.links.new(em.outputs[0],out.inputs['Surface'])
-        return mat
-    mark_mat=ink('Reference landmark red',(1,.08,.025))
-    height_mats={18:ink('One-level footprint',(.05,.8,1)),36:ink('Two-level footprint',(1,.72,.04)),54:ink('Three-level footprint',(.9,.06,.8))}
-    taper_base_mat=ink('Traced green base',(.32,1,.04))
-    taper_roof_mat=ink('Traced red upper outline',(1,.035,.015))
-
-    def outline(name,points,mat,width=.7,kind='reference_marker'):
-        verts=[];faces=[]
-        for a,b in zip(points,points[1:]+points[:1]):
-            p,q=Vector((*a,300)),Vector((*b,300));d=q-p
-            if d.length<.001:continue
-            normal=Vector((-d.y,d.x,0)).normalized()*width/2
-            offset=len(verts);verts.extend((p+normal,p-normal,q-normal,q+normal));faces.append(tuple(offset+i for i in range(4)))
-        obj=mesh(name,verts,faces,FLAT,(1,1,1));shared.objects.remove(obj)
-        obj.data.materials.clear();obj.data.materials.append(mat);obj[kind]=True;obj.hide_render=True
-
-    landmarks=[(c,r) for c in (10,12,14) for r in (14,19)]+[(7,17),(17,17),(21,16),(23,15)]
-    for c,r in landmarks:
-        x,y=reference_hex(c,r);label='%02d%02d'%(c,r if r<=17 else r-17)
-        outline('Hex '+label+' alignment ring',[(x+36*math.cos(i*math.tau/64),y+36*math.sin(i*math.tau/64)) for i in range(64)],mark_mat)
-        outline('Hex '+label+' center',[(x-5,y),(x+5,y)],mark_mat,1)
-        outline('Hex '+label+' center',[(x,y-5),(x,y+5)],mark_mat,1)
-        data=bpy.data.curves.new('Source hex '+label,'FONT');data.body=label;data.size=11
-        obj=bpy.data.objects.new('Source hex '+label,data);bpy.context.scene.collection.objects.link(obj)
-        obj.location=(x+7,y+8,301);obj.data.materials.append(mark_mat);obj['reference_marker']=True;obj.hide_render=True
-    for obj in shared.volumes:
-        top=max(v.co.z for v in obj.data.vertices)
-        for face in obj.data.polygons:
-            if all(abs(obj.data.vertices[i].co.z-top)<.001 for i in face.vertices):
-                points=[obj.matrix_world @ obj.data.vertices[i].co for i in face.vertices]
-                mat=taper_roof_mat if obj.get('reference_tapered') else height_mats[round(top)]
-                outline('Volume outline '+obj.name,[(p.x,p.y) for p in points],mat,1,'reference_outline')
-            elif obj.get('reference_tapered') and all(abs(obj.data.vertices[i].co.z)<.001 for i in face.vertices):
-                points=[obj.matrix_world @ obj.data.vertices[i].co for i in face.vertices]
-                outline('Base outline '+obj.name,[(p.x,p.y) for p in points],taper_base_mat,1,'reference_outline')
-
-
-def view(name='hero',iteration='01'):
-    scene=bpy.context.scene
-    positions={'hero':(-1500,-1300,1150),'nose':(-1700,-350,950),'side':(0,-2000,620),'rear':(900,1600,1000),'plan':(0,0,2200),'registration':(0,0,2200),'overlay':(0,0,2200),'operations':(1000,-800,850),'sensors':(700,-650,650),'base':(-1500,-900,900)}
-    camera=scene.camera;camera.location=positions[name]
-    target=Vector((-35,0,220 if name!='plan' else 0))
-    camera.rotation_euler=(target-camera.location).to_track_quat('-Z','Y').to_euler()
-    camera.data.ortho_scale=1600
-    if name=='operations':
-        camera.rotation_euler=(Vector((280,-35,40))-camera.location).to_track_quat('-Z','Y').to_euler()
-        camera.data.ortho_scale=630
-    if name=='sensors':
-        camera.rotation_euler=(Vector((310,110,38))-camera.location).to_track_quat('-Z','Y').to_euler()
-        camera.data.ortho_scale=370
-    if name=='base':
-        camera.rotation_euler=(Vector((-330,0,45))-camera.location).to_track_quat('-Z','Y').to_euler()
-        camera.data.ortho_scale=930
-    if name=='plan':
-        camera.location=(-35,0,2200);camera.rotation_euler=(0,0,0);camera.data.ortho_scale=1450
-    if name in ('registration','overlay'):
-        camera.location=(-60,-60,2200);camera.rotation_euler=(0,0,0);camera.data.ortho_scale=1250
-    scene.render.filepath=str(shared.SOURCE/f'hpg-{iteration}-{name}.png')
-    hidden=[];states={obj:obj.hide_render for obj in scene.objects}
-    if name in ('plan','base'):
-        hidden=[o for o in shared.objects if o.get('hpg_part')=='reflector']
-        for obj in hidden: obj.hide_render=True
-    if name in ('registration','overlay'):
-        for obj in scene.objects:
-            if obj.type not in ('MESH','FONT'):continue
-            obj.hide_render=not (obj.get('reference_layer') or obj.get('reference_marker') or obj.name=='Review hex grid'
-                                or name=='overlay' and obj.get('reference_outline'))
-    try: bpy.ops.render.render(write_still=True)
-    finally:
-        for obj,value in states.items(): obj.hide_render=value
-    return scene.render.filepath
-
-
-def export():
-    """Write the building with its near level; authored_far.py, run after this, adds the distant ones."""
-    bpy.context.view_layer.update()
-    near=shared.export_model(shared.objects,NAME+'-lod0')
-    helpers=shared.export_model(shared.volumes,NAME,helper=True)
-    stats=shared.size(near)
-    shared.write_glb(shared.DEST/(NAME+'.glb'),levels={0:near},groups={'building_volumes':helpers})
-    path=shared.SOURCE/(NAME+'.blend')
-    # Save the live workspace too, so the visible Blender document is the HPG
-    # being edited. Other user scenes remain in that workspace, untouched.
-    bpy.ops.wm.save_as_mainfile(filepath=str(path),compress=True,check_existing=False)
-    return {**stats,'volumes':len(shared.volumes),'bytes':(shared.DEST/(NAME+'.glb')).stat().st_size}
-
-
-def build():
-    if bpy.context.object and bpy.context.object.mode!='OBJECT': bpy.ops.object.mode_set(mode='OBJECT')
-    old=bpy.data.scenes.get(SCENE)
-    scene=bpy.data.scenes.new(SCENE+'.new' if old else SCENE)
-    bpy.context.window.scene=scene
-    if old:
-        # Only this generated scene is replaced; user scenes and their objects remain untouched.
-        for obj in list(old.objects):
-            if len(obj.users_scene)==1: bpy.data.objects.remove(obj,do_unlink=True)
-        bpy.data.scenes.remove(old);scene.name=SCENE
-    shared.objects=[];shared.volumes=[];shared.materials={};shared.role=''
-    main_wing();rear_wing();pedestal();reflector()
-    preview_materials();studio();bpy.context.view_layer.update();reference_setup()
-    return {'objects':len(shared.objects),'volumes':len(shared.volumes)}
-
-
-if __name__=='__main__':
-    build();export();view()
+        j = (i+1) % n
+        faces += [(i, j, n+j), (i, n+j, n+i)]
+    return [(*q, 0.) for q in outline]+[(*q, height) for q in outline], faces
+
+
+# -- What the halls share -----------------------------------------------------------------------------------------
+
+def on_wall(p, a, b, z0, z1, lean=0.):
+    """A frame on a wall seen from outside (x along it from a to b, y inwards, z up its slope), and the wall's length."""
+    a, b = np.array([*a, 0.]), np.array([*b, 0.])
+    x = unit(b-a)
+    foot = a+np.array([x[1], -x[0], 0.])*lean+(0, 0, z0)
+    z = unit(a+(0, 0, z1)-foot)
+    return p.within(frame(foot, x, np.cross(z, x), z)), float(np.linalg.norm(b-a))
+
+
+def dress(p, outline, z0, z1, lean, only=None, pitch=30., pier=DECK):
+    """What stands on a hall's walls: a foot, piers and between them sunken fields, louvres or gates; windows over 40 units."""
+    h = z1-z0
+    for i in only if only is not None else range(len(outline)):
+        wall, length = on_wall(p, outline[i], outline[(i+1) % len(outline)], z0, z1, lean)
+        with wall:
+            p.box(DIM, -.8, length+.8, -1.6, .5, 0, 5, omit='bk')
+            if length < 14:
+                continue
+            m = max(1, round(length/pitch))
+            w = length/m
+            for k in range(m+1):
+                x = min(max(k*w, 2.6), length-2.6)
+                p.box(pier, x-2.3, x+2.3, -3.0, .5, 0, h*.9, omit='bk')
+            for k in range(m):
+                x0, x1, kind = k*w+5, k*w+w-5, (i*7+k*3) % 5
+                if x1-x0 >= 7:
+                    bay(p, x0, x1, h, kind)
+
+
+def bay(p, x0, x1, h, kind):
+    """The field between two piers of a wall h high."""
+    middle = (x0+x1)/2
+    if h > 40:  # The upper storey's windows, some of them lit at night.
+        p.box(tint(STEEL, .13, .14, .155), x0, x1, -.7, .5, h*.56, h*.80, omit='bkt')
+        panes = max(2, min(4, round((x1-x0)/6)))
+        g = (x1-x0)/panes
+        for j in range(1, panes):
+            p.box(GREY, x0+g*j-.6, x0+g*j+.6, -1.5, .5, h*.56, h*.80, omit='bkt')
+        if kind in (0, 3):
+            p.quad(WARM if kind else TEAL, [(x0+.8, -.78, h*.60), (x0+g-.8, -.78, h*.60), (x0+g-.8, -.78, h*.76), (x0+.8, -.78, h*.76)])
+        p.box(DECK, x0-1, x1+1, -2., .5, h*.50, h*.535, omit='bk')
+        low, high = .12*h, min(.44*h, .12*h+17)
+    else:
+        low, high = .24*h, .74*h
+    if kind == 1:  # A gate.
+        p.box(BLACK, middle-6, middle+6, -.9, .5, 2, high, omit='bk')
+        p.box(GREY, middle-7.2, middle+7.2, -2.2, .5, high, high+1.8, omit='bk')
+        for j in range(3):
+            p.box(STEEL, middle-5.4, middle+5.4, -1.5, .5, 2+j*(high-2)/3, 2+(j+.7)*(high-2)/3, omit='bklr')
+    elif kind in (2, 4):  # Louvres.
+        p.box(DIM, x0, x1, -.8, .5, low, high, omit='bkt')
+        for j in range(4):
+            z = low+(high-low)*(j+.3)/4
+            p.box(GREY, x0+1, x1-1, -1.7, .5, z, z+(high-low)*.1, omit='bklr')
+    else:
+        p.box(tint(WALL, .94, .95, .94), x0, x1, -1.1, .5, low, high, omit='bk')
+
+
+def steps(p, outline, z, bands):
+    """Stepped kerbs round a roof: (inset, width, height over z, finish) each."""
+    for off, w, h, look in bands:
+        p.kerb(look, inset(outline, off) if off else outline, z-3, z+h, w, .8, depth=h+3)
+
+
+def battlements(p, a, b, z0, z1, pitch=13., size=5., first=6., look=GREY):
+    """The short piers that stand outside a deck's edge."""
+    wall, length = on_wall(p, a, b, 0, 1)
+    x = first
+    with wall:
+        while x < length-3:
+            p.box(look, x-size/2, x+size/2, -size-1.2, .5, z0, z1, omit='bk')
+            x += pitch
+
+
+def fan_box(p, x, y, z, w=10., h=3.2, look=PALE):
+    p.box(look, x-w/2, x+w/2, y-w/2, y+w/2, z, z+h, .7)
+    e = w*.36
+    p.quad(GRILLE, [(x-e, y-e, z+h+.15), (x+e, y-e, z+h+.15), (x+e, y+e, z+h+.15), (x-e, y+e, z+h+.15)])
+
+
+def lines(p, look, spans, z, w=.7):
+    """Joints and markings on a deck."""
+    for a, b in spans:
+        a, b = np.array([*a, z+.12]), np.array([*b, z+.12])
+        side = np.cross((0, 0, w/2), unit(b-a))
+        p.quad(look, [a-side, b-side, b+side, a+side])
+
+
+def pipe(p, look, path, r, sides=8, bend=6):
+    p.tube(look, bent(path, bend), r, sides)
+
+
+# -- West hall, its side decks and round towers --------------------------------------------------------------------
+
+def gun(p, x, y, z):
+    """A long gun in its armoured sleeve, looking west."""
+    with p.at(x, y, z):
+        p.box(CONC, -2, 34, -7.2, 7.2, 0, 11, 2)
+        p.box(DIM, -1, 33, -3.8, 3.8, 10.6, 12.6, .6)
+        for k in (6, 14, 22, 30):
+            p.box(DECK, k-1, k+1, -7.8, 7.8, 0, 11.6)
+        p.box(PALE, -21, -2, -6, 6, 1, 10, 1.5)
+        p.box(DIM, -8, -5, -6.7, 6.7, 0, 10.7, .4)
+        p.tube(BLACK, [(-20, 0, 6), (-62, 0, 6)], 2.7, 9)
+        p.tube(SOOT, [(-20, 0, 6), (-37, 0, 6)], 3.9, 9)
+        p.tube(SOOT, [(-57, 0, 6), (-65, 0, 6)], 3.7, 9)
+
+
+def west_hall(p):
+    p.batter(WALL, HALL, 0, 54, 5, BROWN)
+    dress(p, HALL, 0, 54, 5, only=(0, 1, 9, 10, 11), pitch=33)
+    dress(p, HALL, 17, 54, 5*37/54, only=(2, 3, 4, 7, 8), pitch=52)  # Above the side decks.
+    steps(p, HALL, 54, ((0, 9, 2.6, CONC), (9.6, 2.2, 1.4, DIM)))
+    # The pale deck between the sunken court and the dish, with a trench along either side.
+    pale = tint(CONC, .80, .815, .80)
+    p.slab(pale, [(-520, -92), (-60, -92), (-60, 92), (-520, 92), (-523, 88), (-523, -88)], 54, 55.0, .7)
+    for s in (1, -1):
+        p.slab(pale, mirrored([(-567, 79), (-526, 79), (-526, 94), (-517, 94), (-517, 115), (-513, 115)], s), 54, 55.0, .7)
+        p.slab(tint(CONC, .56, .58, .58), mirrored([(-519, 92), (-514, 92), (-514, 117), (-519, 117)], s), 54, 56.4, .5)
+        low, high = sorted((s*92, s*116))
+        for x in (-470, -425, -300, -200):
+            p.box(DIM, x-1.5, x+1.5, low, high, 54, 55.2)
+        with p.at(-542, s*59, 54):  # A pale machine plate in the court with its slatted hoist.
+            p.box(PALE, -15, 15, -20, 20, 0, 1.6, .7)
+            p.box(GREY, -10, 3, 4, 16, 1.5, 6.5, 1)
+            for k in range(6):
+                p.box(BLACK, -9.4+2.1*k, -8.3+2.1*k, 4.6, 15.4, 6.3, 7.1)
+            p.box(GREY, -7, -1, -15, 0, 1.5, 9.5, .8)
+            p.tube(STEEL, [(-4, -12, 9.5), (-4, 10, 14.5)], 1.3, 6)
+            p.box(LIGHT, 8, 11, 10, 14, 1.5, 4)
+        a, b = ((-628, -24), (-582, -65.5)) if s < 0 else ((-582, 65.5), (-628, 24))
+        wall, length = on_wall(p, a, b, 0, 54)
+        with wall:  # Exhausts on the nose's slanting wall.
+            middle = length/2
+            p.box(tint(STEEL, .24, .25, .265), middle-20, middle+20, -13, 3, 3, 50, 3)
+            for x in (middle-12, middle, middle+12):
+                p.box(BLACK, x-4.6, x+4.6, -14.2, -10, 30, 46, .8)
+                p.box(PALE, x-4.2, x+4.2, -11, -4, 49.6, 51.4, .5)
+                for j in range(4):
+                    p.box(GREY, x-4, x+4, -15, -13, 31.5+3.6*j, 33.2+3.6*j)
+    lines(p, DIM, [((-590, -52), (-590, 52)), ((-598, -30), (-598, 30)), ((-566, -36), (-566, 36)), ((-612, -10), (-528, -10)),
+                   ((-612, 6), (-528, 6))], 54.05)
+    lines(p, tint(STEEL, .42, .45, .48), [((-606, -22), (-606, 22)), ((-606, -22), (-560, -22)), ((-606, 19), (-575, 19))], 54.05, .9)
+    gun(p, -503, 7, 55.0)
+    gun(p, -503, -14, 55.0)
+    with p.at(-485, -56, 55.0):
+        p.prism(DIM, cut(-21, 21, -19, 19, 5), 0, 6, 2, smooth=False)
+        p.prism(PALE, cut(-15.5, 15.5, -13.5, 13.5, 3), 6, 7.4, .8, smooth=False)
+        p.box(CONC, -10, 10, -8, 8, 7.3, 8.2, .4)
+    with p.at(-487, 28, 55.0):
+        p.box(PALE, -13, 13, -9, 9, 0, 1.8, .6)
+        p.box(DECK, -9, 9, -6, 6, 1.7, 2.4)
+    # Machines on the roof under the dish: air handlers, ducts and cable runs to the bearing, clear of the hexes' middles.
+    for x, y in ((-120, 68), (-300, -70), (-108, -70), (-80, -70)):
+        fan_box(p, x, y, 55.0, 15, 6)
+    for s in (1, -1):
+        pipe(p, GREY, [(-470, s*84, 58), (-262, s*84, 58), (-236, s*46, 58), (-226, s*32-26, 58)], 2.1)
+        pipe(p, BRONZE, [(-470, s*79, 57.4), (-268, s*79, 57.4), (-240, s*42, 57.4), (-228, s*28-26, 57.4)], 1.5, 6)
+    for s, deck in ((1, NORTH_DECK), (-1, SOUTH_DECK)):
+        side_deck(p, s, deck)
+    for s, tower in ((1, NORTH_TOWER), (-1, SOUTH_TOWER)):
+        round_tower(p, s, tower)
+
+
+def side_deck(p, s, deck):
+    """The deck a level up along one side of the hall: panelled floor, low parapet, battlements, tanks at the hall's wall."""
+    p.batter(WALL, deck, 0, 18, 2, DECK)
+    for a, b in zip(deck, deck[1:]+deck[:1]):
+        if max(abs(a[1]), abs(b[1])) < 123 or a[0] == b[0] == -95:
+            continue  # The hall stands there.
+        wall, length = on_wall(p, a, b, 0, 18)
+        with wall:
+            p.box(CONC, -.2, length+.2, -1, 4.2, 17, 22, .9)
+            p.box(DIM, -.6, length+.6, -2.8, .5, 0, 4, omit='bk')
+            p.box(DECK, 0, length, -1.8, .5, 11.5, 13.4, omit='bk')
+        if length > 40:
+            battlements(p, a, b, 9, 20.5)
+    far = 168 if s > 0 else 172
+    lines(p, tint(CONC, .36, .375, .38), [((x, s*126), (x, s*far)) for x in range(-545, -100, 42)]
+          + [((-572, s*150), (-100, s*150)), ((-572, s*163), (-100, s*163))], 18.05)
+    for x, length in ((-484, 30), (-150, 34)):
+        with p.at(x, s*138, 18):
+            p.tube(BLACK, [(-length/2-2, 0, 5.4), (length/2+2, 0, 5.4)], 4.4, 8)
+            for k in (-length/2+4, length/2-4):
+                p.box(GREY, k-1.4, k+1.4, -5, 5, 0, 6)
+    with p.at(-546, s*110, 18, turn=s*28):
+        p.box(LIGHT, -9, 9, -3, 3, 0, 5, .8)
+        p.box(tint(STEEL, .42, .10, .08), -5, 2, -2.4, 2.4, 5, 6.6)
+        p.box(BLACK, 10, 15, -2.6, 2.6, 0, 4.4, .6)
+    for x in (-486, -180):
+        y0, y1 = sorted((s*126, s*131))
+        p.box(BLACK, x-5, x+5, y0, y1, 28, 37, .6)
+        lamp = [(x-4, s*131.2, 29), (x+4, s*131.2, 29), (x+4, s*131.2, 36), (x-4, s*131.2, 36)]
+        p.quad(TEAL, lamp if s < 0 else lamp[::-1])
+    fan_box(p, -545, s*148, 18, 12, 5)
+    fan_box(p, -250, s*150, 18, 14, 5)
+
+
+def round_tower(p, s, tower):
+    p.batter(WALL, tower, 0, 36, 2.5, CONC)
+    p.kerb(DECK, tower, 33, 39, 6.5, 1.4, depth=3)
+    for t in np.linspace(.2, math.pi-.2, 8):
+        with p.at(-440, s*181, 0, turn=math.degrees(s*t)):
+            p.box(DECK, 33, 38, -2.4, 2.4, 0, 34, omit='bl')
+    with p.at(-440, s*181, 36, turn=200*s):  # Its turret.
+        p.lathe(PALE, [(25, 0), (25, 1.3), (24, 2)], 20)
+        p.lathe(DIM, [(14, 2), (14, 4), (12.5, 5)], 14)
+        p.box(STEEL, -9, 7, -5, 5, 5, 13, 1.6)
+        p.box(BLACK, -14, -7, -7.5, 7.5, 8, 15, 1.2, omit='')
+        p.box(GREY, 5, 12, -3, 3, 5, 9, .8)
+        for y in (-3, 3):
+            p.tube(SOOT, [(-13, y, 12), (-25, y, 14.5)], 1.4, 7)
+    y0, y1 = sorted((s*130, s*158))
+    for x in (-462, -450, -430, -418):
+        p.box(DIM, x-1, x+1, y0, y1, 36, 36.8)
+
+
+# -- The high dark block under the dish's raised side ------------------------------------------------------------------
+
+def dark_block(p):
+    wall, cap, grey = tint(WALL, .86, .87, .865), tint(CONC, .58, .59, .595), tint(CONC, .62, .63, .635)
+    p.batter(wall, DARK, 0, 90, 3, tint(BROWN, .66, .655, .605))
+    dress(p, DARK, 0, 90, 3, only=(1, 2, 3, 4, 6, 7, 8, 9), pitch=33, pier=PIER)
+    dress(p, DARK, 34, 90, 3*56/90, only=(5,), pitch=33, pier=PIER)  # Above the east hall.
+    steps(p, DARK, 90, ((0, 7, 2.4, grey), (7.6, 2, 1, BLACK)))
+    p.slab(cap, [(-48, 33), (36, 33), (36, 92), (30, 95), (-48, 95)], 88, 96, 2.6)
+    p.slab(cap, [(-48, -92), (30, -92), (36, -88), (36, -36), (-48, -36)], 88, 96, 2.6)
+    for s in (1, -1):
+        y0, y1 = sorted((s*42, s*86))
+        p.box(grey, 10, 30, y0, y1, 95.6, 98, .8)
+        p.box(LIGHT, 24.5, 27, y0+3, y1-3, 97.8, 99, .4)
+        for k in range(6):
+            p.box(BLACK, -42+7*k, -38+7*k, y0+2, y1-2, 95.6, 97.2)
+    # The plant in the court between the ridges.
+    p.box(grey, 12, 28, -24, -4, 89, 93, .8)
+    p.box(STEEL, 15, 25, -21, -7, 93, 97, .8)
+    p.box(grey, 40, 60, -29, -4, 89, 95, 1)
+    p.box(BLACK, 45, 56, -20, -10, 95, 98, .8)
+    p.box(LIGHT, 47, 54, -18, -12, 98, 98.8)
+    p.box(grey, 48, 62, 8, 28, 89, 94, 1)
+    fan_box(p, 55, 18, 94, 9, 2, GREY)
+    pipe(p, GREY, [(-10, 20, 92), (30, 20, 92), (44, 2, 92), (44, -30, 92)], 1.8)
+    for y in (-26, 18):
+        p.box(TEAL, 66.6, 68.6, y-4, y+4, 60, 68, omit='l')
+    # The dark cleft to the east hall, and the row of slabs over its edge.
+    p.box(SOOT, 68.5, 99, -34, 34, 36, 36.5)
+    for y in (26, 12, -2, -16, -30):
+        p.box(tint(CONC, .52, .535, .545), 97, 133, y-5, y+5, 36, 45, 1.4)
+        p.box(PALE, 100, 131, y-3.8, y+3.8, 44.6, 45.6)
+        p.box(BLACK, 94.6, 98, y-4, y+4, 37.5, 43.5, omit='br')
+
+
+# -- East hall ---------------------------------------------------------------------------------------------------------
+
+def east_hall(p):
+    p.batter(WALL, EAST, 0, 36, 4.5, BROWN)
+    dress(p, EAST, 0, 36, 4.5, only=range(2, 12))
+    steps(p, EAST, 36, ((0, 6.4, 1.0, DECK), (6.8, 6.2, 3.4, PALE), (13.0, 1.6, .2, DIM), (14.6, 5.8, 2.2, tint(CONC, .66, .68, .68))))
+    lines(p, DIM, [((386, -75), (386, -34)), ((386, 40), (386, 69)), ((336, 8), (336, 38)), ((365, -22), (426, -22)), ((412, -22), (412, 24)),
+                   ((404, 24), (426, 24))], 36.05, .8)
+    # The skylight slab, its two vents, seams and little grids.
+    p.box(tint(PALE, .86, .875, .86), 222, 361, -40, 3, 35, 38.4, .9)
+    for x in (243, 264):
+        fan_box(p, x, -14, 38.4, 11, 3.4, tint(PALE, .70, .72, .72))
+    for x in (302, 309):
+        p.box(DECK, x-.4, x+.4, -39.5, 2.5, 38.3, 38.7)
+    for x in (317, 330.5, 344):
+        for y in (-8, -20):
+            p.box(BLACK, x-3.2, x+3.2, y-3.2, y+3.2, 38.2, 38.8)
+            for k in range(4):
+                p.box(GREY, x-3.2+1.6*k, x-2.6+1.6*k, y-3.2, y+3.2, 38.7, 39.3)
+    # Twin guns and service machines on the bastion's floor.
+    for y in (17, -31):
+        p.box(PALE, 397, 413, y-5, y+5, 36, 43, 1.2)
+        p.box(DIM, 413, 418, y-3, y+3, 36, 41, .6)
+        for e in (-2.6, 2.6):
+            p.tube(tint(STEEL, .50, .53, .55), [(398, y+e, 40.5), (370, y+e, 40.5)], 1.7, 8)
+    p.box(LIGHT, 390, 399, 28, 42, 36, 42, 1)
+    p.tube(GREY, [(392, 40, 42), (392, 52, 46)], 1.4, 6)
+    p.tube(GREY, [(397, 40, 42), (397, 50, 46)], 1.4, 6)
+    p.box(GREY, 399, 406, 33, 38, 36, 40, .6)
+    p.box(LIGHT, 394, 406, -60, -52, 36, 42, 1)
+    p.box(BLACK, 394, 406, -51, -39, 36, 44, 1)
+    p.box(LIGHT, 247, 278, -56, -49, 36, 39, .6)
+    p.tube(GREY, [(250, -52.5, 40.5), (275, -52.5, 40.5)], 1.3, 6)
+    with p.at(168, 14, 36):
+        p.box(LIGHT, -6, 9, -5, 4, 0, 7, 1.2)
+        p.tube(LIGHT, [(-1, 3, 5), (-1, 17, 8)], 1.7, 7)
+        p.tube(GREY, [(-5, 0, 4), (-22, 0, 5)], 1.3, 6)
+    # The shaft's head: a raised frame round a sunken court, three exhausts bent out of the light block behind it.
+    head = [(143, -52), (143, -74), (155, -87), (195, -87), (207, -74), (207, -52), (200, -44), (150, -44)]
+    p.batter(tint(WALL, .90, .91, .90), head, 20, 41, 2.5, tint(BROWN, .46, .465, .43))
+    p.kerb(CONC, head, 39, 45, 6.4, 1.2, depth=4)
+    for x in (162.5, 187.5):
+        p.box(DIM, x-1.5, x+1.5, -82, -49, 41, 44.4)
+    p.box(PALE, 146, 190, -44, -18, 35, 50, 2.4)
+    p.box(CONC, 190, 200, -42, -20, 35, 45, 1.6)
+    for x in (161, 170, 179):
+        pipe(p, tint(STEEL, .60, .62, .62), [(x, -22, 46), (x, -8, 46), (x, -3, 38)], 3.4, 9, 7)
+    # Exhaust bank on the east wall, in a dark frame.
+    for y in (30, 15, 1, -13, -28):
+        p.box(tint(CONC, .40, .415, .425), 443, 464, y-6.6, y+6.6, 0, 30, 2, omit='bl')
+        p.box(tint(PALE, .86, .87, .80), 446, 461, y-4.8, y+4.8, 29.6, 33, 1.2)
+        p.box(BLACK, 461, 465.4, y-4.4, y+4.4, 8, 24, omit='lb')
+        for j in range(4):
+            p.box(GREY, 464.6, 466.4, y-4.4, y+4.4, 9.5+3.6*j, 11.4+3.6*j, omit='lb')
+    for y in (40, -38):
+        p.box(BLACK, 441, 470, y-2.4, y+2.4, 0, 35, 1.2)
+    p.box(BLACK, 464, 474, -20, 6, 0, 20, 2.4, omit='bl')
+    for x, y, t in ((431, 66, 50), (434, -73, -54)):
+        with p.at(x, y, 0, turn=t):
+            p.box(BLACK, -3, 14, -8, 8, 6, 30, 1.6)
+            for j in range(4):
+                p.box(BRONZE, 13, 15.4, -6.6, 6.6, 9+5*j, 12+5*j, omit='lb')
+    p.box(tint(STEEL, .30, .36, .40), 309, 341, -76, -66, 0, 20, 1.4)
+    p.box(TEAL, 322, 328, -73, -69, 20, 20.4)
+    battlements(p, (68, -70), (107, -70), 12, 30, 13, 6, 8)
+    battlements(p, (107, 58), (68, 58), 12, 30, 13, 6, 8)
+
+
+# -- Radar and turret ------------------------------------------------------------------------------------------------------
+
+def radar(p):
+    wall, cap, grey = tint(WALL, .96, .97, .96), tint(CONC, .62, .63, .635), tint(CONC, .60, .62, .62)
+    p.batter(wall, RADAR, 0, 72, 4, cap)
+    dress(p, RADAR, 16, 72, 4*56/72, pitch=38, pier=PIER)
+    p.kerb(grey, RADAR, 70, 74.5, 5, 1, depth=2)
+    # Wings one level up: sloping housings with louvres that lean on the core.
+    for wing, outer, inner in ((WEST_WING, 192, 207), (EAST_WING, 318, 293)):
+        p.batter(wall, wing, 0, 18, 2, cap)
+        for y in (44, 68, 92, 112):
+            p.loft(cap, [[(outer, y+e, 18), (inner, y+e, 18), (inner, y+e, 38), (outer, y+e, 22)] for e in (-9, 9)])
+            for u in (.2, .4, .6, .8):
+                x, z = outer+(inner-outer)*u, 22+16*u+.3
+                p.beam(GREY, (x, y-6.5, z), (x, y+6.5, z), 1.6, 1.6, ends='')
+    p.box(BLACK, 323, 331, 76, 94, 6, 16, 1)
+    # Annex in the north and the pod in the west.
+    p.batter(WALL, ANNEX, 0, 18, 2, CONC)
+    p.kerb(DECK, ANNEX, 16, 21, 5, 1, depth=3)
+    p.box(PALE, 242, 272, 146, 160, 17, 20.4, 1)
+    p.box(CONC, 246, 268, 149, 157, 20.3, 21.4, .5)
+    p.box(LIGHT, 250, 264, 126, 136, 18, 24, 1)
+    p.batter(WALL, POD, 0, 18, 2.4, CONC)
+    p.kerb(PALE, POD, 15, 20, 4, 1, depth=2)
+    p.slab(PALE, cut(131, 180, 57, 90, 7), 17, 25, 3)
+    p.box(BLACK, 152.6, 167.4, 58.6, 79.4, 24.8, 25.3)
+    p.box(TEAL, 154, 166, 60, 78, 25.2, 25.7)
+    battlements(p, (183, 106), (122, 106), 4, 18, 11.4, 5, 5)
+    battlements(p, (230, 128), (207, 128), 20, 60, 11, 5, 6, cap)
+    battlements(p, (293, 128), (284, 128), 20, 60, 13, 5, 4, cap)
+    # Turntable: rings, dark pads on their joints, the fork with its drive.
+    with p.at(251, 76, 72):
+        p.lathe(tint(STEEL, .42, .445, .48), [(47, 0), (47, 3), (45.6, 4.4), (34, 4.4), (34, 2.6), (31, 2.6), (31, 5.4), (24, 5.4), (22, 3.4)], 28)
+        for k in range(14):
+            with p.at(turn=360/14*k):
+                p.box(BLACK, 36.5, 43.5, -6, 6, 4.2, 5.6)
+        for k in range(8):
+            with p.at(turn=45*k+8):
+                p.box(GREY, 25, 30, -2, 2, 5.2, 6.4)
+        with p.at(turn=130):
+            p.box(BLACK, -14, -2, -9, 9, 3, 16, 1.4)
+            for s in (-1, 1):
+                p.box(STEEL, -9, 9, s*17-3.4, s*17+3.4, 3, 30, 1.6)
+                p.tube(GREY, [(0, s*13, 26), (0, s*22, 26)], 5.4, 12)
+                p.tube(LIGHT, [(-13, s*6, 8), (4, s*6, 24)], 2, 8)
+    # The panel dish looks north-west and up.
+    turn, tilt = math.radians(130), math.radians(44)
+    face = np.array([math.cos(turn)*math.sin(tilt), math.sin(turn)*math.sin(tilt), math.cos(tilt)])
+    side = np.array([-math.sin(turn), math.cos(turn), 0])
+    with p.within(frame(np.array([251, 76, 104.])+face*5, side, np.cross(face, side), face)):
+        panel_dish(p)
+
+
+def panel_dish(p):
+    """Three facets of slats in a frame, girders behind, a feed on four struts; it looks along z."""
+    for a, b, za, zb, ca, cb, bars in ((-57, -24, 9., 0, 12, 0, 7), (-24, 24, 0, 0, 0, 0, 9), (24, 57, 0, 9., 0, 12, 7)):
+        def at(x, y, z):
+            return x, y, za+(zb-za)*(x-a)/(b-a)+z
+        outline = [(a, -33+ca), (b, -33+cb), (b, 33-cb), (a, 33-ca)]
+        p.add(SAGE, [at(*q, 1) for q in outline]+[at(*q, -2.5) for q in outline],
+              [[0, 1, 2, 3], [7, 6, 5, 4]]+[[4+k, 4+(k+1) % 4, (k+1) % 4, k] for k in range(4)], smooth=False, closed=True)
+        for k in range(bars+1):
+            x, c = a+(b-a)*(k/bars), ca+(cb-ca)*(k/bars)
+            p.strip(tint(SAGE, .44, .47, .41), at(x, -33+c, 1), at(x, 33-c, 1), (0, 0, 1), .8, .9)
+        for y in (-14, 14):
+            p.strip(tint(SAGE, .40, .43, .38), at(a, y, 1), at(b, y, 1), (0, 0, 1), 1.3, 1.3)
+        reach = .8 if ca or cb else 1
+        for y in (-22*reach, 0, 22*reach):
+            p.beam(STEEL, at(a+2, y, -4.4), at(b-2, y, -4.4), 2.6, 4)
+    for x in (-24, -8, 8, 24):
+        p.beam(tint(STEEL, .28, .31, .36), (x, -31, -6), (x, 31, -6), 3.4, 7)
+    p.box(BLACK, -13, 13, -11, 11, -19, -7, 2, omit='')
+    foot = [np.array(q, float) for q in ((-30, -27, 2), (30, -27, 2), (30, 27, 2), (-30, 27, 2))]
+    head = [np.array(q, float) for q in ((-13, -9, 44), (13, -9, 44), (13, 9, 44), (-13, 9, 44))]
+    for k in range(4):
+        p.tube(STEEL, [foot[k], head[k]], 1.5, 6)
+        p.tube(STEEL, [head[k], head[(k+1) % 4]], 1.5, 6)
+    for a, b, c, d in ((foot[k], head[k], foot[k+1], head[k+1]) for k in (0, 2)):
+        for i in range(5):
+            u, w = i/5, (i+1)/5
+            p.tube(GREY, [a+(b-a)*u, c+(d-c)*w] if i % 2 else [c+(d-c)*u, a+(b-a)*w], .8, 4)
+    p.box(BLACK, -9, 9, -7, 7, 38, 48, 1.6, omit='')
+    p.lathe(LIGHT, [(3, 30), (7, 34), (7, 38)], 14, caps='b')
+    p.box(GREY, -3, 3, -16, -9, 40, 45, .6, omit='')
+
+
+def turret(p):
+    p.batter(WALL, TURRET, 0, 36, 4, CONC)
+    dress(p, TURRET, 0, 36, 4, pitch=22)
+    p.kerb(DECK, TURRET, 33, 38.6, 5.5, 1.2, depth=2.4)
+    p.kerb(PALE, inset(TURRET, 7), 35, 37.4, 2.6, .5, depth=1)
+    p.batter(WALL, NECK, 0, 36, 2, CONC)
+    p.box(BLACK, 374, 394, 92, 104, 35.5, 36.3)
+    p.box(TEAL, 376, 392, 94, 102, 36.2, 36.7)
+    for x in (368, 400):
+        p.box(PALE, x-2, x+2, 86, 116, 35, 39, .7)
+    for t in (0, 90, 180):
+        with p.at(384, 141, 0, turn=t):
+            p.box(BLACK, 27, 37, -6, 6, 4, 31, 1.4)
+            for j in range(4):
+                p.box(BRONZE, 36, 38.2, -4.6, 4.6, 8+5*j, 11+5*j, omit='lb')
+    with p.at(384, 139, 36, turn=52):
+        p.lathe(STEEL, [(20, 0), (20, 3), (18.5, 4.5), (13, 4.5), (13, 7), (11, 8.5)], 20)
+        p.lathe(LIGHT, [(16.6, 4.4), (16.6, 5.4), (15, 5.4)], 20, caps='')
+        p.box(tint(STEEL, .36, .40, .46), -11, 7, -8, 8, 7, 19, 2.4)
+        p.box(BLACK, 2, 24, -6.4, 6.4, 12, 20, 1.4, omit='')
+        for k in range(5):
+            p.box(GREY, 4+4*k, 5.6+4*k, -6.8, 6.8, 11.6, 20.5)
+        for y in (-3.4, 3.4):
+            p.tube(SOOT, [(22, y, 16), (37, y, 17)], 2.2, 8)
+        for x, y in ((16, 12), (5, 14), (16, -12), (-7, -13)):
+            p.lathe(tint(PALE, .86, .84, .76), [(4.2, 8), (5.4, 11), (4.6, 15), (2, 17.4)], 10, x, y)
+
+
+# -- Generators ------------------------------------------------------------------------------------------------------------
+
+def drum(p, x, y, half, radius, z, width, slits):
+    """A generator: a round dark drum over the shaft, `half` its reach each way, its crown at z. `slits` are the angles of
+    cuts of one size across it; without them it has one, along its arc. A cut is a narrow gap behind a dark lip, its glowing
+    core sunk in it."""
+    shell, lip = tint(STEEL, .235, .247, .268), tint(STEEL, .085, .09, .10)
+    w, centre, end = width/2, z-radius, math.asin(half/radius)
+    arc = np.linspace(-end, end, 13 if slits else 11)
+    inner = 8.2 if slits else 2.4  # The shoulders end here.
+
+    def at(t, r, across):
+        return x+r*math.sin(t), y+across, centre+r*math.cos(t)
+
+    def skin(look, angles, rows, smooth=True):
+        """A surface through arcs: `rows` of (across, off the radius), numbers or one for every angle, from south to north."""
+        n = len(angles)
+        verts = [at(t, radius+(off[k] if np.ndim(off) else off), across[k] if np.ndim(across) else across)
+                 for across, off in rows for k, t in enumerate(angles)]
+        p.add(look, verts, [[i*n+k, i*n+k+1, (i+1)*n+k+1, (i+1)*n+k] for i in range(len(rows)-1) for k in range(n-1)], smooth=smooth)
+    for s in (-1, 1):  # Its shoulders and its flat sides.
+        rows = [(s*w, -.42*w), (s*w*.93, -.2*w), (s*w*.79, -.055*w), (s*inner, 0.)]
+        skin(shell, arc, rows if s < 0 else rows[::-1])
+        rows = [(s*w, -radius+1.), (s*w, -.42*w)]
+        skin(tint(shell, .12, .125, .14), arc, rows if s < 0 else rows[::-1], False)
+    if not slits:
+        reach = .8*end
+        angles = np.array([-reach, -reach+.07, *np.linspace(-reach+.2, reach-.2, 7), reach-.07, reach])
+        open_, raised = np.array([0., .8]+[1.2]*7+[.8, 0.]), np.array([0.]+[.5]*9+[0.])
+        for a, b in ((-end, -reach), (reach, end)):
+            skin(shell, [a, b], [(-inner-.5, .03), (inner+.5, .03)])
+        for s in (-1, 1):
+            rows = [(s*(inner+.5), .03), (s*2.1, raised), (s*open_, raised), (s*open_, -1.7)]
+            skin(lip, angles, rows if s < 0 else rows[::-1])
+        skin(CORE, angles, [(-open_, -1.7), (open_, -1.7)])
+        return
+    o, e, length = 1.5/radius, 2.7/radius, 6.4  # Half a cut's width and its lip's, in radians; half its length.
+    for a, b in zip([-end]+[t+e for t in slits], [t-e for t in slits]+[end]):
+        skin(shell, np.linspace(a, b, max(1, round((b-a)/.15))+1), [(-inner-.9, -.1), (inner+.9, -.1)])
+    for t in slits:
+        hole = [(o, -length+2), (o, length-2), (o*.4, length), (-o*.4, length), (-o, length-2), (-o, -length+2), (-o*.4, -length), (o*.4, -length)]
+        edge = [(e, -inner-.9), (e, inner+.9), (-e, inner+.9), (-e, -inner-.9)]
+        p.add(lip, [at(t+u, radius-.1, v) for u, v in edge]+[at(t+u, radius-.5, v) for u, v in hole],
+              [[0, 1, 5, 4], [1, 6, 5], [1, 2, 7, 6], [2, 8, 7], [2, 3, 9, 8], [3, 10, 9], [3, 0, 11, 10], [0, 4, 11]])
+        p.add(SOOT, [at(t+u, radius-d, v) for d in (.5, 2.2) for u, v in hole], [[i, (i+1) % 8, 8+(i+1) % 8, 8+i] for i in range(8)])
+        p.add(CORE, [at(t+u, radius-2.2, v) for u, v in hole], [list(range(8))], smooth=False)
+
+
+def shaft(p, x, z, r, y0, y1, collars=()):
+    """The upper side of a shaft along y, with its collars."""
+    n = 14
+    arc = np.linspace(-1.35, 1.35, n+1)
+
+    def sheet(look, rows):
+        verts = [(x+radius*math.sin(t), y, z+radius*math.cos(t)) for y, radius in rows for t in arc]
+        p.add(look, verts, [[k*(n+1)+i, k*(n+1)+i+1, (k+1)*(n+1)+i+1, (k+1)*(n+1)+i] for k in range(len(rows)-1) for i in range(n)])
+    sheet(BLACK, [(y0, r), (y1, r)])
+    for y in collars:
+        sheet(tint(STEEL, .27, .29, .32), [(y-3, r+.5), (y-3, r+2.5), (y+3, r+2.5), (y+3, r+.5)])
+
+
+def generators(p):
+    wall, floor, kerb = tint(WALL, .94, .95, .94), tint(CONC, .46, .47, .475), tint(CONC, .64, .65, .655)
+    p.batter(wall, GENERATORS, 0, 34, 3)
+    p.quad(floor, [(110, -196, 24), (229, -196, 24), (229, -68, 24), (110, -68, 24)])
+    dress(p, GENERATORS, 0, 34, 3, only=(0, 1, 4), pitch=32, pier=PIER)
+    p.kerb(kerb, GENERATORS, 30, 37.6, 5, 1.2, depth=13.8)
+    # Side walks at the volume's height with pipe runs, the shaft and its collars between the housings.
+    for x0, x1 in ((114, 131), (219, 226)):
+        p.box(floor, x0, x1, -192, -72, 24, 36, .8)
+    for x, look in ((117, BLACK), (121.5, GREY), (126, BRONZE)):
+        pipe(p, look, [(x, -72, 38), (x, -188, 38)], 1.4, 7)
+    for y in (-113, -147, -180.5):
+        for e in (-5, 0, 5):
+            p.tube(BLACK, [(108, y+e, 38.4), (136, y+e, 38.4)], 1.5, 7)
+        p.box(kerb, 112, 116, y-9, y+9, 34, 40.5, .6)
+        p.box(BLACK, 97, 109, y-19.6, y-13.4, 14, 24, 1.4)
+    for x in (123, 133, 214):
+        p.tube(SOOT, [(x, -70, 39), (x, -90, 39)], 2.6, 9)
+    shaft(p, 174.5, 20, 17.5, -193, -92, (-96, -130, -164))
+    for y in (-113, -147, -180.5):
+        drum(p, 174.5, y, 38, 45, 45, 26., [math.radians(11*k) for k in range(-3, 4)])
+    # The small bank, a level lower.
+    p.batter(wall, SMALL_BANK, 0, 18, 2, floor)
+    p.kerb(kerb, SMALL_BANK, 15, 21, 4, 1, depth=3)
+    shaft(p, 262, 16, 9, -167, -94)
+    for y in (-105, -124, -142.5, -161):
+        drum(p, 262, y, 19.5, 22, 30, 14.5, ())
+    for x in (235.6, 239.4):
+        p.tube(BLACK, [(x, -94, 20), (x, -176, 20)], 1.3, 6)
+    for y in (-105, -143, -161):
+        p.box(BLACK, 292, 303, y-2.6, y+2.6, 8, 15, 1)
+    p.box(kerb, 248, 280, -187, -175, 17, 22, .8)
+    # Annex and store at the south end.
+    p.batter(tint(WALL, .97, .98, .97), SOUTH_ANNEX, 0, 36, 2.5, floor)
+    dress(p, SOUTH_ANNEX, 0, 36, 2.5, pitch=28, pier=PIER)
+    p.kerb(kerb, SOUTH_ANNEX, 33, 38, 4.4, 1, depth=2)
+    p.box(kerb, 120, 136, -230, -216, 35, 38.4, .8)
+    p.box(BRONZE, 104.6, 146, -211, -208.4, 35.6, 37)
+    p.box(BRONZE, 147, 149.6, -238, -207, 35.6, 37.2)
+    for x in (119, 135):
+        p.box(TEAL, x-4, x+4, -238, -233, 35.6, 36.5)
+    p.batter(wall, STORE, 0, 18, 2, floor)
+    p.box(BLACK, 178, 190, -234, -228, 0, 15, 1)
+    for k in range(7):
+        p.box(GREY, 164+6*k, 167+6*k, -226, -203, 18, 22, .6)
+
+
+# -- The file ----------------------------------------------------------------------------------------------------------------
+
+def near_level():
+    p = Part()
+    hpg_dish.dish(p)
+    below = {key: len(indices) for key, (_, _, indices) in p.parts.items()}
+    west_hall(p)
+    dark_block(p)
+    east_hall(p)
+    radar(p)
+    turret(p)
+    generators(p)
+    print('hidden triangles taken off:', drop_hidden(p, below, hpg_dish.AXIS))
+    return p
+
+
+if __name__ == '__main__':
+    near = near_level()
+    write_glb(OUTPUT, levels={0: level_model(near, NAME)}, groups={
+        'building_volumes': helper_model({f'building_volume-{i}-whole': solid(outline, 18.*levels) for i, (outline, levels) in enumerate(VOLUMES)}),
+        'building_surfaces': helper_model({'building_surface-0-whole': hpg_dish.walking_surface()})})
+    print(NAME, sum(len(rows) for rows, _, _ in near.parts.values()), 'vertices,', sum(len(i) for _, _, i in near.parts.values())//3, 'triangles')

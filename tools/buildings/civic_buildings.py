@@ -17,7 +17,7 @@ from mathutils import Matrix, Vector
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import authored_examples as shared
-from hpg_headquarters import mesh, prism, box, beam, inset_outline, outline_band
+from authored_shapes import mesh, prism, box, beam, inset_outline, outline_band
 from glb_geometry import write_glb
 
 CONCRETE = shared.CONCRETE

@@ -16,7 +16,7 @@ def floodlights():
     from mathutils import Matrix,Vector
     import civic_buildings as civic
     import authored_examples as shared
-    from hpg_headquarters import box,beam
+    from authored_shapes import box,beam
     scene=bpy.context.scene
     if 'night_lights' in scene:return light_extras(scene)
     lights=[]

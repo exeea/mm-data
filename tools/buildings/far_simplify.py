@@ -860,8 +860,9 @@ def infill(quads, near, windows, pixel, front=.12, cell=.2, behind=.5):
     return {key: np.array(value) for key, value in out.items()}, stood
 
 
-def tint(soup, reference, clear, paint, strength=1.0):
-    """Give each corner the colour the reference shows round it, so that what went leaves its colour. Lights keep theirs."""
+def tint(soup, reference, clear, paint, plain, strength=1.0):
+    """Give each corner the colour the reference shows round it, so that what went leaves its colour. Lights and the finishes in plain
+    keep theirs."""
     look, albedo = looks(soup, paint)
     lit = look[0, :, 6:].any(axis=1)
     pictures = Pictures(soup, reference.pixel, reference.frame, reference.samples)
@@ -870,20 +871,21 @@ def tint(soup, reference, clear, paint, strength=1.0):
                           axis=0, return_inverse=True)
     corner = corner.ravel().reshape(-1, 3)
     want, have = np.zeros((corner.max()+1, 3)), np.zeros((corner.max()+1, 3))
-    plain = albedo/np.maximum(soup['col'][..., :3].mean(axis=1), 1e-4)
+    bare = albedo/np.maximum(soup['col'][..., :3].mean(axis=1), 1e-4)
     every = np.zeros(len(soup['pos']), dtype=int)
     for v, (at, tri, far, bary, count) in enumerate(pictures.views):
         f, _ = pictures.layers(v, every, clear)
         f = f[reference.covered[v][at[f]] & ~lit[tri[f]]]
         t = tri[f]
-        here = plain[t]*(soup['col'][t, :, :3]*bary[f][..., None]).sum(axis=1)
+        here = bare[t]*(soup['col'][t, :, :3]*bary[f][..., None]).sum(axis=1)
         for k in range(3):
             np.add.at(want, corner[t, k], reference.albedo[v][at[f]]*bary[f][:, k:k+1])
             np.add.at(have, corner[t, k], here*bary[f][:, k:k+1])
     calm = .02*pictures.area
     factor = np.clip((want+calm)/(have+calm), .3, 2)
     colour = soup['col'].copy()
-    colour[~lit, :, :3] = np.clip(colour[~lit, :, :3]*(1+strength*(factor[corner[~lit]]-1)), 0, 1)
+    takes = ~lit & ~np.isin(soup['mat'], plain)
+    colour[takes, :, :3] = np.clip(colour[takes, :, :3]*(1+strength*(factor[corner[takes]]-1)), 0, 1)
     return {**soup, 'col': colour}
 
 
@@ -951,9 +953,10 @@ def bushes(soup, pixel):
     return {key: np.array(value) for key, value in out.items()}
 
 
-def far_level(near, paint, windows, cards, pixel, samples, budget, cell, flush):
+def far_level(near, paint, windows, cards, pixel, samples, budget, cell, flush, plain=()):
     """The near soup in budget triangles, for a largest pixel of this many units, looked at with samples a pixel along each
-    side. windows, cards: which materials are panes or lamps, and cut-out leaves. None may be see-through."""
+    side. windows, cards: which materials are panes or lamps, and cut-out leaves. None may be see-through. plain: see
+    tint."""
     def of(soup, kind):
         return np.isin(soup['mat'], list(kind))
     reference = Reference(near, of(near, cards), paint, pixel, samples)
@@ -989,5 +992,5 @@ def far_level(near, paint, windows, cards, pixel, samples, budget, cell, flush):
     soup = {key: np.concatenate([soup[key], others[key]]) for key in near}
     soup = mend(soup, near, reference, group)
     soup = prune(soup, reference, of(soup, cards), paint, budget)
-    soup = tint(soup, reference, of(soup, cards), paint)
+    soup = tint(soup, reference, of(soup, cards), paint, list(plain))
     return soup

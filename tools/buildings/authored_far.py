@@ -40,12 +40,22 @@ BUILDINGS = ('civic-arena', 'civic-church', 'civic-citadel', 'civic-commercial-c
 # from 100 (TreeLod.PROPS), where it passes as well.
 PIXEL = {1: 83.125/88, 2: 83.125/26.4}
 SAMPLES = {1: 1, 2: 3}  # A pixel's samples along each side.
-PICTURE = 700  # The most samples across a picture: only the HPG is too large for the rest.
+PICTURE = 1000  # The most samples across a picture: only the HPG is too large for the rest.
 SHARE = .4  # Of the triangles of the level before,
-MOST = {1: 12000, 2: 4000}  # and no more than this for a building of up to five hexes; the HPG gets more by its size.
+MOST = {1: 12000, 2: 4000}  # and no more than this for a building of up to five hexes; the HPG gets more by its size,
+LARGEST = {1: 16000, 2: 6400}  # but no more than this.
 CELL = {1: 1.0, 2: 1.6}  # Windows closer than this many pixels become one.
 # Lattice masts, (foot, height of a bay). Their members are a tenth of the second level's pixel and would show as loose dots.
 MASTS = {'civic-tower': (410, 6.25)}
+# What the pictures would drop, dark on a dark floor or shallow: every piece within these boxes (low corner, high corner) goes by its
+# shape alone, up to the level before them. Shadows come from the near level, so a roof that sinks lies in its own shadow.
+MACHINES = {'hpg-headquarters': ((2, (136, -194, 0), (213, -99, 46)), (2, (242, -169, 8), (282, -97, 31)),  # The generators,
+                                 (2, (-569, -23, 54), (-468, 16, 68)), (2, (-265, -81, 54), (-135, 49, 70)),  # guns and bearing,
+                                 (1, (-477, 121, -1), (-403, 218, 41.5)), (1, (-477, -218, -1), (-403, -121, 41.5)),  # round towers,
+                                 (1, (356, 113, 32), (415, 175, 60)), (1, (235, 135, 17.5), (285, 165, 24)),  # turret, annex
+                                 (1, (330, -62, 35.8), (470, 64, 52)), (1, (161, 8, 35), (178, 32, 46)))}  # and the wing's roof.
+# Finishes that take no colour from what went: on this dark brown a few pale fittings would turn the whole roof grey.
+PLAIN = {'hpg-headquarters': ('structures/lunar/regolith-concrete',)}
 
 
 def rewrite(path, levels):
@@ -240,6 +250,27 @@ def closed_mast(soup, foot, bay):
     return {key: np.concatenate(value) for key, value in out.items()}
 
 
+def within(soup, boxes):
+    """Which triangles belong to a connected piece that lies in one of the boxes, bolts and the like apart."""
+    piece = far_simplify.pieces_of(soup)
+    low, high = np.full((piece.max()+1, 3), np.inf), np.full((piece.max()+1, 3), -np.inf)
+    np.minimum.at(low, piece, soup['pos'].min(axis=1))
+    np.maximum.at(high, piece, soup['pos'].max(axis=1))
+    inside = np.any([((low >= a) & (high <= b)).all(axis=1) for a, b in boxes], axis=0)
+    return (inside & ((high-low).max(axis=1) > 7))[piece]
+
+
+def by_shape(soup, pixel, flush):
+    """The soup simplified without pictures. flush: its slits close, and the lights sunk in them come up onto the shell."""
+    if not flush:
+        return far_simplify.collapse(soup, .32*pixel)
+    lit = np.array([building_lod.is_lit(key) for key in soup['mat']])
+    shell, lights = (far_simplify.collapse(far_simplify.take(soup, chosen), tolerance*pixel)
+                     for chosen, tolerance in ((~lit, .45), (lit, .22)))
+    lights['pos'] = lights['pos']+lights['nrm']*.8*pixel
+    return {key: np.concatenate([shell[key], lights[key]]) for key in soup}
+
+
 def part_overlaps(path, levels):
     """Lift each far triangle that lies in the plane of a larger one and looks different, until no two compete for one depth.
     Triangle by triangle, as the crack that leaves is a twentieth of a pixel."""
@@ -285,13 +316,19 @@ def build(stem):
     for level, pixel in PIXEL.items():
         pixel = max(pixel, span/PICTURE)
         samples = max(1, min(SAMPLES[level], int(PICTURE*pixel/span)))
-        budget = int(min(MOST[level]*max(1, span/415), SHARE*count[level-1]))
+        budget = int(min(MOST[level]*max(1, span/415), SHARE*count[level-1], LARGEST[level]))
         if level == 2 and stem in MASTS:
             near = closed_mast(near, *MASTS[stem])
+        rest, aside = near, [glass]
+        if stem in MACHINES:
+            apart = within(near, [box for last, *box in MACHINES[stem] if level <= last])
+            rest = far_simplify.take(near, ~apart)
+            aside.append(by_shape(far_simplify.take(near, apart), pixel, level == 2))
+        budget -= sum(len(part['pos']) for part in aside)
         # At the second a window's reveal is a third of a pixel: the panes lie flush on a closed wall.
-        soup = far_simplify.far_level(near, looks, windows, cards, pixel, samples, budget-len(glass['pos']), CELL[level],
-                                      flush=level == 2)
-        soup = {key: np.concatenate([soup[key], glass[key]]) for key in soup}
+        soup = far_simplify.far_level(rest, looks, windows, cards, pixel, samples, budget, CELL[level],
+                                      flush=level == 2, plain=PLAIN.get(stem, ()))
+        soup = {key: np.concatenate([part[key] for part in [soup, *aside]]) for key in soup}
         count[level], levels[level] = len(soup['pos']), parts_of(soup, looks)
     rewrite(path, levels)
     part_overlaps(path, levels)

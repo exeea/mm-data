@@ -11,7 +11,7 @@ class and weight (`TilesetScenery.genericBuilding`), a fuel tank `fuel_tanks/fue
 | `fuel_tanks/` | `fuel_tank_<weight>.glb`, modelled connected kits, three levels of detail | `fuel_tanks.py [weight ...]` |
 | `mobile/` | `mobile-structure.json` and its pieces GLB: the body of every mobile structure, whatever its type and class (`BoardFeatures#mobile`). Each hex is a module: joints, seams and chamfered corners. What it moves on is a board object under each hex, turned to its facing: `board/scenery/military/mobile-tracks` (tracked, its two undercarriage levels) and `mobile-jets` (VTOL in flight, one level). A vessel has none | `mobile_structures.py`; the board objects `../vehicle-assets/build.py model mobile-tracks mobile-jets` |
 | `walls/` | wall kits by weight | `walls/README.md` |
-| `authored/`, `debug/` | fixed models with `building_volumes` helpers; `debug/debug-authored.glb` is a two-hex demo (a two-level wing and a four-level tower) | `README-authored.md`, `debug_authored.py` |
+| `authored/`, `debug/` | fixed models with `building_volumes` helpers; `debug/debug-authored.glb` is a two-hex demo (a two-level wing and a four-level tower), `debug/debug-surface.glb` one with a walkable surface | `README-authored.md`, `debug_authored.py`, `debug_surface.py` |
 | `fittings/` | `aviation-light.glb` | `aviation_light.py` |
 | `multihex/` | `lunar-equipment.glb` | `lunar_equipment.py` |
 

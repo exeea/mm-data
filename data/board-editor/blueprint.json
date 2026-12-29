@@ -5258,6 +5258,12 @@
       "family": "Letter or digit"
     },
     {
+      "id": "buildings/debug/debug-surface",
+      "label": "Walkable surface (debug)",
+      "kind": "prop",
+      "section": "buildings/authored"
+    },
+    {
       "id": "buildings/debug/debug-authored",
       "label": "Authored building (debug)",
       "kind": "prop",

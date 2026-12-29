@@ -1,6 +1,5 @@
-"""Shared authored-building material/export helpers and the HPG entry point.
+"""Shared authored-building material and export helpers.
 
-Run: blender --background --factory-startup --python tools/buildings/authored_examples.py
 Uses the shared board materials and rigid GLB writer. The building_volumes group is
 authoring data, not a visible LOD. Civic buildings use civic_buildings.py.
 """
@@ -477,15 +476,3 @@ def fresh(name):
         scene.name = name
     bpy.context.scene.world = bpy.data.worlds.new('Studio')
     objects, volumes, materials, role = [], [], {}, ''
-
-
-def hpg():
-    # The reference-scale facility has its own authoring source. Keep one definition.
-    import hpg_headquarters
-    hpg_headquarters.build()
-    hpg_headquarters.export()
-    hpg_headquarters.view()
-
-
-if __name__ == '__main__':
-    hpg()

@@ -28,7 +28,7 @@ def private_module(name, filename):
 
 
 shared = private_module('_tower_shared', 'authored_examples.py')
-geometry = private_module('_tower_geometry', 'hpg_headquarters.py')
+geometry = private_module('_tower_geometry', 'authored_shapes.py')
 geometry.shared = shared
 from glb_geometry import display, write_glb
 from mm_building_materials import glb as glb_container

@@ -9,7 +9,13 @@ Model the complete exterior at its intended height. Add separate structural soli
 at different heights. Do not use base/floor/roof module names for this form.
 
 Start from [debug_authored.py](debug_authored.py): a small, hollow building covering two hexes, with two- and
-four-level sections. [hpg_headquarters.py](hpg_headquarters.py) is a larger fixed example with decorative machinery.
+four-level sections. [authored_shapes.py](authored_shapes.py) holds the plain solids (boxes, prisms, beams, bands) the scripts share.
+[hpg_headquarters.py](hpg_headquarters.py) builds the HPG headquarters of the HPG Complex map sheets, about 1,110 units long over 72 hexes:
+the halls, decks, towers and generators under the great dish, with the finishes and bodies of [hpg_kit.py](hpg_kit.py). Its outlines are
+both the drawn walls and the volumes, so that each hex has its printed level less the lawn's three. The reflector is
+[hpg_dish.py](hpg_dish.py): one body on an axis that leans 15 degrees, its quarter built once and turned four times, so it is round and
+symmetric whatever the sheet's drawing shows. The same surface gives the bowl's panels and the `building_surfaces` sheet units walk on, which
+has air beneath it and no volume. The script needs no scene file; it writes the near level and drops what nobody can see.
 [civic_buildings.py](civic_buildings.py) builds the brutalist `civic-church` and `civic-arena`, with an open roof
 above a closed playing court. The earlier designs remain separate catalog assets: `classic-church` and `neo-futurist-arena`,
 whose near levels [restored_buildings.py](restored_buildings.py) writes, repainted and weathered, from their GLBs in git.
@@ -86,6 +92,14 @@ Use the shared `role` field and `export_model()` in [authored_examples.py](autho
 - **Structural helpers:** export a `building_volumes` group containing closed, outward-facing solids. Individual
   helper names begin with `building_volume`. Overlapping solids are unioned; leave courtyards and openings empty.
   Use horizontal, level-aligned structural tops. Helpers must be included in the GLB even though they never render.
+- **Walkable surfaces:** a big dish or landing plate with only air beneath it gets no volume, which would fill that air
+  with floors. Export a `building_surfaces` group beside `building_volumes`, with helpers whose names begin with
+  `building_surface`: open sheets, faces up, that follow the visible top. They may slope and curve. A hex has the surface
+  when at least half of it is covered; its height is the area mean of the sheet over the hex, rounded to the nearest level,
+  so keep neighbouring hexes within two levels for Meks (one for vehicles) where they should walk from one to the next. Each
+  helper counts by itself, so make one surface one mesh; where two cover a hex, the higher one counts, and one at or below
+  the building's roof is ignored.
+  Units stand on the drawn surface at the hex's centre. [debug_surface.py](debug_surface.py) is a small example.
 - **Exterior:** use hollow walls and omit baked interior floors. Put antennas, dishes and rooftop equipment only
   in the visible geometry unless they form usable building space. Do not model tabletop hex markings.
   Grass clearance follows the visible mesh near the ground, so include real foundations and low overhangs.
@@ -138,7 +152,8 @@ Use the shared `role` field and `export_model()` in [authored_examples.py](autho
   from all round, at the size each level first shows at, with those of ever coarser versions of every connected piece, and spends
   the triangles where they show. Small windows become fewer larger ones with the same materials and lit area, and what goes
   leaves its colour on what stays. It writes no textures and renders no image to disk.
-  For a lattice whose members are far thinner than a pixel it takes solid bays (`closed_mast`).
+  For a lattice whose members are far thinner than a pixel it takes solid bays (`closed_mast`). Pieces the pictures undervalue, dark on
+  a dark floor or shallow on a roof, go by their shape alone within the boxes of `MACHINES`; finishes in `PLAIN` keep their own colour.
   Two faces in one plane flicker on the board: `python tools/face_overlaps.py --fix <name>` parts them. Run it before
   authored_far.py, whose simplification they disturb; the far levels that writes are parted already.
   For other models `export_model(level=1 or 2)` derives both through [building_lod.py](building_lod.py): each connected piece
@@ -152,7 +167,7 @@ Use the shared `role` field and `export_model()` in [authored_examples.py](autho
 Use `export_model()` in [authored_examples.py](authored_examples.py) and `write_glb()` in
 [glb_geometry.py](../glb_geometry.py) as the export reference. They preserve the helper groups, material metadata,
 UVs and colour-space conversion. Export the visible LODs through `levels` and helpers through
-`groups={'building_volumes': helpers}`.
+`groups={'building_volumes': helpers}`, with `'building_surfaces': sheets` for walkable surfaces.
 
 Save the GLB under `data/models/buildings/<folder>/<name>.glb`; its asset ID is `buildings/<folder>/<name>`.
 Keep editable Blender sources under `tools/buildings/authored/`.

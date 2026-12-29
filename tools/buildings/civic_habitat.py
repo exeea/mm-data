@@ -17,7 +17,7 @@ from mathutils import Vector
 import authored_examples as shared
 import civic_buildings as civic
 from civic_citadel import DARK, ALLOY, GLAZING, WINDOW_LIGHT, display
-from hpg_headquarters import mesh
+from authored_shapes import mesh
 from glb_geometry import linear, write_glb
 from weathering import grime
 from mm_building_materials.preview import build_preview
