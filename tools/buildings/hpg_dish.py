@@ -17,6 +17,7 @@ AZIMUTH, LEAN = math.radians(211), math.radians(15)
 ROOF = 54.  # The hall's roof, where the axis meets its footing.
 RIBS = (0, 45)  # A quarter's ribs, in degrees: a long fin on the first, a boom and a short fin on the second.
 BOOM = 45
+FEED = 2  # The boom the feed falls with: its foot stands nearest to the middle of a hex.
 COLLAR = 262.  # The feed's collar over the hub, along the axis.
 RISE = math.radians(24)  # How far a fin rises over the rim's plane.
 # The fins' outlines: (out from the rim, across).
@@ -502,3 +503,43 @@ def walking_surface():
             a, b = 1+i*m+j, 1+i*m+(j+1) % m
             faces += [(a, b+m, b), (a, a+m, b+m)]
     return world(points), faces
+
+
+def lathed(profile, n=24):
+    """A closed body round the axis from its rings (r, z), lowest first: (points, triangles facing outwards)."""
+    turns = np.linspace(0, math.tau, n, endpoint=False)
+    points = [(r*math.cos(a), r*math.sin(a), z) for r, z in profile for a in turns]
+    faces = []
+    for i in range(len(profile)-1):
+        for j in range(n):
+            a, b = i*n+j, i*n+(j+1) % n
+            faces += [(a, b, b+n), (a, b+n, a+n)]
+    top = (len(profile)-1)*n
+    for j in range(1, n-1):
+        faces += [(0, j+1, j), (top, top+j, top+j+1)]
+    return points, faces
+
+
+def carried():
+    """What of the model falls with the dish and not with the hall under it: {node: (points, triangles[, the foot it stands
+    on])}, convex. The dish's hexes share the bowl, its mount and its footing. Each boom falls whole with the hex of its foot, the
+    feed with one of them: the first helper round a triangle's middle has it, and the game reads the masts first."""
+    solids, side = {}, [(193, 41), (285, 95), (27, 283), (20, 250)]  # A boom from its side: out from the axis, along it.
+    points, faces = lathed([(36, 172), (36, 380)])
+    solids['building_mast-feed'] = world(points), faces, world(off(276, deg(BOOM+90*FEED)))
+    for k in range(4):
+        a = deg(BOOM+90*k)
+        out, across = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0])
+        points = [out*r+across*w+(0, 0, z) for w in (-12, 12) for r, z in side]
+        faces = [(0, 1, 2), (0, 2, 3), (4, 6, 5), (4, 7, 6)]+[q for i in range(4) for q in ((i, 4+i, 4+(i+1) % 4), (i, 4+(i+1) % 4, (i+1) % 4))]
+        solids[f'building_mast-boom{k}'] = world(points), faces, world(off(276, a))
+    foot = (HUB[2]-ROOF)/math.cos(LEAN)
+    for name, profile in (('bowl', [(118, -34), (302, 7), (402, 30), (402, 112)]),
+                          ('mount', [(55, -72), (124, -30), (124, -20)]),
+                          ('pedestal', [(53.5, -foot-4), (53.5, -60)])):
+        points, faces = lathed(profile)
+        solids['building_deck-'+name] = world(points), faces
+    x, y, _ = world((0, 0, -foot))
+    points, faces = lathed([(65.5, ROOF+.2), (65.5, ROOF+16)])
+    solids['building_deck-footing'] = np.array(points)+(x, y, 0), faces
+    return solids

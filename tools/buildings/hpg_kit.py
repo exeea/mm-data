@@ -199,10 +199,10 @@ def plain(name):
 
 
 def helper_model(solids):
-    """The meshes the game reads and never draws: {node name: (points, triangles)}."""
+    """The meshes the game reads and never draws: {node name: (points, triangles[, the place its node stands at])}."""
     meshes, nodes = [], []
-    for name, (points, faces) in solids.items():
-        rows = []
+    for name, (points, faces, *origin) in solids.items():
+        rows, points = [], np.asarray(points, float)-(origin[0] if origin else 0)
         for face in faces:
             a, b, c = (np.asarray(points[i], float) for i in face)
             normal = unit(np.cross(b-a, c-a))
@@ -211,7 +211,8 @@ def helper_model(solids):
         part = f'{name}-0'
         meshes.append({'attributes': ['POSITION', 'NORMAL', 'COLOR', 'TEXCOORD0'], 'vertices': rows,
                        'parts': [{'id': part, 'type': 'TRIANGLES', 'indices': list(range(len(rows)//12))}]})
-        nodes.append({'id': name, 'parts': [{'meshpartid': part, 'materialid': HELPER}]})
+        nodes.append({'id': name, 'parts': [{'meshpartid': part, 'materialid': HELPER}],
+                      **({'translation': [*map(float, origin[0])]} if origin else {})})
     return {'meshes': meshes, 'nodes': nodes, 'materials': [plain(HELPER)]}
 
 

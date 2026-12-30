@@ -14,8 +14,9 @@ four-level sections. [authored_shapes.py](authored_shapes.py) holds the plain so
 the halls, decks, towers and generators under the great dish, with the finishes and bodies of [hpg_kit.py](hpg_kit.py). Its outlines are
 both the drawn walls and the volumes, so that each hex has its printed level less the lawn's three. The reflector is
 [hpg_dish.py](hpg_dish.py): one body on an axis that leans 15 degrees, its quarter built once and turned four times, so it is round and
-symmetric whatever the sheet's drawing shows. The same surface gives the bowl's panels and the `building_surfaces` sheet units walk on, which
-has air beneath it and no volume. The script needs no scene file; it writes the near level and drops what nobody can see.
+symmetric whatever the sheet's drawing shows. The same surface gives the bowl's panels and the `building_surface` sheet units walk on, which
+has air beneath it and no volume. Its `building_deck` volumes hold the bowl, the mount and the pedestal; each boom is a `building_mast`, and
+the feed goes with the boom that stands nearest to the middle of a hex. The script needs no scene file; it writes the near level and drops what nobody can see.
 [civic_buildings.py](civic_buildings.py) builds the brutalist `civic-church` and `civic-arena`, with an open roof
 above a closed playing court. The earlier designs remain separate catalog assets: `classic-church` and `neo-futurist-arena`,
 whose near levels [restored_buildings.py](restored_buildings.py) writes, repainted and weathered, from their GLBs in git.
@@ -93,13 +94,26 @@ Use the shared `role` field and `export_model()` in [authored_examples.py](autho
   helper names begin with `building_volume`. Overlapping solids are unioned; leave courtyards and openings empty.
   Use horizontal, level-aligned structural tops. Helpers must be included in the GLB even though they never render.
 - **Walkable surfaces:** a big dish or landing plate with only air beneath it gets no volume, which would fill that air
-  with floors. Export a `building_surfaces` group beside `building_volumes`, with helpers whose names begin with
-  `building_surface`: open sheets, faces up, that follow the visible top. They may slope and curve. A hex has the surface
+  with floors. Put helpers whose names begin with `building_surface` into `building_volumes`: open sheets, faces up,
+  that follow the visible top. They may slope and curve. A hex has the surface
   when at least half of it is covered; its height is the area mean of the sheet over the hex, rounded to the nearest level,
   so keep neighbouring hexes within two levels for Meks (one for vehicles) where they should walk from one to the next. Each
   helper counts by itself, so make one surface one mesh; where two cover a hex, the higher one counts, and one at or below
   the building's roof is ignored.
   Units stand on the drawn surface at the hex's centre. [debug_surface.py](debug_surface.py) is a small example.
+- **What goes with a surface:** a surface and the building under it fall apart from each other, hex by hex, so the game must
+  know which triangles belong to which. Two more kinds of helper in `building_volumes` say it, for a model with a
+  `building_surface` only. Both are closed, convex and outward-facing, never drawn, and no building: they add no level, floor
+  or footprint. A triangle goes whole to the helper round its middle, masts before decks, else to the building.
+  - `building_deck...`: what the surface's hexes share, such as the bowl with its underside, a mount or a pedestal. Each hex
+    draws and loses the part nearest to its middle. Use several convex helpers for a hollow or bent body.
+  - `building_mast...`: something that stands on the surface and leans over other hexes, such as a boom. It falls whole with
+    the surface's hex nearest to its foot; the foot is the node's origin (`translation`). Where two masts overlap, the first in
+    the group has the triangle.
+  Without these helpers the whole model belongs to the building: the surface can still be walked on and fall in the rules, but
+  nothing of the model comes down with it, and all of it goes with the building's hexes. A helper decides for every level of
+  detail, so check them all: nothing of the surface may stay with the building, nothing of the roof below may go. A mast's
+  neighbours are not cut when it falls: what rested on it alone stays in the air unless it is in the same helper.
 - **Exterior:** use hollow walls and omit baked interior floors. Put antennas, dishes and rooftop equipment only
   in the visible geometry unless they form usable building space. Do not model tabletop hex markings.
   Grass clearance follows the visible mesh near the ground, so include real foundations and low overhangs.
@@ -167,7 +181,7 @@ Use the shared `role` field and `export_model()` in [authored_examples.py](autho
 Use `export_model()` in [authored_examples.py](authored_examples.py) and `write_glb()` in
 [glb_geometry.py](../glb_geometry.py) as the export reference. They preserve the helper groups, material metadata,
 UVs and colour-space conversion. Export the visible LODs through `levels` and helpers through
-`groups={'building_volumes': helpers}`, with `'building_surfaces': sheets` for walkable surfaces.
+`groups={'building_volumes': helpers}`: the volumes, the walkable sheets and what goes with them, told apart by name.
 
 Save the GLB under `data/models/buildings/<folder>/<name>.glb`; its asset ID is `buildings/<folder>/<name>`.
 Keep editable Blender sources under `tools/buildings/authored/`.

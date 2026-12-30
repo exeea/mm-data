@@ -1,8 +1,9 @@
 """The HPG headquarters of the HPG Complex map sheets: its halls and machinery under the great dish (hpg_dish.py).
 
 Run: blender -b --factory-startup --python hpg_headquarters.py   (some ten minutes, nearly all of them for drop_hidden)
-Writes data/models/buildings/authored/hpg-headquarters.glb: the near level, the `building_volumes` the game reads floors and
-heights from, and the `building_surfaces` sheet of the dish that units walk on. Then, from the repository's root,
+Writes data/models/buildings/authored/hpg-headquarters.glb: the near level and the `building_volumes` the game reads: the
+solids it takes floors and heights from, the dish's sheet that units walk on, and what of the model falls with the dish. Then,
+from the repository's root,
     python tools/face_overlaps.py --fix hpg-headquarters
     python tools/buildings/authored_far.py hpg-headquarters
 part its coplanar faces and make its two far levels. The same output each run.
@@ -628,7 +629,7 @@ def near_level():
 
 if __name__ == '__main__':
     near = near_level()
-    write_glb(OUTPUT, levels={0: level_model(near, NAME)}, groups={
-        'building_volumes': helper_model({f'building_volume-{i}-whole': solid(outline, 18.*levels) for i, (outline, levels) in enumerate(VOLUMES)}),
-        'building_surfaces': helper_model({'building_surface-0-whole': hpg_dish.walking_surface()})})
+    write_glb(OUTPUT, levels={0: level_model(near, NAME)}, groups={'building_volumes': helper_model({
+        **{f'building_volume-{i}-whole': solid(outline, 18.*levels) for i, (outline, levels) in enumerate(VOLUMES)},
+        'building_surface-0-whole': hpg_dish.walking_surface(), **hpg_dish.carried()})})
     print(NAME, sum(len(rows) for rows, _, _ in near.parts.values()), 'vertices,', sum(len(i) for _, _, i in near.parts.values())//3, 'triangles')
