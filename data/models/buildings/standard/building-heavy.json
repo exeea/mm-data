@@ -4,10 +4,10 @@
   "shared": {"bay": 24.0, "hull": true},
   "roofs": {
     "parapet": {
-      "material": "structures/buildings/fortress-roof",
-      "repeat": 24.0,
-      "tint": "#ffffff",
-      "inset": 0.15,
+      "material": "structures/buildings/roof-slabs",
+      "repeat": 62.4,
+      "tint": "#626365",
+      "inset": 5.9,
       "heights": [1.0],
       "aviationLights": true,
       "runs": [
@@ -23,7 +23,48 @@
             "roads/asphalt": 36.0,
             "structures/buildings/fortress-roof": 24.0,
             "structures/buildings/fortress-concrete": 18.0,
-            "structures/buildings/armour-deck": 36.0
+            "structures/buildings/armour-deck": 36.0,
+            "structures/buildings/roof-slabs": 62.4
+          },
+          "margin": 1.9,
+          "ends": {"piece": "parapet-end", "length": 6.0},
+          "round": {"piece": "parapet-end", "length": 6.0},
+          "under": {"piece": "margin", "length": 24.0}
+        },
+        {
+          "bays": ["parapet-plain", "parapet-lamps", "parapet-plain"],
+          "planar": {
+            "structures/heritage/limestone": 18.0,
+            "structures/imperial/roof-pavers": 18.0,
+            "structures/common/white-stone": 18.0,
+            "structures/common/cast-concrete": 18.0,
+            "structures/buildings/light-sidewalk": 12.0,
+            "roads/gravel": 30.0,
+            "roads/asphalt": 36.0,
+            "structures/buildings/fortress-roof": 24.0,
+            "structures/buildings/fortress-concrete": 18.0,
+            "structures/buildings/armour-deck": 36.0,
+            "structures/buildings/roof-slabs": 62.4
+          },
+          "margin": 1.9,
+          "ends": {"piece": "parapet-end", "length": 6.0},
+          "round": {"piece": "parapet-end", "length": 6.0},
+          "under": {"piece": "margin", "length": 24.0}
+        },
+        {
+          "bays": ["parapet-plain", "parapet-lamps", "parapet-plain"],
+          "planar": {
+            "structures/heritage/limestone": 18.0,
+            "structures/imperial/roof-pavers": 18.0,
+            "structures/common/white-stone": 18.0,
+            "structures/common/cast-concrete": 18.0,
+            "structures/buildings/light-sidewalk": 12.0,
+            "roads/gravel": 30.0,
+            "roads/asphalt": 36.0,
+            "structures/buildings/fortress-roof": 24.0,
+            "structures/buildings/fortress-concrete": 18.0,
+            "structures/buildings/armour-deck": 36.0,
+            "structures/buildings/roof-slabs": 62.4
           },
           "margin": 1.9,
           "ends": {"piece": "parapet-end", "length": 6.0},
@@ -40,7 +81,219 @@
       "lone": [[-20.78125, -34.25], [20.78125, -34.25], [20.78125, 34.25], [-20.78125, 34.25]],
       "bandEnd": 1.75,
       "varyBays": true,
-      "fittings": [{"yard": [[0, 0, 0]]}, {"tanks": [[0, 0, 0]]}, {"drains": [[0, 0, 0]]}, {"house": [[0, 0, 0]]}],
+      "plan": {
+        "courts": 3,
+        "walls": 2,
+        "layouts": {
+          "field-0-on-wide-on-wide": {"field-0-on-wide-right": [[0, 0, 0]], "field-0-on-wide-left": [[0, 0, 0]]},
+          "field-0-on-wide-on-wall": {"field-0-on-wide-right": [[0, 0, 0]], "field-0-on-wall-left": [[0, 0, 0]]},
+          "field-0-on-wall-on-wide": {"field-0-on-wall-right": [[0, 0, 0]], "field-0-on-wide-left": [[0, 0, 0]]},
+          "field-0-on-wall-on-wall": {"field-0-on-wall-right": [[0, 0, 0]], "field-0-on-wall-left": [[0, 0, 0]]},
+          "field-0-cut-wide-cut-wide": {"field-0-cut-wide-right": [[0, 0, 0]], "field-0-cut-wide-left": [[0, 0, 0]]},
+          "field-0-cut-wide-cut-wall": {"field-0-cut-wide-right": [[0, 0, 0]], "field-0-cut-wall-left": [[0, 0, 0]]},
+          "field-0-cut-wall-cut-wide": {"field-0-cut-wall-right": [[0, 0, 0]], "field-0-cut-wide-left": [[0, 0, 0]]},
+          "field-0-cut-wall-cut-wall": {"field-0-cut-wall-right": [[0, 0, 0]], "field-0-cut-wall-left": [[0, 0, 0]]},
+          "field-0-edge-wide-edge-wide": {
+            "field-0-edge-wide-right": [[0, 0, 0]],
+            "field-0-edge-wide-left": [[0, 0, 0]]
+          },
+          "field-0-edge-wide-edge-wall": {
+            "field-0-edge-wide-right": [[0, 0, 0]],
+            "field-0-edge-wall-left": [[0, 0, 0]]
+          },
+          "field-0-edge-wall-edge-wide": {
+            "field-0-edge-wall-right": [[0, 0, 0]],
+            "field-0-edge-wide-left": [[0, 0, 0]]
+          },
+          "field-0-edge-wall-edge-wall": {
+            "field-0-edge-wall-right": [[0, 0, 0]],
+            "field-0-edge-wall-left": [[0, 0, 0]]
+          },
+          "field-0-notch-wide-notch-wide": {
+            "field-0-notch-wide-right": [[0, 0, 0]],
+            "field-0-notch-wide-left": [[0, 0, 0]]
+          },
+          "field-0-notch-wide-notch-wall": {
+            "field-0-notch-wide-right": [[0, 0, 0]],
+            "field-0-notch-wall-left": [[0, 0, 0]]
+          },
+          "field-0-notch-wall-notch-wide": {
+            "field-0-notch-wall-right": [[0, 0, 0]],
+            "field-0-notch-wide-left": [[0, 0, 0]]
+          },
+          "field-0-notch-wall-notch-wall": {
+            "field-0-notch-wall-right": [[0, 0, 0]],
+            "field-0-notch-wall-left": [[0, 0, 0]]
+          },
+          "field-0-notch-wide-slant-wall": {
+            "field-0-notch-wide-right": [[0, 0, 0]],
+            "field-0-slant-wall-left": [[0, 0, 0]]
+          },
+          "field-0-notch-wall-slant-wall": {
+            "field-0-notch-wall-right": [[0, 0, 0]],
+            "field-0-slant-wall-left": [[0, 0, 0]]
+          },
+          "field-0-slant-wall-notch-wide": {
+            "field-0-slant-wall-right": [[0, 0, 0]],
+            "field-0-notch-wide-left": [[0, 0, 0]]
+          },
+          "field-0-slant-wall-notch-wall": {
+            "field-0-slant-wall-right": [[0, 0, 0]],
+            "field-0-notch-wall-left": [[0, 0, 0]]
+          },
+          "field-0-slant-wall-slant-wall": {
+            "field-0-slant-wall-right": [[0, 0, 0]],
+            "field-0-slant-wall-left": [[0, 0, 0]]
+          },
+          "field-1-on-wide-on-wide": {"field-1-on-wide-right": [[0, 0, 0]], "field-1-on-wide-left": [[0, 0, 0]]},
+          "field-1-on-wide-on-wall": {"field-1-on-wide-right": [[0, 0, 0]], "field-1-on-wall-left": [[0, 0, 0]]},
+          "field-1-on-wall-on-wide": {"field-1-on-wall-right": [[0, 0, 0]], "field-1-on-wide-left": [[0, 0, 0]]},
+          "field-1-on-wall-on-wall": {"field-1-on-wall-right": [[0, 0, 0]], "field-1-on-wall-left": [[0, 0, 0]]},
+          "field-1-cut-wide-cut-wide": {"field-1-cut-wide-right": [[0, 0, 0]], "field-1-cut-wide-left": [[0, 0, 0]]},
+          "field-1-cut-wide-cut-wall": {"field-1-cut-wide-right": [[0, 0, 0]], "field-1-cut-wall-left": [[0, 0, 0]]},
+          "field-1-cut-wall-cut-wide": {"field-1-cut-wall-right": [[0, 0, 0]], "field-1-cut-wide-left": [[0, 0, 0]]},
+          "field-1-cut-wall-cut-wall": {"field-1-cut-wall-right": [[0, 0, 0]], "field-1-cut-wall-left": [[0, 0, 0]]},
+          "field-1-edge-wide-edge-wide": {
+            "field-1-edge-wide-right": [[0, 0, 0]],
+            "field-1-edge-wide-left": [[0, 0, 0]]
+          },
+          "field-1-edge-wide-edge-wall": {
+            "field-1-edge-wide-right": [[0, 0, 0]],
+            "field-1-edge-wall-left": [[0, 0, 0]]
+          },
+          "field-1-edge-wall-edge-wide": {
+            "field-1-edge-wall-right": [[0, 0, 0]],
+            "field-1-edge-wide-left": [[0, 0, 0]]
+          },
+          "field-1-edge-wall-edge-wall": {
+            "field-1-edge-wall-right": [[0, 0, 0]],
+            "field-1-edge-wall-left": [[0, 0, 0]]
+          },
+          "field-1-notch-wide-notch-wide": {
+            "field-1-notch-wide-right": [[0, 0, 0]],
+            "field-1-notch-wide-left": [[0, 0, 0]]
+          },
+          "field-1-notch-wide-notch-wall": {
+            "field-1-notch-wide-right": [[0, 0, 0]],
+            "field-1-notch-wall-left": [[0, 0, 0]]
+          },
+          "field-1-notch-wall-notch-wide": {
+            "field-1-notch-wall-right": [[0, 0, 0]],
+            "field-1-notch-wide-left": [[0, 0, 0]]
+          },
+          "field-1-notch-wall-notch-wall": {
+            "field-1-notch-wall-right": [[0, 0, 0]],
+            "field-1-notch-wall-left": [[0, 0, 0]]
+          },
+          "field-1-notch-wide-slant-wall": {
+            "field-1-notch-wide-right": [[0, 0, 0]],
+            "field-1-slant-wall-left": [[0, 0, 0]]
+          },
+          "field-1-notch-wall-slant-wall": {
+            "field-1-notch-wall-right": [[0, 0, 0]],
+            "field-1-slant-wall-left": [[0, 0, 0]]
+          },
+          "field-1-slant-wall-notch-wide": {
+            "field-1-slant-wall-right": [[0, 0, 0]],
+            "field-1-notch-wide-left": [[0, 0, 0]]
+          },
+          "field-1-slant-wall-notch-wall": {
+            "field-1-slant-wall-right": [[0, 0, 0]],
+            "field-1-notch-wall-left": [[0, 0, 0]]
+          },
+          "field-1-slant-wall-slant-wall": {
+            "field-1-slant-wall-right": [[0, 0, 0]],
+            "field-1-slant-wall-left": [[0, 0, 0]]
+          },
+          "field-2-on-wide-on-wide": {"field-2-on-wide-right": [[0, 0, 0]], "field-2-on-wide-left": [[0, 0, 0]]},
+          "field-2-on-wide-on-wall": {"field-2-on-wide-right": [[0, 0, 0]], "field-2-on-wall-left": [[0, 0, 0]]},
+          "field-2-on-wall-on-wide": {"field-2-on-wall-right": [[0, 0, 0]], "field-2-on-wide-left": [[0, 0, 0]]},
+          "field-2-on-wall-on-wall": {"field-2-on-wall-right": [[0, 0, 0]], "field-2-on-wall-left": [[0, 0, 0]]},
+          "field-2-cut-wide-cut-wide": {"field-2-cut-wide-right": [[0, 0, 0]], "field-2-cut-wide-left": [[0, 0, 0]]},
+          "field-2-cut-wide-cut-wall": {"field-2-cut-wide-right": [[0, 0, 0]], "field-2-cut-wall-left": [[0, 0, 0]]},
+          "field-2-cut-wall-cut-wide": {"field-2-cut-wall-right": [[0, 0, 0]], "field-2-cut-wide-left": [[0, 0, 0]]},
+          "field-2-cut-wall-cut-wall": {"field-2-cut-wall-right": [[0, 0, 0]], "field-2-cut-wall-left": [[0, 0, 0]]},
+          "field-2-edge-wide-edge-wide": {
+            "field-2-edge-wide-right": [[0, 0, 0]],
+            "field-2-edge-wide-left": [[0, 0, 0]]
+          },
+          "field-2-edge-wide-edge-wall": {
+            "field-2-edge-wide-right": [[0, 0, 0]],
+            "field-2-edge-wall-left": [[0, 0, 0]]
+          },
+          "field-2-edge-wall-edge-wide": {
+            "field-2-edge-wall-right": [[0, 0, 0]],
+            "field-2-edge-wide-left": [[0, 0, 0]]
+          },
+          "field-2-edge-wall-edge-wall": {
+            "field-2-edge-wall-right": [[0, 0, 0]],
+            "field-2-edge-wall-left": [[0, 0, 0]]
+          },
+          "field-2-notch-wide-notch-wide": {
+            "field-2-notch-wide-right": [[0, 0, 0]],
+            "field-2-notch-wide-left": [[0, 0, 0]]
+          },
+          "field-2-notch-wide-notch-wall": {
+            "field-2-notch-wide-right": [[0, 0, 0]],
+            "field-2-notch-wall-left": [[0, 0, 0]]
+          },
+          "field-2-notch-wall-notch-wide": {
+            "field-2-notch-wall-right": [[0, 0, 0]],
+            "field-2-notch-wide-left": [[0, 0, 0]]
+          },
+          "field-2-notch-wall-notch-wall": {
+            "field-2-notch-wall-right": [[0, 0, 0]],
+            "field-2-notch-wall-left": [[0, 0, 0]]
+          },
+          "field-2-notch-wide-slant-wall": {
+            "field-2-notch-wide-right": [[0, 0, 0]],
+            "field-2-slant-wall-left": [[0, 0, 0]]
+          },
+          "field-2-notch-wall-slant-wall": {
+            "field-2-notch-wall-right": [[0, 0, 0]],
+            "field-2-slant-wall-left": [[0, 0, 0]]
+          },
+          "field-2-slant-wall-notch-wide": {
+            "field-2-slant-wall-right": [[0, 0, 0]],
+            "field-2-notch-wide-left": [[0, 0, 0]]
+          },
+          "field-2-slant-wall-notch-wall": {
+            "field-2-slant-wall-right": [[0, 0, 0]],
+            "field-2-notch-wall-left": [[0, 0, 0]]
+          },
+          "field-2-slant-wall-slant-wall": {
+            "field-2-slant-wall-right": [[0, 0, 0]],
+            "field-2-slant-wall-left": [[0, 0, 0]]
+          },
+          "strip-0-on-on": {"strip-0-on-right": [[0, 0, 0]], "strip-0-on-left": [[0, 0, 0]]},
+          "strip-0-cut-cut": {"strip-0-cut-right": [[0, 0, 0]], "strip-0-cut-left": [[0, 0, 0]]},
+          "strip-0-edge-edge": {"strip-0-edge-right": [[0, 0, 0]], "strip-0-edge-left": [[0, 0, 0]]},
+          "strip-0-notch-notch": {"strip-0-notch-right": [[0, 0, 0]], "strip-0-notch-left": [[0, 0, 0]]},
+          "strip-0-notch-slant": {"strip-0-slant-right": [[0, 0, 0]], "strip-0-slant-left": [[0, 0, 0]]},
+          "strip-0-slant-notch": {"strip-0-slant-right": [[0, 0, 0]], "strip-0-slant-left": [[0, 0, 0]]},
+          "strip-0-slant-slant": {"strip-0-slant-right": [[0, 0, 0]], "strip-0-slant-left": [[0, 0, 0]]},
+          "strip-1-on-on": {"strip-1-on-right": [[0, 0, 0]], "strip-1-on-left": [[0, 0, 0]]},
+          "strip-1-cut-cut": {"strip-1-cut-right": [[0, 0, 0]], "strip-1-cut-left": [[0, 0, 0]]},
+          "strip-1-edge-edge": {"strip-1-edge-right": [[0, 0, 0]], "strip-1-edge-left": [[0, 0, 0]]},
+          "strip-1-notch-notch": {"strip-1-notch-right": [[0, 0, 0]], "strip-1-notch-left": [[0, 0, 0]]},
+          "strip-1-notch-slant": {"strip-1-slant-right": [[0, 0, 0]], "strip-1-slant-left": [[0, 0, 0]]},
+          "strip-1-slant-notch": {"strip-1-slant-right": [[0, 0, 0]], "strip-1-slant-left": [[0, 0, 0]]},
+          "strip-1-slant-slant": {"strip-1-slant-right": [[0, 0, 0]], "strip-1-slant-left": [[0, 0, 0]]},
+          "court-0": {"court-0": [[0, 29.8, 0]]},
+          "court-1": {"court-1": [[0, 29.8, 0]]},
+          "joint-0": {"joint-0": [[0, 30.1, 0]]},
+          "joint-1": {"joint-1": [[0, 30.1, 0]]},
+          "joint-2": {"joint-2": [[0, 30.1, 0]]},
+          "bay-0": {"bay-0": [[26.2, 0, 0]]},
+          "bay-1": {"bay-1": [[26.2, 0, 0]]},
+          "wall-0": {"wall-0": [[0, 0, 0]]},
+          "wall-1": {"wall-1": [[0, 0, 0]]},
+          "wall-2": {"wall-2": [[0, 0, 0]]},
+          "alone-0": {"wall-0": [[0, 0, 0]], "wall-1": [[0, 0, 180]]},
+          "alone-1": {"wall-2": [[0, 0, 60]], "wall-0": [[0, 0, 240]]},
+          "alone-2": {"wall-1": [[0, 0, 120]], "wall-2": [[0, 0, 300]]}
+        }
+      },
       "floors": {"material": "structures/common/cast-concrete", "repeat": 12.0, "inset": 3.4, "heights": [0.05]},
       "sidewalk": {"material": "structures/buildings/light-sidewalk", "repeat": 12.0, "width": 5.0, "kerb": 0.25},
       "solid": "stone-base-blank",

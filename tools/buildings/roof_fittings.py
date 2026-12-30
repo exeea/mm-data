@@ -176,20 +176,6 @@ def yard(deck, plinth=KERB, unit=UNIT, top=UNIT_TOP, screen=None, big=False):
     return build
 
 
-def solar_field(rng):
-    """Four rows of solar panels on ballast trays."""
-    for k in range(4):
-        y0 = -.6+3.8*k
-        half = 14.4 if y0 < 6 else 11.4
-        low, high = [(x, y0, .5) for x in (-half, half)], [(x, y0+2.6, 1.9) for x in (-half, half)]
-        inside((half, y0+2.6))
-        add('solar cells', SOLAR, (1, 1, 1), [low[0], low[1], high[1], high[0]], [(0, 1, 2, 3)])
-        feet = [(-half, y0+2.9, 0), (half, y0+2.9, 0), (-half, y0, 0), (half, y0, 0)]
-        add('solar back', STEEL, ZINC_DARK, [*high, *feet, *low], [(1, 0, 2, 3), (4, 5, 7, 6), (0, 6, 4), (0, 4, 2), (1, 5, 7), (1, 3, 5)])
-    cuboid('inverter', -10, -6, -6.4, -4.6, 0, 3.4, PAINT, UNIT, omit='b')
-    walk((-1.5, 1.5, -15, -1.4))
-
-
 def lantern(rng):
     """A long roof light over a hall: a ridge of glass on a kerb, lit from inside at night; walks along it."""
     cuboid('roof light kerb', -14, 14, 2.4, 13, 0, 1.6, CAST, KERB, omit='b')

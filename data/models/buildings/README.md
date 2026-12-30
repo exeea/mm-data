@@ -117,7 +117,7 @@ axes only at corners inside a wider building.
 | `hull` | its far level is a closed outer hull ([Far levels](#far-levels)): past the near level no roof body is laid |
 
 A roof has the slab fields of `floors`, its own `runs`, and optionally `underlay` (a surface just under a glass roof),
-`fittings`, `aviationLights` and `vault`; `way`, a direction on the board that a flat roof's plates follow whatever a hex's links; and `trench`
+`fittings` or a `plan`, `aviationLights` and `vault`; `way`, a direction on the board that a flat roof's plates follow whatever a hex's links; and `trench`
 (`towards`, `from`, `depth`): each hex's part more than `from` units off its middle that way lies `depth` lower.
 
 | Run field | Meaning |
@@ -142,9 +142,29 @@ closes links.
 Roof `fittings` are a list of layouts, one drawn per hex by its place: each names pieces and where they stand
 (`{"chimney": [[x, y], [x, y, turn in degrees]]}`; `{}` a bare roof), about the hex's middle with y along the building;
 the game turns the layout the way the building runs. `{"square": [...], "angled": [...]}` where the footprints differ. A kit without fittings or a vault has its Angled corner pieces built once and turned.
-The standard buildings' layouts are clusters (`roof_fittings.py`): one plant yard, a garden court or bare roof with its
+The civilian and light buildings' and the hangars' layouts are clusters (`roof_fittings.py`): one plant yard, a garden court or bare roof with its
 drains, sections of other tones and walks, so that the hexes of a wide roof differ. A layout is a model of its own beside the
 roof's pieces, and a second one drawn in for a compact building by itself.
+
+In place of `fittings`, a roof's `plan` equips a whole building at once, along its longest wall, and where it bends each
+arm of eight hexes or more along its own: a strip on the arm's longest straight run of hexes, its main feature, parted
+by courts; the other rows of hexes in patches, two rows wide and as long as the strip's parts, each a field of one kind,
+its equipment between its two rows, or, one in three, the bare deck. `courts` is how many joints apart the lines stand
+that part strip and fields (0 none), `walls` how many hexes the pieces along the walls keep between them (0 none). Every
+piece lies on its own hex: a hex that falls takes its own and changes nothing beside it. `layouts` are the pieces by
+name, each laid out as one of the fittings:
+
+- `strip-N-<end>-<end>`, `field-N-<end>-<wide|wall>-<end>-<wide|wall>`: the half of a hex to its north edge, first how
+  it ends on the right, then on the left. `on` goes on in the next hex, `cut` stops before a line between two courts or
+  fields, `edge` at the edge of a linked hex or a wing's front, `notch` beside a linked side, `slant` between two
+  unlinked ones. `wide` carries the equipment, toward its patch's other row, `wall` is narrow and flat.
+- `court-N` and `joint-N` before the line at a strip's and a field's end (each hex has its own), `bay-N` in the hex's
+  east corner between a patch's two rows, `wall-N` along a wall in the east, `alone-N` on a building of one hex.
+
+`N` numbers the kinds: each arm has one strip; everything else is picked by its place. Hexes with objects placed by hand
+carry nothing of a plan; a strip or field ends before them and at the next arm. A roof with a plan names three `runs`,
+one for each way a building can lie (north, northeast, southeast): the game lays each hex's deck along its arm.
+`roof_fields.py` makes the fields and strips.
 
 ### Vaults
 
@@ -222,7 +242,7 @@ Every surface is a board material (Material Maker projects in `tools/materials/s
 
 - A building's tint is colour slot 0 of its appearance; it multiplies only materials marked `mmBuildingPaint`. A mixed
   atlas's `.tres` sets `metadata/mmPaintMask` to protect its unpainted regions. Connected hexes share the tint.
-- Untinted walls are neutral. From light to Castle Brian they darken with the weight; civilian ones are patched together
+- Untinted walls and roofs are neutral, the hardened building's sandy. From light to Castle Brian they darken with the weight; civilian ones are patched together
   from render, brick and boards.
 - `.board2` stores rotation, tint, footprint and kit variant under `components.building.appearance`.
 - A window `.tres` carries `metadata/mmEmission = "night"`; a model's material overrides it with `mmEmission`

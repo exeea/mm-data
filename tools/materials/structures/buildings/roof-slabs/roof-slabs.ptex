@@ -1,0 +1,356 @@
+{
+	"connections": [
+		{
+			"from": "Roughness",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 2
+		},
+		{
+			"from": "Wear",
+			"from_port": 0,
+			"to": "Worn",
+			"to_port": 0
+		},
+		{
+			"from": "Mottle",
+			"from_port": 0,
+			"to": "Worn",
+			"to_port": 1
+		},
+		{
+			"from": "Worn",
+			"from_port": 0,
+			"to": "Colour",
+			"to_port": 0
+		},
+		{
+			"from": "Colour",
+			"from_port": 0,
+			"to": "Plated",
+			"to_port": 0
+		},
+		{
+			"from": "Plates",
+			"from_port": 1,
+			"to": "PlateTone",
+			"to_port": 0
+		},
+		{
+			"from": "PlateTone",
+			"from_port": 0,
+			"to": "Plated",
+			"to_port": 1
+		},
+		{
+			"from": "Plates",
+			"from_port": 0,
+			"to": "SeamShade",
+			"to_port": 0
+		},
+		{
+			"from": "Plated",
+			"from_port": 0,
+			"to": "Seamed",
+			"to_port": 0
+		},
+		{
+			"from": "SeamShade",
+			"from_port": 0,
+			"to": "Seamed",
+			"to_port": 1
+		},
+		{
+			"from": "Seamed",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 0
+		},
+		{
+			"from": "Plates",
+			"from_port": 0,
+			"to": "Normal",
+			"to_port": 0
+		},
+		{
+			"from": "Normal",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 4
+		}
+	],
+	"label": "Graph",
+	"longdesc": "",
+	"name": "roof-slabs",
+	"node_position": {
+		"x": 0.0,
+		"y": 0.0
+	},
+	"nodes": [
+		{
+			"export_paths": {},
+			"name": "Material",
+			"node_position": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"parameters": {
+				"albedo_color": {
+					"a": 1.0,
+					"b": 1.0,
+					"g": 1.0,
+					"r": 1.0,
+					"type": "Color"
+				},
+				"ao": 1.0,
+				"depth_scale": 0.5,
+				"emission_energy": 1.0,
+				"flags_transparent": false,
+				"metallic": 0.0,
+				"normal": 1.0,
+				"roughness": 1.0,
+				"size": 10.0,
+				"sss": 0.0
+			},
+			"seed_int": 0,
+			"type": "material"
+		},
+		{
+			"name": "Mottle",
+			"node_position": {
+				"x": -650.0,
+				"y": -100.0
+			},
+			"parameters": {
+				"folds": 0.0,
+				"iterations": 6.0,
+				"noise": 1.0,
+				"offset": 0.0,
+				"persistence": 0.6,
+				"scale_x": 4.0,
+				"scale_y": 3.0
+			},
+			"seed_int": 0,
+			"type": "fbm2"
+		},
+		{
+			"name": "Colour",
+			"node_position": {
+				"x": -400.0,
+				"y": -100.0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.639999985694885,
+							"g": 0.654999971389771,
+							"pos": 0.0,
+							"r": 0.660000026226044
+						},
+						{
+							"a": 1.0,
+							"b": 0.790000021457672,
+							"g": 0.800000011920929,
+							"pos": 0.5,
+							"r": 0.800000011920929
+						},
+						{
+							"a": 1.0,
+							"b": 0.875,
+							"g": 0.879999995231628,
+							"pos": 1.0,
+							"r": 0.879999995231628
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"type": "colorize"
+		},
+		{
+			"name": "Roughness",
+			"node_position": {
+				"x": -400.0,
+				"y": 60.0
+			},
+			"parameters": {
+				"color": 0.84
+			},
+			"seed_int": 0,
+			"type": "uniform_greyscale"
+		},
+		{
+			"name": "Plates",
+			"node_position": {
+				"x": -900.0,
+				"y": 300.0
+			},
+			"parameters": {
+				"bevel": 0.006,
+				"columns": 2.0,
+				"corner": 0.3,
+				"mortar": 0.0035,
+				"pattern": 0.0,
+				"repeat": 1.0,
+				"round": 0.0,
+				"row_offset": 0.5,
+				"rows": 4.0
+			},
+			"seed_int": 0,
+			"type": "bricks"
+		},
+		{
+			"name": "PlateTone",
+			"node_position": {
+				"x": -600.0,
+				"y": 420.0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.939999997615814,
+							"g": 0.944999992847443,
+							"pos": 0.0,
+							"r": 0.944999992847443
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 1.0,
+							"pos": 1.0,
+							"r": 1.0
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"type": "colorize"
+		},
+		{
+			"name": "SeamShade",
+			"node_position": {
+				"x": -600.0,
+				"y": 250.0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.419999986886978,
+							"g": 0.419999986886978,
+							"pos": 0.0,
+							"r": 0.419999986886978
+						},
+						{
+							"a": 1.0,
+							"b": 0.850000023841858,
+							"g": 0.860000014305115,
+							"pos": 0.5,
+							"r": 0.860000014305115
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 1.0,
+							"pos": 0.95,
+							"r": 1.0
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"type": "colorize"
+		},
+		{
+			"name": "Wear",
+			"node_position": {
+				"x": -900.0,
+				"y": -200.0
+			},
+			"parameters": {
+				"folds": 0.0,
+				"iterations": 8.0,
+				"noise": 1.0,
+				"offset": 0.0,
+				"persistence": 0.9,
+				"scale_x": 32.0,
+				"scale_y": 32.0
+			},
+			"seed_int": 0,
+			"type": "fbm2"
+		},
+		{
+			"generic_size": 1,
+			"name": "Worn",
+			"node_position": {
+				"x": -600.0,
+				"y": -150.0
+			},
+			"parameters": {
+				"amount1": 0.6,
+				"blend_type1": 4.0
+			},
+			"seed_int": 0,
+			"type": "blend2"
+		},
+		{
+			"generic_size": 1,
+			"name": "Plated",
+			"node_position": {
+				"x": -100.0,
+				"y": 100.0
+			},
+			"parameters": {
+				"amount1": 1.0,
+				"blend_type1": 2.0
+			},
+			"seed_int": 0,
+			"type": "blend2"
+		},
+		{
+			"generic_size": 1,
+			"name": "Seamed",
+			"node_position": {
+				"x": 100.0,
+				"y": 150.0
+			},
+			"parameters": {
+				"amount1": 1.0,
+				"blend_type1": 2.0
+			},
+			"seed_int": 0,
+			"type": "blend2"
+		},
+		{
+			"name": "Normal",
+			"node_position": {
+				"x": -300.0,
+				"y": 500.0
+			},
+			"parameters": {
+				"param0": 10.0,
+				"param1": 0.3,
+				"param2": 0.0,
+				"param4": 1.0
+			},
+			"seed_int": 0,
+			"type": "normal_map"
+		}
+	],
+	"parameters": {},
+	"project_thumbnail": "UklGRhIFAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSJQCAAANoCNteyJJevXrV9HAMpNX7Q9UrMd4gGEea5ksZmYGi3n3AG12ZIzVFT0X4BmrrOXdqqiUUlooyNIJImICmFOsBzh//bn89tcvAK6K1C9SVmbLdb1uM1Y0ZXysX6yVaIx1aRmvObyDqe3OZd3edRt/+PQkGmqR5K945gZIFWIwJFLELu3cv/LMWWPifFry8D0QxFomGoxAjK2Dj374ZtIwjxtd9BN4dcwrksL6lzZvGzg/mxtu+gavDeo0msLNn+xZdX4WN7z2PXyHuo36S5fvP+L8NB1teo/QZoEuNIv7VzVMkvKibwgtFqqhubxnIHFC4id8mwWrv/STbYn/q38Y32Hhzt+8+U0NIOUV96BkqLz04VmJSHwa38jB+PWPPCtRymtuQMlSObhyUmx1GN/Iw/jOvk+tNzuwZGrZ+UPJFlI2kpY2rnEdVTZU9rqCHln3+nSRfITusfObmHwMl43XR7LuyLkVJh9Du0n2vzXbyWSTzGj8l3TIeRh/GV+WTDbJDOBYN0o2UY5Bv0fOfSius/lYCljbuBQlk2iP/YErf9hZ2Uwq+z2u4tN9nWSySA3/FVXUkysHg2YR9HO0JPLsI+uTySA1xq8QIerZD18KmkHQx9ASCObNzTd7tzDfKY4az/9N2vbJpUEXFNo/34lJE6IO9iw3gy4ktKo70JLJwa3eXzS9W4BvV9fhRkz37sj9y5d6NTWl0Pn5DtyQWb1b3fPJzXg1NaTQ0OJO3JDZvQ62bX5pPUFkjhidjh87io6YN0h688NHD7ZIFWIwJFLEWgmfv4wxJfNH9OwzK/t3LlkmGozAse+/BPWJWoPIyU9/2Hhdr3tZp81oODjWL/4AjSV1xyi2XCv6x8bSZBz5v6tKZgdWUDggWAIAALAOAJ0BKjAAMAA+kTqXSKWjIiEuNA5gsBIJaQDI2JIm6Zlu/8jzN/QXsB/x3+pf8frW/rd7AH65EkXt1kttFbfyXrTCfyNjmfAlnGd1xf9SmHYEW39Knv8Vh96HBsqmb3Cuz6FVJEsYwpjdITtYNsOFdY69hJzYvbsWckDl4AD+/ZwPpk0/vQ/at+nVH71bqpR/4KT3d7X/r+7XR7ZblU21pU5Rwnu9zftBDY6FEKeXQksL1OCFaMOubd1FBZW9YM8/AuMrxzFjzH6hSIfHN0vpyVF/3EnmBGvPE9GA/Bz9uvq52/uslX6NZVvegjJ07GUWssACXRpIgccMFTSs1drdb/FlCG1cHndV2fZxY6rXP9ON4a/adosN25xOxGraXyDSee4NcbmKlZK2UXNCVmU038mFIcQ52F93YMJfWj4YRgbs+QvM//rXPXg5f15N8LfoMg1miUMrQ4pkwJuKtqPrPh8tz17iVvP22cjSBmhhZ5iXAHXwuSTDSiVzvov7+0G//Ex//IT3rwobmxblgbN/RWuymss45Jok1K4EQEurpKhR1dsQExL0S87H9vsn/7+/1GwtOQOw9rtcuUnEFSZX3z1r1wM2JvyUwMORrhsM0ZaqzKPaen9AkxqsQ4JW5LS10qUAWx6ka8PbgRgyWC52j9KP0LtGhBSPVqsq9lb8nFpqDSbK3aF2vlkdVr0XAflpdZIUAf/Jm4NHhWofL3seLKh5TQphX7FhbGxS30AGlxiySRTq6aGWiFJIK8Mv2Egjjzfw4pfv7+Ja96CDJlezq9TzpwQAAA==",
+	"seed_int": 0,
+	"shortdesc": "",
+	"type": "graph"
+}
