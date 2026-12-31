@@ -50,7 +50,9 @@ class OriginalMaterialsTest(unittest.TestCase):
                 self.assertEqual(list(targets), [export.ORIGINAL_TARGET])
                 files = targets[export.ORIGINAL_TARGET]['files']
                 self.assertEqual([(f['type'], f['file_name']) for f in files], [('template', '$(path_prefix).tres')])
-                self.assertFalse(any(n['type'] == 'export' for n in export.nodes(graph)))
+                # A graph that repairs a supplied map reads it from the sources and exports its own.
+                repaired = {n['parameters']['suffix'].removeprefix('$project_')
+                            for n in export.nodes(graph) if n['type'] == 'export'}
                 inputs = {(path.parent / n['parameters']['image'].removeprefix('%PROJECT_PATH%/')).resolve()
                           for n in export.nodes(graph) if n['type'] == 'image'}
                 resource = export.BAKED / (key + '.tres')
@@ -58,18 +60,20 @@ class OriginalMaterialsTest(unittest.TestCase):
                 self.assertEqual(spec['albedo'], export.BAKED / (key + '_albedo.png'))
                 references = {(resource.parent / f).resolve()
                               for f in re.findall(r'path="([^"]+\.png)"', resource.read_text())}
-                supplied = set()
+                supplied, shipped = set(), set()
                 for role, original in record['maps'].items():
                     asset, name = original.split('/', 1) if '/' in original else (record['asset'], original)
                     provider = manifest['assets'][asset]
                     source = provider['files'][name]
                     self.assertIn(provider['provider'], ('ambientCG', 'Poly Haven'))
                     self.assertTrue((source.get('download') or provider['download']).startswith('https://'))
-                    image = export.BAKED / f'{key}_{role}.png'
+                    shipped.add(export.BAKED / f'{key}_{role}.png')
+                    image = path.parents[1] / 'sources' / name if role in repaired else export.BAKED / f'{key}_{role}.png'
                     self.assertEqual(hashlib.sha256(image.read_bytes()).hexdigest(), source['sha256'], str(image))
                     supplied.add(image)
+                self.assertLessEqual(repaired, record['maps'].keys())
                 self.assertEqual(inputs, supplied)
-                self.assertEqual(references, supplied)
+                self.assertEqual(references, shipped)
 
 
 if __name__ == '__main__':

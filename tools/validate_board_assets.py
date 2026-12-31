@@ -25,24 +25,21 @@ for asset, entry in features.items():
         count = 3 if scatter else 4
         assert [lod['node'] for lod in entry['lods']] == [f'{name}-lod{level}' for level in range(count)], asset
         if asset.startswith('vegetation/orchard-'):
-            budgets = (34000, 10000, 3200, 12)
+            budgets = (28000, 8200, 2400, 12)
         elif asset.startswith('crystal/'):
             # Sharp rigid shards: bevelled only near, then only the tallest shards (build_crystals.py).
             budgets = (800, 400, 220, 120)
         elif asset.startswith('vegetation/pine'):
             # Overlapping sprays of needles near (build_trees.py); the far levels stay light for whole forests.
-            budgets = (1600, 300, 96, 2)
+            budgets = (1300, 160, 60, 2)
         elif asset.startswith('vegetation/cactus'):
             budgets = (3600, 950, 420, 12)
-        elif asset == 'vegetation/foliage-jungle-2':
-            # The wide clump's low fronds keep their arch at the far level (build_trees.py).
-            budgets = (1600, 410, 176, 12)
         elif asset.startswith('vegetation/tree-dead'):
             budgets = (12000, 1800, 180, 12)
         elif entry.get('source') == 'tools/board-models/foliage/build_forest.py':
-            budgets = (32000, 10000, 2600, 12)
+            budgets = (28500, 7800, 2000, 12)
         elif entry.get('source') == 'tools/board-models/foliage/build_shrubs.py':
-            budgets = (24000, 8000, 2200, 12)
+            budgets = (21000, 5900, 1700, 12)
         elif asset.startswith(('mars/', 'fungus/')):
             # Their far levels keep the outline the impostor shows; the corals' folds need more near (alien_lods.py).
             budgets = (8000, 1200, 720, 12) if asset.startswith('mars/') else (3200, 820, 720, 12)
@@ -50,7 +47,7 @@ for asset, entry in features.items():
             # Forking stems and small leaf sprays near, a few large sprays far (bushes.py).
             budgets = (3000, 220, 75)
         else:
-            budgets = (1600, 410, 110, 12)
+            budgets = (1030, 290, 96, 12)
         for level, lod in enumerate(entry['lods']):
             assert 0 < lod['triangles'] <= budgets[level], lod
             catalog[lod['node']] = lod

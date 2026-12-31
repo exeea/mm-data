@@ -160,6 +160,16 @@ class Mesh:
             for k in range(sides):
                 self.bark.extend((a[k], a[k + 1], b[0]) if len(b) == 1 else (a[k], a[k + 1], b[k + 1], a[k], b[k + 1], b[k]))
 
+    def blade(self, line, across, normal, tone, grain=1.6):
+        """A stem seen from afar: a strip of (point, half width) that ends in a point. One face shows both sides."""
+        rows, run = [], 0
+        for k, (p, half) in enumerate(line):
+            run += numpy.linalg.norm(p - line[max(0, k - 1)][0])
+            rows.append([self.corner(p + across * edge * half, unit(normal + across * edge * .5), tone * (.62 + .38 * min(1, p[2] / .7)),
+                                     (.5 + edge * .25, -run * grain)) for edge in ((-1, 1) if half else (0,))])
+        for a, b in zip(rows, rows[1:]):
+            self.bark.extend((a[0], a[1], b[0]) if len(b) == 1 else (a[0], a[1], b[1], a[0], b[1], b[0]))
+
     def spray(self, foot, along, across, length, width, normal, tone):
         """A leaf card: its stem at the foot. The game draws a cutout's two sides from one face."""
         half = across * width / 2
@@ -196,7 +206,7 @@ BUSHES = {
                    rise=.1, balls=[((.75 * numpy.cos(a), .75 * numpy.sin(a), z), .72, .30)
                                    for a, z in ((.4, .80), (2.3, 1.05), (4.1, .72), (5.4, .95))] + [((0, 0, 1.25), .50, .5)]),
     # A dry broom: many thin stems straight up out of one crown, forking near their ends.
-    'bush-2': bush(radius=1.618, seed=37, broom=(166, 20, 8)),
+    'bush-2': bush(radius=1.618, seed=37, broom=(166, 72, 24)),
     # Half dead: a few thick bleached limbs and bare twigs, with tan leaves left on one side.
     'bush-3': bush(radius=1.495, seed=41, card='sagebrush-cutout', points=(88, 9, 6), leaves=(88, 46, 44), sprays=(4, 2, 1),
                    length=.27, width=.18, leaf=(1, .74, .55), wood=(.62, .59, .55), bark=DEAD, crook=.07, steps=6, dead=.60,
@@ -303,11 +313,10 @@ def trims(mesh, wood, lines, tone, random, stalks, thorns, least):
 
 
 def broom(name, index):
-    """Stems in a sheaf, each arching a little outward, with side shoots over its upper half; far levels draw fewer and
-    thicker ones."""
+    """Stems in a sheaf, each arching a little outward, with side shoots over its upper half; far levels draw fewer, flat
+    and wider ones."""
     form = BUSHES[name]
     mesh, count = Mesh(), form['broom'][index]
-    least = (0, .07, .11)[index]
     for k in range(count):
         own = numpy.random.default_rng((form['seed'], k))
         # A golden spiral over the sheaf: any number of stems fills it evenly.
@@ -320,15 +329,19 @@ def broom(name, index):
         # Old stems stand grey in the middle and low, the young ones straw to olive.
         old = own.random()
         tone = numpy.array((.62, .60, .50) if old < .25 else (.80, .82, .56) if old < .5 else (.95, .86, .60)) * own.uniform(.82, 1.05)
+        if index:
+            # Widest where the near stem's side shoots stand.
+            half, turn = (.05, .16)[index - 1], own.uniform(0, 2 * numpy.pi)
+            x, y = numpy.cos(turn), numpy.sin(turn)
+            mesh.blade([(foot, half * .5), (bend, half), (end, 0)], numpy.array((x, y, 0)), numpy.array((-y, x, .5)), tone)
+            continue
         r = own.uniform(.011, .017)
-        # A far stem is widest where the near one's side shoots stand.
-        mesh.tube([(foot, max(r, least * .5)), (bend, max(r * .8, least)), (end, 0)], 3, tone, roll=k)
-        if index == 0:
-            for turn in range(3):
-                t = own.uniform(.35, .85)
-                a = bend + (end - bend) * (t - .5) * 2 if t > .5 else foot + (bend - foot) * t * 2
-                course = unit(unit(end - bend) + .38 * own.normal(size=3))
-                mesh.tube([(a, .0075), (a + course * own.uniform(.3, .6) * (1.2 - t), 0)], 3, tone * 1.04, roll=k + turn)
+        mesh.tube([(foot, r), (bend, r * .8), (end, 0)], 3, tone, roll=k)
+        for turn in range(3):
+            t = own.uniform(.35, .85)
+            a = bend + (end - bend) * (t - .5) * 2 if t > .5 else foot + (bend - foot) * t * 2
+            course = unit(unit(end - bend) + .38 * own.normal(size=3))
+            mesh.tube([(a, .0075), (a + course * own.uniform(.3, .6) * (1.2 - t), 0)], 3, tone * 1.04, roll=k + turn)
     return mesh, dict(form, bark=STRAW, card='desert-shrub-cutout')
 
 

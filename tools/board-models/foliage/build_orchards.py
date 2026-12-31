@@ -215,7 +215,7 @@ def model(scene, lod):
             u, along = leaves.uv_layers.active.data[loop].uv
             ids.append(vertex(point, normal, LEAF_TINT, (u, .978 - (.978 - .02) * along)))
         a, b, c, d = ids
-        canopy.extend((a, b, c, a, c, d, a, c, b, a, d, c))
+        canopy.extend((a, b, c, a, c, d))
     fruit = apples(scene, tree, height, lod, vertex, bark)
     mats = materials('broadleaf', MATERIAL, False) + [APPLES]
     return record(f'{name}-lod{lod}', 30, vertices, dict(bark=bark, canopy=canopy, fruit=fruit), mats, BUDGETS[lod])

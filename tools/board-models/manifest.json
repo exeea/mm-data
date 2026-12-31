@@ -1,22 +1,22 @@
 {
   "vegetation/tree": {
-    "triangles": 25056,
+    "triangles": 16724,
     "vertices": 23487,
     "source": "tools/board-models/foliage/build_forest.py",
     "lods": [
       {
         "node": "tree-lod0",
-        "triangles": 25056,
+        "triangles": 16724,
         "vertices": 23487
       },
       {
         "node": "tree-lod1",
-        "triangles": 7200,
+        "triangles": 4000,
         "vertices": 7007
       },
       {
         "node": "tree-lod2",
-        "triangles": 1688,
+        "triangles": 968,
         "vertices": 1665
       },
       {
@@ -28,23 +28,23 @@
     "mesh": "vegetation/tree.glb"
   },
   "vegetation/pine": {
-    "triangles": 1578,
+    "triangles": 1196,
     "vertices": 2280,
     "source": "tools/board-models/foliage/build_trees.py",
     "lods": [
       {
         "node": "pine-lod0",
-        "triangles": 1578,
+        "triangles": 1196,
         "vertices": 2280
       },
       {
         "node": "pine-lod1",
-        "triangles": 258,
+        "triangles": 144,
         "vertices": 252
       },
       {
         "node": "pine-lod2",
-        "triangles": 96,
+        "triangles": 56,
         "vertices": 95
       },
       {
@@ -84,23 +84,23 @@
     "mesh": "vegetation/tree-snow.glb"
   },
   "vegetation/pine-snow": {
-    "triangles": 1578,
+    "triangles": 1196,
     "vertices": 2280,
     "source": "tools/board-models/foliage/build_trees.py",
     "lods": [
       {
         "node": "pine-snow-lod0",
-        "triangles": 1578,
+        "triangles": 1196,
         "vertices": 2280
       },
       {
         "node": "pine-snow-lod1",
-        "triangles": 258,
+        "triangles": 144,
         "vertices": 252
       },
       {
         "node": "pine-snow-lod2",
-        "triangles": 96,
+        "triangles": 56,
         "vertices": 95
       },
       {
@@ -113,24 +113,24 @@
     "variant": "snow"
   },
   "vegetation/palm": {
-    "triangles": 1460,
+    "triangles": 1008,
     "vertices": 921,
     "source": "tools/board-models/foliage/build_trees.py",
     "lods": [
       {
         "node": "palm-lod0",
-        "triangles": 1460,
+        "triangles": 1008,
         "vertices": 921
       },
       {
         "node": "palm-lod1",
-        "triangles": 388,
+        "triangles": 284,
         "vertices": 360
       },
       {
         "node": "palm-lod2",
-        "triangles": 96,
-        "vertices": 95
+        "triangles": 72,
+        "vertices": 127
       },
       {
         "node": "palm-lod3",
@@ -141,23 +141,23 @@
     "mesh": "vegetation/palm.glb"
   },
   "vegetation/palm-bent": {
-    "triangles": 1268,
+    "triangles": 888,
     "vertices": 798,
     "source": "tools/board-models/foliage/build_trees.py",
     "lods": [
       {
         "node": "palm-bent-lod0",
-        "triangles": 1268,
+        "triangles": 888,
         "vertices": 798
       },
       {
         "node": "palm-bent-lod1",
-        "triangles": 332,
+        "triangles": 248,
         "vertices": 304
       },
       {
         "node": "palm-bent-lod2",
-        "triangles": 96,
+        "triangles": 56,
         "vertices": 95
       },
       {
@@ -169,23 +169,23 @@
     "mesh": "vegetation/palm-bent.glb"
   },
   "vegetation/tree-broad": {
-    "triangles": 28524,
+    "triangles": 20264,
     "vertices": 26167,
     "source": "tools/board-models/foliage/build_forest.py",
     "lods": [
       {
         "node": "tree-broad-lod0",
-        "triangles": 28524,
+        "triangles": 20264,
         "vertices": 26167
       },
       {
         "node": "tree-broad-lod1",
-        "triangles": 7908,
+        "triangles": 4708,
         "vertices": 7570
       },
       {
         "node": "tree-broad-lod2",
-        "triangles": 1696,
+        "triangles": 976,
         "vertices": 1670
       },
       {
@@ -225,23 +225,23 @@
     "mesh": "vegetation/tree-broad-snow.glb"
   },
   "vegetation/tree-slender": {
-    "triangles": 13800,
+    "triangles": 9138,
     "vertices": 12930,
     "source": "tools/board-models/foliage/build_forest.py",
     "lods": [
       {
         "node": "tree-slender-lod0",
-        "triangles": 13800,
+        "triangles": 9138,
         "vertices": 12930
       },
       {
         "node": "tree-slender-lod1",
-        "triangles": 6696,
+        "triangles": 3496,
         "vertices": 6618
       },
       {
         "node": "tree-slender-lod2",
-        "triangles": 1680,
+        "triangles": 960,
         "vertices": 1660
       },
       {
@@ -281,23 +281,23 @@
     "mesh": "vegetation/tree-slender-snow.glb"
   },
   "vegetation/birch": {
-    "triangles": 25132,
+    "triangles": 16556,
     "vertices": 23706,
     "source": "tools/board-models/foliage/build_forest.py",
     "lods": [
       {
         "node": "birch-lod0",
-        "triangles": 25132,
+        "triangles": 16556,
         "vertices": 23706
       },
       {
         "node": "birch-lod1",
-        "triangles": 7092,
+        "triangles": 3892,
         "vertices": 6931
       },
       {
         "node": "birch-lod2",
-        "triangles": 1680,
+        "triangles": 960,
         "vertices": 1660
       },
       {
@@ -337,23 +337,23 @@
     "mesh": "vegetation/birch-snow.glb"
   },
   "vegetation/willow": {
-    "triangles": 31388,
+    "triangles": 22188,
     "vertices": 28691,
     "source": "tools/board-models/foliage/build_forest.py",
     "lods": [
       {
         "node": "willow-lod0",
-        "triangles": 31388,
+        "triangles": 22188,
         "vertices": 28691
       },
       {
         "node": "willow-lod1",
-        "triangles": 9388,
+        "triangles": 6188,
         "vertices": 8814
       },
       {
         "node": "willow-lod2",
-        "triangles": 1704,
+        "triangles": 984,
         "vertices": 1675
       },
       {
@@ -393,23 +393,23 @@
     "mesh": "vegetation/willow-snow.glb"
   },
   "vegetation/pine-tall": {
-    "triangles": 1562,
+    "triangles": 1154,
     "vertices": 2238,
     "source": "tools/board-models/foliage/build_trees.py",
     "lods": [
       {
         "node": "pine-tall-lod0",
-        "triangles": 1562,
+        "triangles": 1154,
         "vertices": 2238
       },
       {
         "node": "pine-tall-lod1",
-        "triangles": 242,
+        "triangles": 136,
         "vertices": 236
       },
       {
         "node": "pine-tall-lod2",
-        "triangles": 96,
+        "triangles": 56,
         "vertices": 95
       },
       {
@@ -421,23 +421,23 @@
     "mesh": "vegetation/pine-tall.glb"
   },
   "vegetation/pine-tall-snow": {
-    "triangles": 1562,
+    "triangles": 1154,
     "vertices": 2238,
     "source": "tools/board-models/foliage/build_trees.py",
     "lods": [
       {
         "node": "pine-tall-snow-lod0",
-        "triangles": 1562,
+        "triangles": 1154,
         "vertices": 2238
       },
       {
         "node": "pine-tall-snow-lod1",
-        "triangles": 242,
+        "triangles": 136,
         "vertices": 236
       },
       {
         "node": "pine-tall-snow-lod2",
-        "triangles": 96,
+        "triangles": 56,
         "vertices": 95
       },
       {
@@ -477,24 +477,24 @@
     "mesh": "vegetation/cactus.glb"
   },
   "vegetation/cactus-flowers": {
-    "triangles": 2172,
-    "vertices": 1329,
+    "triangles": 2142,
+    "vertices": 1269,
     "source": "tools/board-models/foliage/build_trees.py",
     "lods": [
       {
         "node": "cactus-flowers-lod0",
-        "triangles": 2172,
-        "vertices": 1329
+        "triangles": 2142,
+        "vertices": 1269
       },
       {
         "node": "cactus-flowers-lod1",
-        "triangles": 628,
-        "vertices": 456
+        "triangles": 608,
+        "vertices": 416
       },
       {
         "node": "cactus-flowers-lod2",
-        "triangles": 248,
-        "vertices": 235
+        "triangles": 228,
+        "vertices": 195
       },
       {
         "node": "cactus-flowers-lod3",
@@ -505,23 +505,23 @@
     "mesh": "vegetation/cactus-flowers.glb"
   },
   "vegetation/pine-broad": {
-    "triangles": 1566,
+    "triangles": 1136,
     "vertices": 2160,
     "source": "tools/board-models/foliage/build_trees.py",
     "lods": [
       {
         "node": "pine-broad-lod0",
-        "triangles": 1566,
+        "triangles": 1136,
         "vertices": 2160
       },
       {
         "node": "pine-broad-lod1",
-        "triangles": 282,
+        "triangles": 156,
         "vertices": 276
       },
       {
         "node": "pine-broad-lod2",
-        "triangles": 96,
+        "triangles": 56,
         "vertices": 95
       },
       {
@@ -533,23 +533,23 @@
     "mesh": "vegetation/pine-broad.glb"
   },
   "vegetation/pine-broad-snow": {
-    "triangles": 1566,
+    "triangles": 1136,
     "vertices": 2160,
     "source": "tools/board-models/foliage/build_trees.py",
     "lods": [
       {
         "node": "pine-broad-snow-lod0",
-        "triangles": 1566,
+        "triangles": 1136,
         "vertices": 2160
       },
       {
         "node": "pine-broad-snow-lod1",
-        "triangles": 282,
+        "triangles": 156,
         "vertices": 276
       },
       {
         "node": "pine-broad-snow-lod2",
-        "triangles": 96,
+        "triangles": 56,
         "vertices": 95
       },
       {
@@ -653,22 +653,22 @@
   },
   "vegetation/foliage-temperate": {
     "mesh": "vegetation/foliage-temperate.glb",
-    "triangles": 23996,
+    "triangles": 15852,
     "vertices": 18569,
     "lods": [
       {
         "node": "foliage-temperate-lod0",
-        "triangles": 23996,
+        "triangles": 15852,
         "vertices": 18569
       },
       {
         "node": "foliage-temperate-lod1",
-        "triangles": 5124,
+        "triangles": 2924,
         "vertices": 4982
       },
       {
         "node": "foliage-temperate-lod2",
-        "triangles": 1704,
+        "triangles": 984,
         "vertices": 1675
       },
       {
@@ -681,22 +681,22 @@
   },
   "vegetation/foliage-highland": {
     "mesh": "vegetation/foliage-highland.glb",
-    "triangles": 21900,
+    "triangles": 14188,
     "vertices": 16810,
     "lods": [
       {
         "node": "foliage-highland-lod0",
-        "triangles": 21900,
+        "triangles": 14188,
         "vertices": 16810
       },
       {
         "node": "foliage-highland-lod1",
-        "triangles": 5208,
+        "triangles": 3008,
         "vertices": 5043
       },
       {
         "node": "foliage-highland-lod2",
-        "triangles": 1688,
+        "triangles": 968,
         "vertices": 1665
       },
       {
@@ -709,22 +709,22 @@
   },
   "vegetation/foliage-rocky": {
     "mesh": "vegetation/foliage-rocky.glb",
-    "triangles": 23476,
+    "triangles": 17208,
     "vertices": 22615,
     "lods": [
       {
         "node": "foliage-rocky-lod0",
-        "triangles": 23476,
+        "triangles": 17208,
         "vertices": 22615
       },
       {
         "node": "foliage-rocky-lod1",
-        "triangles": 6099,
+        "triangles": 4117,
         "vertices": 6087
       },
       {
         "node": "foliage-rocky-lod2",
-        "triangles": 1668,
+        "triangles": 1020,
         "vertices": 1747
       },
       {
@@ -737,22 +737,22 @@
   },
   "vegetation/foliage-wetland": {
     "mesh": "vegetation/foliage-wetland.glb",
-    "triangles": 24000,
+    "triangles": 16076,
     "vertices": 18615,
     "lods": [
       {
         "node": "foliage-wetland-lod0",
-        "triangles": 24000,
+        "triangles": 16076,
         "vertices": 18615
       },
       {
         "node": "foliage-wetland-lod1",
-        "triangles": 4940,
+        "triangles": 2740,
         "vertices": 4827
       },
       {
         "node": "foliage-wetland-lod2",
-        "triangles": 1704,
+        "triangles": 984,
         "vertices": 1675
       },
       {
@@ -765,22 +765,22 @@
   },
   "vegetation/foliage-desert": {
     "mesh": "vegetation/foliage-desert.glb",
-    "triangles": 19996,
+    "triangles": 13204,
     "vertices": 15463,
     "lods": [
       {
         "node": "foliage-desert-lod0",
-        "triangles": 19996,
+        "triangles": 13204,
         "vertices": 15463
       },
       {
         "node": "foliage-desert-lod1",
-        "triangles": 4172,
+        "triangles": 2372,
         "vertices": 4057
       },
       {
         "node": "foliage-desert-lod2",
-        "triangles": 1464,
+        "triangles": 864,
         "vertices": 1435
       },
       {
@@ -793,22 +793,22 @@
   },
   "vegetation/foliage-jungle": {
     "mesh": "vegetation/foliage-jungle.glb",
-    "triangles": 1280,
+    "triangles": 744,
     "vertices": 609,
     "lods": [
       {
         "node": "foliage-jungle-lod0",
-        "triangles": 1280,
+        "triangles": 744,
         "vertices": 609
       },
       {
         "node": "foliage-jungle-lod1",
-        "triangles": 236,
+        "triangles": 160,
         "vertices": 172
       },
       {
         "node": "foliage-jungle-lod2",
-        "triangles": 96,
+        "triangles": 56,
         "vertices": 95
       },
       {
@@ -821,22 +821,22 @@
   },
   "vegetation/foliage-barren": {
     "mesh": "vegetation/foliage-barren.glb",
-    "triangles": 21255,
+    "triangles": 15561,
     "vertices": 21334,
     "lods": [
       {
         "node": "foliage-barren-lod0",
-        "triangles": 21255,
+        "triangles": 15561,
         "vertices": 21334
       },
       {
         "node": "foliage-barren-lod1",
-        "triangles": 5197,
+        "triangles": 3315,
         "vertices": 5478
       },
       {
         "node": "foliage-barren-lod2",
-        "triangles": 1652,
+        "triangles": 1036,
         "vertices": 1779
       },
       {
@@ -889,23 +889,23 @@
   },
   "vegetation/orchard-round": {
     "mesh": "vegetation/orchard-round.glb",
-    "triangles": 31440,
+    "triangles": 25872,
     "vertices": 26988,
     "lods": [
       {
         "node": "orchard-round-lod0",
         "vertices": 26988,
-        "triangles": 31440
+        "triangles": 25872
       },
       {
         "node": "orchard-round-lod1",
         "vertices": 8776,
-        "triangles": 9120
+        "triangles": 7320
       },
       {
         "node": "orchard-round-lod2",
         "vertices": 3167,
-        "triangles": 2984
+        "triangles": 2264
       },
       {
         "node": "orchard-round-lod3",
@@ -945,23 +945,23 @@
   },
   "vegetation/orchard-spreading": {
     "mesh": "vegetation/orchard-spreading.glb",
-    "triangles": 31328,
+    "triangles": 25906,
     "vertices": 26829,
     "lods": [
       {
         "node": "orchard-spreading-lod0",
         "vertices": 26829,
-        "triangles": 31328
+        "triangles": 25906
       },
       {
         "node": "orchard-spreading-lod1",
         "vertices": 8776,
-        "triangles": 9120
+        "triangles": 7320
       },
       {
         "node": "orchard-spreading-lod2",
         "vertices": 3167,
-        "triangles": 2984
+        "triangles": 2264
       },
       {
         "node": "orchard-spreading-lod3",
@@ -1001,23 +1001,23 @@
   },
   "vegetation/orchard-upright": {
     "mesh": "vegetation/orchard-upright.glb",
-    "triangles": 33108,
+    "triangles": 27720,
     "vertices": 28301,
     "lods": [
       {
         "node": "orchard-upright-lod0",
         "vertices": 28301,
-        "triangles": 33108
+        "triangles": 27720
       },
       {
         "node": "orchard-upright-lod1",
         "vertices": 8896,
-        "triangles": 9264
+        "triangles": 7464
       },
       {
         "node": "orchard-upright-lod2",
         "vertices": 3167,
-        "triangles": 2984
+        "triangles": 2264
       },
       {
         "node": "orchard-upright-lod3",
@@ -1057,23 +1057,23 @@
   },
   "vegetation/orchard-vase": {
     "mesh": "vegetation/orchard-vase.glb",
-    "triangles": 31964,
+    "triangles": 26758,
     "vertices": 27293,
     "lods": [
       {
         "node": "orchard-vase-lod0",
         "vertices": 27293,
-        "triangles": 31964
+        "triangles": 26758
       },
       {
         "node": "orchard-vase-lod1",
         "vertices": 8956,
-        "triangles": 9336
+        "triangles": 7536
       },
       {
         "node": "orchard-vase-lod2",
         "vertices": 3167,
-        "triangles": 2984
+        "triangles": 2264
       },
       {
         "node": "orchard-vase-lod3",
@@ -1113,23 +1113,23 @@
   },
   "vegetation/orchard-leaning": {
     "mesh": "vegetation/orchard-leaning.glb",
-    "triangles": 32092,
+    "triangles": 26540,
     "vertices": 27502,
     "lods": [
       {
         "node": "orchard-leaning-lod0",
         "vertices": 27502,
-        "triangles": 32092
+        "triangles": 26540
       },
       {
         "node": "orchard-leaning-lod1",
         "vertices": 8936,
-        "triangles": 9312
+        "triangles": 7512
       },
       {
         "node": "orchard-leaning-lod2",
         "vertices": 3167,
-        "triangles": 2984
+        "triangles": 2264
       },
       {
         "node": "orchard-leaning-lod3",
@@ -1169,23 +1169,23 @@
   },
   "vegetation/orchard-young": {
     "mesh": "vegetation/orchard-young.glb",
-    "triangles": 15424,
+    "triangles": 12710,
     "vertices": 13179,
     "lods": [
       {
         "node": "orchard-young-lod0",
         "vertices": 13179,
-        "triangles": 15424
+        "triangles": 12710
       },
       {
         "node": "orchard-young-lod1",
         "vertices": 6128,
-        "triangles": 6288
+        "triangles": 4488
       },
       {
         "node": "orchard-young-lod2",
         "vertices": 2351,
-        "triangles": 2264
+        "triangles": 1544
       },
       {
         "node": "orchard-young-lod3",
@@ -1224,24 +1224,24 @@
     "source": "tools/board-models/foliage/build_orchards.py"
   },
   "vegetation/tree-forked": {
-    "triangles": 23988,
+    "triangles": 16072,
     "vertices": 22380,
     "source": "tools/board-models/foliage/build_forest.py",
     "mesh": "vegetation/tree-forked.glb",
     "lods": [
       {
         "node": "tree-forked-lod0",
-        "triangles": 23988,
+        "triangles": 16072,
         "vertices": 22380
       },
       {
         "node": "tree-forked-lod1",
-        "triangles": 7384,
+        "triangles": 4184,
         "vertices": 7141
       },
       {
         "node": "tree-forked-lod2",
-        "triangles": 1712,
+        "triangles": 992,
         "vertices": 1680
       },
       {
@@ -1280,24 +1280,24 @@
     ]
   },
   "vegetation/tree-layered": {
-    "triangles": 24624,
+    "triangles": 16434,
     "vertices": 23102,
     "source": "tools/board-models/foliage/build_forest.py",
     "mesh": "vegetation/tree-layered.glb",
     "lods": [
       {
         "node": "tree-layered-lod0",
-        "triangles": 24624,
+        "triangles": 16434,
         "vertices": 23102
       },
       {
         "node": "tree-layered-lod1",
-        "triangles": 7264,
+        "triangles": 4064,
         "vertices": 7073
       },
       {
         "node": "tree-layered-lod2",
-        "triangles": 1672,
+        "triangles": 952,
         "vertices": 1655
       },
       {
@@ -1336,24 +1336,24 @@
     ]
   },
   "vegetation/birch-tall": {
-    "triangles": 20204,
+    "triangles": 12928,
     "vertices": 19171,
     "source": "tools/board-models/foliage/build_forest.py",
     "mesh": "vegetation/birch-tall.glb",
     "lods": [
       {
         "node": "birch-tall-lod0",
-        "triangles": 20204,
+        "triangles": 12928,
         "vertices": 19171
       },
       {
         "node": "birch-tall-lod1",
-        "triangles": 6780,
+        "triangles": 3580,
         "vertices": 6686
       },
       {
         "node": "birch-tall-lod2",
-        "triangles": 1672,
+        "triangles": 952,
         "vertices": 1655
       },
       {
@@ -1392,24 +1392,24 @@
     ]
   },
   "vegetation/birch-spreading": {
-    "triangles": 27380,
+    "triangles": 18180,
     "vertices": 25731,
     "source": "tools/board-models/foliage/build_forest.py",
     "mesh": "vegetation/birch-spreading.glb",
     "lods": [
       {
         "node": "birch-spreading-lod0",
-        "triangles": 27380,
+        "triangles": 18180,
         "vertices": 25731
       },
       {
         "node": "birch-spreading-lod1",
-        "triangles": 7276,
+        "triangles": 4076,
         "vertices": 7076
       },
       {
         "node": "birch-spreading-lod2",
-        "triangles": 1696,
+        "triangles": 976,
         "vertices": 1670
       },
       {
@@ -1448,24 +1448,24 @@
     ]
   },
   "vegetation/birch-young": {
-    "triangles": 16636,
+    "triangles": 10494,
     "vertices": 15840,
     "source": "tools/board-models/foliage/build_forest.py",
     "mesh": "vegetation/birch-young.glb",
     "lods": [
       {
         "node": "birch-young-lod0",
-        "triangles": 16636,
+        "triangles": 10494,
         "vertices": 15840
       },
       {
         "node": "birch-young-lod1",
-        "triangles": 6456,
+        "triangles": 3256,
         "vertices": 6440
       },
       {
         "node": "birch-young-lod2",
-        "triangles": 1672,
+        "triangles": 952,
         "vertices": 1655
       },
       {
@@ -1504,24 +1504,24 @@
     ]
   },
   "vegetation/willow-broad": {
-    "triangles": 32000,
+    "triangles": 24370,
     "vertices": 28344,
     "source": "tools/board-models/foliage/build_forest.py",
     "mesh": "vegetation/willow-broad.glb",
     "lods": [
       {
         "node": "willow-broad-lod0",
-        "triangles": 32000,
+        "triangles": 24370,
         "vertices": 28344
       },
       {
         "node": "willow-broad-lod1",
-        "triangles": 10000,
+        "triangles": 7426,
         "vertices": 9082
       },
       {
         "node": "willow-broad-lod2",
-        "triangles": 1712,
+        "triangles": 992,
         "vertices": 1680
       },
       {
@@ -1560,24 +1560,24 @@
     ]
   },
   "vegetation/pine-slender": {
-    "triangles": 1560,
+    "triangles": 1212,
     "vertices": 2312,
     "source": "tools/board-models/foliage/build_trees.py",
     "mesh": "vegetation/pine-slender.glb",
     "lods": [
       {
         "node": "pine-slender-lod0",
-        "triangles": 1560,
+        "triangles": 1212,
         "vertices": 2312
       },
       {
         "node": "pine-slender-lod1",
-        "triangles": 258,
+        "triangles": 144,
         "vertices": 252
       },
       {
         "node": "pine-slender-lod2",
-        "triangles": 96,
+        "triangles": 56,
         "vertices": 95
       },
       {
@@ -1588,24 +1588,24 @@
     ]
   },
   "vegetation/pine-slender-snow": {
-    "triangles": 1560,
+    "triangles": 1212,
     "vertices": 2312,
     "source": "tools/board-models/foliage/build_trees.py",
     "mesh": "vegetation/pine-slender.glb",
     "lods": [
       {
         "node": "pine-slender-snow-lod0",
-        "triangles": 1560,
+        "triangles": 1212,
         "vertices": 2312
       },
       {
         "node": "pine-slender-snow-lod1",
-        "triangles": 258,
+        "triangles": 144,
         "vertices": 252
       },
       {
         "node": "pine-slender-snow-lod2",
-        "triangles": 96,
+        "triangles": 56,
         "vertices": 95
       },
       {
@@ -1617,24 +1617,24 @@
     "variant": "snow"
   },
   "vegetation/pine-layered": {
-    "triangles": 1598,
+    "triangles": 1264,
     "vertices": 2440,
     "source": "tools/board-models/foliage/build_trees.py",
     "mesh": "vegetation/pine-layered.glb",
     "lods": [
       {
         "node": "pine-layered-lod0",
-        "triangles": 1598,
+        "triangles": 1264,
         "vertices": 2440
       },
       {
         "node": "pine-layered-lod1",
-        "triangles": 234,
+        "triangles": 132,
         "vertices": 228
       },
       {
         "node": "pine-layered-lod2",
-        "triangles": 96,
+        "triangles": 56,
         "vertices": 95
       },
       {
@@ -1645,24 +1645,24 @@
     ]
   },
   "vegetation/pine-layered-snow": {
-    "triangles": 1598,
+    "triangles": 1264,
     "vertices": 2440,
     "source": "tools/board-models/foliage/build_trees.py",
     "mesh": "vegetation/pine-layered.glb",
     "lods": [
       {
         "node": "pine-layered-snow-lod0",
-        "triangles": 1598,
+        "triangles": 1264,
         "vertices": 2440
       },
       {
         "node": "pine-layered-snow-lod1",
-        "triangles": 234,
+        "triangles": 132,
         "vertices": 228
       },
       {
         "node": "pine-layered-snow-lod2",
-        "triangles": 96,
+        "triangles": 56,
         "vertices": 95
       },
       {
@@ -1675,22 +1675,22 @@
   },
   "vegetation/tree-volcano-crown": {
     "mesh": "vegetation/tree-volcano-crown.glb",
-    "triangles": 26556,
+    "triangles": 16156,
     "vertices": 20163,
     "lods": [
       {
         "node": "tree-volcano-crown-lod0",
-        "triangles": 26556,
+        "triangles": 16156,
         "vertices": 20163
       },
       {
         "node": "tree-volcano-crown-lod1",
-        "triangles": 5744,
+        "triangles": 3344,
         "vertices": 5533
       },
       {
         "node": "tree-volcano-crown-lod2",
-        "triangles": 1672,
+        "triangles": 952,
         "vertices": 1655
       },
       {
@@ -1703,22 +1703,22 @@
   },
   "vegetation/tree-volcano-forked": {
     "mesh": "vegetation/tree-volcano-forked.glb",
-    "triangles": 25588,
+    "triangles": 15188,
     "vertices": 19374,
     "lods": [
       {
         "node": "tree-volcano-forked-lod0",
-        "triangles": 25588,
+        "triangles": 15188,
         "vertices": 19374
       },
       {
         "node": "tree-volcano-forked-lod1",
-        "triangles": 5556,
+        "triangles": 3156,
         "vertices": 5370
       },
       {
         "node": "tree-volcano-forked-lod2",
-        "triangles": 1688,
+        "triangles": 968,
         "vertices": 1665
       },
       {
@@ -1731,22 +1731,22 @@
   },
   "vegetation/tree-volcano-spire": {
     "mesh": "vegetation/tree-volcano-spire.glb",
-    "triangles": 16908,
+    "triangles": 9620,
     "vertices": 12758,
     "lods": [
       {
         "node": "tree-volcano-spire-lod0",
-        "triangles": 16908,
+        "triangles": 9620,
         "vertices": 12758
       },
       {
         "node": "tree-volcano-spire-lod1",
-        "triangles": 5032,
+        "triangles": 2632,
         "vertices": 4968
       },
       {
         "node": "tree-volcano-spire-lod2",
-        "triangles": 1680,
+        "triangles": 960,
         "vertices": 1660
       },
       {
@@ -1759,22 +1759,22 @@
   },
   "vegetation/foliage-volcano": {
     "mesh": "vegetation/foliage-volcano.glb",
-    "triangles": 23996,
+    "triangles": 16996,
     "vertices": 18650,
     "lods": [
       {
         "node": "foliage-volcano-lod0",
-        "triangles": 23996,
+        "triangles": 16996,
         "vertices": 18650
       },
       {
         "node": "foliage-volcano-lod1",
-        "triangles": 5568,
+        "triangles": 3368,
         "vertices": 5348
       },
       {
         "node": "foliage-volcano-lod2",
-        "triangles": 1696,
+        "triangles": 976,
         "vertices": 1670
       },
       {
@@ -1790,17 +1790,17 @@
     "lods": [
       {
         "node": "foliage-desert-2-lod0",
-        "triangles": 19996,
+        "triangles": 13912,
         "vertices": 15419
       },
       {
         "node": "foliage-desert-2-lod1",
-        "triangles": 4652,
+        "triangles": 2852,
         "vertices": 4435
       },
       {
         "node": "foliage-desert-2-lod2",
-        "triangles": 1472,
+        "triangles": 872,
         "vertices": 1440
       },
       {
@@ -1810,7 +1810,7 @@
       }
     ],
     "source": "tools/board-models/foliage/build_shrubs.py",
-    "triangles": 19996,
+    "triangles": 13912,
     "vertices": 15419
   },
   "vegetation/foliage-desert-3": {
@@ -1818,17 +1818,17 @@
     "lods": [
       {
         "node": "foliage-desert-3-lod0",
-        "triangles": 19896,
+        "triangles": 13096,
         "vertices": 15390
       },
       {
         "node": "foliage-desert-3-lod1",
-        "triangles": 4188,
+        "triangles": 2388,
         "vertices": 4072
       },
       {
         "node": "foliage-desert-3-lod2",
-        "triangles": 1456,
+        "triangles": 856,
         "vertices": 1430
       },
       {
@@ -1838,7 +1838,7 @@
       }
     ],
     "source": "tools/board-models/foliage/build_shrubs.py",
-    "triangles": 19896,
+    "triangles": 13096,
     "vertices": 15390
   },
   "vegetation/foliage-barren-2": {
@@ -1846,17 +1846,17 @@
     "lods": [
       {
         "node": "foliage-barren-2-lod0",
-        "triangles": 22069,
+        "triangles": 16027,
         "vertices": 22295
       },
       {
         "node": "foliage-barren-2-lod1",
-        "triangles": 4951,
+        "triangles": 3081,
         "vertices": 5290
       },
       {
         "node": "foliage-barren-2-lod2",
-        "triangles": 1645,
+        "triangles": 1043,
         "vertices": 1793
       },
       {
@@ -1866,7 +1866,7 @@
       }
     ],
     "source": "tools/board-models/foliage/build_shrubs.py",
-    "triangles": 22069,
+    "triangles": 16027,
     "vertices": 22295
   },
   "vegetation/foliage-barren-3": {
@@ -1874,17 +1874,17 @@
     "lods": [
       {
         "node": "foliage-barren-3-lod0",
-        "triangles": 20485,
+        "triangles": 14451,
         "vertices": 21114
       },
       {
         "node": "foliage-barren-3-lod1",
-        "triangles": 4728,
+        "triangles": 2872,
         "vertices": 5146
       },
       {
         "node": "foliage-barren-3-lod2",
-        "triangles": 1631,
+        "triangles": 1025,
         "vertices": 1779
       },
       {
@@ -1894,7 +1894,7 @@
       }
     ],
     "source": "tools/board-models/foliage/build_shrubs.py",
-    "triangles": 20485,
+    "triangles": 14451,
     "vertices": 21114
   },
   "vegetation/foliage-temperate-2": {
@@ -1902,17 +1902,17 @@
     "lods": [
       {
         "node": "foliage-temperate-2-lod0",
-        "triangles": 23996,
+        "triangles": 15972,
         "vertices": 18612
       },
       {
         "node": "foliage-temperate-2-lod1",
-        "triangles": 5124,
+        "triangles": 2924,
         "vertices": 4982
       },
       {
         "node": "foliage-temperate-2-lod2",
-        "triangles": 1704,
+        "triangles": 984,
         "vertices": 1675
       },
       {
@@ -1922,7 +1922,7 @@
       }
     ],
     "source": "tools/board-models/foliage/build_shrubs.py",
-    "triangles": 23996,
+    "triangles": 15972,
     "vertices": 18612
   },
   "vegetation/foliage-temperate-3": {
@@ -1930,17 +1930,17 @@
     "lods": [
       {
         "node": "foliage-temperate-3-lod0",
-        "triangles": 24000,
+        "triangles": 15448,
         "vertices": 18544
       },
       {
         "node": "foliage-temperate-3-lod1",
-        "triangles": 4996,
+        "triangles": 2796,
         "vertices": 4882
       },
       {
         "node": "foliage-temperate-3-lod2",
-        "triangles": 1688,
+        "triangles": 968,
         "vertices": 1665
       },
       {
@@ -1950,7 +1950,7 @@
       }
     ],
     "source": "tools/board-models/foliage/build_shrubs.py",
-    "triangles": 24000,
+    "triangles": 15448,
     "vertices": 18544
   },
   "vegetation/foliage-highland-2": {
@@ -1958,17 +1958,17 @@
     "lods": [
       {
         "node": "foliage-highland-2-lod0",
-        "triangles": 21356,
+        "triangles": 13644,
         "vertices": 16366
       },
       {
         "node": "foliage-highland-2-lod1",
-        "triangles": 5108,
+        "triangles": 2908,
         "vertices": 4950
       },
       {
         "node": "foliage-highland-2-lod2",
-        "triangles": 1704,
+        "triangles": 984,
         "vertices": 1675
       },
       {
@@ -1978,7 +1978,7 @@
       }
     ],
     "source": "tools/board-models/foliage/build_shrubs.py",
-    "triangles": 21356,
+    "triangles": 13644,
     "vertices": 16366
   },
   "vegetation/foliage-highland-3": {
@@ -1986,17 +1986,17 @@
     "lods": [
       {
         "node": "foliage-highland-3-lod0",
-        "triangles": 21740,
+        "triangles": 13740,
         "vertices": 16726
       },
       {
         "node": "foliage-highland-3-lod1",
-        "triangles": 4992,
+        "triangles": 2792,
         "vertices": 4874
       },
       {
         "node": "foliage-highland-3-lod2",
-        "triangles": 1688,
+        "triangles": 968,
         "vertices": 1665
       },
       {
@@ -2006,7 +2006,7 @@
       }
     ],
     "source": "tools/board-models/foliage/build_shrubs.py",
-    "triangles": 21740,
+    "triangles": 13740,
     "vertices": 16726
   },
   "vegetation/foliage-rocky-2": {
@@ -2014,17 +2014,17 @@
     "lods": [
       {
         "node": "foliage-rocky-2-lod0",
-        "triangles": 23503,
+        "triangles": 17059,
         "vertices": 22789
       },
       {
         "node": "foliage-rocky-2-lod1",
-        "triangles": 5716,
+        "triangles": 3740,
         "vertices": 5779
       },
       {
         "node": "foliage-rocky-2-lod2",
-        "triangles": 1665,
+        "triangles": 1023,
         "vertices": 1753
       },
       {
@@ -2034,7 +2034,7 @@
       }
     ],
     "source": "tools/board-models/foliage/build_shrubs.py",
-    "triangles": 23503,
+    "triangles": 17059,
     "vertices": 22789
   },
   "vegetation/foliage-rocky-3": {
@@ -2042,17 +2042,17 @@
     "lods": [
       {
         "node": "foliage-rocky-3-lod0",
-        "triangles": 23640,
+        "triangles": 17220,
         "vertices": 22919
       },
       {
         "node": "foliage-rocky-3-lod1",
-        "triangles": 5694,
+        "triangles": 3714,
         "vertices": 5781
       },
       {
         "node": "foliage-rocky-3-lod2",
-        "triangles": 1656,
+        "triangles": 1000,
         "vertices": 1729
       },
       {
@@ -2062,7 +2062,7 @@
       }
     ],
     "source": "tools/board-models/foliage/build_shrubs.py",
-    "triangles": 23640,
+    "triangles": 17220,
     "vertices": 22919
   },
   "vegetation/foliage-wetland-2": {
@@ -2070,17 +2070,17 @@
     "lods": [
       {
         "node": "foliage-wetland-2-lod0",
-        "triangles": 23996,
+        "triangles": 15956,
         "vertices": 18638
       },
       {
         "node": "foliage-wetland-2-lod1",
-        "triangles": 4620,
+        "triangles": 2420,
         "vertices": 4562
       },
       {
         "node": "foliage-wetland-2-lod2",
-        "triangles": 1704,
+        "triangles": 984,
         "vertices": 1675
       },
       {
@@ -2090,7 +2090,7 @@
       }
     ],
     "source": "tools/board-models/foliage/build_shrubs.py",
-    "triangles": 23996,
+    "triangles": 15956,
     "vertices": 18638
   },
   "vegetation/foliage-wetland-3": {
@@ -2098,17 +2098,17 @@
     "lods": [
       {
         "node": "foliage-wetland-3-lod0",
-        "triangles": 24000,
+        "triangles": 15852,
         "vertices": 18634
       },
       {
         "node": "foliage-wetland-3-lod1",
-        "triangles": 4828,
+        "triangles": 2628,
         "vertices": 4742
       },
       {
         "node": "foliage-wetland-3-lod2",
-        "triangles": 1688,
+        "triangles": 968,
         "vertices": 1665
       },
       {
@@ -2118,7 +2118,7 @@
       }
     ],
     "source": "tools/board-models/foliage/build_shrubs.py",
-    "triangles": 24000,
+    "triangles": 15852,
     "vertices": 18634
   },
   "vegetation/foliage-snow-2": {
@@ -2182,17 +2182,17 @@
     "lods": [
       {
         "node": "foliage-volcano-2-lod0",
-        "triangles": 23996,
+        "triangles": 16408,
         "vertices": 18583
       },
       {
         "node": "foliage-volcano-2-lod1",
-        "triangles": 5308,
+        "triangles": 3108,
         "vertices": 5120
       },
       {
         "node": "foliage-volcano-2-lod2",
-        "triangles": 1704,
+        "triangles": 984,
         "vertices": 1675
       },
       {
@@ -2202,7 +2202,7 @@
       }
     ],
     "source": "tools/board-models/foliage/build_shrubs.py",
-    "triangles": 23996,
+    "triangles": 16408,
     "vertices": 18583
   },
   "vegetation/foliage-volcano-3": {
@@ -2210,17 +2210,17 @@
     "lods": [
       {
         "node": "foliage-volcano-3-lod0",
-        "triangles": 24000,
+        "triangles": 16136,
         "vertices": 18577
       },
       {
         "node": "foliage-volcano-3-lod1",
-        "triangles": 5236,
+        "triangles": 3036,
         "vertices": 5076
       },
       {
         "node": "foliage-volcano-3-lod2",
-        "triangles": 1680,
+        "triangles": 960,
         "vertices": 1660
       },
       {
@@ -2230,7 +2230,7 @@
       }
     ],
     "source": "tools/board-models/foliage/build_shrubs.py",
-    "triangles": 24000,
+    "triangles": 16136,
     "vertices": 18577
   },
   "vegetation/foliage-jungle-2": {
@@ -2238,17 +2238,17 @@
     "lods": [
       {
         "node": "foliage-jungle-2-lod0",
-        "triangles": 1280,
+        "triangles": 744,
         "vertices": 609
       },
       {
         "node": "foliage-jungle-2-lod1",
-        "triangles": 236,
+        "triangles": 160,
         "vertices": 172
       },
       {
         "node": "foliage-jungle-2-lod2",
-        "triangles": 176,
+        "triangles": 96,
         "vertices": 135
       },
       {
@@ -2258,7 +2258,7 @@
       }
     ],
     "source": "tools/board-models/foliage/build_trees.py",
-    "triangles": 1280,
+    "triangles": 744,
     "vertices": 609
   },
   "vegetation/foliage-jungle-3": {
@@ -2266,17 +2266,17 @@
     "lods": [
       {
         "node": "foliage-jungle-3-lod0",
-        "triangles": 1280,
+        "triangles": 744,
         "vertices": 609
       },
       {
         "node": "foliage-jungle-3-lod1",
-        "triangles": 236,
+        "triangles": 160,
         "vertices": 172
       },
       {
         "node": "foliage-jungle-3-lod2",
-        "triangles": 96,
+        "triangles": 56,
         "vertices": 95
       },
       {
@@ -2286,7 +2286,7 @@
       }
     ],
     "source": "tools/board-models/foliage/build_trees.py",
-    "triangles": 1280,
+    "triangles": 744,
     "vertices": 609
   },
   "vegetation/cactus-young": {
@@ -2908,22 +2908,22 @@
   "vegetation/willow-arching": {
     "mesh": "vegetation/willow-arching.glb",
     "source": "tools/board-models/foliage/build_forest.py",
-    "triangles": 30824,
+    "triangles": 21624,
     "vertices": 28270,
     "lods": [
       {
         "node": "willow-arching-lod0",
-        "triangles": 30824,
+        "triangles": 21624,
         "vertices": 28270
       },
       {
         "node": "willow-arching-lod1",
-        "triangles": 9388,
+        "triangles": 6188,
         "vertices": 8826
       },
       {
         "node": "willow-arching-lod2",
-        "triangles": 1680,
+        "triangles": 960,
         "vertices": 1660
       },
       {
@@ -2964,22 +2964,22 @@
   "vegetation/tree-volcano-upright": {
     "mesh": "vegetation/tree-volcano-upright.glb",
     "source": "tools/board-models/foliage/build_forest.py",
-    "triangles": 26616,
+    "triangles": 16216,
     "vertices": 20343,
     "lods": [
       {
         "node": "tree-volcano-upright-lod0",
-        "triangles": 26616,
+        "triangles": 16216,
         "vertices": 20343
       },
       {
         "node": "tree-volcano-upright-lod1",
-        "triangles": 5452,
+        "triangles": 3052,
         "vertices": 5306
       },
       {
         "node": "tree-volcano-upright-lod2",
-        "triangles": 1672,
+        "triangles": 952,
         "vertices": 1655
       },
       {
@@ -2992,22 +2992,22 @@
   "vegetation/tree-volcano-spreading": {
     "mesh": "vegetation/tree-volcano-spreading.glb",
     "source": "tools/board-models/foliage/build_forest.py",
-    "triangles": 27168,
+    "triangles": 16768,
     "vertices": 20701,
     "lods": [
       {
         "node": "tree-volcano-spreading-lod0",
-        "triangles": 27168,
+        "triangles": 16768,
         "vertices": 20701
       },
       {
         "node": "tree-volcano-spreading-lod1",
-        "triangles": 5604,
+        "triangles": 3204,
         "vertices": 5421
       },
       {
         "node": "tree-volcano-spreading-lod2",
-        "triangles": 1680,
+        "triangles": 960,
         "vertices": 1660
       },
       {
@@ -3020,22 +3020,22 @@
   "vegetation/birch-mature": {
     "mesh": "vegetation/birch-mature.glb",
     "source": "tools/board-models/foliage/build_forest.py",
-    "triangles": 29316,
+    "triangles": 20116,
     "vertices": 27362,
     "lods": [
       {
         "node": "birch-mature-lod0",
-        "triangles": 29316,
+        "triangles": 20116,
         "vertices": 27362
       },
       {
         "node": "birch-mature-lod1",
-        "triangles": 7932,
+        "triangles": 4732,
         "vertices": 7616
       },
       {
         "node": "birch-mature-lod2",
-        "triangles": 1680,
+        "triangles": 960,
         "vertices": 1660
       },
       {
@@ -3076,22 +3076,22 @@
   "vegetation/birch-forked": {
     "mesh": "vegetation/birch-forked.glb",
     "source": "tools/board-models/foliage/build_forest.py",
-    "triangles": 22840,
+    "triangles": 15398,
     "vertices": 21329,
     "lods": [
       {
         "node": "birch-forked-lod0",
-        "triangles": 22840,
+        "triangles": 15398,
         "vertices": 21329
       },
       {
         "node": "birch-forked-lod1",
-        "triangles": 7264,
+        "triangles": 4064,
         "vertices": 7058
       },
       {
         "node": "birch-forked-lod2",
-        "triangles": 1688,
+        "triangles": 968,
         "vertices": 1665
       },
       {
@@ -3134,18 +3134,18 @@
     "lods": [
       {
         "node": "palm-compact-lod0",
-        "triangles": 1364,
+        "triangles": 948,
         "vertices": 858
       },
       {
         "node": "palm-compact-lod1",
-        "triangles": 356,
+        "triangles": 264,
         "vertices": 328
       },
       {
         "node": "palm-compact-lod2",
-        "triangles": 96,
-        "vertices": 95
+        "triangles": 64,
+        "vertices": 111
       },
       {
         "node": "palm-compact-lod3",
@@ -3154,7 +3154,7 @@
       }
     ],
     "source": "tools/board-models/foliage/build_trees.py",
-    "triangles": 1364,
+    "triangles": 948,
     "vertices": 858
   },
   "vegetation/palm-arching": {
@@ -3162,18 +3162,18 @@
     "lods": [
       {
         "node": "palm-arching-lod0",
-        "triangles": 1436,
+        "triangles": 996,
         "vertices": 903
       },
       {
         "node": "palm-arching-lod1",
-        "triangles": 368,
+        "triangles": 272,
         "vertices": 340
       },
       {
         "node": "palm-arching-lod2",
-        "triangles": 96,
-        "vertices": 95
+        "triangles": 62,
+        "vertices": 107
       },
       {
         "node": "palm-arching-lod3",
@@ -3182,7 +3182,7 @@
       }
     ],
     "source": "tools/board-models/foliage/build_trees.py",
-    "triangles": 1436,
+    "triangles": 996,
     "vertices": 903
   },
   "crystal/cover-low-fan": {
@@ -3672,13 +3672,13 @@
       },
       {
         "node": "bush-2-lod1",
-        "triangles": 180,
-        "vertices": 180
+        "triangles": 216,
+        "vertices": 360
       },
       {
         "node": "bush-2-lod2",
         "triangles": 72,
-        "vertices": 72
+        "vertices": 120
       }
     ],
     "source": "tools/board-models/bushes.py",

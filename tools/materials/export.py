@@ -2,8 +2,8 @@
 
 A project at tools/materials/<folder>/<name>/<name>.ptex exports into data/models/board/textures/<folder>: <name>.tres
 and its <name>_albedo/_orm/_normal/_heightmap/_emission/_sss.png maps, plus each Export node's own map, as the editor's
-File > Export material writes them. Projects using original provider maps export only a .tres. Their image nodes
-already read the shipped files, which must stay byte-for-byte unchanged.
+File > Export material writes them. Projects using original provider maps export only a .tres and the maps of their
+Export nodes. Their other image nodes read the shipped files, which must stay byte-for-byte unchanged.
 
 Material Maker's command line (1.8-mm.2 and later) writes each map at its node's Size, the pixels the editor's own
 export writes. Every exported map (albedo, orm, emission, normal, heightmap, sss and each Export node's) is compared with
@@ -56,7 +56,7 @@ def sizes(project):
     """Each map's intended width: the Material node's Size for its maps, an Export node's own for its map."""
     graph = json.loads(project.read_text(encoding='utf-8'))
     size = 2 ** int(material(graph)['parameters']['size'])
-    result = {f'{project.stem}_{name}.png': size for name in MAPS}
+    result = {} if target(project) == ORIGINAL_TARGET else {f'{project.stem}_{name}.png': size for name in MAPS}
     for node in nodes(graph):
         if node['type'] != 'export':
             continue
@@ -151,9 +151,11 @@ def export(project):
         written = sorted(output.iterdir())
         if profile == ORIGINAL_TARGET:
             resource = output / f'{project.stem}.tres'
-            if written != [resource]:
-                raise SystemExit(f'{project.relative_to(ROOT)}: expected only {resource.name} from {profile}')
-            print(f'  tres:{write_tres(resource, destination / resource.name)}')
+            if {file.name for file in written} != {resource.name, *expected}:
+                raise SystemExit(f'{project.relative_to(ROOT)}: expected {resource.name} and its Export nodes from {profile}')
+            states = [f'tres:{write_tres(resource, destination / resource.name)}',
+                      *(f'{image}:{write_map(output / image, destination / image)}' for image in expected)]
+            print('  ' + ' '.join(states))
             from PIL import Image
             with Image.open(destination / f'{project.stem}_albedo.png') as original:
                 check_catalog(name, original.width)

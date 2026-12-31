@@ -1,12 +1,6 @@
 {
 	"connections": [
 		{
-			"from": "Albedo",
-			"from_port": 0,
-			"to": "Material",
-			"to_port": 0
-		},
-		{
 			"from": "Roughness",
 			"from_port": 0,
 			"to": "Material",
@@ -29,6 +23,66 @@
 			"from_port": 0,
 			"to": "Material",
 			"to_port": 7
+		},
+		{
+			"from": "Opacity",
+			"from_port": 0,
+			"to": "Outside",
+			"to_port": 0
+		},
+		{
+			"from": "Outside",
+			"from_port": 0,
+			"to": "Rim",
+			"to_port": 0
+		},
+		{
+			"from": "Rim",
+			"from_port": 0,
+			"to": "Leaf",
+			"to_port": 0
+		},
+		{
+			"from": "Leaf",
+			"from_port": 0,
+			"to": "LeafColour",
+			"to_port": 0
+		},
+		{
+			"from": "Albedo",
+			"from_port": 0,
+			"to": "LeafColour",
+			"to_port": 1
+		},
+		{
+			"from": "LeafColour",
+			"from_port": 0,
+			"to": "Darker",
+			"to_port": 0
+		},
+		{
+			"from": "Albedo",
+			"from_port": 0,
+			"to": "Darker",
+			"to_port": 1
+		},
+		{
+			"from": "Darker",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 0
+		},
+		{
+			"from": "Darker",
+			"from_port": 0,
+			"to": "AlbedoMap",
+			"to_port": 0
+		},
+		{
+			"from": "Opacity",
+			"from_port": 0,
+			"to": "OpacityMap",
+			"to_port": 0
 		}
 	],
 	"label": "orchard-cutout",
@@ -49,7 +103,7 @@
 				"clamp": false,
 				"filter": true,
 				"fix_ar": false,
-				"image": "%PROJECT_PATH%/../../../../data/models/board/textures/vegetation/orchard-cutout_albedo.png"
+				"image": "%PROJECT_PATH%/../sources/LeafSet005_1K-PNG_Color.png"
 			},
 			"seed_int": 0,
 			"type": "image"
@@ -106,7 +160,7 @@
 				"clamp": false,
 				"filter": true,
 				"fix_ar": false,
-				"image": "%PROJECT_PATH%/../../../../data/models/board/textures/vegetation/orchard-cutout_opacity.png"
+				"image": "%PROJECT_PATH%/../sources/LeafSet005_1K-PNG_Opacity.png"
 			},
 			"seed_int": 0,
 			"type": "image"
@@ -451,6 +505,88 @@
 				"shortdesc": "Static PBR Material"
 			},
 			"type": "material_export"
+		},
+		{
+			"type": "invert",
+			"name": "Outside",
+			"node_position": {
+				"x": 0,
+				"y": 1280
+			}
+		},
+		{
+			"type": "dilate",
+			"name": "Rim",
+			"node_position": {
+				"x": 230,
+				"y": 1280
+			},
+			"parameters": {
+				"param0": 10.0,
+				"param1": 0.012,
+				"param2": 0.0,
+				"param4": false
+			}
+		},
+		{
+			"type": "invert",
+			"name": "Leaf",
+			"node_position": {
+				"x": 460,
+				"y": 1280
+			}
+		},
+		{
+			"type": "dilate",
+			"name": "LeafColour",
+			"node_position": {
+				"x": 460,
+				"y": 0
+			},
+			"parameters": {
+				"param0": 10.0,
+				"param1": 0.05,
+				"param2": 1.0,
+				"param4": false
+			}
+		},
+		{
+			"type": "blend2",
+			"name": "Darker",
+			"node_position": {
+				"x": 690,
+				"y": -160
+			},
+			"parameters": {
+				"blend_type1": 10.0,
+				"amount1": 1.0
+			}
+		},
+		{
+			"type": "export",
+			"name": "AlbedoMap",
+			"node_position": {
+				"x": 1010,
+				"y": -160
+			},
+			"parameters": {
+				"size": 10.0,
+				"format": 0.0,
+				"suffix": "$project_albedo"
+			}
+		},
+		{
+			"type": "export",
+			"name": "OpacityMap",
+			"node_position": {
+				"x": 460,
+				"y": 960
+			},
+			"parameters": {
+				"size": 10.0,
+				"format": 0.0,
+				"suffix": "$project_opacity"
+			}
 		}
 	],
 	"parameters": {},

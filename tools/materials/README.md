@@ -16,15 +16,17 @@ include uses outside the ground pass, such as bridge surfaces, building parts an
 
 [originals.json](originals.json) links every migrated material and channel to its supplier, original filename,
 download and SHA-256. The installed PNGs are the inputs to both the graph and the game. Each image node uses
-a project-relative path. The only export in these graphs is **Godot/Godot 4 Original Maps**, a template for the
+a project-relative path. These graphs export with **Godot/Godot 4 Original Maps**, a template for the
 resource descriptor. Keep the supplied bytes intact, including the colour space, bit depth and alpha. Never
-export a rendered map over them. A file such as `dirt-floor_albedo.png` differs from the supplier name only
-in its local path.
+export a rendered map over them. A map that needs a repair is the one exception: its supplied file lies in the family's
+`sources` folder, the graph repairs it, and an Export node writes the installed PNG. The broadleaf, winter,
+sagebrush and orchard leaves use this to carry the leaf's colour over the pale outline of the studio photo.
+A file such as `dirt-floor_albedo.png` differs from the supplier name only in its local path.
 
 Use the MegaMek build of Material Maker. The native MCP starts with `material_maker --mcp`. Load the project in
 a dedicated tab, set the Material node parameters, preview at the board's scale, save the graph and export
-the Original Maps target. Use a fresh output directory for the descriptor. The target must emit exactly one
-`.tres`. The graph preview is for inspection. Use the game to check any runtime effects.
+the Original Maps target. Use a fresh output directory for the descriptor. The target emits one
+`.tres` and the maps of the graph's Export nodes. The graph preview is for inspection. Use the game to check any runtime effects.
 
 
 Terrain surfaces are named `<surface>-<role>`: the ground type, then what the material does there:
@@ -94,9 +96,7 @@ can read the same original file. The renderer interprets each value at load or d
 uses the same selection for colour, depth, shadow and planting. Winter variants retain their GLB `mmSnow`
 overrides. The optional Near, Middle and Far cutoff controls export as `metadata/mmMeshCutoffs`.
 They compensate for changes in spray count between the three mesh levels. The quad keeps its own glTF cutoff.
-Winter woodland and orchard trees share `vegetation/broadleaf-snow-cutout`. A dense orchard crown sets
-`mmSnow.useGltfCutoff` to keep its glTF threshold of 0.30 across the mesh levels, including shadow casting.
-Woodland trees take the graph's thresholds of 0.30, 0.30 and 0.12.
+Winter woodland and orchard trees share `vegetation/broadleaf-snow-cutout` with its thresholds of 0.30, 0.30 and 0.12.
 At a distance, the game projects depth, normals, coverage and UVs from the plant mesh and samples
 the live pigment. Changing a leaf does not require new views.
 
@@ -206,9 +206,9 @@ Use Material Maker 1.8-mm.2 or later and Pillow. To export an individual project
 python tools/materials/export.py terrain/surfaces/dirt-floor/dirt-floor.ptex
 ```
 
-The script detects the target from the graph. A descriptor-only export rejects any extra output and leaves
-all images alone. Procedural and legacy graphs have their own image-export paths. Running with no argument
-also exports those graphs.
+The script detects the target from the graph. An Original Maps export writes the descriptor and the maps of the
+graph's Export nodes, rejects any other output and leaves all other images alone. Procedural and legacy graphs
+have their own image-export paths. Running with no argument also exports those graphs.
 
 From `tools`, run the following checks without launching the editor.
 

@@ -569,7 +569,7 @@ branches carry the snow as geometry.
   Each shape's file contains only its `<shape>-lod0` root mesh (for example,
   `grass-lod0`) and that mesh's vertices. A bush's levels live in its own
   `bush-N-levels.glb`: nodes `bush-N-levels-lod0` to `-lod2` over the
-  meshes `bush-N-lod0-mesh` (the mesh of `bush-N.glb`), `-lod1-mesh` (180 to 213 triangles) and
+  meshes `bush-N-lod0-mesh` (the mesh of `bush-N.glb`), `-lod1-mesh` (189 to 216 triangles) and
   `-lod2-mesh` (52 to 73). Bushes draw in the scatter stand (instanced, like trees)
   at those levels by their size on screen, dissolving into nothing below 2 pixels.
   Grass has explicit back faces; the bushes' cutouts are drawn on both sides from one face.
@@ -622,11 +622,10 @@ no rock or scatter geometry is generated in-game.
   names are in `tools/board-models/manifest.json`. Bridge spans are generated at runtime;
   reusable terminal and pier kits remain GLBs.
 - Each tree GLB contains `-lod0`, `-lod1`, and `-lod2` groups, with budgets
-  of 1000, 300 and 96 triangles including explicit back faces (authored broadleaf,
-  volcanic, willow and birch trees 32000, 10000 and 2600; conifers 1600 on the near level; authored shrubs
-  24000, 8000 and 2200; desert shrubs 20000, 7000 and 2000; ferns 1300, 240 and 96;
-  cacti 3600, 950 and 420; apple trees 34000, 10000 and 3200;
-  bare trees 12000, 1800 and 180).
+  of 1030, 290 and 96 triangles (authored broadleaf, volcanic, willow and birch trees 28500, 7800
+  and 2000; conifers 1300, 160 and 60; authored shrubs 21000, 5900 and 1700; ferns 750, 160 and 96;
+  cacti 3600, 950 and 420; apple trees 28000, 8200 and 2400; bare trees 12000, 1800 and 180).
+  A leaf card is one face, which the game draws from both sides: never add its reverse.
   The authored trees spend more geometry on curved, tapered branches and small
   foliage sprays at close range. These are asset ceilings, not measured frame-time guarantees. The conifers,
   palms, saguaros,

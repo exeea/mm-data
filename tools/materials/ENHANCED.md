@@ -4,7 +4,7 @@
 
 These materials are exclusive to Enhanced. The renderer chooses the ground, wall, rim, debris and basin materials independently. The [shared ground and cliff table](COMMON.md#terrainsurfaces) contains the main surface of each terrain family, because Classic also uses those materials on bridges and props.
 
-The tables cover **80 materials**. A separate table lists [another 3 resources with no active binding](#no-active-binding). Paths are relative to [data/models/board/textures](../../data/models/board/textures/). Each file links to the resource the game reads. Local sources link to the editable graph where one exists.
+The tables cover **79 materials**. A separate table lists [another 2 resources with no active binding](#no-active-binding). Paths are relative to [data/models/board/textures](../../data/models/board/textures/). Each file links to the resource the game reads. Local sources link to the editable graph where one exists.
 
 Classic can allocate some of the same floor, beach and riverbed textures while preparing the terrain palette. The sculpted surfaces that display those layers belong to Enhanced. Classic uses its own tiles for geysers, rubble and fortifications. The nine terrain damage brushes paint impacts during Enhanced combat. Classic disables new impact marks. Both modes can display the [original map decals](COMMON.md#decals-and-diagnostic-cards).
 
@@ -88,7 +88,7 @@ Classic can allocate some of the same floor, beach and riverbed textures while p
 | Material | Path and file | Source | What it does |
 | --- | --- | --- | --- |
 | apple-skin | [vegetation/apple-skin.tres](../../data/models/board/textures/vegetation/apple-skin.tres) | [Procedural · Material Maker](vegetation/apple-skin/apple-skin.ptex) | Gives the apples on orchard trees a red blush, small pores and a waxy surface. |
-| broadleaf-snow-cutout | [vegetation/broadleaf-snow-cutout.tres](../../data/models/board/textures/vegetation/broadleaf-snow-cutout.tres) | [ambientCG · Leaf 003](https://ambientcg.com/a/Leaf003) | Supplies snowy leaf cards for woodland and orchard trees. Orchard models preserve their own coverage at distance. |
+| broadleaf-snow-cutout | [vegetation/broadleaf-snow-cutout.tres](../../data/models/board/textures/vegetation/broadleaf-snow-cutout.tres) | [ambientCG · Leaf 003](https://ambientcg.com/a/Leaf003) | Supplies snowy leaf cards for woodland and orchard trees. |
 | cactus-skin | [vegetation/cactus-skin.tres](../../data/models/board/textures/vegetation/cactus-skin.tres) | [ambientCG · Bark 007](https://ambientcg.com/a/Bark007) | Covers the ribbed surface of cactus pads and stems. |
 | conifer-cutout | [vegetation/conifer-cutout.tres](../../data/models/board/textures/vegetation/conifer-cutout.tres) | [Poly Haven · Fir Tree 01](https://polyhaven.com/a/fir_tree_01) | Defines evergreen sprays on small shrubs. |
 | conifer-snow-cutout | [vegetation/conifer-snow-cutout.tres](../../data/models/board/textures/vegetation/conifer-snow-cutout.tres) | [Poly Haven · Fir Tree 01](https://polyhaven.com/a/fir_tree_01) | Supplies snow-bearing sprays on small evergreens. |
@@ -103,7 +103,6 @@ Classic can allocate some of the same floor, beach and riverbed textures while p
 | forest-cinder-bark | [vegetation/forest-cinder-bark.tres](../../data/models/board/textures/vegetation/forest-cinder-bark.tres) | [Poly Haven · Bark Willow 02](https://polyhaven.com/a/bark_willow_02) | Darkens trunks in volcanic woodland. |
 | forest-cinder-cutout | [vegetation/forest-cinder-cutout.tres](../../data/models/board/textures/vegetation/forest-cinder-cutout.tres) | [ambientCG · Leaf Set 015](https://ambientcg.com/a/LeafSet015) | Defines the sparse sprays of cinder trees. |
 | forest-conifer-cutout | [vegetation/forest-conifer-cutout.tres](../../data/models/board/textures/vegetation/forest-conifer-cutout.tres) | [ambientCG · Leaf Set 019](https://ambientcg.com/a/LeafSet019) | Shapes needle sprays on full-size conifers. |
-| forest-conifer-snow-cutout | [vegetation/forest-conifer-snow-cutout.tres](../../data/models/board/textures/vegetation/forest-conifer-snow-cutout.tres) | [ambientCG · Leaf Set 019](https://ambientcg.com/a/LeafSet019) | Supports snow-covered sprays on full-size conifers. |
 
 ## vegetation/fungus
 
@@ -136,4 +135,3 @@ The catalog includes these resources, but the shipped models and tested boards h
 | --- | --- | --- | --- |
 | rubble-fines | [scenery/rubble-fines.tres](../../data/models/board/textures/scenery/rubble-fines.tres) | [ambientCG · Gravel 010](https://ambientcg.com/a/Gravel010) | Intended for mortar powder below rubble. Ten models list the texture, but none assigns it to a mesh primitive. |
 | snow | [vegetation/snow.tres](../../data/models/board/textures/vegetation/snow.tres) | [ambientCG · Snow 006](https://ambientcg.com/a/Snow006) | Covers patches of snow on winter vegetation. |
-| twig-cutout | [vegetation/twig-cutout.tres](../../data/models/board/textures/vegetation/twig-cutout.tres) | [Poly Haven · Wild Rooibos Bush](https://polyhaven.com/a/wild_rooibos_bush) | Defines thin twigs and their leaf tips. |

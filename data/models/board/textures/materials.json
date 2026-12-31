@@ -412,7 +412,6 @@
     "vegetation/forest-cinder-bark",
     "vegetation/forest-cinder-cutout",
     "vegetation/forest-conifer-cutout",
-    "vegetation/forest-conifer-snow-cutout",
     "vegetation/forest-willow-cutout",
     "vegetation/fungus/fungus-atlas",
     "vegetation/fungus/mycelium",
@@ -423,7 +422,6 @@
     "vegetation/palm-bark",
     "vegetation/palm-frond-cutout",
     "vegetation/sagebrush-cutout",
-    "vegetation/snow",
-    "vegetation/twig-cutout"
+    "vegetation/snow"
   ]
 }

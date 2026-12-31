@@ -26,6 +26,7 @@ from prepare_tree_lods import billboard
 BOARD = ROOT / 'data/models/board'
 MANIFEST = ROOT / 'tools/board-models/manifest.json'
 SOURCE = HERE / 'sources/forest.blend'
+# A leaf card is one face, but counts for the two sides that the game draws of it.
 BUDGETS = (32000, 10000, 2600)
 # The bare winter crown per level: its thickest branches and their least radius, its fans of `twigs`, their radius and
 # shade, and the fans that carry snow with its half width. Lengths are board units of the finished tree; a shrub takes
@@ -323,7 +324,7 @@ def in_plane(faces, placed):
 
 def model(scene, name, lod, paths, sprays):
     spec = json.loads(scene['mm_surface']) if 'mm_surface' in scene else surface(name)
-    if spec.get('cutout') in ('conifer', 'conifer-snow'):
+    if spec.get('cutout') == 'conifer':
         spec['cutout'] = 'forest-' + spec['cutout']
     budgets = scene.get('mm_budgets', BUDGETS)
     leaves = next(o.data for o in scene.objects if o.type == 'MESH')
@@ -407,9 +408,8 @@ def model(scene, name, lod, paths, sprays):
         placed[drawn:drawn + len(faces)] = faces
         drawn += len(faces)
         for quad in quads:
-            ids = [vertex(p, normal, tint, (uv.x, .978 - .958 * uv.y)) for p, uv in quad]
-            a, b, c, d = ids
-            canopy.extend((a,b,c,a,c,d,a,c,b,a,d,c))
+            a, b, c, d = (vertex(p, normal, tint, (uv.x, .978 - .958 * uv.y)) for p, uv in quad)
+            canopy.extend((a, b, c, a, c, d))
     return record(f'{name}-lod{lod}', scene.get('mm_height', 30), vertices, dict(bark=bark, canopy=canopy),
                   materials('broadleaf', spec, False), budgets[lod])
 

@@ -2,10 +2,10 @@
 and their manifest counts.
 
 Every species here is grown from its parameters, the bare tree from a branching skeleton (bare_skeleton).
-Every card face has its back, but for conifer sprays that rest on the ground or hang, whose other side is not seen. Every
-card carries its crown's envelope normal (the game lights cards as proxies of the leaves around them, terrain-foliage.frag), and
-vertex colours shade the crown dark inside and bright at its surface. Coarser levels keep the silhouette with fewer,
-wider cards. Each level is scaled to the plants' common height of 30 units, standing at the origin.
+A card is one face, which the game draws from both sides. It carries its crown's envelope normal (the game lights cards
+as proxies of the leaves around them), and vertex colours shade the crown dark inside and bright at its surface.
+Coarser levels keep the silhouette with fewer, wider cards. Each level is scaled to the plants' common height of 30
+units, standing at the origin.
 
 Conifers: a straight, tapered trunk with a root flare and branches in whorls up the trunk, with smaller ones between,
 their reach following the crown's cone. Each branch sags and turns up at its tip. The near level lays short sprays of
@@ -41,7 +41,7 @@ MANIFEST = MM / 'tools/board-models/manifest.json'
 HEIGHT = 30.0
 # Each family's triangle ceilings per level, about what its full design needs (a plant fills them only so far):
 # broadleaf crowns carry twigs and side shoots on the two near levels. Shrubs and orchards set their own.
-BUDGETS = {'broadleaf': (1600, 410, 96), 'conifer': (1600, 300, 96), 'palm': (1500, 410, 96),
+BUDGETS = {'broadleaf': (1600, 410, 96), 'conifer': (1200, 160, 56), 'palm': (1030, 290, 96),
            'cactus': (1000, 300, 96)}
 # Each cutout's stem: U at its base on the bottom edge; V from the base to the tip (V runs down the image).
 STEMS = {'conifer': .55, 'broadleaf': .42}
@@ -59,16 +59,16 @@ CONIFERS = {
                  bark=(.44, .37, .33), leaves=(.78, .93, .7), stubs=0),
     'pine-tall': dict(seed=2, base=.28, radius=.28, exponent=.8, whorls=12, per_whorl=5, between=2, angles=(45, -12),
                       sag=(.05, .28), upturn=(0, .28), droop=((18, 28), (36, 58)), width=.82, trunk=.55,
-                      bark=(.47, .39, .34), leaves=(.76, .88, .62), stubs=14),
+                      bark=(.47, .39, .34), leaves=(.76, .88, .62), stubs=14, budgets=(1160, 160, 56)),
     'pine-broad': dict(seed=3, base=.04, radius=.4, exponent=.92, whorls=12, per_whorl=6, between=2,
                        angles=(38, -6), sag=(.04, .14), upturn=(0, .12), droop=((10, 18), (18, 32)), width=.9,
-                       trunk=.62, bark=(.52, .49, .46), leaves=(.72, .88, .8), stubs=0),
+                       trunk=.62, bark=(.52, .49, .46), leaves=(.72, .88, .8), stubs=0, budgets=(1140, 160, 56)),
     'pine-slender': dict(seed=4, base=.03, radius=.26, exponent=.75, whorls=16, per_whorl=4, between=1,
                          angles=(48, -26), sag=(.06, .3), upturn=(0, .18), droop=((22, 34), (40, 60)), width=.85,
-                         trunk=.42, bark=(.5, .45, .41), leaves=(.74, .9, .79), stubs=0),
+                         trunk=.42, bark=(.5, .45, .41), leaves=(.74, .9, .79), stubs=0, budgets=(1220, 160, 56)),
     'pine-layered': dict(seed=5, base=.2, radius=.37, exponent=.75, whorls=8, per_whorl=7, between=0,
                          angles=(30, -4), sag=(.03, .12), upturn=(.05, .22), droop=((10, 16), (16, 28)), width=.9,
-                         trunk=.6, bark=(.48, .4, .35), leaves=(.88, .98, .6), stubs=8),
+                         trunk=.6, bark=(.48, .4, .35), leaves=(.88, .98, .6), stubs=8, budgets=(1270, 160, 56)),
 }
 # The two nearest levels grow the same whorls. The middle one drops every sixth main branch and the
 # smaller shoots between tiers. From farther away a sparse spiral of wide sprays and two crossed cores
@@ -108,7 +108,7 @@ BROADLEAF_LEVELS = (
 DRY = {
     'tree-dead': dict(source='tree-dead', budgets=(12000, 1800, 180), seed=51, radius=.5, swell=(1, 1.3, 1.8), branches=15,
                       bark_role='bark', bark_texture='dead-wood', bark_maps=('albedo', 'normal', 'orm'),
-                      bark=(.8, .78, .74), leaves=(1, 1, 1), cutout='twig', far=.95),
+                      bark=(.8, .78, .74), leaves=(1, 1, 1), far=.95),
 }
 # Cinder trees of the volcano biome, grown like ohia lehua on lava: a gnarled, buttressed trunk whose unequal forks
 # divide at staggered heights, under a crown of rust and copper flush (bronze-olive inside). tree-volcano-crown is a
@@ -124,8 +124,8 @@ DRY = {
 # `far_spread`), to keep the crown's cover.
 PALMS = {
     'palm': dict(seed=31, stalk=.27, root=.70, crown=.76, curve=(.054, .045), trunk=1.03, top=.76, fronds=32, reach=.48, elevations=(83, 6),
-                 sag=(.08, .82), fold=18, width=.43, mid_spread=1.04, dead=7, dry=(1.16, .88, .57),
-                 cutout='date-palm-frond', natural=True,
+                 sag=(.08, .82), fold=18, width=.43, mid_spread=1.3, far_spread=1.25, dead=7,
+                 dry=(1.16, .88, .57), cutout='date-palm-frond', natural=True,
                  bark_role='bark-palm', bark_texture='palm-bark', bark_maps=('albedo', 'normal', 'orm'),
                  bark=(.98, .94, .87), leaves=(.901, .94, .863), winter=False),
     'palm-bent': dict(seed=32, stalk=.27, root=.90, crown=.77, curve=(.19, .27), trunk=.71, top=.46, fronds=25, reach=.54,
@@ -146,11 +146,11 @@ PALMS = {
                          bark=(.97, .95, .89), leaves=(.879, .915, .826), winter=False),
     # The jungle's understory: a fern clump, fronds arching from a stub of rhizome. Its middle level keeps the near
     # crown at the near cards' width (`kept_crown`: level overrides), so it covers what the near level does.
-    'foliage-jungle': dict(seed=69, height=18, budgets=(1300, 240, 96), crown=.03, curve=(0, 0), trunk=.35, top=.3,
+    'foliage-jungle': dict(seed=69, height=18, budgets=(750, 160, 56), crown=.03, curve=(0, 0), trunk=.35, top=.3,
                            fronds=36, reach=.62, elevations=(84, 10), sag=(.15, .95), fold=18, width=.58, dead=4, natural=True,
                            dry=(.95, .8, .55), cutout='fern', bark_role='bark', bark_maps=('albedo', 'normal', 'orm'),
                            bark=(.4, .35, .3), leaves=(.791, .916, .678), winter=False,
-                           kept_crown={0: dict(segments=5)}, mid_spread=1.7),
+                           kept_crown={0: dict(segments=5)}, mid_spread=1.2, far_spread=1.05),
 }
 PALM_LEVELS = (dict(fronds=1, segments=3, fold=True, dead=1, sides=8, rings=10, width=1),
                dict(fronds=.55, segments=2, fold=False, dead=.5, sides=6, rings=4, width=1.15),
@@ -200,9 +200,9 @@ def variants(plants):
 
 DRY, PALMS = variants(DRY), variants(PALMS)
 # The sword fern's photograph is a yellower green than the other ferns'.
-PALMS['foliage-jungle-3'].update(cutout='fern-tall', leaves=(.66, .88, .68), far_spread=2.2)
+PALMS['foliage-jungle-3'].update(cutout='fern-tall', leaves=(.66, .88, .68), mid_spread=1.7, far_spread=2.2)
 # The wide clump's low fronds keep their arch at the far level: a straight card would lie on the ground.
-PALMS['foliage-jungle-2'].update(budgets=(1300, 240, 176), far_spread=1.65,
+PALMS['foliage-jungle-2'].update(budgets=(750, 160, 96), mid_spread=1.7, far_spread=1.65,
                                  kept_crown={0: dict(segments=5), 2: dict(segments=2)})
 SPECIES = {**CONIFERS, **DRY, **PALMS, **CACTI}
 
@@ -462,21 +462,14 @@ class Tree:
             return foot * max(0.0, 1 - z / (HEIGHT * .97)) ** 1.6 * (1 + .55 * math.exp(-z / .7)) + .03
         return foot * (1 - .4 * min(1, z / max(self.fork, 1))) * (1 + .55 * math.exp(-z / .7))
 
-    def surface(self, grid, normals, colors, uvs, above=None):
-        """Both faces of a canopy grid of rows of points, or only the one on the side of `above`; each cell is two
-        triangles a face."""
-        # Both faces share position, foliage normal, tint and UV. Reverse just the winding.
+    def surface(self, grid, normals, colors, uvs):
+        """A canopy grid of rows of points, two triangles a cell. The game draws a cutout's two sides from one face."""
         ids = [[self.vertex(p, normals[i][j], colors[i][j], uvs[i][j]) for j, p in enumerate(row)]
                for i, row in enumerate(grid)]
-        faces = (1, -1)
-        if above:
-            a, b, c = grid[0][0], grid[0][1], grid[1][1]
-            faces = (1 if sum(m * n for m, n in zip(cross(sub(b, a), sub(c, a)), above)) > 0 else -1,)
-        for face in faces:
-            for i in range(len(grid) - 1):
-                for j in range(len(grid[0]) - 1):
-                    a, b, c, d = ids[i][j], ids[i][j + 1], ids[i + 1][j + 1], ids[i + 1][j]
-                    self.parts['canopy'].extend((a, b, c, a, c, d) if face == 1 else (a, c, b, a, d, c))
+        for i in range(len(grid) - 1):
+            for j in range(len(grid[0]) - 1):
+                a, b, c, d = ids[i][j], ids[i][j + 1], ids[i + 1][j + 1], ids[i + 1][j]
+                self.parts['canopy'].extend((a, b, c, a, c, d))
 
     def trunk(self, sides, rings, top, shade_from):
         """The trunk up to `top`, rings crowding at the flare; above `shade_from` it stands in the crown's shade."""
@@ -664,7 +657,7 @@ class Tree:
             shade = (inner + (1 - inner) * s) * (1 + .15 * s ** 2)
             colors.append([[c * shade for c in tint]] * 2)
             uvs.append([[edge, v] for edge in edges])
-        self.surface(rows, normals, colors, uvs, [0, 0, 1] if level['sprays'] and elevation < 0 else None)
+        self.surface(rows, normals, colors, uvs)
 
     def sprays(self, spine, reach, tint, inner):
         """Needle sprays at their natural size along a bough: pairs that overlap toward its tip and hang to both
@@ -685,8 +678,7 @@ class Tree:
                        [inner + (1 - inner) * min(1, s + along * span / reach) for along in (0, 1)])
 
     def spray(self, point, heading, up, span, tint, shades):
-        """One needle spray that lies on the side of `up`, dark at its foot. One that hangs shows the camera only
-        its upper face."""
+        """One needle spray that lies on the side of `up`, dark at its foot."""
         stem, heading = STEMS['conifer'], normalized(heading)
         across = normalized(cross(up, heading))
         above = normalized(cross(heading, across))
@@ -703,7 +695,7 @@ class Tree:
             normals.append([normalized(add([c * .5 for c in self.cone_normal(p)], above, .7)) for p in row])
             colors.append([[c * shade * (.8 + .2 * along) for c in tint]] * 2)
             uvs.append([[0, v], [1, v]] if flip else [[1, v], [0, v]])
-        self.surface(rows, normals, colors, uvs, above if heading[2] < .1 else None)
+        self.surface(rows, normals, colors, uvs)
 
     def upright(self, z0, z1, width, azimuth, shade):
         """A vertical card standing on the axis (the leader and the dark core), the spray pointing up."""
@@ -784,7 +776,7 @@ class Tree:
         for k in range(level['leader']):
             self.upright(HEIGHT - leader, HEIGHT, leader * .55, phase + k * math.pi / 2, 1.0)
 
-        # Draw the upper crown first. Keep both faces of each spray together for mesh deduplication.
+        # Draw the upper crown first.
         if not level['spiral']:
             canopy[:] = (canopy[leader_start:] + [i for tier in reversed(tiers) for i in tier]
                          + canopy[core_start:leader_start])

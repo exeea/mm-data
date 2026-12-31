@@ -3431,34 +3431,6 @@
         }
       }
     },
-    "wild_rooibos_bush": {
-      "title": "Wild Rooibos Bush",
-      "provider": "Poly Haven",
-      "source": "https://polyhaven.com/a/wild_rooibos_bush",
-      "released": "2024-10-08",
-      "authors": {
-        "James Ray Cock": "modeling",
-        "Jenelle van Heerden": "photography"
-      },
-      "files": {
-        "wild_rooibos_bush_diff_1k.png": {
-          "sha256": "dcf56cf2f4eb0698166f8678272a814a2cabb7ec9003a11fda6ecebcfc5dad37",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/wild_rooibos_bush/wild_rooibos_bush_diff_1k.png"
-        },
-        "wild_rooibos_bush_arm_1k.png": {
-          "sha256": "fd717244f75d9a1feed460f725e7e0087c5d4e0ef22f99f3e3f1c02df0378e41",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/wild_rooibos_bush/wild_rooibos_bush_arm_1k.png"
-        },
-        "wild_rooibos_bush_nor_gl_1k.png": {
-          "sha256": "94e2141de06035313d96c3cd66230c31a5bd643278a41305b62dd3f35730732f",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/wild_rooibos_bush/wild_rooibos_bush_nor_gl_1k.png"
-        },
-        "wild_rooibos_bush_alpha_1k.png": {
-          "sha256": "6a9fcd7a62aab1366b0ae50273c4a638591e932049a647ccadce6687ce657b72",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/wild_rooibos_bush/wild_rooibos_bush_alpha_1k.png"
-        }
-      }
-    },
     "withered_grass": {
       "title": "Withered Grass",
       "provider": "Poly Haven",
@@ -4954,7 +4926,7 @@
     },
     "vegetation/broadleaf-snow-cutout": {
       "asset": "Leaf003",
-      "reason": "Shared winter spray for forest and orchard crowns. The canopy shader adds snow. Orchard models preserve their own leaf coverage.",
+      "reason": "Shared winter spray for forest and orchard crowns. The canopy shader adds snow.",
       "maps": {
         "albedo": "Leaf003_1K-PNG_Color.png",
         "roughness": "Leaf003_1K-PNG_Roughness.png",
@@ -5135,16 +5107,6 @@
         "opacity": "LeafSet019_1K-PNG_Opacity.png"
       }
     },
-    "vegetation/forest-conifer-snow-cutout": {
-      "asset": "LeafSet019",
-      "reason": "Matching evergreen spray for the pale winter shrub. The canopy shader adds snow.",
-      "maps": {
-        "albedo": "LeafSet019_1K-PNG_Color.png",
-        "roughness": "LeafSet019_1K-PNG_Roughness.png",
-        "normal": "LeafSet019_1K-PNG_NormalGL.png",
-        "opacity": "LeafSet019_1K-PNG_Opacity.png"
-      }
-    },
     "vegetation/forest-willow-cutout": {
       "asset": "LeafSet026",
       "reason": "A narrow pinnate spray of green leaves hanging from the original willow twigs.",
@@ -5246,16 +5208,6 @@
         "ao": "Snow006_1K-PNG_AmbientOcclusion.png",
         "normal": "Snow006_1K-PNG_NormalGL.png",
         "heightmap": "Snow006_1K-PNG_Displacement.png"
-      }
-    },
-    "vegetation/twig-cutout": {
-      "asset": "wild_rooibos_bush",
-      "reason": "Bare forked stems from the lower part of the shrub atlas.",
-      "maps": {
-        "albedo": "wild_rooibos_bush_diff_1k.png",
-        "orm": "wild_rooibos_bush_arm_1k.png",
-        "normal": "wild_rooibos_bush_nor_gl_1k.png",
-        "opacity": "wild_rooibos_bush_alpha_1k.png"
       }
     }
   }
