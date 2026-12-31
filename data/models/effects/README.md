@@ -6,12 +6,14 @@ in the renderer, driven by the shared attack clock. Explosions, smoke and
 projectile glows use shaders and need no sphere asset.
 
 `blasts.bin` is no mesh. It holds recorded flows of hot gas and dust (a rising
-cloud with its stem, a dust front, thrown earth) and how they moved from one
-moment to the next, for the clouds of nuclear and orbital strikes. They were
+cloud with its stem, a dust front, thrown earth, a shell's burst, burning fuel)
+and how they moved from one moment to the next, for the clouds of nuclear and
+orbital strikes, shells, bombs and conventional explosions. They were
 made for MegaMek with its own fluid simulation; nothing in them comes from
 photographs, films or another product. `GpuBlastClouds` reads the file when a
-strike is on its way or its dust is on the board, and in no other game. Without
-the file a strike shows its flash, light and burnt ground, but no cloud.
+blast is on its way or its dust is on the board, for a shell only the part it
+needs. Without the file a blast shows its flash, light, flying pieces and the
+mark on the ground, but no cloud.
 
 | File | Root group | Geometry |
 |---|---|---|
