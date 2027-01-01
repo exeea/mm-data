@@ -17,10 +17,21 @@ include uses outside the ground pass, such as bridge surfaces, building parts an
 [originals.json](originals.json) links every migrated material and channel to its supplier, original filename,
 download and SHA-256. The installed PNGs are the inputs to both the graph and the game. Each image node uses
 a project-relative path. These graphs export with **Godot/Godot 4 Original Maps**, a template for the
-resource descriptor. Keep the supplied bytes intact, including the colour space, bit depth and alpha. Never
-export a rendered map over them. A map that needs a repair is the one exception: its supplied file lies in the family's
-`sources` folder, the graph repairs it, and an Export node writes the installed PNG. The broadleaf, winter,
-sagebrush and orchard leaves use this to carry the leaf's colour over the pale outline of the studio photo.
+resource descriptor.
+
+The game reads 8 bits per channel, so a 16-bit map is installed as its high bytes: the same pixels in the game at a
+third of the size. Install a supplied file with `python install_original.py <supplier.png> <folder/name_role.png>` and
+record the hashes it prints: `sha256` is the supplier's file and `installedSha256` the 8-bit copy. An 8-bit file keeps
+its bytes. Download the supplier's file again when you need its full depth.
+
+Materials with the same supplied map share one file. The `.tres`, its template in the graph and the graph's image node
+name the other material's map, such as `../common/safety-yellow_normal.png`. The game still applies each material's own
+factors. Two kinds of map keep a file of their own: `<name>_albedo.png`, which tells the game which material a model
+uses, and any map a GLB names directly.
+
+Keep the colour space and alpha of the supplied maps. Never export a rendered map over them. A map that needs a repair
+is the one exception: its supplied file lies in the family's `sources` folder, the graph repairs it, and an Export
+node writes the installed PNG. The broadleaf, winter, sagebrush and orchard leaves use this to carry the leaf's colour over the pale outline of the studio photo.
 A file such as `dirt-floor_albedo.png` differs from the supplier name only in its local path.
 
 Use the MegaMek build of Material Maker. The native MCP starts with `material_maker --mcp`. Load the project in

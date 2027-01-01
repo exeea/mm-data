@@ -70,7 +70,7 @@
 				"clamp": false,
 				"filter": true,
 				"fix_ar": false,
-				"image": "%PROJECT_PATH%/../../../../data/models/board/textures/scenery/cargo-crate_roughness.png"
+				"image": "%PROJECT_PATH%/../../../../data/models/board/textures/structures/common/weathered-paint_roughness.png"
 			},
 			"seed_int": 0,
 			"type": "image"
@@ -85,7 +85,7 @@
 				"clamp": false,
 				"filter": true,
 				"fix_ar": false,
-				"image": "%PROJECT_PATH%/../../../../data/models/board/textures/scenery/cargo-crate_metallic.png"
+				"image": "%PROJECT_PATH%/../../../../data/models/board/textures/structures/common/weathered-paint_metallic.png"
 			},
 			"seed_int": 0,
 			"type": "image"
@@ -172,7 +172,7 @@
 							{
 								"file_name": "$(path_prefix).tres",
 								"prompt_overwrite": false,
-								"template": "[gd_resource type=\"StandardMaterial3D\" load_steps=6 format=2]\n\n[ext_resource path=\"$(file_prefix)_albedo.png\" type=\"Texture\" id=1]\n[ext_resource path=\"$(file_prefix)_roughness.png\" type=\"Texture\" id=2]\n[ext_resource path=\"$(file_prefix)_metallic.png\" type=\"Texture\" id=3]\n[ext_resource path=\"$(file_prefix)_ao.png\" type=\"Texture\" id=4]\n[ext_resource path=\"$(file_prefix)_normal.png\" type=\"Texture\" id=5]\n\n[resource]\nalbedo_color = Color($(param:albedo_color.r), $(param:albedo_color.g), $(param:albedo_color.b), $(param:albedo_color.a))\nalbedo_texture = ExtResource( 1 )\nmetallic = $(param:metallic)\nroughness = $(param:roughness)\nmetallic_texture = ExtResource( 3 )\nmetallic_texture_channel = 0\nroughness_texture = ExtResource( 2 )\nroughness_texture_channel = 0\nao_enabled = true\nao_texture = ExtResource( 4 )\nao_texture_channel = 0\nnormal_enabled = true\nnormal_scale = $(param:normal)\nnormal_texture = ExtResource( 5 )\nmetadata/mmPaintMask = true\nmetadata/mmFittings = Vector4(25, $(param:panel_pitch), $(param:rib_shadow), $(param:wear_scale))\n",
+								"template": "[gd_resource type=\"StandardMaterial3D\" load_steps=6 format=2]\n\n[ext_resource path=\"$(file_prefix)_albedo.png\" type=\"Texture\" id=1]\n[ext_resource path=\"../structures/common/weathered-paint_roughness.png\" type=\"Texture\" id=2]\n[ext_resource path=\"../structures/common/weathered-paint_metallic.png\" type=\"Texture\" id=3]\n[ext_resource path=\"$(file_prefix)_ao.png\" type=\"Texture\" id=4]\n[ext_resource path=\"$(file_prefix)_normal.png\" type=\"Texture\" id=5]\n\n[resource]\nalbedo_color = Color($(param:albedo_color.r), $(param:albedo_color.g), $(param:albedo_color.b), $(param:albedo_color.a))\nalbedo_texture = ExtResource( 1 )\nmetallic = $(param:metallic)\nroughness = $(param:roughness)\nmetallic_texture = ExtResource( 3 )\nmetallic_texture_channel = 0\nroughness_texture = ExtResource( 2 )\nroughness_texture_channel = 0\nao_enabled = true\nao_texture = ExtResource( 4 )\nao_texture_channel = 0\nnormal_enabled = true\nnormal_scale = $(param:normal)\nnormal_texture = ExtResource( 5 )\nmetadata/mmPaintMask = true\nmetadata/mmFittings = Vector4(25, $(param:panel_pitch), $(param:rib_shadow), $(param:wear_scale))\n",
 								"type": "template"
 							}
 						]

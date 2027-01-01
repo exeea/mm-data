@@ -128,7 +128,7 @@
 				"clamp": false,
 				"filter": true,
 				"fix_ar": false,
-				"image": "%PROJECT_PATH%/../../../../data/models/board/textures/vegetation/fern-tall-cutout_opacity.png"
+				"image": "%PROJECT_PATH%/../../../../data/models/board/textures/vegetation/date-palm-frond-cutout_opacity.png"
 			},
 			"seed_int": 0,
 			"type": "image"
@@ -177,7 +177,7 @@
 							{
 								"file_name": "$(path_prefix).tres",
 								"prompt_overwrite": false,
-								"template": "[gd_resource type=\"StandardMaterial3D\" load_steps=5 format=2]\n\n[ext_resource path=\"$(file_prefix)_albedo.png\" type=\"Texture\" id=1]\n[ext_resource path=\"$(file_prefix)_orm.png\" type=\"Texture\" id=2]\n[ext_resource path=\"$(file_prefix)_normal.png\" type=\"Texture\" id=3]\n[ext_resource path=\"$(file_prefix)_opacity.png\" type=\"Texture\" id=4]\n\n[resource]\nalbedo_color = Color($(param:albedo_color.r), $(param:albedo_color.g), $(param:albedo_color.b), $(param:albedo_color.a))\nalbedo_texture = ExtResource( 1 )\nmetallic = $(param:metallic)\nroughness = $(param:roughness)\nroughness_texture = ExtResource( 2 )\nroughness_texture_channel = 1\nao_enabled = true\nao_texture = ExtResource( 2 )\nao_texture_channel = 0\nnormal_enabled = true\nnormal_scale = $(param:normal)\nnormal_texture = ExtResource( 3 )\nsubsurf_scatter_enabled = true\nsubsurf_scatter_strength = $(param:sss)\ntransparency = 1\nmetadata/mmOpacity = ExtResource( 4 )\nuv1_offset = Vector3($(param:card_x), $(param:card_y), 0)\nuv1_scale = Vector3($(param:card_width), $(param:card_height), 1)\nmetadata/mmQuarterTurns = 0\nmetadata/mmMeshCutoffs = Vector3($(param:near_cutoff), $(param:middle_cutoff), $(param:far_cutoff))\n",
+								"template": "[gd_resource type=\"StandardMaterial3D\" load_steps=5 format=2]\n\n[ext_resource path=\"$(file_prefix)_albedo.png\" type=\"Texture\" id=1]\n[ext_resource path=\"$(file_prefix)_orm.png\" type=\"Texture\" id=2]\n[ext_resource path=\"$(file_prefix)_normal.png\" type=\"Texture\" id=3]\n[ext_resource path=\"date-palm-frond-cutout_opacity.png\" type=\"Texture\" id=4]\n\n[resource]\nalbedo_color = Color($(param:albedo_color.r), $(param:albedo_color.g), $(param:albedo_color.b), $(param:albedo_color.a))\nalbedo_texture = ExtResource( 1 )\nmetallic = $(param:metallic)\nroughness = $(param:roughness)\nroughness_texture = ExtResource( 2 )\nroughness_texture_channel = 1\nao_enabled = true\nao_texture = ExtResource( 2 )\nao_texture_channel = 0\nnormal_enabled = true\nnormal_scale = $(param:normal)\nnormal_texture = ExtResource( 3 )\nsubsurf_scatter_enabled = true\nsubsurf_scatter_strength = $(param:sss)\ntransparency = 1\nmetadata/mmOpacity = ExtResource( 4 )\nuv1_offset = Vector3($(param:card_x), $(param:card_y), 0)\nuv1_scale = Vector3($(param:card_width), $(param:card_height), 1)\nmetadata/mmQuarterTurns = 0\nmetadata/mmMeshCutoffs = Vector3($(param:near_cutoff), $(param:middle_cutoff), $(param:far_cutoff))\n",
 								"type": "template"
 							}
 						]

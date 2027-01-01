@@ -15,10 +15,12 @@
           "sha256": "49e0141704a147237cd0d840c32d5c4f1112a2584034b6995fa6f576c2cb95d8"
         },
         "Asphalt015_1K-PNG_NormalGL.png": {
-          "sha256": "7b99973cd680077715bf7dafe945816df99b9273e46f2f8edbb8aded0d3d2c79"
+          "sha256": "7b99973cd680077715bf7dafe945816df99b9273e46f2f8edbb8aded0d3d2c79",
+          "installedSha256": "5b55ce23fd019d188b5a86a9cf8fb41291cb12c4f5b42126ebd6e78fb98f69b1"
         },
         "Asphalt015_1K-PNG_Displacement.png": {
-          "sha256": "c463ee97142654310d5ceaf95c317ddaf15db73d17dfa7f2f35bd793a05c7322"
+          "sha256": "c463ee97142654310d5ceaf95c317ddaf15db73d17dfa7f2f35bd793a05c7322",
+          "installedSha256": "fe6a74b6c741248e366932aa30c3b534a8bc1a7c96cf428d5555730a13b3cfe2"
         }
       }
     },
@@ -40,10 +42,12 @@
           "sha256": "367552515bb1e0af92a4c6ca3961b30c816d2c9f7157f7f11437b88fb5574d62"
         },
         "Bark004_1K-PNG_NormalGL.png": {
-          "sha256": "df1f4e2649c2960f06024bc466bfb7d5b497812a2787389efe0ef68d36d31177"
+          "sha256": "df1f4e2649c2960f06024bc466bfb7d5b497812a2787389efe0ef68d36d31177",
+          "installedSha256": "02dd4cf93192905504ba1b166faf95a397ad63b38a61c4037383643f7cf4570f"
         },
         "Bark004_1K-PNG_Displacement.png": {
-          "sha256": "fa4b6dfbd3c5dcf917745aa9b308cdc045ea154822b388979750001ff2de5991"
+          "sha256": "fa4b6dfbd3c5dcf917745aa9b308cdc045ea154822b388979750001ff2de5991",
+          "installedSha256": "f268c8d873424f098cab62bc317ffcf385d1ad3fe75cdab138acec6a627058ca"
         }
       }
     },
@@ -65,7 +69,8 @@
           "sha256": "b7c58c0c520cf04583bdb434355ff42c443979d9e9f77dd1b1e061bfa14c58e3"
         },
         "Bark007_1K-PNG_NormalGL.png": {
-          "sha256": "b25e3c0152cfcd51f92de1fef113e701da1a6be9b733317d7deaed4f6045d5a5"
+          "sha256": "b25e3c0152cfcd51f92de1fef113e701da1a6be9b733317d7deaed4f6045d5a5",
+          "installedSha256": "0b82120e5ebfecd44c691a92555db1f1df8e4bc6037071011c70a1a949b8380b"
         }
       }
     },
@@ -87,10 +92,12 @@
           "sha256": "db9c5e2bfdba0b1fc402d28efb4ea3448389794d7e612d2654f22d549484e44e"
         },
         "Bark009_1K-PNG_NormalGL.png": {
-          "sha256": "554d742a72846414a3bd06ed734ee73b7fdf59facf917a84b34c46012abd65bd"
+          "sha256": "554d742a72846414a3bd06ed734ee73b7fdf59facf917a84b34c46012abd65bd",
+          "installedSha256": "0099bd030033b4b65b59532ae49c22396eb312f4f813b77ef3ee8d004233d128"
         },
         "Bark009_1K-PNG_Displacement.png": {
-          "sha256": "35e5836ae9f1af737ba60ed1541b5dcb47086f004f47685bcc550d6d6ce0aaa0"
+          "sha256": "35e5836ae9f1af737ba60ed1541b5dcb47086f004f47685bcc550d6d6ce0aaa0",
+          "installedSha256": "36c2ba1cd50a893c13082a88bdbfbe9cf4fc24bf8d89a2b7da3e391fd0993886"
         }
       }
     },
@@ -112,7 +119,8 @@
           "sha256": "b3cb5a1147ce1c9b430bed10c59e1b0f6c84661d5d83d08473505e329c714e60"
         },
         "Concrete008_1K-PNG_NormalGL.png": {
-          "sha256": "e32eaf02826b647854c60e7f108f922cbf5fc61db556286a6bcc44aadf4346bf"
+          "sha256": "e32eaf02826b647854c60e7f108f922cbf5fc61db556286a6bcc44aadf4346bf",
+          "installedSha256": "888b575facb4a401a3f1adabc0e6412fa6f092bfa3f3cc457caf2fd119747852"
         }
       }
     },
@@ -134,7 +142,8 @@
           "sha256": "a03d83fc491c68401aa893e4bf723e4763bce018b4daa05c16be5d8a70ac4b4d"
         },
         "Concrete031_1K-PNG_NormalGL.png": {
-          "sha256": "41029ab1cadf449d7cab4990ffab1caed8f412244621b97f22f2482c4e652e7b"
+          "sha256": "41029ab1cadf449d7cab4990ffab1caed8f412244621b97f22f2482c4e652e7b",
+          "installedSha256": "aa7ab939ca8567fde6aebecb4844cc21ff7d1ec40a4ff9a1fd21e75e106e4919"
         }
       }
     },
@@ -156,7 +165,8 @@
           "sha256": "132f0c2e36b19d437c001567931d007e28293fb6ba7ea8d098e38939599b6f24"
         },
         "Concrete041A_1K-PNG_NormalGL.png": {
-          "sha256": "1e60a6c792bf738b309b357eb38e9a812428dffc9a5acd6d40d354333b59510c"
+          "sha256": "1e60a6c792bf738b309b357eb38e9a812428dffc9a5acd6d40d354333b59510c",
+          "installedSha256": "749e19fe0d142734eec7d852030c3a14207ead1ff442820651ac0150d7f618b3"
         }
       }
     },
@@ -178,7 +188,8 @@
           "sha256": "6724f63afdb212b8ce8798892c5cab28fc0b77bf40eaab0e08ca8bf583934529"
         },
         "Concrete044A_1K-PNG_NormalGL.png": {
-          "sha256": "9f6c854671600a4feeafe57b02b235cc58589188a109382a3e1781c6d2dbb30e"
+          "sha256": "9f6c854671600a4feeafe57b02b235cc58589188a109382a3e1781c6d2dbb30e",
+          "installedSha256": "064389dc2c3e15b908e2782d14c83c436456afe6d35276e0fbb404d171a24b09"
         }
       }
     },
@@ -201,7 +212,8 @@
           "sha256": "0bd829037364b14f05f181c607e780aaad4a2a3c15189a50fa201838f3939896"
         },
         "Concrete046_1K-PNG_NormalGL.png": {
-          "sha256": "75ce4fdeba33a32f6cad844cf52f4a7d555ce2b5f36d4a241485d9109ebe84bd"
+          "sha256": "75ce4fdeba33a32f6cad844cf52f4a7d555ce2b5f36d4a241485d9109ebe84bd",
+          "installedSha256": "64eb8bdb4c99a343c97289c1d5c3cc2274d6457b3e2bd8787a5d7a9adb2d40be"
         },
         "Concrete046_1K-PNG_Displacement.png": {
           "sha256": "5ca63908cb1fddd86a45bff9e92960a7e0f3025f0c90d0b5f6220263f5924b93"
@@ -230,7 +242,8 @@
           "sha256": "c5d6e4ebd334a5678d8a223b753d77413be50830e0a9250bb2dab994fe28d5fe"
         },
         "Facade018A_1K-PNG_NormalGL.png": {
-          "sha256": "a60369fd7096c024956a20dd96fd4909354e02088f5f2ad68486b79c0927761c"
+          "sha256": "a60369fd7096c024956a20dd96fd4909354e02088f5f2ad68486b79c0927761c",
+          "installedSha256": "acd723d2fb4ba27ad64bc4132e82c7de23c1b2b689f95a141c17836cebdcae7c"
         }
       }
     },
@@ -249,7 +262,8 @@
           "sha256": "2eb66a9f2db465522a199e8330717f324d430d8278d7634cfa28ac20b06efab5"
         },
         "FlowerSet001_1K-PNG_NormalGL.png": {
-          "sha256": "96241e30045d0ff7f60b64c3a286c32d0da928b0529557a9fcc32ccf270b5062"
+          "sha256": "96241e30045d0ff7f60b64c3a286c32d0da928b0529557a9fcc32ccf270b5062",
+          "installedSha256": "d7d07bf2fa41f65703a3b229c3af8964b065a6b431390db575b36380f6cb4a5c"
         },
         "FlowerSet001_1K-PNG_Opacity.png": {
           "sha256": "128f1a35122285c524cdd5f3d3692161ff1e9c91bc1cb0575da12f075c709b6c"
@@ -278,10 +292,12 @@
           "sha256": "2b90f33cb488385e18d698b6d8e8c649116ebc7478bf7dbd5d08214884adabaf"
         },
         "Grass004_1K-PNG_NormalGL.png": {
-          "sha256": "a6fce3c4f2c5d486b5c993bf47b47ce9d4c1dbb04ecef424ad2c0b703715c3c6"
+          "sha256": "a6fce3c4f2c5d486b5c993bf47b47ce9d4c1dbb04ecef424ad2c0b703715c3c6",
+          "installedSha256": "597741152659ababdb8b76bdff83c48b105aa425c025f32a971e67e6bbb5a627"
         },
         "Grass004_1K-PNG_Displacement.png": {
-          "sha256": "6f843893aca0bb6a3aaa23203fbd7ef688c5326b290d7b4dc8dc43d3e29e4433"
+          "sha256": "6f843893aca0bb6a3aaa23203fbd7ef688c5326b290d7b4dc8dc43d3e29e4433",
+          "installedSha256": "8350740ed6a7d2124e525fe7be02e75a0a0f23d7730850c4ab46d0fae19d6f7b"
         }
       }
     },
@@ -303,10 +319,12 @@
           "sha256": "e3fb31770f37da64e4517065b63bd9c0f71b558ab3a3fbaa4e10af1147c03eb8"
         },
         "Gravel010_1K-PNG_NormalGL.png": {
-          "sha256": "f2a0146aa2234ed0ad5a977108e6207502f5596ca52bb39c47ab98a72dba180e"
+          "sha256": "f2a0146aa2234ed0ad5a977108e6207502f5596ca52bb39c47ab98a72dba180e",
+          "installedSha256": "1b910e7e75c83e698fd9728a7b70e92feb9f17a83bd2451135f0b715e0ace329"
         },
         "Gravel010_1K-PNG_Displacement.png": {
-          "sha256": "0e87f165b2f404e875ca573dd754bf225db584075790033a96ff1697aae45680"
+          "sha256": "0e87f165b2f404e875ca573dd754bf225db584075790033a96ff1697aae45680",
+          "installedSha256": "8b0d7bf302a34061b2deab3a2de62b0317bc033be33fd13a02c66c36bd8fb51a"
         }
       }
     },
@@ -328,10 +346,12 @@
           "sha256": "78096ead72d58ecb1949642bc447a907ed01fe4dc8776c2ab8b360bca3d0bdb9"
         },
         "Gravel036S_1K-PNG_NormalGL.png": {
-          "sha256": "503de4d0521a090d8cf3252056c2842e43797fc831f96dc459da8a57749d554b"
+          "sha256": "503de4d0521a090d8cf3252056c2842e43797fc831f96dc459da8a57749d554b",
+          "installedSha256": "9d028c64f70e0ef73a05d06f8096bd4dc43569f056164473afcf7cf40485f5aa"
         },
         "Gravel036S_1K-PNG_Displacement.png": {
-          "sha256": "10bbc1e03fbb1a552e6207530c9cb607e6e7f2f1e234900e0953bbfe8ba6474e"
+          "sha256": "10bbc1e03fbb1a552e6207530c9cb607e6e7f2f1e234900e0953bbfe8ba6474e",
+          "installedSha256": "b4243717bb563856950e85295d9e105a52a89349f7ab546aca88e03f7320b7ff"
         }
       }
     },
@@ -353,10 +373,12 @@
           "sha256": "2a84ab71019bc5a063233e8e608d416d89aace15cdba4bd11b5560ac2bca56dd"
         },
         "Gravel040_1K-PNG_NormalGL.png": {
-          "sha256": "b3750dd8c498ae323a8906da924d3a0a78226ba91653d67b16488151608feacd"
+          "sha256": "b3750dd8c498ae323a8906da924d3a0a78226ba91653d67b16488151608feacd",
+          "installedSha256": "6a4b9b4110e9ecff55c1651bfa479123198c76a6a0beb2f3dfd7ce62e55e1687"
         },
         "Gravel040_1K-PNG_Displacement.png": {
-          "sha256": "3d3b20438c76569207623cf8d8be5880d4ef3fed4057188fb4a2a13ff016cd3b"
+          "sha256": "3d3b20438c76569207623cf8d8be5880d4ef3fed4057188fb4a2a13ff016cd3b",
+          "installedSha256": "82ec4e83d715442bdc45bb71b15a3fc6dd22e8a7110f99057c1153eaeb2e1202"
         }
       }
     },
@@ -382,10 +404,12 @@
           "sha256": "fee23a58c02194404f70455e34cff3377ed47e62b43cca7e652edfb9e900d8e9"
         },
         "Ground050_1K-PNG_NormalGL.png": {
-          "sha256": "14a77c8423a870c43e4722f410822cb832c951a64d65917385f7c4cb60d00fa9"
+          "sha256": "14a77c8423a870c43e4722f410822cb832c951a64d65917385f7c4cb60d00fa9",
+          "installedSha256": "2c042bbb06b925dce6e5860ee9f77a77868ecaf764b2145ff0c9368b19ea43e2"
         },
         "Ground050_1K-PNG_Displacement.png": {
-          "sha256": "39824dd15555b8ff79533a53ea1efecf8d87377580c12d9d2fe3a1c8d70b103a"
+          "sha256": "39824dd15555b8ff79533a53ea1efecf8d87377580c12d9d2fe3a1c8d70b103a",
+          "installedSha256": "6a9a396dc4868f936cf1b5f020b99999d9c83e2c427ee3703fcf237f7e936b3f"
         }
       }
     },
@@ -407,10 +431,12 @@
           "sha256": "e4054a34647e5f0524335452ca67cde395ab582320a92b5cb386b57875ab47ba"
         },
         "Ground058_1K-PNG_NormalGL.png": {
-          "sha256": "1ed93800968bbe5dfeec2b0c39e21e7a2a23f793dbba9c4146d8baf4c7fd0958"
+          "sha256": "1ed93800968bbe5dfeec2b0c39e21e7a2a23f793dbba9c4146d8baf4c7fd0958",
+          "installedSha256": "be75a2d5f1d2d39269695d3dd9e98eec99b7f112b9283831caf2d743d567fd40"
         },
         "Ground058_1K-PNG_Displacement.png": {
-          "sha256": "95e4e3aebc873719a7ac909d8a7a3826150654744f5ad05df71c604d14102492"
+          "sha256": "95e4e3aebc873719a7ac909d8a7a3826150654744f5ad05df71c604d14102492",
+          "installedSha256": "30fb84e53c9dc2b9b9b91e35ad5b303a1fadab315a45265c42a82877b08015f9"
         }
       }
     },
@@ -436,10 +462,12 @@
           "sha256": "c704510fd302d66e7957b8ae94007eac3e6987685c9bfc2d8e8462b3089c8c02"
         },
         "Ground062L_1K-PNG_NormalGL.png": {
-          "sha256": "8d830ad5ca53074fd0ef36d2a809cb3a5c6eba5233614e5207aa8e75bbb1fb68"
+          "sha256": "8d830ad5ca53074fd0ef36d2a809cb3a5c6eba5233614e5207aa8e75bbb1fb68",
+          "installedSha256": "5b5ea3341dfacd2afa82f9b6c30f1e7d46f46db8c3e1bef94502cfe3793ec4cf"
         },
         "Ground062L_1K-PNG_Displacement.png": {
-          "sha256": "b5a0978c5ab78d167a0d7190e1f3de927bbd081f594d8f9f21709b2a6085e865"
+          "sha256": "b5a0978c5ab78d167a0d7190e1f3de927bbd081f594d8f9f21709b2a6085e865",
+          "installedSha256": "c8242b6c107ec18b453186b1cd4254be8ef880d51e532dee0a00c07e3baaca43"
         }
       }
     },
@@ -461,10 +489,12 @@
           "sha256": "a480f457c8a6b7b0ae2834a2e4e4e4e786d0ce11e335f4fd1251c3de2ec49706"
         },
         "Ground079L_1K-PNG_NormalGL.png": {
-          "sha256": "9895c6fb774542fc986062fa54b3d2d7bf0b46aa4eda530afee03fa463e2c230"
+          "sha256": "9895c6fb774542fc986062fa54b3d2d7bf0b46aa4eda530afee03fa463e2c230",
+          "installedSha256": "27b5a829f042957203f2734b38205da9846b8fd47d459b5d956623588579a796"
         },
         "Ground079L_1K-PNG_Displacement.png": {
-          "sha256": "d0a64a50bbf569c4c2f4ba62d25197732bfa4dfb00f8edb06e511d71913b3faf"
+          "sha256": "d0a64a50bbf569c4c2f4ba62d25197732bfa4dfb00f8edb06e511d71913b3faf",
+          "installedSha256": "cd54a763df781080aee36e8f45d1de393c4e6ef974432fb76dacf84e2b526ac9"
         }
       }
     },
@@ -486,10 +516,12 @@
           "sha256": "5ba9bc088862b5df88773af90484d8cb01b6c7b9dbff68e21ae3116369f2797d"
         },
         "Ground084_1K-PNG_NormalGL.png": {
-          "sha256": "ca04b0da06693831146bdda1f492b1b056c5b0e8cbfbe3965e3610438b68e880"
+          "sha256": "ca04b0da06693831146bdda1f492b1b056c5b0e8cbfbe3965e3610438b68e880",
+          "installedSha256": "a4a568ea61853805ee4b76af37d3a5c4db6f4acb57e56c4251ec5c2a11d2ca4f"
         },
         "Ground084_1K-PNG_Displacement.png": {
-          "sha256": "af008babbf2c6ec2174453422a07ef33f0636d35bcc56698dc512d0a840c6e79"
+          "sha256": "af008babbf2c6ec2174453422a07ef33f0636d35bcc56698dc512d0a840c6e79",
+          "installedSha256": "f96e0e4bc5192d4f79c36afb9b64abb4404f4c7ea064a88305b818d44b7e0e94"
         }
       }
     },
@@ -511,10 +543,12 @@
           "sha256": "4c7d944353160e979415475ac6570e915a41f7d6e01c03e141d051b50eba3463"
         },
         "Ground088_1K-PNG_NormalGL.png": {
-          "sha256": "b0167698454bed982957aabe09ffa2aa1ab45d6215be746f9b1c6ca3389cbcc5"
+          "sha256": "b0167698454bed982957aabe09ffa2aa1ab45d6215be746f9b1c6ca3389cbcc5",
+          "installedSha256": "e2e0076f1b873170b3d34e10b469ec9429131c518875dfb780294506d127d4a1"
         },
         "Ground088_1K-PNG_Displacement.png": {
-          "sha256": "aaac74da6e50e0be56fd04ada65ed5d1048037b7ed418d2554068b825ae61478"
+          "sha256": "aaac74da6e50e0be56fd04ada65ed5d1048037b7ed418d2554068b825ae61478",
+          "installedSha256": "754c60e00de5773b9361756ac6ef6213259c0014a2fc163e00b0ed2528805d3f"
         }
       }
     },
@@ -540,10 +574,12 @@
           "sha256": "eb0e2257ec694355eb2f30903e1081ddc52b848317bcaf0b433d068132ded167"
         },
         "Ground108_1K-PNG_NormalGL.png": {
-          "sha256": "bd55bbe4f52e6954491bb4843bbfe5a76a8ecf0b7a570e439afa50ebaddc59e7"
+          "sha256": "bd55bbe4f52e6954491bb4843bbfe5a76a8ecf0b7a570e439afa50ebaddc59e7",
+          "installedSha256": "5dbf6d67e159160d300ec0c670f0dcfa54a55c00134a67e7bf465c3a489edd80"
         },
         "Ground108_1K-PNG_Displacement.png": {
-          "sha256": "45e09bc5e0a9bf6464933999abd38fccda452175222a8b24f037ee7e4912de70"
+          "sha256": "45e09bc5e0a9bf6464933999abd38fccda452175222a8b24f037ee7e4912de70",
+          "installedSha256": "3f33c5a4acfb469a3dada42f1ea94305f21f2cdb111c4ece7b6e0c99fb97f7e7"
         }
       }
     },
@@ -562,10 +598,12 @@
           "sha256": "31fc782a98c8b69f8ae2d4f5f3ae221f07b12df3a1b602358134d33e343a5df6"
         },
         "Ice001_1K-PNG_NormalGL.png": {
-          "sha256": "81c5ceb7853279c911dad17e077302463b5c5c71749d10fca029af01b305e0ba"
+          "sha256": "81c5ceb7853279c911dad17e077302463b5c5c71749d10fca029af01b305e0ba",
+          "installedSha256": "8a48f59f038f5bac95301f17b661493c5fcc867b1b5ff3d20c6cf8c1e8e81166"
         },
         "Ice001_1K-PNG_Displacement.png": {
-          "sha256": "70e40a9693414b38fef8a43f522849bd29aa47660e2043ed29919277499e69ee"
+          "sha256": "70e40a9693414b38fef8a43f522849bd29aa47660e2043ed29919277499e69ee",
+          "installedSha256": "3110918830387b1df1af69c545e6a8ab4181be25c396a9961bc2f11999f2e1a9"
         }
       }
     },
@@ -584,10 +622,12 @@
           "sha256": "e8c6b6bdd3d86e9dac7f8a0462b02664ab55329f233bf1a0efe57aae42c97cac"
         },
         "Ice002_1K-PNG_NormalGL.png": {
-          "sha256": "86b9588d9320293fe1da823d18964384dd504f1f22cfa88a013f4bbd5f6e9ac5"
+          "sha256": "86b9588d9320293fe1da823d18964384dd504f1f22cfa88a013f4bbd5f6e9ac5",
+          "installedSha256": "2c8de86cd013ebd226844d222c2d4347ed453512a356d69302d77b2610a759fd"
         },
         "Ice002_1K-PNG_Displacement.png": {
-          "sha256": "6f495e38a1c36935f9374f5c7c74a327ac73192a83955827cfb0c98f029d5615"
+          "sha256": "6f495e38a1c36935f9374f5c7c74a327ac73192a83955827cfb0c98f029d5615",
+          "installedSha256": "6ebda7d6eb54b510585ccd185d53402e27befa4f16a6b76034e4429eaef96ef0"
         }
       }
     },
@@ -606,10 +646,12 @@
           "sha256": "e123328447239ae1681cf1247cca04404570880283fa20e26c90899eb29d1477"
         },
         "Lava005_1K-PNG_NormalGL.png": {
-          "sha256": "c501d2bd0083095b6a8f1ae26afc25f0cb1e1c575b0edb71ff1a265ec1482800"
+          "sha256": "c501d2bd0083095b6a8f1ae26afc25f0cb1e1c575b0edb71ff1a265ec1482800",
+          "installedSha256": "a42ea53a5537df058b8ac40b1a87930ccb7cb0742b51dd4638e851b4184246c4"
         },
         "Lava005_1K-PNG_Displacement.png": {
-          "sha256": "dab439392949022c190915dfd2ae7dfe8e74ce15d3fd570a6891c63067f15d49"
+          "sha256": "dab439392949022c190915dfd2ae7dfe8e74ce15d3fd570a6891c63067f15d49",
+          "installedSha256": "e5008bbe46f3ae64349cfbfe8410dcc72ad84107170311d069c06a910a487ac2"
         },
         "Lava005_1K-PNG_Emission.png": {
           "sha256": "b6d472c75d5fb82fb647ca6086411cf5e4fe3260a99fb3e77659955b14b2245a"
@@ -634,7 +676,8 @@
           "sha256": "8d102338f4b444bf76129708c9158f82ce911faf23957614ffb9d372a6a5ed29"
         },
         "Leaf003_1K-PNG_NormalGL.png": {
-          "sha256": "168af635aabbb73d8b792926119545f31bf75d120506af2936cc5b6db2485a50"
+          "sha256": "168af635aabbb73d8b792926119545f31bf75d120506af2936cc5b6db2485a50",
+          "installedSha256": "caf5e75dc288b26ee876706c0d7501a19c5bd9e579d8863e22ac62a5d70b3f82"
         },
         "Leaf003_1K-PNG_Opacity.png": {
           "sha256": "fd55f9f2d692a2a4a3fa39d3e1c58ceb50bccb340e97669eff890a8569518e3b"
@@ -659,7 +702,8 @@
           "sha256": "48615f513a4c6ca0e91e3cd5547eb37a7152d114dd3ee1be47d86673ea2c8276"
         },
         "LeafSet002_1K-PNG_NormalGL.png": {
-          "sha256": "8c9ecda093acb639d0801f77e24ce3c6e7e8e27d6e489649bd13ac4e3713b1f7"
+          "sha256": "8c9ecda093acb639d0801f77e24ce3c6e7e8e27d6e489649bd13ac4e3713b1f7",
+          "installedSha256": "cd1d5a155989f5644c47d312a49ed739ab7889f0bd465edab8909fac7eac1fa8"
         },
         "LeafSet002_1K-PNG_Opacity.png": {
           "sha256": "4ada586589076f560ebc7d93cc477a9ab653efc3d4cbcd92508d546b1d0e63c3"
@@ -681,7 +725,8 @@
           "sha256": "5d2cc81dffb1eab030ade6ede5a804fd238a6fdd2a4d606fcaef8c2e7ddfa737"
         },
         "LeafSet005_1K-PNG_NormalGL.png": {
-          "sha256": "a0070fca2a161a2d78a3e202c03e9424a5944923dc6bc72dbee514f7ec83bb84"
+          "sha256": "a0070fca2a161a2d78a3e202c03e9424a5944923dc6bc72dbee514f7ec83bb84",
+          "installedSha256": "31ac66268b1ecc6b6fd62cff31bf74bbbe79684c53b454dea1efe84ca811b807"
         },
         "LeafSet005_1K-PNG_Opacity.png": {
           "sha256": "221add1e7e59617dbf6d1341ed46609604039bc79ceda3e06c7049a8441baea7"
@@ -707,7 +752,8 @@
           "sha256": "7e0b74d3ec3abc96067526a9594c339372795e11bc4dde63b7e032f5c0b7c56f"
         },
         "LeafSet015_1K-PNG_NormalGL.png": {
-          "sha256": "90612be83ad04539bbd355be4cd2dba049c2b0de08526af52d8359c6dd1d397e"
+          "sha256": "90612be83ad04539bbd355be4cd2dba049c2b0de08526af52d8359c6dd1d397e",
+          "installedSha256": "a2276c98ada2f07a414d4d12ecda4e4543e6d82794b98ed024b07f4a5dbde82c"
         },
         "LeafSet015_1K-PNG_Opacity.png": {
           "sha256": "b206d64cbf90aacf35e61733f3d578dca76c0423cb66bbc2dea59d1228d5ea5c"
@@ -729,7 +775,8 @@
           "sha256": "26e7b2e5af525a0555a4dfe57c05c8e6c8f23c57a6dc25954e0b25c52f732316"
         },
         "LeafSet019_1K-PNG_NormalGL.png": {
-          "sha256": "3aa1ea9c7105611417320a0cc5d2cfdf93f31824aef958b5cf2dbb7a24d9af7c"
+          "sha256": "3aa1ea9c7105611417320a0cc5d2cfdf93f31824aef958b5cf2dbb7a24d9af7c",
+          "installedSha256": "483ef513c97e48fe0543c9be287c8e5518773cdb41c19b975862f3619a4ad18e"
         },
         "LeafSet019_1K-PNG_Opacity.png": {
           "sha256": "46611bdd548ba04c96c99bc0387f96b9947f45c2d6600e5abd55047d600a526b"
@@ -755,7 +802,8 @@
           "sha256": "358e3ef6f8da60033602a78a4ae88285637701431f57933c5de0085e4cf77554"
         },
         "LeafSet026_1K-PNG_NormalGL.png": {
-          "sha256": "172fdfadddb68ef4a0a95c37d6e484e5c1511074f9c8b160babc30e93c115e30"
+          "sha256": "172fdfadddb68ef4a0a95c37d6e484e5c1511074f9c8b160babc30e93c115e30",
+          "installedSha256": "18de9cf0efdbdb807b2feeb781d401b7b43e261998b9135af387dd904a3ba986"
         },
         "LeafSet026_1K-PNG_Opacity.png": {
           "sha256": "3cb6dcdf3b50578f9ecce0043af3b4f8b4cefe9df2918158ced15d964be2f788"
@@ -777,7 +825,8 @@
           "sha256": "8b67e5e00302e2523f1d5f7562434a99a20665248e9e128247b1e4688da05a0c"
         },
         "Metal011_1K-PNG_NormalGL.png": {
-          "sha256": "1652199953fc5ace1190b3cea5bf60f09205a13874bc4d5a3506aad516074ccd"
+          "sha256": "1652199953fc5ace1190b3cea5bf60f09205a13874bc4d5a3506aad516074ccd",
+          "installedSha256": "641845dc5ce3c040e4829b14cd74085b01c5032cb7d96b0c22a0eac867964899"
         }
       }
     },
@@ -796,7 +845,8 @@
           "sha256": "c801c69ce10cf3967509eca0f2500bc250e4b0a97c5b8dd5cbcc12ba2f0071a9"
         },
         "Metal044B_1K-PNG_NormalGL.png": {
-          "sha256": "909f0f17ec724c95c68b4f0f18219a14fc3aa84b9d6c1582044179216b7446cd"
+          "sha256": "909f0f17ec724c95c68b4f0f18219a14fc3aa84b9d6c1582044179216b7446cd",
+          "installedSha256": "b3562f4c8e59fb175cab4ec6fd5285b6b492fd9ad4d3f02afc0c1d956ef99fd5"
         }
       }
     },
@@ -815,7 +865,8 @@
           "sha256": "1fbcaf33d38df92c53b7f3ad896619f8f18b0283366c6f8272f9d94f20888a3f"
         },
         "Metal049C_1K-PNG_NormalGL.png": {
-          "sha256": "70867ac3fa5043bd8b8526ca25d479f54bf2ca322228fee4f66aefe3f1b727ba"
+          "sha256": "70867ac3fa5043bd8b8526ca25d479f54bf2ca322228fee4f66aefe3f1b727ba",
+          "installedSha256": "78a9d16e1b5fa2058e9de568e3c158fca5601163264fbb21c9bf32eefaac1c03"
         }
       }
     },
@@ -837,7 +888,8 @@
           "sha256": "26bd32eaf6340794e0ba467ff4dd2cc4c6a1b759fd603c9f9a407ca569359c13"
         },
         "Metal053C_1K-PNG_NormalGL.png": {
-          "sha256": "e7f3f1b865af07eb450035571c1c32fa0d1ee09b74809293de1c644c55c18cb7"
+          "sha256": "e7f3f1b865af07eb450035571c1c32fa0d1ee09b74809293de1c644c55c18cb7",
+          "installedSha256": "9dd4a3d97689e594225db320e167b3310d531259d1bbb5e7f994e03eca2aca9c"
         }
       }
     },
@@ -859,7 +911,8 @@
           "sha256": "4a261bd2200c64c471d80d38a14d26094778794d93cbce69b63d7f84bf2e5aa2"
         },
         "Metal058C_1K-PNG_NormalGL.png": {
-          "sha256": "b1d61f6c80fac394fb5f63bf25dfbcf4a78e6b9942c0bf58955db4af2261785e"
+          "sha256": "b1d61f6c80fac394fb5f63bf25dfbcf4a78e6b9942c0bf58955db4af2261785e",
+          "installedSha256": "a762311015637ff453f463dfa0cf2fd9610ee0f65f13516264d7f9ab82124096"
         }
       }
     },
@@ -881,10 +934,12 @@
           "sha256": "9614a27b4e1fdb8e4650556852144eef76f4720fe7320869a9e102df4be68b57"
         },
         "Metal060C_1K-PNG_NormalGL.png": {
-          "sha256": "b534a11ba9f2f39fd8bc748d97634ab27d74a7b937e9ab3fdf0c60eb3ecf901d"
+          "sha256": "b534a11ba9f2f39fd8bc748d97634ab27d74a7b937e9ab3fdf0c60eb3ecf901d",
+          "installedSha256": "1ed24b762b8f6646c83f5f485703c72b5044806d91a735b2726210c0c97ab75b"
         },
         "Metal060C_1K-PNG_Displacement.png": {
-          "sha256": "f9c86990787edcec51c6f41fc9560e7a96e7b4aca05bcd2603a69b6a90190027"
+          "sha256": "f9c86990787edcec51c6f41fc9560e7a96e7b4aca05bcd2603a69b6a90190027",
+          "installedSha256": "1e3d4e046d4625e256e2bba08f3d63f147de175adb10581257f0b04493b26dfa"
         }
       }
     },
@@ -906,10 +961,12 @@
           "sha256": "4d5019ec464d51f6836d66065bb67df530cc608b81056a5352e9159c197e70de"
         },
         "Metal061B_1K-PNG_NormalGL.png": {
-          "sha256": "1621f4d9e425d1b97012c0660f89a42cae689368926b9a28b3ecef9bbb4b2ff8"
+          "sha256": "1621f4d9e425d1b97012c0660f89a42cae689368926b9a28b3ecef9bbb4b2ff8",
+          "installedSha256": "b1f3f844dbdd7dec775862aff072b45d45408fa1f520756e923dc03087d53761"
         },
         "Metal061B_1K-PNG_Displacement.png": {
-          "sha256": "46481bb45c9a0d09c83ece0aa14b9018a68d9c4903a4299a6d23a5ad4c9ade05"
+          "sha256": "46481bb45c9a0d09c83ece0aa14b9018a68d9c4903a4299a6d23a5ad4c9ade05",
+          "installedSha256": "347cd37a6ec8e18af15acd4059a95ab1af85fa9bdbdf5717e1bd4640675c3e52"
         }
       }
     },
@@ -928,7 +985,8 @@
           "sha256": "776afd682422ea049d6c99fe34e9e190dde9b45067a21fb3ef11cc5c8497e0c7"
         },
         "Metal062B_1K-PNG_NormalGL.png": {
-          "sha256": "85e5d2f61d7273f6c596171aceb4843a68db24f20202482451c8c959fc0fb23d"
+          "sha256": "85e5d2f61d7273f6c596171aceb4843a68db24f20202482451c8c959fc0fb23d",
+          "installedSha256": "2c57dd6d315addd17340f817adf4a0d33bc9b2ec1abc36fd3be6ba2661e2d1e2"
         }
       }
     },
@@ -947,13 +1005,15 @@
           "sha256": "65b28cb458456b3c89559e40d4ce7ea0c3a0bb0ca82e97b4da9a446973640acb"
         },
         "Metal062C_1K-PNG_NormalGL.png": {
-          "sha256": "f8eeb78ded8ec5b81748ef457583260e06ca9bcf41cfd03fc00a92ffa254ce00"
+          "sha256": "f8eeb78ded8ec5b81748ef457583260e06ca9bcf41cfd03fc00a92ffa254ce00",
+          "installedSha256": "3adfbe1c6190103b72e38c1fffb1fc84541badc549dd4e7e7f9d347d6fa4ec13"
         },
         "Metal062C_1K-PNG_Metalness.png": {
           "sha256": "f58228285b614aa780e364d83068f835f806ea3dced3f526d8c12ed88361cfad"
         },
         "Metal062C_1K-PNG_Displacement.png": {
-          "sha256": "7812893d0a8e4b91a141d07ffe9d0ed73b5a35ed75725eaa3fa0cad39f8b4ed1"
+          "sha256": "7812893d0a8e4b91a141d07ffe9d0ed73b5a35ed75725eaa3fa0cad39f8b4ed1",
+          "installedSha256": "a46d775bd8a7f94d8f79b6ea0a04d5469354ce08d66d0e7a7a0ac3cf7b2445a5"
         }
       }
     },
@@ -975,7 +1035,8 @@
           "sha256": "dd3ecf4b3f9ce083b107b06c6c95dfa7bb54be6273b294156ea7c32388d8e376"
         },
         "MetalPlates001_1K-PNG_NormalGL.png": {
-          "sha256": "f6d17e59ada004220d2b7847a2b2b6e89a7b838dc7f475ad5b62bc81e84416c8"
+          "sha256": "f6d17e59ada004220d2b7847a2b2b6e89a7b838dc7f475ad5b62bc81e84416c8",
+          "installedSha256": "b3d567d9efa5e237afbb3af8ecb57c9313e0829800ff3b078adb917d965ea42b"
         }
       }
     },
@@ -997,7 +1058,8 @@
           "sha256": "3fcc01484c38cf5c8a65612317f863ff60b6ba5fd338d2e1f2064f39285ef5f0"
         },
         "MetalPlates003_1K-PNG_NormalGL.png": {
-          "sha256": "e26436aedb19d88bcf9bb6dab8522ee1e2d097a2abdc977f8ca41cd75a357a11"
+          "sha256": "e26436aedb19d88bcf9bb6dab8522ee1e2d097a2abdc977f8ca41cd75a357a11",
+          "installedSha256": "1524b3c5039e25ba7b25f6551d93610e1bdcfcc25e5f446707d4d2d9cb91e0ea"
         }
       }
     },
@@ -1019,7 +1081,8 @@
           "sha256": "3821fa93e168d4c3c7e27e3e3f8f06251b107bfdf98d6a225caf7246fa35fb49"
         },
         "MetalPlates007_1K-PNG_NormalGL.png": {
-          "sha256": "d03d122af631f075a01c0aef1e81da2e9077dc5be0e73b9a7c62b7cb86788072"
+          "sha256": "d03d122af631f075a01c0aef1e81da2e9077dc5be0e73b9a7c62b7cb86788072",
+          "installedSha256": "a9e02ebc0884bd7f056ebc081b0320ff058da6da57ccfd7e38a93a58ffb7cd4f"
         }
       }
     },
@@ -1041,7 +1104,8 @@
           "sha256": "85ea21a608b06cffffca529ba684316a98082595e54e25863649fb0e2f1f228c"
         },
         "MetalWalkway006_1K-PNG_NormalGL.png": {
-          "sha256": "c00fd42806e9c0da9dba37ab31a2a1727e28d7b9a50a5881a70bc2fe7b8dff99"
+          "sha256": "c00fd42806e9c0da9dba37ab31a2a1727e28d7b9a50a5881a70bc2fe7b8dff99",
+          "installedSha256": "6480147869c6c4094509a7152ab983113df31998ae4f4f71b48ae686b080ee6e"
         }
       }
     },
@@ -1063,7 +1127,8 @@
           "sha256": "f4806a8ef59754e4c1324efe42bd6d573ee4f0a7c5a98f660ec5c4a9225b82c9"
         },
         "MetalWalkway010_1K-PNG_NormalGL.png": {
-          "sha256": "82692987b26905181a4302d8633d50a27eaaac1b200c84ffd6ac5ff3025ad9a7"
+          "sha256": "82692987b26905181a4302d8633d50a27eaaac1b200c84ffd6ac5ff3025ad9a7",
+          "installedSha256": "fecd93cf888fcf43ea2b3035c897a241a9d69df8b6939bc8fdec829196c3a998"
         }
       }
     },
@@ -1089,10 +1154,12 @@
           "sha256": "7043fbd1a6fe838703c3e6217a44c9e74cb573ea786d14ba304946b58da0486d"
         },
         "Moss001_1K-PNG_NormalGL.png": {
-          "sha256": "dfb787087657006aba470fce720f9719190ac500bec25fc00715af7d63a7e5c0"
+          "sha256": "dfb787087657006aba470fce720f9719190ac500bec25fc00715af7d63a7e5c0",
+          "installedSha256": "2bf81dba9e4a36584d6404741925e69c1ec09cc1aa7322371c1a676b8314f60b"
         },
         "Moss001_1K-PNG_Displacement.png": {
-          "sha256": "90e80bf5a19221cc7bbbdfe994dee86a7c6ebf411b97adfa63e956a64eba0e51"
+          "sha256": "90e80bf5a19221cc7bbbdfe994dee86a7c6ebf411b97adfa63e956a64eba0e51",
+          "installedSha256": "7d883a3db0a9984a57d98d57fc04abb46a4d8e06899c2713707aea6b304951ab"
         }
       }
     },
@@ -1111,10 +1178,12 @@
           "sha256": "a631901157635f3abde28da9a87a131448160df1d772091e066e47e22733df4c"
         },
         "PaintedMetal001_1K-PNG_NormalGL.png": {
-          "sha256": "5393d0ee8b1ee91c8cb56ea3b78146d6ef956dbd6e18e94355c6cc5375c56cff"
+          "sha256": "5393d0ee8b1ee91c8cb56ea3b78146d6ef956dbd6e18e94355c6cc5375c56cff",
+          "installedSha256": "226cc17b95832539882e79fcae01d09589571cad7ccb74b8acfbf7a00ed78c3e"
         },
         "PaintedMetal001_1K-PNG_Displacement.png": {
-          "sha256": "3f762e8f2604ac0a7d28ef4438a7f198bc103ea2f4fe58ebac11bf0bb99c8352"
+          "sha256": "3f762e8f2604ac0a7d28ef4438a7f198bc103ea2f4fe58ebac11bf0bb99c8352",
+          "installedSha256": "04fbf872d0d98b8b7ced0d2df4a10f8c0d1f23ef29801f21b471781a0a9f1f02"
         }
       }
     },
@@ -1139,7 +1208,8 @@
           "sha256": "ce771eb0f398c05746f227d074863f04772fa62fd8ba1f22aa91be66acc4dfe7"
         },
         "PaintedMetal012_1K-PNG_NormalGL.png": {
-          "sha256": "6ca30b58ae4d9d29b193401b7aede96f7d0da163417b1f220ea82fe7e00cbc81"
+          "sha256": "6ca30b58ae4d9d29b193401b7aede96f7d0da163417b1f220ea82fe7e00cbc81",
+          "installedSha256": "d63e5f11d368676fc582fea654f4ef50df58bf93758e88d3b870f42930d5b2f1"
         }
       }
     },
@@ -1161,10 +1231,12 @@
           "sha256": "c1fd5ed056ad3fdf8d5380637cf754adeea3b3417704a8f6da8ed00c93a44bbc"
         },
         "Rock040_1K-PNG_NormalGL.png": {
-          "sha256": "d8a849a557bcfa5b6cfb4f04f94b13fdcd31f9775901895c8807fb4e16ea6ebb"
+          "sha256": "d8a849a557bcfa5b6cfb4f04f94b13fdcd31f9775901895c8807fb4e16ea6ebb",
+          "installedSha256": "33f41c14e103b562975160acbb24865eb802f5d3073506cc5cfd9ca35b1ca8da"
         },
         "Rock040_1K-PNG_Displacement.png": {
-          "sha256": "1bca78f55f8b9db323a05be11a373c581fb4a19d76eec772eaec9cccb61434f1"
+          "sha256": "1bca78f55f8b9db323a05be11a373c581fb4a19d76eec772eaec9cccb61434f1",
+          "installedSha256": "1f7136d42b490995db70463ec50badd58f2f81b6ca7131c22245ace0246ccd84"
         }
       }
     },
@@ -1190,7 +1262,8 @@
           "sha256": "0688ee006639c2a8ff29276359afc75a67f6684c3ca6e1413b0f2eb2d7ae6750"
         },
         "Rock045_1K-PNG_NormalGL.png": {
-          "sha256": "3e27f06c6764290f2ae239b20c5629dbad1a50b34fd929f117f538bd3eb44564"
+          "sha256": "3e27f06c6764290f2ae239b20c5629dbad1a50b34fd929f117f538bd3eb44564",
+          "installedSha256": "aaf9a6507f59ec98581015dfe724e59928dd1ebb80e4608b2e49280604eb0b31"
         }
       }
     },
@@ -1216,10 +1289,12 @@
           "sha256": "21cf017f075786fdadde037b7443bf2acaa29fe6d299e1bad0dd819936e50d06"
         },
         "Rock046L_1K-PNG_NormalGL.png": {
-          "sha256": "4deba3a4f7ae52df56a001219e74d8d457bbc587a04795cb37dd4c763d98cc7b"
+          "sha256": "4deba3a4f7ae52df56a001219e74d8d457bbc587a04795cb37dd4c763d98cc7b",
+          "installedSha256": "40ae241b66bb865fb5403f7b3d9d3fe270fc60c47ef9b40c17900bf892990407"
         },
         "Rock046L_1K-PNG_Displacement.png": {
-          "sha256": "2a7340ed5c6058d233a3426904be611d3b0b409477c3dc1d206a3b36b51a50ed"
+          "sha256": "2a7340ed5c6058d233a3426904be611d3b0b409477c3dc1d206a3b36b51a50ed",
+          "installedSha256": "4ae764252df333b7b043eafb6b5fcd4425f6502fc4217c1de15a9b1841890a02"
         }
       }
     },
@@ -1241,7 +1316,8 @@
           "sha256": "767e34d67693bca1401ea51e66befd6275340a146747fa9fe07417f02c19a729"
         },
         "Rock048_1K-PNG_NormalGL.png": {
-          "sha256": "90561e3de12eafe960c4d2bad904db96552043df02d4babebffb2372c9d1e1e3"
+          "sha256": "90561e3de12eafe960c4d2bad904db96552043df02d4babebffb2372c9d1e1e3",
+          "installedSha256": "a27bec6d48d8022958e038d7156a638c4d41a3074f99c1ef8d22750a9d35162d"
         }
       }
     },
@@ -1263,7 +1339,8 @@
           "sha256": "556014653f50d7040ecf46ee7f28ffc0a7b254e1bd73b9ce6399e1f6d353d3ea"
         },
         "Rock058_1K-PNG_NormalGL.png": {
-          "sha256": "781ab9b964409cb5cb3e6cdda3ea8f8fe2dcad824cf474a0df775d4b47a79054"
+          "sha256": "781ab9b964409cb5cb3e6cdda3ea8f8fe2dcad824cf474a0df775d4b47a79054",
+          "installedSha256": "9b8026f5fdd6d64c2cbf9f0b7d83647b7ce8373e14ce3ac3e2eae5b33262fd24"
         }
       }
     },
@@ -1285,10 +1362,12 @@
           "sha256": "73daa35f3f88d83853952013b7d72cf614fdca5c027cc6135cab3d4dc9d8f602"
         },
         "Rocks006_1K-PNG_NormalGL.png": {
-          "sha256": "e7d540b2df2213cce9a9f603577078e139590e2b97b8bb94fd1470ed698b2db5"
+          "sha256": "e7d540b2df2213cce9a9f603577078e139590e2b97b8bb94fd1470ed698b2db5",
+          "installedSha256": "96ec79883b5269c13df1bacf9478c2863cc69b74fcc2be9f7d4e99be71d34902"
         },
         "Rocks006_1K-PNG_Displacement.png": {
-          "sha256": "f1e0ea2b66cf5425d98386c1391125e12f3d891f21ce6867e344b1588f7e7d40"
+          "sha256": "f1e0ea2b66cf5425d98386c1391125e12f3d891f21ce6867e344b1588f7e7d40",
+          "installedSha256": "b12af7cdefaa838a9e4e2d9d41fde977341b293c6adcd87acd884a942133cc5d"
         }
       }
     },
@@ -1314,10 +1393,12 @@
           "sha256": "60e0ec43b883ea5026a637f60c0282cfa45e2e114277ee3d610a89e6ea2ecfba"
         },
         "Rocks024L_1K-PNG_NormalGL.png": {
-          "sha256": "4b0360636812b408d5421ad0a9778b98a22f1382344d04cf45ae34f044b19c8f"
+          "sha256": "4b0360636812b408d5421ad0a9778b98a22f1382344d04cf45ae34f044b19c8f",
+          "installedSha256": "dd103f9a412c3538f52b7c715b28d96a1b7ab31c5235a25e8cfd25fed8620763"
         },
         "Rocks024L_1K-PNG_Displacement.png": {
-          "sha256": "d787c0be78b1d6c32c56d1421271919aa40ecdb51cddf50c54aeeb00fdfd2818"
+          "sha256": "d787c0be78b1d6c32c56d1421271919aa40ecdb51cddf50c54aeeb00fdfd2818",
+          "installedSha256": "89e2294115c17dc86a8d34675cd224b07d1bd453cb079766ceff31b23fc646fc"
         }
       }
     },
@@ -1343,10 +1424,12 @@
           "sha256": "8b547bd2f7d08bd84c5b49a1858946e56ed4ad409e7e7f1793e6367149105d4b"
         },
         "Rocks025_1K-PNG_NormalGL.png": {
-          "sha256": "261eda06bd78f568261cbcc587810fcf93efb3c437b120944a8b5f5389421981"
+          "sha256": "261eda06bd78f568261cbcc587810fcf93efb3c437b120944a8b5f5389421981",
+          "installedSha256": "4a15a85dd8e602988fdeafbb3e76bc287b2d0b27dd8c7faa7f3d5eb4ee506097"
         },
         "Rocks025_1K-PNG_Displacement.png": {
-          "sha256": "8c56154a5f4151c9d594c4f4ae29ac7ae9220878fd6fd1951a59eb8210bee459"
+          "sha256": "8c56154a5f4151c9d594c4f4ae29ac7ae9220878fd6fd1951a59eb8210bee459",
+          "installedSha256": "6fc931a61b33cdaaf958042e2e8f737d355a21285f2919a21fcf8fcf42351d7b"
         }
       }
     },
@@ -1372,10 +1455,12 @@
           "sha256": "4848229bbf674abdb64bbc08887bb1533496806d5443413f7e57708318b2cd65"
         },
         "Snow006_1K-PNG_NormalGL.png": {
-          "sha256": "d7259f63413ca0db7a080fd1a2d291d04328de6c3924fb35611baf1ca50b0c94"
+          "sha256": "d7259f63413ca0db7a080fd1a2d291d04328de6c3924fb35611baf1ca50b0c94",
+          "installedSha256": "0303ffa748a2beaa67e9917a3e1775df538d2812992f881b48969c783fc83e59"
         },
         "Snow006_1K-PNG_Displacement.png": {
-          "sha256": "19aea8c5eac5ec82ac11a17b1437ac932d9efa1921561ea13608a5e4a444b4cd"
+          "sha256": "19aea8c5eac5ec82ac11a17b1437ac932d9efa1921561ea13608a5e4a444b4cd",
+          "installedSha256": "9c7746daef3e33647e92554a772aee2ae58193f5261aa8781063cec3def2119b"
         }
       }
     },
@@ -1401,7 +1486,8 @@
           "sha256": "5cdfd85e729449485727600d5b39245df8451655d94482e7bbf4a4e2c17ed167"
         },
         "SolarPanel003_1K-PNG_NormalGL.png": {
-          "sha256": "cf45dd4f23b909e3c9011ed789895df9c86e9e1cf50247c04a53397d432a3eba"
+          "sha256": "cf45dd4f23b909e3c9011ed789895df9c86e9e1cf50247c04a53397d432a3eba",
+          "installedSha256": "d1f5014c5a14a6f106ce583650ecb027cef24d97bc99714a9d724eaf7b09ae8e"
         }
       }
     },
@@ -1420,10 +1506,12 @@
           "sha256": "eb4d77a8bbd182bd4998e18a197304f9ba921ad75052ed172b2acf6ca856ff91"
         },
         "TreeEnd002_1K-PNG_NormalGL.png": {
-          "sha256": "cfa2cd6d37d32adc894bf359ee0246f1fff5239da4ae7d4b2d1a69124b9e2872"
+          "sha256": "cfa2cd6d37d32adc894bf359ee0246f1fff5239da4ae7d4b2d1a69124b9e2872",
+          "installedSha256": "c1a83a7f74916ec8aa5cb2a8d001a0de9af1b8222c771eb31a7fbaadbf5f3107"
         },
         "TreeEnd002_1K-PNG_Displacement.png": {
-          "sha256": "ac6b6ac1de92abac5ae7f2c3655e7c3356425669a23a668957b6adb1ab6f4241"
+          "sha256": "ac6b6ac1de92abac5ae7f2c3655e7c3356425669a23a668957b6adb1ab6f4241",
+          "installedSha256": "f993f403b1150edac2b5c6bc6d13c627c3faf0f1e5d0d54254190e72b8945d64"
         }
       }
     },
@@ -1445,7 +1533,8 @@
           "sha256": "8cded06a73d86afefec17df11703a2e654b9204b4ec4e8cfb1cac14cc6532c41"
         },
         "WoodSiding009_1K-PNG_NormalGL.png": {
-          "sha256": "b4d18aad343d4751e1a7b67a8485e6d52d504b68178f8f241c76eb9b7d340b29"
+          "sha256": "b4d18aad343d4751e1a7b67a8485e6d52d504b68178f8f241c76eb9b7d340b29",
+          "installedSha256": "6c003ca03af2b36cfa1ed78bdece06ea8e88c281667d684546e43074918be8bd"
         }
       }
     },
@@ -1471,7 +1560,8 @@
           "sha256": "dc9e29912c41637af41fdf8af2f73a7be1bbbbb2caf9f3fb9346541398e69af3"
         },
         "WoodSiding013_1K-PNG_NormalGL.png": {
-          "sha256": "233b2bb834431fa82c43e668f076ca8c365afdb4c34c6427d5fdc49bc952328a"
+          "sha256": "233b2bb834431fa82c43e668f076ca8c365afdb4c34c6427d5fdc49bc952328a",
+          "installedSha256": "60a8e6a56be7f0abf43a5b3b74b28e19eff81c2e99a0575bc03d5713f03b6b7a"
         }
       }
     },
@@ -1490,19 +1580,23 @@
       "files": {
         "aerial_grass_rock_diff_1k.png": {
           "sha256": "375dcb05aaced6f690ae53016a45f9a6b780a5b66f77f0a53a90ce840b4d71bc",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/aerial_grass_rock/aerial_grass_rock_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/aerial_grass_rock/aerial_grass_rock_diff_1k.png",
+          "installedSha256": "b050d45826af5ff38be18b2bc218c5799db5acff4b50f4747347b612a6cb9506"
         },
         "aerial_grass_rock_arm_1k.png": {
           "sha256": "9738a3fe3b93e6d5d8bee60800519df49f13ced7a5ec39f956ff31a94b335d18",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/aerial_grass_rock/aerial_grass_rock_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/aerial_grass_rock/aerial_grass_rock_arm_1k.png",
+          "installedSha256": "39c7ba9df26e53dd7537fa4d5583e1f553db3d8de010e8439797d242c33b8f3f"
         },
         "aerial_grass_rock_nor_gl_1k.png": {
           "sha256": "23bf3adc3f0d2a59eac317718377ca681dab9398fe824eb89925f89a2469f62e",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/aerial_grass_rock/aerial_grass_rock_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/aerial_grass_rock/aerial_grass_rock_nor_gl_1k.png",
+          "installedSha256": "97182db0489e20686439faca11d0ba81dce101764ac568caad2d382ad5e77dd8"
         },
         "aerial_grass_rock_disp_1k.png": {
           "sha256": "f8600ff2054d11c57d32ec5634b3b6b6ba3f5f1bc68366a981f0be1fe4736908",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/aerial_grass_rock/aerial_grass_rock_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/aerial_grass_rock/aerial_grass_rock_disp_1k.png",
+          "installedSha256": "ef751254da92850333c28d28f75c14948b097d0973b74591bc10cba95a7d889d"
         }
       }
     },
@@ -1521,15 +1615,18 @@
       "files": {
         "bark_willow_02_diff_1k.png": {
           "sha256": "d5ba0df675904c7b94f1200f3e024fb39372065fd2940e25cc5d36a6e10a92a2",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/bark_willow_02/bark_willow_02_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/bark_willow_02/bark_willow_02_diff_1k.png",
+          "installedSha256": "f4144599696d2a3611b03f11a4d5001301f1a52dcd7e5fc144d70e1811cd10a4"
         },
         "bark_willow_02_arm_1k.png": {
           "sha256": "970d971c4ea9e68bff96cef28c9564934256aca16603ca25e9eb625f1546ba8a",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/bark_willow_02/bark_willow_02_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/bark_willow_02/bark_willow_02_arm_1k.png",
+          "installedSha256": "827539b16108fd7a17dbba87a6e0376f5525813a6fcfeeb699ec7beceaf5d95f"
         },
         "bark_willow_02_nor_gl_1k.png": {
           "sha256": "5a1c2edc3c10f6875dbf0bd35a836c3ac178f325b5f81f1ee6c4b8142e3e6c4a",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/bark_willow_02/bark_willow_02_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/bark_willow_02/bark_willow_02_nor_gl_1k.png",
+          "installedSha256": "4e9a77431410365d408ebda9f5fe7b3aad24b5dea55c45cfc675a5c89a3525a2"
         }
       }
     },
@@ -1548,15 +1645,18 @@
       "files": {
         "blue_metal_plate_diff_1k.png": {
           "sha256": "90eaf269bbfb5a9b456bd414f6d270bb3eabb086ff326b5931f435d985e1a162",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/blue_metal_plate/blue_metal_plate_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/blue_metal_plate/blue_metal_plate_diff_1k.png",
+          "installedSha256": "2859a832ec2e8be44780a9138ad9db3e7547ecceef878bf563bcba79640718ba"
         },
         "blue_metal_plate_arm_1k.png": {
           "sha256": "9d049e208e52f6bd702a80cfa804786b5ea3fa7f0c70c668636f9f0e7eeafa62",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/blue_metal_plate/blue_metal_plate_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/blue_metal_plate/blue_metal_plate_arm_1k.png",
+          "installedSha256": "1bac8393fb54a325e28d246cdc981e7c7f38c854083a22cb1976f5f03d406945"
         },
         "blue_metal_plate_nor_gl_1k.png": {
           "sha256": "9f03852e15eadef3b0e6610ed6f040f2e8f0fd818ca31b76c94711e43b4c4e7a",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/blue_metal_plate/blue_metal_plate_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/blue_metal_plate/blue_metal_plate_nor_gl_1k.png",
+          "installedSha256": "2973caf79fde14c478a5d46f6a851e6f4e6a2bfe3ef2d4783c59f4ad3c940664"
         }
       }
     },
@@ -1615,7 +1715,8 @@
         },
         "brown_mud_dry_disp_1k.png": {
           "sha256": "8097421e9ab89d9cfcdfee1049c3a6959987b43dfd97948e43ebe3ccdb40ed49",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brown_mud_dry/brown_mud_dry_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brown_mud_dry/brown_mud_dry_disp_1k.png",
+          "installedSha256": "48b17a858572614c585a35cca28c9925d650b77f4680b1cf425f6beec23a7feb"
         }
       }
     },
@@ -1638,7 +1739,8 @@
         },
         "brown_mud_rocks_01_arm_1k.png": {
           "sha256": "66aa0fe315c173b64eaf82c814a6a0c151a7a73030ed2137702ae78fe465d9e3",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brown_mud_rocks_01/brown_mud_rocks_01_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brown_mud_rocks_01/brown_mud_rocks_01_arm_1k.png",
+          "installedSha256": "be3cac67b223f73abc0d1bc2b96d54dca12c1194ab5f91a94acbf208f98ea402"
         },
         "brown_mud_rocks_01_nor_gl_1k.png": {
           "sha256": "c02b8adb8292abaa9c66c33c27ff45502be2dd2f1e362bfc0f24652c2463edd6",
@@ -1646,7 +1748,8 @@
         },
         "brown_mud_rocks_01_disp_1k.png": {
           "sha256": "74f59ec7f8dc5f531abc8232f18d92efd336e542df4394cbd3df9a8310b9ab69",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brown_mud_rocks_01/brown_mud_rocks_01_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brown_mud_rocks_01/brown_mud_rocks_01_disp_1k.png",
+          "installedSha256": "e8b888553bbebdbea18ce4aedbd22a3e8eedc18206ba17a9a54fead4a45884c6"
         }
       }
     },
@@ -1700,11 +1803,13 @@
         },
         "burned_ground_01_nor_gl_1k.png": {
           "sha256": "116bb3d2daed538e6b3f0a9bf6c5a8c4180331d877a6efe1ff7db5e019ff0b56",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/burned_ground_01/burned_ground_01_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/burned_ground_01/burned_ground_01_nor_gl_1k.png",
+          "installedSha256": "138912c8ef1317a5a9e82f3f1d52dbc4cd6c86bfaff55fac7110f0076ec055e1"
         },
         "burned_ground_01_disp_1k.png": {
           "sha256": "d0b7efd09b1f7f8790532d48b2ec3b9e59c4e3a30e71cafe93bbd0654a180fe9",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/burned_ground_01/burned_ground_01_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/burned_ground_01/burned_ground_01_disp_1k.png",
+          "installedSha256": "8b18a16da22e0525a3e3a89b2080460de5c2bdedc8751dfae5b247e6e33af730"
         }
       }
     },
@@ -1725,19 +1830,23 @@
       "files": {
         "cliff_side_diff_1k.png": {
           "sha256": "26aab7e34cdd5170d477d53c82214180f8a0e0914c3268c607995f36fa3e054b",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/cliff_side/cliff_side_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/cliff_side/cliff_side_diff_1k.png",
+          "installedSha256": "fe2187020a40c8cc0f8b8976853b5cc5f7f618ade588a1ebdced43a9a2e9841e"
         },
         "cliff_side_arm_1k.png": {
           "sha256": "e30038ddbb512ea76c3eddeb35460489e03dd66e5d47d7c54dfc9845421e4424",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/cliff_side/cliff_side_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/cliff_side/cliff_side_arm_1k.png",
+          "installedSha256": "e1cb309d1dfe7e11b6725629be308cb93338ec5e1d65788912c6cc90fced3e35"
         },
         "cliff_side_nor_gl_1k.png": {
           "sha256": "a55291598da38138d516c3701ff67a7ce30d4979930d30d6ab3c5e8667432f7e",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/cliff_side/cliff_side_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/cliff_side/cliff_side_nor_gl_1k.png",
+          "installedSha256": "b686177bb6a4510f6f29ea836bbdab38f4d6c9925990801b91d838f31dcb1bc6"
         },
         "cliff_side_disp_1k.png": {
           "sha256": "2861630bab9f8a17014915ff624be83281185b04ff3f4b64a123db60d5e160d3",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/cliff_side/cliff_side_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/cliff_side/cliff_side_disp_1k.png",
+          "installedSha256": "a06773808571eded17aa3174e7e2c6152844f3b22a2b0b4230578bd084328f1b"
         }
       }
     },
@@ -1784,19 +1893,23 @@
       "files": {
         "concrete_debris_diff_1k.png": {
           "sha256": "d48c37adf4785030dd60365acdfa356c5aa869f23e1828c49bd75fe3741ff0c3",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_debris/concrete_debris_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_debris/concrete_debris_diff_1k.png",
+          "installedSha256": "66aba4991f3f2b8dee5e55ef4fe5a4c20492abf95d0fd6ebdc3c90d7912e44f1"
         },
         "concrete_debris_arm_1k.png": {
           "sha256": "fbe13cc5a2136f9d13625f586ee1ab0e7bec626913a6b43450e52140ac5cecfa",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_debris/concrete_debris_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_debris/concrete_debris_arm_1k.png",
+          "installedSha256": "8e8d273e1ea4157b9ef601492a7f95c993a0f81a027a68ace259d9d6be24c146"
         },
         "concrete_debris_nor_gl_1k.png": {
           "sha256": "df05a3e13989cbbbbc549eda06eb0153b5ee116356110c4738f436b4f915df78",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_debris/concrete_debris_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_debris/concrete_debris_nor_gl_1k.png",
+          "installedSha256": "9726f9a56dd05eba77bc60409a52f2d04d3002e281bd1537c1cb6036870d288e"
         },
         "concrete_debris_disp_1k.png": {
           "sha256": "513c776a6df6aece1b74c19d9a6c720e165b3e02908702e55ae78e9d8c995cc0",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_debris/concrete_debris_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_debris/concrete_debris_disp_1k.png",
+          "installedSha256": "1f2af3a90e495d367a74ee524d17142aa8176386fd97d09949190fcca4715464"
         }
       }
     },
@@ -1816,19 +1929,23 @@
       "files": {
         "concrete_floor_worn_001_diff_1k.png": {
           "sha256": "dde1944b011f2536fba8d1d611213bb76ab27e49155763bbe449397967e738fa",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_floor_worn_001/concrete_floor_worn_001_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_floor_worn_001/concrete_floor_worn_001_diff_1k.png",
+          "installedSha256": "4df3a18ccdeb89ed22ae17fd9db3465fc67a910ad323445579fff9907cfa66e9"
         },
         "concrete_floor_worn_001_arm_1k.png": {
           "sha256": "5a6388552e247d193124ecea50ac6700957d7935f3cf62060b694bab726d3b7a",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_floor_worn_001/concrete_floor_worn_001_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_floor_worn_001/concrete_floor_worn_001_arm_1k.png",
+          "installedSha256": "11c4bdd424a898fc8b4336ca9656f21ce94ec0ee20eaa49ea557d1a9aee7e2be"
         },
         "concrete_floor_worn_001_nor_gl_1k.png": {
           "sha256": "156fd005f3e675fc25e8afb73d65252a3534d78485ad4cc9c2377ae1a0ff1fbe",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_floor_worn_001/concrete_floor_worn_001_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_floor_worn_001/concrete_floor_worn_001_nor_gl_1k.png",
+          "installedSha256": "5350415ffd44f3adea2286324f4ad5a8c9850bfc8866a5f3338ae753a071e953"
         },
         "concrete_floor_worn_001_disp_1k.png": {
           "sha256": "a5175e68664fe862d6e010309828e2655fbba326a98727c58be6a49085e946d0",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_floor_worn_001/concrete_floor_worn_001_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_floor_worn_001/concrete_floor_worn_001_disp_1k.png",
+          "installedSha256": "8b00952d97841f8356a8b610597a879c84d3aa7512c43a5add3ace40ca50cb26"
         }
       }
     },
@@ -1847,15 +1964,18 @@
       "files": {
         "concrete_layers_diff_1k.png": {
           "sha256": "91c933ad433117d026c5f78b3847254c6e8c787a1b2f5d5ba6fcfeb58a41350a",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_layers/concrete_layers_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_layers/concrete_layers_diff_1k.png",
+          "installedSha256": "5a429e63b9f8bb2708b970c6db9ece0d67e8974988bcf925c936ac7547c68440"
         },
         "concrete_layers_arm_1k.png": {
           "sha256": "871f57a6789f1b02c91b554a7a8eadf09df28e6ad2f7ee15b1e241c8dcc3cf98",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_layers/concrete_layers_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_layers/concrete_layers_arm_1k.png",
+          "installedSha256": "2dfec98027288534878708c1848f06f3afed705920bd6a27584e1cee1df92827"
         },
         "concrete_layers_nor_gl_1k.png": {
           "sha256": "8febcedbc86e79f4eb820b61f8bd0d443333d073c7a0b8622a6d848c945c8b94",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_layers/concrete_layers_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_layers/concrete_layers_nor_gl_1k.png",
+          "installedSha256": "712ce8678506357abc84b70eba8fca534b472d0d9c7294b80f8a5c1a9eaeec45"
         }
       }
     },
@@ -1874,15 +1994,18 @@
       "files": {
         "concrete_slab_wall_diff_1k.png": {
           "sha256": "09f5a259fce0fd77af0f6504bfd5eb395014606be1fab8bc8aaf58c196b69999",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_slab_wall/concrete_slab_wall_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_slab_wall/concrete_slab_wall_diff_1k.png",
+          "installedSha256": "fbb83c99f2be7ef82630a6aa9bf5e957e1c90d49cbb48449cc1ab5d738dc1c3e"
         },
         "concrete_slab_wall_arm_1k.png": {
           "sha256": "dad6aa578a9095bfe488b8c08ac3297f475a0908dbb6fc8c1d7a0e4b8d62c656",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_slab_wall/concrete_slab_wall_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_slab_wall/concrete_slab_wall_arm_1k.png",
+          "installedSha256": "2e3a9a1be8d48f3d18f547f6a6db145528ff975e9f457c4063350c8b7c7845ca"
         },
         "concrete_slab_wall_nor_gl_1k.png": {
           "sha256": "ad0d8d8615fecbf510a597ea8380ad7e2d487b57f91a39a815ade3303311f3de",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_slab_wall/concrete_slab_wall_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_slab_wall/concrete_slab_wall_nor_gl_1k.png",
+          "installedSha256": "e79cb47d9c7ba3bd12ec22d8bf10a4c8c8e9d8a11a2f5832c84bd7bd4133e70c"
         }
       }
     },
@@ -1901,15 +2024,18 @@
       "files": {
         "concrete_tiles_diff_1k.png": {
           "sha256": "205243a9f4a570237b300e081341524a9006de06d39339ec673575af216f152a",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_tiles/concrete_tiles_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_tiles/concrete_tiles_diff_1k.png",
+          "installedSha256": "c144ef3ad805043618efbc304fe8a2eedf193648d31fa473b4cf0c3039074051"
         },
         "concrete_tiles_arm_1k.png": {
           "sha256": "fa459883c3be4f6d1c4030c2d00b9c2a576edf8f2ffb60b17a3988f498af3e2b",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_tiles/concrete_tiles_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_tiles/concrete_tiles_arm_1k.png",
+          "installedSha256": "eb29db444e44cb8d390ea992290ef158318a2a37aea677260ce3d981234bac17"
         },
         "concrete_tiles_nor_gl_1k.png": {
           "sha256": "16300ff72d47a2ff56a2159c7feaba3b99463c2f0f17aef4f8a42e5fbf61c323",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_tiles/concrete_tiles_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_tiles/concrete_tiles_nor_gl_1k.png",
+          "installedSha256": "846037aec10a28de1dbd3c9e9df92ea98e14ae8e287cf8d76fa4f097403bd334"
         }
       }
     },
@@ -1928,15 +2054,18 @@
       "files": {
         "concrete_tiles_02_diff_1k.png": {
           "sha256": "0154dd62eba9e8d6835d338f51af769173a29729b639b5c03e22c410eb3966e5",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_tiles_02/concrete_tiles_02_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_tiles_02/concrete_tiles_02_diff_1k.png",
+          "installedSha256": "d5cf67df0499b7bc695209386afe36e3a7bbbd3859849d46307cbc3d5b6cf44a"
         },
         "concrete_tiles_02_arm_1k.png": {
           "sha256": "3fbf88a4b584ad91201472e052b2478c5a46d497394f65ec379094429feb765f",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_tiles_02/concrete_tiles_02_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_tiles_02/concrete_tiles_02_arm_1k.png",
+          "installedSha256": "5626baccb1b63b420dd9dc0d096abbd14b584f713519b2cc3dd25e0a9d33494d"
         },
         "concrete_tiles_02_nor_gl_1k.png": {
           "sha256": "6ed66510af8785b933027886e2cc38668330612a7b9e7bc6444d6df6533646f2",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_tiles_02/concrete_tiles_02_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_tiles_02/concrete_tiles_02_nor_gl_1k.png",
+          "installedSha256": "c076c595754087ed391a3179dbc8b92a801b68aff2463f6cd064341d38c86140"
         }
       }
     },
@@ -1956,15 +2085,18 @@
       "files": {
         "concrete_wall_008_diff_1k.png": {
           "sha256": "72686751abff9fd701cf9c419b3f84090e255ee10a865be47a89930ecfd966b3",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_wall_008/concrete_wall_008_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_wall_008/concrete_wall_008_diff_1k.png",
+          "installedSha256": "6e583fee1bd93a2a8d056fdaf974a98338b05ad1f3d78a431b3a7722381d9ec2"
         },
         "concrete_wall_008_arm_1k.png": {
           "sha256": "47378a1d5798a8b6d9c1e5be24c52db97d6d41723a745af26d9dd6c5946ee6dc",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_wall_008/concrete_wall_008_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_wall_008/concrete_wall_008_arm_1k.png",
+          "installedSha256": "4ac8f25ede7439b6481efbee166c24013b7b43253cd8ae53ae8b11aff92dbf98"
         },
         "concrete_wall_008_nor_gl_1k.png": {
           "sha256": "76b85b25ec9d3c0b79aaad02690b9f2a0fe5613001d5c8063e0c2a56698e0d2f",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_wall_008/concrete_wall_008_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_wall_008/concrete_wall_008_nor_gl_1k.png",
+          "installedSha256": "c65d56698431028aacaa81c0b51cbe3ca29799bd598f31647305127b848a4d27"
         }
       }
     },
@@ -1983,19 +2115,23 @@
       "files": {
         "concrete_wall_009_diff_1k.png": {
           "sha256": "213ccfb6c5970c8cc0eca817181ba25cd5a6a7b08ad14d5c3a47b5262539362d",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_wall_009/concrete_wall_009_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_wall_009/concrete_wall_009_diff_1k.png",
+          "installedSha256": "4a0b63f0d0f8036d52072a3b0e66495bf39d57109fc77ad30eccb26382c1f886"
         },
         "concrete_wall_009_arm_1k.png": {
           "sha256": "1b1c2b5e10440beb3286b7178d4e2c8d93be5f631a970f02970a230656ee4b84",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_wall_009/concrete_wall_009_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_wall_009/concrete_wall_009_arm_1k.png",
+          "installedSha256": "99bfa5c7ff6f22486960e02b9cb410f005a898f5be304120149f72ecf7ed522f"
         },
         "concrete_wall_009_nor_gl_1k.png": {
           "sha256": "d90dfe845bd49db18c9dfb3204b6763849da89ae7afab2149d4cc1ff8a5e826d",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_wall_009/concrete_wall_009_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_wall_009/concrete_wall_009_nor_gl_1k.png",
+          "installedSha256": "db61c25d11256370a72ce36d83b8f122fd050ab52fafc7c2b7ee2e7f083f5f1a"
         },
         "concrete_wall_009_disp_1k.png": {
           "sha256": "574964108916b1f9c573744a3f126009e3dc82fec47e6835f4402f4d692a76d9",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_wall_009/concrete_wall_009_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_wall_009/concrete_wall_009_disp_1k.png",
+          "installedSha256": "5e1960f2c42ad1ff89da775cb74041d19c29483fedec27daaec758ef595e92d1"
         }
       }
     },
@@ -2026,7 +2162,8 @@
         },
         "coral_mud_01_disp_1k.png": {
           "sha256": "429ac6cc1f492ade9658ce64b6a30e95345d2101dc7829e231d1765ea0a1d2bb",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/coral_mud_01/coral_mud_01_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/coral_mud_01/coral_mud_01_disp_1k.png",
+          "installedSha256": "5f61edcd65d01998f127c5650c93e4aa0e60058b22ad44a5e41d0a59326a9c86"
         }
       }
     },
@@ -2046,7 +2183,8 @@
       "files": {
         "corrugated_iron_diff_1k.png": {
           "sha256": "c030184b53d90ee758766ab5cf5895f7c47030ab23ebecc38d74b8601009a722",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/corrugated_iron/corrugated_iron_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/corrugated_iron/corrugated_iron_diff_1k.png",
+          "installedSha256": "fb29b0293408d72a2fc4cdfbf6f8efaa96884851e642d6e8a4956ffae064fe9f"
         },
         "corrugated_iron_arm_1k.png": {
           "sha256": "1cfd532bbda27f501bb08c5c70f37827012bf5159837576c8c58451e915ec8a0",
@@ -2054,7 +2192,8 @@
         },
         "corrugated_iron_nor_gl_1k.png": {
           "sha256": "41a3a63490c19a4ce234d49222c55270dad32c7283825a3de7fa43400a4df5a0",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/corrugated_iron/corrugated_iron_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/corrugated_iron/corrugated_iron_nor_gl_1k.png",
+          "installedSha256": "e60cf0b03b8c4d055ba4a457709878c88058019115ddf0e2ef1d9a13b98e84a2"
         }
       }
     },
@@ -2073,19 +2212,23 @@
       "files": {
         "cracked_red_ground_diff_1k.png": {
           "sha256": "9b71a427df57e455764e2cc29292cc2cfd473b53560bb967a9d449426b2c0eb7",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/cracked_red_ground/cracked_red_ground_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/cracked_red_ground/cracked_red_ground_diff_1k.png",
+          "installedSha256": "19664fb69cb79903a7b7872a7bbd4a5edca58e09ce29197ba2317b305ecc83c2"
         },
         "cracked_red_ground_arm_1k.png": {
           "sha256": "be09a2a810eb6b7e6b362c470249e3e00de8698cfa77108d295cb7002bf94fb0",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/cracked_red_ground/cracked_red_ground_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/cracked_red_ground/cracked_red_ground_arm_1k.png",
+          "installedSha256": "064622d29721b568b9a13d2aa6a64a71f93522624c305d18a8cbe6b50f0790fe"
         },
         "cracked_red_ground_nor_gl_1k.png": {
           "sha256": "2be04f51ac8c1076eb4f24fc1aafe4abf6061679faa075cc7b36999eafafe6b8",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/cracked_red_ground/cracked_red_ground_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/cracked_red_ground/cracked_red_ground_nor_gl_1k.png",
+          "installedSha256": "4d481eb6e619e1854096fd5bb347cd9c1a759375d422458bdd30dac192e8d2bb"
         },
         "cracked_red_ground_disp_1k.png": {
           "sha256": "36c0cb3fb9201b2ca7efe5a6fed479a0a918258f27a04f5b9b83c4d73b5fcd78",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/cracked_red_ground/cracked_red_ground_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/cracked_red_ground/cracked_red_ground_disp_1k.png",
+          "installedSha256": "a0fac46a236177d8b38823c4056ea41f92aba4f9fb71de10c89246b4333530d5"
         }
       }
     },
@@ -2105,19 +2248,23 @@
       "files": {
         "curly_teddy_natural_diff_1k.png": {
           "sha256": "b4993b139429abec0186f0819ec365078b69b8410208279619d67a2d07d5c5d1",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/curly_teddy_natural/curly_teddy_natural_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/curly_teddy_natural/curly_teddy_natural_diff_1k.png",
+          "installedSha256": "1c1370b78bda50b918caa8e6d470c9a75161b3b4133f8c156963b9940e88eea3"
         },
         "curly_teddy_natural_arm_1k.png": {
           "sha256": "49c049cae18e8c0a73b2b01ff12088a37aed7839989ce32efbd4d86612a9b40b",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/curly_teddy_natural/curly_teddy_natural_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/curly_teddy_natural/curly_teddy_natural_arm_1k.png",
+          "installedSha256": "78eae670b588edb9d1e86a877ef14f51fcab4f8fa038099433cc6f8d65792b56"
         },
         "curly_teddy_natural_nor_gl_1k.png": {
           "sha256": "82a6946d51680fc0300fded1bc49dbfa321376bec2fc1342b2a7885c029804bb",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/curly_teddy_natural/curly_teddy_natural_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/curly_teddy_natural/curly_teddy_natural_nor_gl_1k.png",
+          "installedSha256": "9b257226b9117fd875611ae58e23281cde0b3f3776bddaa1858d2b9183696c38"
         },
         "curly_teddy_natural_disp_1k.png": {
           "sha256": "e3436dda1018f8471e073f7678f4436f57ff837357e8fd4dff784bc8d3066808",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/curly_teddy_natural/curly_teddy_natural_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/curly_teddy_natural/curly_teddy_natural_disp_1k.png",
+          "installedSha256": "4713932b4e996216d91466e68324f61c68cd2e1e257b26a8fdad075dfb896310"
         }
       }
     },
@@ -2136,19 +2283,23 @@
       "files": {
         "dry_ground_rocks_diff_1k.png": {
           "sha256": "cdd2d7a65ddb048329147596b97dcca5ea9508d3458a1c62400906c24c9eea31",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/dry_ground_rocks/dry_ground_rocks_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/dry_ground_rocks/dry_ground_rocks_diff_1k.png",
+          "installedSha256": "8c978a410ab302ecb44cdd8cd023e233fcd670d57dc838d0900c2d9b706e05a9"
         },
         "dry_ground_rocks_arm_1k.png": {
           "sha256": "8a27cfdad00a1d248aa673a3536e4c85ffaea0d44298c2f68747ac9f3fd8194d",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/dry_ground_rocks/dry_ground_rocks_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/dry_ground_rocks/dry_ground_rocks_arm_1k.png",
+          "installedSha256": "d1de44cf05cea35b869e0e7cfc1f460d796ea48fdfc6a2414c4e6467e4a6d82d"
         },
         "dry_ground_rocks_nor_gl_1k.png": {
           "sha256": "8de38381d101458e6500366d5e509d2c4abf5a79c2ff3353dc120554186a7a2e",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/dry_ground_rocks/dry_ground_rocks_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/dry_ground_rocks/dry_ground_rocks_nor_gl_1k.png",
+          "installedSha256": "fe3fbce4f038e6faff72e68da6c3fe2fc4e3bc323104e229fecc63b7cc26f61d"
         },
         "dry_ground_rocks_disp_1k.png": {
           "sha256": "c6432c6a3948fe7bb56a263019de750eaba779dfd572136c643a6214337e4183",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/dry_ground_rocks/dry_ground_rocks_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/dry_ground_rocks/dry_ground_rocks_disp_1k.png",
+          "installedSha256": "81bfd1cb2ea4ed30b0f241e73a742c3dd629ac8aea974359570f6c3e96a0d792"
         }
       }
     },
@@ -2167,19 +2318,23 @@
       "files": {
         "farm_soil_diff_1k.png": {
           "sha256": "c8b4cb2418b5b9c318048f4cd3b7ecf4e1c22a7f33cd52cc212d79db01b3a8d7",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/farm_soil/farm_soil_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/farm_soil/farm_soil_diff_1k.png",
+          "installedSha256": "5c0e97fa65955a1a77812fee549309d88c02e86b412d23d4259bf90e4f7c77f6"
         },
         "farm_soil_arm_1k.png": {
           "sha256": "fae846a615a4041f18c1a9addf381b4ad3bfb42eff0f564b0d58c3f12128e786",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/farm_soil/farm_soil_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/farm_soil/farm_soil_arm_1k.png",
+          "installedSha256": "0e9a03317f33a9e5685b154b810faf56ec7aeadb98d0d7067958ffb10aa3f956"
         },
         "farm_soil_nor_gl_1k.png": {
           "sha256": "8cf1b9569b403a531a635759b91457fd9cf2c2cf2576ca8edb61d5dfab50e4d9",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/farm_soil/farm_soil_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/farm_soil/farm_soil_nor_gl_1k.png",
+          "installedSha256": "82148adb30cbf84045267a70c67cadb3ceded5b6d178c5277d6c610ed6a10783"
         },
         "farm_soil_disp_1k.png": {
           "sha256": "3fbe7f063f21c6cc816984c43c230e79b328f7d24d1d9524178192bebe4291db",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/farm_soil/farm_soil_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/farm_soil/farm_soil_disp_1k.png",
+          "installedSha256": "6ead5a360e4daf59f9c1a7bac61078b03addf7ea53586c4de12462fa3a59bb5c"
         }
       }
     },
@@ -2195,7 +2350,8 @@
       "files": {
         "fern_02_diff_1k.png": {
           "sha256": "f8f504bce117647f1df386cd7bc99a79c664bb49f82d1dd6412c83a700c48e94",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fern_02/fern_02_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fern_02/fern_02_diff_1k.png",
+          "installedSha256": "b7b35245e6517b0fed72ff640c04ee051d6314d1df0a39651572bd97aeb657ee"
         },
         "fern_02_arm_1k.png": {
           "sha256": "669019fa5996ed6ba0423b63e3d61a021dd07b192d93c683ac4ee1ad7790a66b",
@@ -2203,11 +2359,13 @@
         },
         "fern_02_nor_gl_1k.png": {
           "sha256": "438c065c60754ad410c5b4690df6547d06d9907b8d2c9c3a908cb135ffd52b97",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fern_02/fern_02_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fern_02/fern_02_nor_gl_1k.png",
+          "installedSha256": "a8746652336d66e473effd527d959b53e395a03bf77ad49f05135ace7ef4f2d3"
         },
         "fern_02_alpha_1k.png": {
           "sha256": "ea3c64284c7ebdeedf484d2d816eae92825ec526140c3bb83859ddc7a64001f9",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fern_02/fern_02_alpha_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fern_02/fern_02_alpha_1k.png",
+          "installedSha256": "c8fa120207b127161796df47f1a19e5b9d882d4fdf9592ad13caac11c064764f"
         }
       }
     },
@@ -2223,19 +2381,23 @@
       "files": {
         "fir_tree_01_twig_diff_1k.png": {
           "sha256": "76f6d0c0044d76bac08fbbd3d2ac1c9b66bb046de7d0b1a22aa9b319308f3833",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_twig_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_twig_diff_1k.png",
+          "installedSha256": "129a851a324357e1310bf4af0db5f5addfd13a388eb69a2b862b8813675862db"
         },
         "fir_tree_01_twig_arm_1k.png": {
           "sha256": "1b96e346a93e61dbebac370a7f78182ed0be9af73fc72b13a6fb3e60baae3e48",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_twig_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_twig_arm_1k.png",
+          "installedSha256": "815e99ae31293d04cb8fd8e8db2db2ae7651ab2ff302f33581fdf3fcd989b78f"
         },
         "fir_tree_01_twig_nor_gl_1k.png": {
           "sha256": "cbb6b8179a9f7f6e84fd15d1f422bc342841d20845b2bad437612f03fb0067de",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_twig_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_twig_nor_gl_1k.png",
+          "installedSha256": "dc73cd6c263d6f9a089b63717de1b2cf16e59df7e11c976ed667c7b5401a54e4"
         },
         "fir_tree_01_twig_alpha_1k.png": {
           "sha256": "3f399629337e7ac3af27a01b08ffb9c0d60224a9dd374a1427761a5c2eea9d6e",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_twig_alpha_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_twig_alpha_1k.png",
+          "installedSha256": "d521195aa25c036e8af4bf1da11852f65c351abac85d33125cf9bfa69adbd403"
         }
       }
     },
@@ -2266,7 +2428,8 @@
         },
         "forest_leaves_02_disp_1k.png": {
           "sha256": "c5d626de38deda9fcbdb00f53f1898698bef11d264b8a2bdeb4fdcd42d399e90",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/forest_leaves_02/forest_leaves_02_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/forest_leaves_02/forest_leaves_02_disp_1k.png",
+          "installedSha256": "7933eb013e59a218055249ea8de952f48adaed00049d65d8a6cc17084782c54e"
         }
       }
     },
@@ -2286,19 +2449,23 @@
       "files": {
         "forest_leaves_03_diff_1k.png": {
           "sha256": "a99d61502131bd72b72a8ff7079e03e1656ec43235825da06b6fbcfd0f459f3c",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/forest_leaves_03/forest_leaves_03_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/forest_leaves_03/forest_leaves_03_diff_1k.png",
+          "installedSha256": "6e262c3cbbeb2e627eb5e5d76e3972eebfdc258af20cb0f439a96eda7f747e08"
         },
         "forest_leaves_03_arm_1k.png": {
           "sha256": "9dd2f0fb10eea7a35347d27503f6add441f6fe95802db88bfda369715b97f698",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/forest_leaves_03/forest_leaves_03_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/forest_leaves_03/forest_leaves_03_arm_1k.png",
+          "installedSha256": "a509371db4d7b4cda450434f1ebf3dd0c36cac46ce34a1cfd1d481f77615534c"
         },
         "forest_leaves_03_nor_gl_1k.png": {
           "sha256": "8909699f80627af6cbce74caddb0aca73fde7c1f849aadd7182188776c7c8ab7",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/forest_leaves_03/forest_leaves_03_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/forest_leaves_03/forest_leaves_03_nor_gl_1k.png",
+          "installedSha256": "ab132adf15f9ee468b0ea9c45a095aed1cd2f692d14ceae867d7128235de258f"
         },
         "forest_leaves_03_disp_1k.png": {
           "sha256": "8ac25913e5a0aaf904083d67a4df763d4c60efd0595ee7331d9e6e92db1ea5dd",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/forest_leaves_03/forest_leaves_03_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/forest_leaves_03/forest_leaves_03_disp_1k.png",
+          "installedSha256": "4ecfb3680ca3d57d2c411ef048003ebae38adc600501aeb579b3f91d0be4770f"
         }
       }
     },
@@ -2313,7 +2480,8 @@
       "files": {
         "grass_bermuda_01_diff_1k.png": {
           "sha256": "7ea0fb20949e3f5ef6a4d0c17976ea929b875e4c71fa71cd76894883f0bb2f2b",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/grass_bermuda_01/grass_bermuda_01_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/grass_bermuda_01/grass_bermuda_01_diff_1k.png",
+          "installedSha256": "f3995097f3884a4024d48ab766533ca13f7d20df02f8231c14c7465ad7d2199f"
         },
         "grass_bermuda_01_arm_1k.png": {
           "sha256": "8ee85a2cee5647129141fc5bdfab470a8de8b7953425bffe92550bba72ce1951",
@@ -2321,11 +2489,13 @@
         },
         "grass_bermuda_01_nor_gl_1k.png": {
           "sha256": "a76b2da43fd741ffbf37e9fd7f37db241d6684afcbe84962dac08cfdc59ff385",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/grass_bermuda_01/grass_bermuda_01_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/grass_bermuda_01/grass_bermuda_01_nor_gl_1k.png",
+          "installedSha256": "5c861416e3ec074587891013008caf9186445952fc528ea7570fc836594db142"
         },
         "grass_bermuda_01_alpha_1k.png": {
           "sha256": "e58b3052aad2f107cdd763e437f80ed8fb5a31bcc43b44023f7f767cb3d9888e",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/grass_bermuda_01/grass_bermuda_01_alpha_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/grass_bermuda_01/grass_bermuda_01_alpha_1k.png",
+          "installedSha256": "589585981db33c349419b145b6e48c01bb5b1c2672f412b643154d4f7e192b82"
         }
       }
     },
@@ -2344,19 +2514,23 @@
       "files": {
         "gray_rocks_diff_1k.png": {
           "sha256": "1ee89bde82c397cdb098f0fb68bec3b25d206608e5e7fb46e61263a20128a728",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/gray_rocks/gray_rocks_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/gray_rocks/gray_rocks_diff_1k.png",
+          "installedSha256": "9c7cfd94de254b9597ede975862bfee8c7ead1d8f6c72d110fbbe6eebb52cd3b"
         },
         "gray_rocks_arm_1k.png": {
           "sha256": "08541a8f7e650a1722c753ccf2a93af993119a63e9999e6075e61b204364079e",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/gray_rocks/gray_rocks_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/gray_rocks/gray_rocks_arm_1k.png",
+          "installedSha256": "f5120d03e63a5fc674df409fb41804e98ea914db4e8a084d3106803b828fa1b7"
         },
         "gray_rocks_nor_gl_1k.png": {
           "sha256": "2568c3a25cf0a9b890405bc01aa5c6a4a7d883133ed6d6568d96f710f5096fd2",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/gray_rocks/gray_rocks_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/gray_rocks/gray_rocks_nor_gl_1k.png",
+          "installedSha256": "0e8e4c427c5c36cfefeb13b3bd7b398ea2b0f36dcf0f29a81cabb5cdb448c56c"
         },
         "gray_rocks_disp_1k.png": {
           "sha256": "6082b41a2562741a2ba5f04acb99550feaea4a58677ed243699d6727588a37cd",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/gray_rocks/gray_rocks_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/gray_rocks/gray_rocks_disp_1k.png",
+          "installedSha256": "1626c19deaf7f0a55abe910bcd8e98ea6f02eaa144c692e8028a3aad52f413c8"
         }
       }
     },
@@ -2375,15 +2549,18 @@
       "files": {
         "grey_roof_tiles_02_diff_1k.png": {
           "sha256": "4397f7ce94785969d4b5e31ccb11b8f490cd1981c35b1438c9c16485d2e29ded",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/grey_roof_tiles_02/grey_roof_tiles_02_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/grey_roof_tiles_02/grey_roof_tiles_02_diff_1k.png",
+          "installedSha256": "32bffaf8aeb91915b78f083c25b624a6692bd1e9ef113df744e1695b8e9ad75d"
         },
         "grey_roof_tiles_02_arm_1k.png": {
           "sha256": "e528f70f5ef34032259a8ef0bec491a76ef4750bb17593b0e5e064b3452bed6b",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/grey_roof_tiles_02/grey_roof_tiles_02_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/grey_roof_tiles_02/grey_roof_tiles_02_arm_1k.png",
+          "installedSha256": "bb4b7967a285b054b8d42c3fe9789696135af7d7f08403a50d7d974f9f472a09"
         },
         "grey_roof_tiles_02_nor_gl_1k.png": {
           "sha256": "679990ddbc1b43c6dac3800cffc9c68ab3156247a25ea1429a6e65634de91a68",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/grey_roof_tiles_02/grey_roof_tiles_02_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/grey_roof_tiles_02/grey_roof_tiles_02_nor_gl_1k.png",
+          "installedSha256": "4da1708fed85f0f3120499b4194b74b3920b5112b6c792c75aafbe06ea94fb68"
         }
       }
     },
@@ -2402,15 +2579,18 @@
       "files": {
         "large_floor_tiles_02_diff_1k.png": {
           "sha256": "e946e297e8512e96d5361ae6f8a9fa99bd87a4a4e023eedfdc3964f820f7d90d",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/large_floor_tiles_02/large_floor_tiles_02_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/large_floor_tiles_02/large_floor_tiles_02_diff_1k.png",
+          "installedSha256": "9580a9fb409c09ae56afbd0da77a6bbc87934748834bbd668d585fc473ecc68b"
         },
         "large_floor_tiles_02_arm_1k.png": {
           "sha256": "db030aa0e795186952caa27c5d4f62e8ce012ca8b28096177a6d716d074f02e2",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/large_floor_tiles_02/large_floor_tiles_02_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/large_floor_tiles_02/large_floor_tiles_02_arm_1k.png",
+          "installedSha256": "3741ea71bb234475269953238d60c50d9554f349b2d86b27c4e46f6734634a08"
         },
         "large_floor_tiles_02_nor_gl_1k.png": {
           "sha256": "364b7c412f265d58973f397d2664a78bbcde8c0a8a2cb9b11a547b72b14213e5",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/large_floor_tiles_02/large_floor_tiles_02_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/large_floor_tiles_02/large_floor_tiles_02_nor_gl_1k.png",
+          "installedSha256": "fc6ed476d43daa78df939ba6ae48633b7e90dae06ce9cda5ff42d5d435f76ccc"
         }
       }
     },
@@ -2429,19 +2609,23 @@
       "files": {
         "marble_cliff_01_diff_1k.png": {
           "sha256": "7258b7bdec390d38bbe686da53c1ee55d27f428e33f7337c2956c99ce66d7a23",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_01/marble_cliff_01_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_01/marble_cliff_01_diff_1k.png",
+          "installedSha256": "8507280f8ce391294c70eddd23b34adef4609d185288a1c4a31c81b702b7291a"
         },
         "marble_cliff_01_arm_1k.png": {
           "sha256": "a2e463020b404997183a5893b8d53203e4db6084576bb88e255071eb60713eaa",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_01/marble_cliff_01_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_01/marble_cliff_01_arm_1k.png",
+          "installedSha256": "cb7361ef1223528240b48aefb8a50b3655030dab106708e307b81e0ec8a3c67f"
         },
         "marble_cliff_01_nor_gl_1k.png": {
           "sha256": "f17d5f90347e16e20d39e4fbeed71ae84aaa0fff71a431715c328da347f09fa9",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_01/marble_cliff_01_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_01/marble_cliff_01_nor_gl_1k.png",
+          "installedSha256": "3354bf314f2b0fabf4e04c80a2a6d017d46d4580741b1a68e28870ca62c305c8"
         },
         "marble_cliff_01_disp_1k.png": {
           "sha256": "812e300149c18f9947e945c3c0ade13e554573d052d8872b7e2cab0cea2757b0",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_01/marble_cliff_01_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_01/marble_cliff_01_disp_1k.png",
+          "installedSha256": "f7e7245b9889a5bb9420155b6c3c1ca64954d169e14389b79e5dd6b20688c981"
         }
       }
     },
@@ -2460,19 +2644,23 @@
       "files": {
         "marble_cliff_03_diff_1k.png": {
           "sha256": "fcc3d6ca34416d47068f00a9960a45fc73c2b2738b1f0a103a94fdbce2ef3de0",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_03/marble_cliff_03_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_03/marble_cliff_03_diff_1k.png",
+          "installedSha256": "0c0eebeda96e7890c92b4e60b1316e53f82d82004526039dba780702fdcdae3c"
         },
         "marble_cliff_03_arm_1k.png": {
           "sha256": "ebc71f22ae787bcb078b4614cc9e9bad1e610ebaca9f399ae8de4116e698b8e5",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_03/marble_cliff_03_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_03/marble_cliff_03_arm_1k.png",
+          "installedSha256": "d8816ef14d91bea7c8a96ddf3504cbb6e37cc5492c526d1afdf67ea57c8a3e8e"
         },
         "marble_cliff_03_nor_gl_1k.png": {
           "sha256": "639b8848fe3777955957e1dd821ec8f5d4297a96d63c3f69ede54d6f1934e7a1",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_03/marble_cliff_03_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_03/marble_cliff_03_nor_gl_1k.png",
+          "installedSha256": "7a4a084c4938b2ab80e57fafcd11cb1858e4c03e130ea84738811815b098cd17"
         },
         "marble_cliff_03_disp_1k.png": {
           "sha256": "c0452d313e05a9cf8da1f7a390f3a0fa619c3849b733a60438cc1c6c9ebca411",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_03/marble_cliff_03_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_03/marble_cliff_03_disp_1k.png",
+          "installedSha256": "8202db583fa0e3600aecea3478245280e4deb0d221542384862651f7f1eca010"
         }
       }
     },
@@ -2491,19 +2679,23 @@
       "files": {
         "marble_cliff_04_diff_1k.png": {
           "sha256": "be0a726cd7330331e5602fe4cd0287d6bf997bad36a14859f8b79379b9896ba8",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_04/marble_cliff_04_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_04/marble_cliff_04_diff_1k.png",
+          "installedSha256": "61abef663a5585cd747bcad4d0093ea1a5b5e8abfe736f9cd11a267d1259295a"
         },
         "marble_cliff_04_arm_1k.png": {
           "sha256": "8f4c9eb5395f15619b1f232908dd0efbc62d7de1af49fc79db9720cb932e1faa",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_04/marble_cliff_04_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_04/marble_cliff_04_arm_1k.png",
+          "installedSha256": "696771a10787bd4a3734c7929a2669757942e3b0a55afe3448722290124144d6"
         },
         "marble_cliff_04_nor_gl_1k.png": {
           "sha256": "938129ab7710344d4db1027a945cd6487ddcac02e848ecd47ec3156a3febb65f",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_04/marble_cliff_04_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_04/marble_cliff_04_nor_gl_1k.png",
+          "installedSha256": "4e5dffcb305dfcfd500594951bd21cc63b4a340e0d944ce3832bf06bc914411f"
         },
         "marble_cliff_04_disp_1k.png": {
           "sha256": "5a5904c83892a0605ea857a05fb876075ea7d15a002045906e5b32f789c4b2bd",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_04/marble_cliff_04_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_04/marble_cliff_04_disp_1k.png",
+          "installedSha256": "c33385718a849e0562b934dc9ab6c22380014ce8910bd16aace6856f7d86fc9d"
         }
       }
     },
@@ -2522,15 +2714,18 @@
       "files": {
         "marble_cliff_05_diff_1k.png": {
           "sha256": "5dc79bb48bf2369f67f8e0cf75db138f7e5222b183d55350c8d56bb29086852c",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_05/marble_cliff_05_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_05/marble_cliff_05_diff_1k.png",
+          "installedSha256": "2c1f7446087383dfdc85af5ecc4cb8823fbbf6894da90300c53acc175ae0301e"
         },
         "marble_cliff_05_arm_1k.png": {
           "sha256": "76a3296b9d4ce906f848b52ae9476ec165f8a5fad547c06f63fef2d36968ccde",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_05/marble_cliff_05_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_05/marble_cliff_05_arm_1k.png",
+          "installedSha256": "51a2e54846c514b72ea4003d803d579389338c0516c47186472dad066cc362ec"
         },
         "marble_cliff_05_nor_gl_1k.png": {
           "sha256": "5eebef7d078b5c4da89a8e6f962b7f7481b10dcfe78f66bb28f8a4637ca2d04a",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_05/marble_cliff_05_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_05/marble_cliff_05_nor_gl_1k.png",
+          "installedSha256": "a5d785221a638b14decbe79cfc37837568697a2a95f954feb85f1deff37f0d47"
         }
       }
     },
@@ -2549,19 +2744,23 @@
       "files": {
         "marble_cliff_06_diff_1k.png": {
           "sha256": "9d1a3e3f8bb26455ac6f6c4b507f64ee6b437ed353033333271f4ab314348bfe",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_06/marble_cliff_06_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_06/marble_cliff_06_diff_1k.png",
+          "installedSha256": "32c5b812201dff282c491a16a7503dcec6f48106e59f97f3fbacf1981e309ffb"
         },
         "marble_cliff_06_arm_1k.png": {
           "sha256": "1137caafb24e0cbadb337913c3527b500e119bd66f6f394cc3410f4744e73013",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_06/marble_cliff_06_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_06/marble_cliff_06_arm_1k.png",
+          "installedSha256": "d2c2b5446424f340c459494111cbcb01a4a0086fcf8de8f4c7e885a388e0c965"
         },
         "marble_cliff_06_nor_gl_1k.png": {
           "sha256": "2ec9356ade41038b51dd0446a740a853e4aa1c2a8f571050477f8ab7feb50348",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_06/marble_cliff_06_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_06/marble_cliff_06_nor_gl_1k.png",
+          "installedSha256": "68f8809e33463cd5964a37ed8e5e5360a494dec608811e7d4b79cfe390ab6d9a"
         },
         "marble_cliff_06_disp_1k.png": {
           "sha256": "0466b31af9ad5cf4b0b78e2626f93ae7bed5b072d531300ff61832ca39c1cd95",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_06/marble_cliff_06_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_06/marble_cliff_06_disp_1k.png",
+          "installedSha256": "ad96b28d0e87e45ebc77542bd06e9a137803f6a0008d5831a1c1968adac8b581"
         }
       }
     },
@@ -2580,19 +2779,23 @@
       "files": {
         "marble_rock_01_diff_1k.png": {
           "sha256": "9799f29fbb16316b91dfa3054720782d1dbd91c38c350462a5a9d9e28d6940dc",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_rock_01/marble_rock_01_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_rock_01/marble_rock_01_diff_1k.png",
+          "installedSha256": "131c0b7e89fb969fe8b7e40a6f9b1a87fd1cd8ba51f34285b0bc5d10d504ef75"
         },
         "marble_rock_01_arm_1k.png": {
           "sha256": "ffd5bbbaf4ca786e31b66fc370b345fd056c1ca6cc0ed614ea50b604bc2c3e7a",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_rock_01/marble_rock_01_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_rock_01/marble_rock_01_arm_1k.png",
+          "installedSha256": "864b580ea24ed91838f2610d94636413af9fe9941182be5fb648e640f304234f"
         },
         "marble_rock_01_nor_gl_1k.png": {
           "sha256": "60099cdee16e63d989331da0ceb527a15edc5f9584ac111c850c60efc14f0435",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_rock_01/marble_rock_01_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_rock_01/marble_rock_01_nor_gl_1k.png",
+          "installedSha256": "de9a29994dbb7d93574b088881e182e910ae7dc66bfd3a408aba61e18430bbd1"
         },
         "marble_rock_01_disp_1k.png": {
           "sha256": "e64f48ce1ba99610fc9d0392c1eb36c4fbb303c1bc7f4e9f1575b570d6e745ce",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_rock_01/marble_rock_01_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_rock_01/marble_rock_01_disp_1k.png",
+          "installedSha256": "dbda5c6383baec5a5fdf0e7769b61e12419003e71005aa25b3f1e4064e3e00e4"
         }
       }
     },
@@ -2612,19 +2815,23 @@
       "files": {
         "mud_cracked_dry_03_diff_1k.png": {
           "sha256": "1648a3677dfc21c1b4753994ff7036009edf107629f476526926677f5e7ce4a5",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/mud_cracked_dry_03/mud_cracked_dry_03_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/mud_cracked_dry_03/mud_cracked_dry_03_diff_1k.png",
+          "installedSha256": "c97acdd44f91a5853afd91e9841ad255a70cf7e0379331ddc388fb1686ed487c"
         },
         "mud_cracked_dry_03_arm_1k.png": {
           "sha256": "284aef40af75cafff46ad23db847adbe9ac71a03914ff42ef3642a8f2e8e53af",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/mud_cracked_dry_03/mud_cracked_dry_03_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/mud_cracked_dry_03/mud_cracked_dry_03_arm_1k.png",
+          "installedSha256": "412a841906f9998eda3d329805b39aaf207e9507a44bae1463b14f24b6b97a3b"
         },
         "mud_cracked_dry_03_nor_gl_1k.png": {
           "sha256": "f827d14f05f23bc1e1aad410e5583fd851678761bd9a5d2d36d80f5d10a7322e",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/mud_cracked_dry_03/mud_cracked_dry_03_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/mud_cracked_dry_03/mud_cracked_dry_03_nor_gl_1k.png",
+          "installedSha256": "81f09e7b546437951b4e3c74e6ae63f910663b126a17ce873539ed00e6d429e2"
         },
         "mud_cracked_dry_03_disp_1k.png": {
           "sha256": "94bf67ad8ccdedb47f90a13117fa91e1d4c64e1d7a9b7e97d8969d20443ec9ae",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/mud_cracked_dry_03/mud_cracked_dry_03_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/mud_cracked_dry_03/mud_cracked_dry_03_disp_1k.png",
+          "installedSha256": "488b823b3889a3d56fc70fee2f8175fa87b5f1149f3e68a1523bcfef19af73e4"
         }
       }
     },
@@ -2643,19 +2850,23 @@
       "files": {
         "mud_forest_diff_1k.png": {
           "sha256": "b9a337f1c3a34f1dbbec0685e7e994e8581166c5a1e4629e9cf5b3f8cf2f8580",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/mud_forest/mud_forest_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/mud_forest/mud_forest_diff_1k.png",
+          "installedSha256": "65013c133d9400e92c2ab5f47388812fe27d47fcb446c99b335f0a05d1addc99"
         },
         "mud_forest_arm_1k.png": {
           "sha256": "0a740fb497101bc98306aca2058b07be0449dbca1bf91f0b18a0aaa8ec7dccfb",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/mud_forest/mud_forest_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/mud_forest/mud_forest_arm_1k.png",
+          "installedSha256": "dce4df191754b508d0367c734ba323bfc6b3777c98847fca47825bc71c8e39e7"
         },
         "mud_forest_nor_gl_1k.png": {
           "sha256": "ebc74891dafa8650dd6c7ec799a4e0d581355df8bfb921fad90a1b90a8dc1d13",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/mud_forest/mud_forest_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/mud_forest/mud_forest_nor_gl_1k.png",
+          "installedSha256": "8b4ec20f34c9d053ae8e295a3bc5fc31e4ae60ed9ff2cbc532378a5726a6da5f"
         },
         "mud_forest_disp_1k.png": {
           "sha256": "844d465f5d7a51b3139410e28a7614aaa2469738144caf9e14774ca4cfb189a0",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/mud_forest/mud_forest_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/mud_forest/mud_forest_disp_1k.png",
+          "installedSha256": "ea9fed545b8a0a053390bae5879ed78f9ea16cd260421679e1371a0fe0d0d7e0"
         }
       }
     },
@@ -2686,7 +2897,8 @@
         },
         "old_planks_02_disp_1k.png": {
           "sha256": "85658e5e26a6b8c0242dc490686ee1ad9b47bd8813daf7b7fcce97752b391f13",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/old_planks_02/old_planks_02_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/old_planks_02/old_planks_02_disp_1k.png",
+          "installedSha256": "6eaebf2e43f98ca07400304545ef2ff365a88a2f33ea5a935c47dd87d5add143"
         }
       }
     },
@@ -2725,19 +2937,23 @@
       "files": {
         "pachira_aquatica_01_leaves_diff_1k.png": {
           "sha256": "2779f7c46abcc97649d290d61bde45ff8b9082b2ff09ba38e86df6bb1a9e4d17",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/pachira_aquatica_01/pachira_aquatica_01_leaves_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/pachira_aquatica_01/pachira_aquatica_01_leaves_diff_1k.png",
+          "installedSha256": "d73e629888f1fdcd8fa6e99a9f9623a8b62ae6ddacb0167cb4ae9d07143f423c"
         },
         "pachira_aquatica_01_leaves_arm_1k.png": {
           "sha256": "0bdff2045058a1148a7d1d7a0129ffc7eeaae21163de121a9400f1a43308c4aa",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/pachira_aquatica_01/pachira_aquatica_01_leaves_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/pachira_aquatica_01/pachira_aquatica_01_leaves_arm_1k.png",
+          "installedSha256": "4a51ff4fb7b3bc8419e1e5ae82f9a1351ef1a72b2ab493db9e983b432eef5f7d"
         },
         "pachira_aquatica_01_leaves_nor_gl_1k.png": {
           "sha256": "89e9b5258250b86d45ffc6326a2a06a5ff0022336118f45a5e9b3558955547bf",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/pachira_aquatica_01/pachira_aquatica_01_leaves_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/pachira_aquatica_01/pachira_aquatica_01_leaves_nor_gl_1k.png",
+          "installedSha256": "b0b64c171943d967e309e44970769ae1f9c58d0380701462f957077d4a624fd1"
         },
         "pachira_aquatica_01_leaves_alpha_1k.png": {
           "sha256": "2021600eca558c0b38d342168f0086550143fc7f676113b3dc5b47f56f4e3a82",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/pachira_aquatica_01/pachira_aquatica_01_leaves_alpha_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/pachira_aquatica_01/pachira_aquatica_01_leaves_alpha_1k.png",
+          "installedSha256": "1a49c78cef1d80df90f5db8c78bdf7d952d7e912d00d178c043597ba161999a8"
         }
       }
     },
@@ -2757,19 +2973,23 @@
       "files": {
         "palm_tree_bark_diff_1k.png": {
           "sha256": "5e2c61770ebeda7e8860af22b1c3bc1d9c19ed90d7d4c9b2a1d9cfe5510c0573",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/palm_tree_bark/palm_tree_bark_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/palm_tree_bark/palm_tree_bark_diff_1k.png",
+          "installedSha256": "ede192b5eca7717850f58f8a1e241bab488ea12f28f52ca747d700ac25d85779"
         },
         "palm_tree_bark_arm_1k.png": {
           "sha256": "e66ae1e656a0bf60e6b4bcff34e80280bec136c74a3941a347b8d7fdb66b18af",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/palm_tree_bark/palm_tree_bark_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/palm_tree_bark/palm_tree_bark_arm_1k.png",
+          "installedSha256": "f02e1cce12c1eff7cb6ffda8f3927ac6f56185044d3a0c0fe3398b2a99326887"
         },
         "palm_tree_bark_nor_gl_1k.png": {
           "sha256": "84557ad0379ef28e1d7606cbd8fae77767bebddf610251c70fcf62d2e7cc27e3",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/palm_tree_bark/palm_tree_bark_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/palm_tree_bark/palm_tree_bark_nor_gl_1k.png",
+          "installedSha256": "fa2e661857ba2450e8c6a77395e042f4994fd6c2f71976ab09f549eb698ea76c"
         },
         "palm_tree_bark_disp_1k.png": {
           "sha256": "120654283b71a23769eed413a29436d14afb1b45d63c1d02512b6313eb92ac20",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/palm_tree_bark/palm_tree_bark_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/palm_tree_bark/palm_tree_bark_disp_1k.png",
+          "installedSha256": "28bd33ff763d77fc78cffefafa0f36e835c1e3b90182b2c696878f4806a14224"
         }
       }
     },
@@ -2788,19 +3008,23 @@
       "files": {
         "pine_bark_diff_1k.png": {
           "sha256": "8496fcea72b809f95d0091fb93da74ef5944033eec33ea0b58101a9bf755f042",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/pine_bark/pine_bark_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/pine_bark/pine_bark_diff_1k.png",
+          "installedSha256": "d9c67b71794caa1fbce2cff02a497da1f00b6e0c0b7c75d96a5a2a54a3a8b662"
         },
         "pine_bark_arm_1k.png": {
           "sha256": "1d99d054e44e7a572cea4fcbd3a6e35a6b0a321f137c082cd31178226581bd1d",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/pine_bark/pine_bark_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/pine_bark/pine_bark_arm_1k.png",
+          "installedSha256": "3cd966ee58787cf8f469d2405344ee7904a716b8c95a4f892716af26dc5fd400"
         },
         "pine_bark_nor_gl_1k.png": {
           "sha256": "b20acff197ac8c49b5d888ab4bb10f8a4542823519c2a62d89bcf938d36d1143",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/pine_bark/pine_bark_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/pine_bark/pine_bark_nor_gl_1k.png",
+          "installedSha256": "576ad30b6f3f933eea516d99738608819f139e2eda89b7845eb5f574750418e7"
         },
         "pine_bark_disp_1k.png": {
           "sha256": "7b8b947aa14d02078f1bed46f7bed43a137345193e55c5403ac834870a0a5879",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/pine_bark/pine_bark_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/pine_bark/pine_bark_disp_1k.png",
+          "installedSha256": "f26dfc36b20a5987f5f059233fd010917dff59f454ed86ad71272c54bc86628c"
         }
       }
     },
@@ -2819,11 +3043,13 @@
       "files": {
         "red_brick_diff_1k.png": {
           "sha256": "6cbeb81b1121713662835b863c0f71859d3b8cd51161d3ddb017631d0bf52d43",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/red_brick/red_brick_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/red_brick/red_brick_diff_1k.png",
+          "installedSha256": "905ea2ed4a3db35a30fd8f2b1c23e16a52757dc465b1a8a069440c3af55f2ecc"
         },
         "red_brick_arm_1k.png": {
           "sha256": "83dc54551315c207411cd812e9b047dfafd5f4808802b5df358af149dbc2afea",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/red_brick/red_brick_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/red_brick/red_brick_arm_1k.png",
+          "installedSha256": "1f8f1a3359255b771111cfced802a7d6c2b731453084c38956594f4f234c9885"
         },
         "red_brick_nor_gl_1k.png": {
           "sha256": "e1116366df05651cb54edea4977563a4c0d4ee7a523be61a51fb895c279fa9a8",
@@ -2846,19 +3072,23 @@
       "files": {
         "red_bricks_02_diff_1k.png": {
           "sha256": "46b868dc7bcca0d75eb07edb1021b993559f8e532b206ee71caf5f4fe4d40df3",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/red_bricks_02/red_bricks_02_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/red_bricks_02/red_bricks_02_diff_1k.png",
+          "installedSha256": "4ebefd0e82bfd566191e7ba49c3ac8b873e6fe070746502c40ae25a125dbf0f8"
         },
         "red_bricks_02_arm_1k.png": {
           "sha256": "52e996eb64130e53e930702cdad0e17410e77fb5d3d3f97d0a8d48b16ebed8f0",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/red_bricks_02/red_bricks_02_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/red_bricks_02/red_bricks_02_arm_1k.png",
+          "installedSha256": "c6fa0c8e7adc836703353b03021e4e67b9e5a7e3e05e0177ddd1b8bc6447d940"
         },
         "red_bricks_02_nor_gl_1k.png": {
           "sha256": "f5276f83701371ec06c12dea9990b2327c55670848ad3d09154576127d3926df",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/red_bricks_02/red_bricks_02_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/red_bricks_02/red_bricks_02_nor_gl_1k.png",
+          "installedSha256": "524f2c9381c3894632ce55e6ef3d7a00d81387cdc820f28a9cb6bb81e28a7861"
         },
         "red_bricks_02_disp_1k.png": {
           "sha256": "78a32060bb0eafb6dcd236caf2c8e1edb293c2cc652a21b5652183e84b90e317",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/red_bricks_02/red_bricks_02_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/red_bricks_02/red_bricks_02_disp_1k.png",
+          "installedSha256": "603fcf389bc5d42a4e9aaf0b8f35ba43548047c71ec6adb335201faf0bf37ead"
         }
       }
     },
@@ -2889,7 +3119,8 @@
         },
         "rock_04_disp_1k.png": {
           "sha256": "86a55161a9cde5119140b5dad500f6d98378ad1a70a9f59d840b5ce9a4cf11e0",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_04/rock_04_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_04/rock_04_disp_1k.png",
+          "installedSha256": "9dfee3680c6170b824c966d8a0fc141922d2bf1ac02ee99b29a4de5d68f22108"
         }
       }
     },
@@ -2909,19 +3140,23 @@
       "files": {
         "rock_face_03_diff_1k.png": {
           "sha256": "6f3be181a09c1489e9a355f86810bcfe5e43e4de9f9e21648cef51fa68220f91",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_face_03/rock_face_03_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_face_03/rock_face_03_diff_1k.png",
+          "installedSha256": "52f62fa9b1993a65d9cfcfe1dad1a511b21ca67999580c09cef5ae04e7fceb61"
         },
         "rock_face_03_arm_1k.png": {
           "sha256": "eaaa652739e6ba9374251cd639ba855885b189bfc0e80e1a15359b13eb10543a",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_face_03/rock_face_03_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_face_03/rock_face_03_arm_1k.png",
+          "installedSha256": "5017ae489b0a85b8a501c86869aae436ac7315ce0a2e7512e33cd83d5c6d1a94"
         },
         "rock_face_03_nor_gl_1k.png": {
           "sha256": "69cb133b4c6e7d046820bf5d1642dde3bbbaa56e5d4c889992ba251db8cf5218",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_face_03/rock_face_03_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_face_03/rock_face_03_nor_gl_1k.png",
+          "installedSha256": "cc1414496d89013a88abf59851a1ac39a4245f29259b58b09c5a0079d7e27ab2"
         },
         "rock_face_03_disp_1k.png": {
           "sha256": "db8c173dd33a21d6eaa1c16f1f369bde045260a10c0576016d08a3f89f97bbd6",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_face_03/rock_face_03_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_face_03/rock_face_03_disp_1k.png",
+          "installedSha256": "58dcd1a8a31fc3a37179e3ed88bc3e3d0e1e9476f2f307058b8c5dbd538c9e6d"
         }
       }
     },
@@ -2940,19 +3175,23 @@
       "files": {
         "rock_ground_diff_1k.png": {
           "sha256": "550625077ba51480af4d0a08d072a03a0995f6910fb34693312e02ce5b73c6f3",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_ground/rock_ground_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_ground/rock_ground_diff_1k.png",
+          "installedSha256": "85e07412bf5c4a36cde6e955841f7e74770a133fbb5d913d814ecd6938109a76"
         },
         "rock_ground_arm_1k.png": {
           "sha256": "1b97b9ae6f066500334a8efd774a87ca80f19b32d07fd0a92a1355da9cb86d7e",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_ground/rock_ground_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_ground/rock_ground_arm_1k.png",
+          "installedSha256": "d2905f9a634cc8f8f86e8d50572b43282b7b67eb720fa5aa0ec3f1345f6a2987"
         },
         "rock_ground_nor_gl_1k.png": {
           "sha256": "a3a0f2b76abee9b0bfd7610b6203242a5f8b2711c9052b7000e8feaec1c65d35",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_ground/rock_ground_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_ground/rock_ground_nor_gl_1k.png",
+          "installedSha256": "cd4096305f64cc31848a0317fda8b02aa220927c110e7cf165a57440fc18184a"
         },
         "rock_ground_disp_1k.png": {
           "sha256": "e22eedf9590301c698f29642d6367364fbfc537343f06c94f3710eda6ebe4e35",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_ground/rock_ground_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_ground/rock_ground_disp_1k.png",
+          "installedSha256": "9c61b25360c16254c501f9244e484e02442ac81ecdf49d636ee45d620be4c9f7"
         }
       }
     },
@@ -2971,19 +3210,23 @@
       "files": {
         "rock_ground_02_diff_1k.png": {
           "sha256": "b1325e4ee6d016549ae97c22dd8ebaeca6667b4c1fa514f34eb9e48893fbd981",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_ground_02/rock_ground_02_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_ground_02/rock_ground_02_diff_1k.png",
+          "installedSha256": "f040e58a53ab61c29e3288c4cf4f997367a3bcb1399f095a23d3453fb2474291"
         },
         "rock_ground_02_arm_1k.png": {
           "sha256": "32369a80290b95dcfd72e1581410ea46de643c7e6a60c00040b9c1e7da087e29",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_ground_02/rock_ground_02_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_ground_02/rock_ground_02_arm_1k.png",
+          "installedSha256": "3966610406bb6bad053581c63917989eb230143362e8d02c9024c09205158026"
         },
         "rock_ground_02_nor_gl_1k.png": {
           "sha256": "3f2cd519948fec3304d9b3317b36ee1617b31fb402f8aa6db033a866b357ed75",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_ground_02/rock_ground_02_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_ground_02/rock_ground_02_nor_gl_1k.png",
+          "installedSha256": "f711af066bdd7588313339438442c8018fd68de7443b1997b84202ebb277369e"
         },
         "rock_ground_02_disp_1k.png": {
           "sha256": "2e1c5a14f652a820045ceee86abff70728ab78a8aa7a4c3af7a59d67ca6b6199",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_ground_02/rock_ground_02_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_ground_02/rock_ground_02_disp_1k.png",
+          "installedSha256": "be015b734af290e843eaf2dae15300dfbe70eab8643ed1e79cf21f820f0fc978"
         }
       }
     },
@@ -3003,19 +3246,23 @@
       "files": {
         "rock_pitted_mossy_diff_1k.png": {
           "sha256": "60efda893aabc0b26c3e3a711260cac86d41c8a4b9361e4363b0579af1c31e6f",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_pitted_mossy/rock_pitted_mossy_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_pitted_mossy/rock_pitted_mossy_diff_1k.png",
+          "installedSha256": "4890396da9dbf0d706c268498c6b8ad3f82bd192f2b5973251fd7c8216cac17d"
         },
         "rock_pitted_mossy_arm_1k.png": {
           "sha256": "9b2b25ce2455834c8f4ce8985c8c43feff44f82056b8b385df41e35fa82db486",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_pitted_mossy/rock_pitted_mossy_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_pitted_mossy/rock_pitted_mossy_arm_1k.png",
+          "installedSha256": "d22a63ec34062c90e9b9e813dd28df73100fd5701117c9e3bb8f8e80059bdb54"
         },
         "rock_pitted_mossy_nor_gl_1k.png": {
           "sha256": "52c69eb6c5ad9c631aa182823fb4d0fd6968913689fca89e389cfe4d5abc843e",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_pitted_mossy/rock_pitted_mossy_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_pitted_mossy/rock_pitted_mossy_nor_gl_1k.png",
+          "installedSha256": "c1fb012f18fa043bbd81ad960bd41129251a9accd696e891568b0114e9ca9dae"
         },
         "rock_pitted_mossy_disp_1k.png": {
           "sha256": "cc87ca13c35257bd09c73e00796e4259b0cbb2eeb52a0392166bf02f3145f064",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_pitted_mossy/rock_pitted_mossy_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_pitted_mossy/rock_pitted_mossy_disp_1k.png",
+          "installedSha256": "f67793b62397107bf7f028777144baa000b1f69d63416fa3a94ba94659b14a03"
         }
       }
     },
@@ -3046,7 +3293,8 @@
         },
         "rocks_ground_01_disp_1k.png": {
           "sha256": "dda5ed0351a22441114be5b0ed2fa4444d598573df8913c98de6848f21bd5449",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rocks_ground_01/rocks_ground_01_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rocks_ground_01/rocks_ground_01_disp_1k.png",
+          "installedSha256": "d9d949c58e6fa29f081cc2596e057c26763689d4392fea25b5bb594d6f541e1e"
         }
       }
     },
@@ -3077,7 +3325,8 @@
         },
         "rocks_ground_08_disp_1k.png": {
           "sha256": "3b06c7b7690a800a56b97ae5ec848b268c23899639901dc735670089c9207117",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rocks_ground_08/rocks_ground_08_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rocks_ground_08/rocks_ground_08_disp_1k.png",
+          "installedSha256": "51b8681117337af94759c297f5dd7b90298b726775e72ebbc88dcb01b7b10c1a"
         }
       }
     },
@@ -3096,15 +3345,18 @@
       "files": {
         "roof_slates_03_diff_1k.png": {
           "sha256": "0d13854daaf3ce812a529c708b881e179d5fb33157031a2136fccd22aedb2cfb",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/roof_slates_03/roof_slates_03_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/roof_slates_03/roof_slates_03_diff_1k.png",
+          "installedSha256": "e91129c3a00e3c7249355a80e12a113264fae2fb451157ade953fe9499b880f3"
         },
         "roof_slates_03_arm_1k.png": {
           "sha256": "247880af365ed22bf0571c3a139f6e969a63f4a48898c662c8250251d6174d88",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/roof_slates_03/roof_slates_03_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/roof_slates_03/roof_slates_03_arm_1k.png",
+          "installedSha256": "c2948d9a0654bce194479a6d0e0b254fe66490f6cf54390be123d94d0b14de59"
         },
         "roof_slates_03_nor_gl_1k.png": {
           "sha256": "0cb0e3539bcf0a9285f0f2395285e83d49384c7ebd4d08c0ee955f90b093c9d2",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/roof_slates_03/roof_slates_03_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/roof_slates_03/roof_slates_03_nor_gl_1k.png",
+          "installedSha256": "57e8a3e5a8801407bfb334041917a7aad18af4446a62b54d7f95901e728e1363"
         }
       }
     },
@@ -3123,19 +3375,23 @@
       "files": {
         "rough_concrete_diff_1k.png": {
           "sha256": "5d1fc425ae5fffdd8c4b8245394301c1fedbf19b26567c43619d2ba5a40d9aff",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_concrete/rough_concrete_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_concrete/rough_concrete_diff_1k.png",
+          "installedSha256": "c34e55cf53427f15efcb5db4dc9c885d2f7ad394ce48598cbea25e77a2b2b52b"
         },
         "rough_concrete_arm_1k.png": {
           "sha256": "c72ccb4c9a27ceafd88590d6b6a49c30a16fbee8cf8b6470a4b691a79b1cdf16",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_concrete/rough_concrete_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_concrete/rough_concrete_arm_1k.png",
+          "installedSha256": "7b068d14507f526a3a2a1c278768a3b05367da2c9e28ea9612e61bfe572fcefe"
         },
         "rough_concrete_nor_gl_1k.png": {
           "sha256": "36f547dc69d3cf9ea076b68e59fe6fe5af2b6281196ec913a54fcd9822fef3cf",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_concrete/rough_concrete_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_concrete/rough_concrete_nor_gl_1k.png",
+          "installedSha256": "b0b87c5d8ed2b27baa883a29897b4b1f6af06d643cd9d6a023b2c52ec3c0ef4e"
         },
         "rough_concrete_disp_1k.png": {
           "sha256": "85ce80d6e016cb062cd1862032ac6b7a41d83d51cc52aa4a57605f04833510e2",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_concrete/rough_concrete_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_concrete/rough_concrete_disp_1k.png",
+          "installedSha256": "0cc070af41c92974ffdad166a77f26c8c4ed60a55ee2dd57e2c72575df30cc13"
         }
       }
     },
@@ -3155,19 +3411,23 @@
       "files": {
         "rough_linen_diff_1k.png": {
           "sha256": "47444b9ef76fa32e0bfd20484fa63071336eba21e2e2bcb5e3957542bafaeaee",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_linen/rough_linen_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_linen/rough_linen_diff_1k.png",
+          "installedSha256": "e07fa190d85f1d3641e81809cf3b3018c5da502fa11dcc6af7cdb1ceb249b9f3"
         },
         "rough_linen_arm_1k.png": {
           "sha256": "6be63cd17bc24844a251968ff980b268ff4ece3342068b224fe4815c1695456b",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_linen/rough_linen_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_linen/rough_linen_arm_1k.png",
+          "installedSha256": "bfed9de66082c7e9f738b3cfb04f7ef29cc91c7be2e3809a0d10659a0f4c9bc0"
         },
         "rough_linen_nor_gl_1k.png": {
           "sha256": "ebafddfe30e304f9479e1005c800c4b0b2280fd8de9eeb1a96f92f57b999ea72",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_linen/rough_linen_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_linen/rough_linen_nor_gl_1k.png",
+          "installedSha256": "847e7935ccc513cb3eedc1edb5f6695d0d424fcef8180abe952f71469957c513"
         },
         "rough_linen_disp_1k.png": {
           "sha256": "78b56241190055fce94238d587bc71504b155c5785ace241b455b256166c24a2",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_linen/rough_linen_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_linen/rough_linen_disp_1k.png",
+          "installedSha256": "6c25278b91ad9400a9a919fefab61523c93db947e71f6da4b1fef0cafaab2349"
         }
       }
     },
@@ -3198,7 +3458,8 @@
         },
         "rough_wood_disp_1k.png": {
           "sha256": "1baffcfcf71ea1975a6aefb21a144c49c035c5bf21946fb2bb6bf1036047efec",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_wood/rough_wood_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_wood/rough_wood_disp_1k.png",
+          "installedSha256": "faf93bc883b29831cc9de871a852542ffab9d49749ab556cae8d7f15f85f4646"
         }
       }
     },
@@ -3217,19 +3478,23 @@
       "files": {
         "rubble_diff_1k.png": {
           "sha256": "6a866ca8c3b5b6f4d51c519b0b4e3f2fe41adebcbe009500a83bf56511342f25",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rubble/rubble_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rubble/rubble_diff_1k.png",
+          "installedSha256": "3079782a12093420d4025878c3d216d266c65751ac980ac956b4a2c9d41aabcb"
         },
         "rubble_arm_1k.png": {
           "sha256": "b7b2f850b350a91486c9160e151d90c9f3d8f18316092450b24ac96848a21a9f",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rubble/rubble_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rubble/rubble_arm_1k.png",
+          "installedSha256": "8cc68c9a86e0e5363c82b8794faaaa9dfdddcde39229f646c7ff46c3e424bd43"
         },
         "rubble_nor_gl_1k.png": {
           "sha256": "fd005713716c02c5a008dca34bf5edc128ef929bc372fcf95c6d136a4450b51e",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rubble/rubble_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rubble/rubble_nor_gl_1k.png",
+          "installedSha256": "8b5cf6d79689962b85bdd36f33f490ae8abb0ca1f89a22b3399f7801e0e9f07a"
         },
         "rubble_disp_1k.png": {
           "sha256": "eb68b760b7fade40e21220e455f608c6055196e3f9ad11ef46ecbb1ce9b1aa9a",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rubble/rubble_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rubble/rubble_disp_1k.png",
+          "installedSha256": "541aa35467d5fb55c761aa64b4f004a818743b68f635b7d7b070e807b7a416be"
         }
       }
     },
@@ -3249,19 +3514,23 @@
       "files": {
         "rust_coarse_01_diff_1k.png": {
           "sha256": "dd5009d5f3bb74ba6f85e811fff06860b67632b3b647acb5e41bac129d227d55",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rust_coarse_01/rust_coarse_01_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rust_coarse_01/rust_coarse_01_diff_1k.png",
+          "installedSha256": "428dc7306953e9f89055e21b74c80139e876014581c5976d67ba56ae177c052f"
         },
         "rust_coarse_01_arm_1k.png": {
           "sha256": "177dbe14b69e760c8ff188a3cb6191e21e764e38431ef17f005cd41e0205b6aa",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rust_coarse_01/rust_coarse_01_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rust_coarse_01/rust_coarse_01_arm_1k.png",
+          "installedSha256": "ec59aa2e4ddd50f2d7b4e024dcfab1133e2264d03365f698c9d8ee1b1236e6e2"
         },
         "rust_coarse_01_nor_gl_1k.png": {
           "sha256": "906965e4ab0d7c0d28e99cc2860a7244bf10731580b63613922a40f126f2b6a0",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rust_coarse_01/rust_coarse_01_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rust_coarse_01/rust_coarse_01_nor_gl_1k.png",
+          "installedSha256": "5c9d93d3db5e52b82ee8259a79181bce0989b62c3c71311560da7e322c61c74c"
         },
         "rust_coarse_01_disp_1k.png": {
           "sha256": "752094663b9deebec91645acd1db1b7d0beb38d2df0c914d343b952f09954848",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rust_coarse_01/rust_coarse_01_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rust_coarse_01/rust_coarse_01_disp_1k.png",
+          "installedSha256": "d79ab081561b97df1b39845b9ebd313e513e1a0d7e037bf09c3cf9de3bbd35d5"
         }
       }
     },
@@ -3280,15 +3549,18 @@
       "files": {
         "rusty_metal_sheet_diff_1k.png": {
           "sha256": "b8e47f1d84acbe20119a351217d7a9d1139a21ea99a9fe0dd653880c9ee897ba",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rusty_metal_sheet/rusty_metal_sheet_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rusty_metal_sheet/rusty_metal_sheet_diff_1k.png",
+          "installedSha256": "f7376018628ab5ba3a377b5e3ea337e8dd9f09b2d1d68af658a4a7a19e820ef4"
         },
         "rusty_metal_sheet_arm_1k.png": {
           "sha256": "e6b8db905c541c354b7991e076941b21f05b1eff01ab8d3305f1b4f9fc76e7b3",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rusty_metal_sheet/rusty_metal_sheet_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rusty_metal_sheet/rusty_metal_sheet_arm_1k.png",
+          "installedSha256": "a5a7970d75b7ded8ae0feb7f270d2545ffbee861424ca34d3894069a4243d459"
         },
         "rusty_metal_sheet_nor_gl_1k.png": {
           "sha256": "ad8284e25754f109a46ab418f08a26f7ab8030f9c6cdf60d5b939f441a30b789",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rusty_metal_sheet/rusty_metal_sheet_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rusty_metal_sheet/rusty_metal_sheet_nor_gl_1k.png",
+          "installedSha256": "330335d2d4c329411a7d81719e71d8588bb3c69a829bfad9270075c0278df93c"
         }
       }
     },
@@ -3307,19 +3579,23 @@
       "files": {
         "sand_03_diff_1k.png": {
           "sha256": "aa61dc70a94239b4430fbeadc1bea4a3643dc83f356f82a182743984702cfbfc",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/sand_03/sand_03_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/sand_03/sand_03_diff_1k.png",
+          "installedSha256": "3a771565c6994ae972194088336125fda6b5276d740a28881bde2fad76b111e0"
         },
         "sand_03_arm_1k.png": {
           "sha256": "fda0c245e487521a42b510be2eb659a146118bf1fcd6b201f27795ee2adac5e6",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/sand_03/sand_03_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/sand_03/sand_03_arm_1k.png",
+          "installedSha256": "5e7daa1176f159342d0b44c110068c8fd9b670a8b233d86389f5b9c9aff08370"
         },
         "sand_03_nor_gl_1k.png": {
           "sha256": "e331299950dabb749a6fe845220d645b79a174d9c6c04e9d01dde000ae7c6609",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/sand_03/sand_03_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/sand_03/sand_03_nor_gl_1k.png",
+          "installedSha256": "72f10d5999254057914d86c256f8e9aa2bcace041b89aa90d1379fc91138602c"
         },
         "sand_03_disp_1k.png": {
           "sha256": "6c3484227651482386651ae52fa4aa9fd4dab1ae5a26a3611056d8786598ee51",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/sand_03/sand_03_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/sand_03/sand_03_disp_1k.png",
+          "installedSha256": "980b10046a849dcd02f63094fb8d90223146945b190ec411d23f1504f1f942c8"
         }
       }
     },
@@ -3365,15 +3641,18 @@
       "files": {
         "seaside_rock_diff_1k.png": {
           "sha256": "145f98fca8d0ef60086ac13d4c226316bfd90a2b7761c4161d640cb77b8a3deb",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/seaside_rock/seaside_rock_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/seaside_rock/seaside_rock_diff_1k.png",
+          "installedSha256": "efe9b89e7af99f036812fbc360f8460a81a80deb7ec7c0e60af603881d9a840b"
         },
         "seaside_rock_arm_1k.png": {
           "sha256": "fcde935ef8f21f01e1e9ce4ef17a5e363ec0c569676068ffc0526fc9fba904ca",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/seaside_rock/seaside_rock_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/seaside_rock/seaside_rock_arm_1k.png",
+          "installedSha256": "90deb26bea16d22744acd38781a6cf16a4546eb182be8c091992133cd82b3a23"
         },
         "seaside_rock_nor_gl_1k.png": {
           "sha256": "571cc58dcf6504e897e835a918919c7e9c4af1075383b8c8be62af120df326f5",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/seaside_rock/seaside_rock_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/seaside_rock/seaside_rock_nor_gl_1k.png",
+          "installedSha256": "9875f26c756228bd9e42d538dac42a0536350cd869efd42f885bd4dc8e93ff38"
         }
       }
     },
@@ -3392,15 +3671,18 @@
       "files": {
         "white_plaster_02_diff_1k.png": {
           "sha256": "d9a5e887b5443903141a20a4622936c6d0554f07d738728478911169ad17e224",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/white_plaster_02/white_plaster_02_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/white_plaster_02/white_plaster_02_diff_1k.png",
+          "installedSha256": "ef0f4f7f4cc48f4cc15e76715f2c772018c0e862774ca2c079d81e689815298d"
         },
         "white_plaster_02_arm_1k.png": {
           "sha256": "8d25adc17bf2a2c477114ecbfde19aa1df1c2ec8504d01e562a2d45dee1a9a8d",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/white_plaster_02/white_plaster_02_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/white_plaster_02/white_plaster_02_arm_1k.png",
+          "installedSha256": "b147d795152de6191a629b0abbb1ec4bd425345faf10074197f98c59870b5095"
         },
         "white_plaster_02_nor_gl_1k.png": {
           "sha256": "36ac2eec35a5678eda0c1ccfd81f6ab8a2e2fed0ca3e77d6e1d44e372e130450",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/white_plaster_02/white_plaster_02_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/white_plaster_02/white_plaster_02_nor_gl_1k.png",
+          "installedSha256": "88566f520b07fb5069a29e510c6a6ccbfe3e886f9b1316e7efb9cfa1135053ab"
         }
       }
     },
@@ -3446,15 +3728,18 @@
       "files": {
         "withered_grass_diff_1k.png": {
           "sha256": "30bdaa96e88b7194d7d6b5f9c385d1155b34843c5e4eb4da3b93b48f328f4198",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/withered_grass/withered_grass_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/withered_grass/withered_grass_diff_1k.png",
+          "installedSha256": "dd95a162b23934d224c69895421ec1be7c2abc289dbe1fdb5ee7d53aca99e00e"
         },
         "withered_grass_arm_1k.png": {
           "sha256": "93fdcfe462f3282e9e6a0860fea88966458bcd1f72ce6dfbe01a7be7ad1d4677",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/withered_grass/withered_grass_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/withered_grass/withered_grass_arm_1k.png",
+          "installedSha256": "bed67f59db5cba432d111244e356823d8d36b6ef78a61cc56bd651b326c1202a"
         },
         "withered_grass_nor_gl_1k.png": {
           "sha256": "96a6c76dc4e98824bea0e091b749d13b87fbab53b85c5bc95779111b1b0301f4",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/withered_grass/withered_grass_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/withered_grass/withered_grass_nor_gl_1k.png",
+          "installedSha256": "e4514aaa0d348f7decfbeae2e31a8d1bb3ef3b6cdf1a55ca21240e60428fdcb0"
         }
       }
     },
@@ -3473,19 +3758,23 @@
       "files": {
         "wood_chip_path_diff_1k.png": {
           "sha256": "a6a55015ae93c8f8f6a1f47018924064b7426e27fb3dde4b57d76abd1aaa3161",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/wood_chip_path/wood_chip_path_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/wood_chip_path/wood_chip_path_diff_1k.png",
+          "installedSha256": "318ee6c38aafde2799ebf1e4ef010bac2a5ea9f98e88bc43e5fcbe57165b0244"
         },
         "wood_chip_path_arm_1k.png": {
           "sha256": "485d9cfd5eed2d546036a3a00617855e76edbaec3de9236b352a8a3728d41b8c",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/wood_chip_path/wood_chip_path_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/wood_chip_path/wood_chip_path_arm_1k.png",
+          "installedSha256": "04cc846d042f979b97a677d4c4ee8bf1dc0e8dde3667393b946bb24bbd8f942d"
         },
         "wood_chip_path_nor_gl_1k.png": {
           "sha256": "631b7cec14510ce9bfa46e089c2b2dc53247cdd66f1c6e64486eb9176b4b7cf7",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/wood_chip_path/wood_chip_path_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/wood_chip_path/wood_chip_path_nor_gl_1k.png",
+          "installedSha256": "90274e4ff9742acddd4fa822ce283eb1b785d0e983e615ffbbc074035c63fdf4"
         },
         "wood_chip_path_disp_1k.png": {
           "sha256": "0cdff03a01df568201f95e8ea414f4860d989625b60866f455af73712e3bf199",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/wood_chip_path/wood_chip_path_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/wood_chip_path/wood_chip_path_disp_1k.png",
+          "installedSha256": "402dc0a30132b15e21f9b8ef8cb74ce6ce6532949c9351891421018976fb123b"
         }
       }
     },
@@ -3504,19 +3793,23 @@
       "files": {
         "wood_chips_diff_1k.png": {
           "sha256": "d8f110465a93189690d19b0e4e9b7a59598c3715790c32df9cb93ec80b533bcc",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/wood_chips/wood_chips_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/wood_chips/wood_chips_diff_1k.png",
+          "installedSha256": "7764004c39380399f18dc7cd07f7f54ed0edcd114b9d0dde8bbfe2b164ec6b87"
         },
         "wood_chips_arm_1k.png": {
           "sha256": "95f05bdfb00419692cb457e66384cec9ae9b0d0ebded426046906436e40ed61e",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/wood_chips/wood_chips_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/wood_chips/wood_chips_arm_1k.png",
+          "installedSha256": "4478b08640f12aa5e188ed67a62b1d85e2073740f5df8dbb729250ffae7acaed"
         },
         "wood_chips_nor_gl_1k.png": {
           "sha256": "e8a547fbdfdd8110d68755d8de529c1241bace4e9f447bfd0279a762ba69d2a9",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/wood_chips/wood_chips_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/wood_chips/wood_chips_nor_gl_1k.png",
+          "installedSha256": "e403fcffa0ae6fa12a60b91ff9af2e43a3e1e97150865c4fed500700e1f42ae9"
         },
         "wood_chips_disp_1k.png": {
           "sha256": "b8518c3f5e247c883382c51817302f0a0b3c50167270538786485d3c554ea450",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/wood_chips/wood_chips_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/wood_chips/wood_chips_disp_1k.png",
+          "installedSha256": "1f0b0f034872f09e22e336b91e7ecbbb5f2af65bc67a1e7558389995dfaa0d23"
         }
       }
     },
@@ -3535,19 +3828,23 @@
       "files": {
         "worn_planks_diff_1k.png": {
           "sha256": "8d53b26beb330582dba56cc898d382b4041afb97749acbd90796a96408c6b2c3",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/worn_planks/worn_planks_diff_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/worn_planks/worn_planks_diff_1k.png",
+          "installedSha256": "d4d03dd37adf747ce1e50fab7de3065e2d6500fb4de834e794b0029de73c1b8f"
         },
         "worn_planks_arm_1k.png": {
           "sha256": "d3a3a33d36dc620babfe791aac0f8be4fba83a30399b0fc4cd979465a8383aae",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/worn_planks/worn_planks_arm_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/worn_planks/worn_planks_arm_1k.png",
+          "installedSha256": "806b07b24ae9c586c2b87d0d2b7a9ef7c79e33b91a3685c05c7beab0e714ebbc"
         },
         "worn_planks_nor_gl_1k.png": {
           "sha256": "e0d3c0cafc13cdfc1165bad7c93b1599aac343aae408e7ca9c9b76ca2e1fac2d",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/worn_planks/worn_planks_nor_gl_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/worn_planks/worn_planks_nor_gl_1k.png",
+          "installedSha256": "3753283c80d7c01bdbcb69617dc4f4f40217d00d421a898ceec1e5c63275f71b"
         },
         "worn_planks_disp_1k.png": {
           "sha256": "564800b552fda454309d9fb1228fe96dc73975d44ecbf612031639417c420fdf",
-          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/worn_planks/worn_planks_disp_1k.png"
+          "download": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/worn_planks/worn_planks_disp_1k.png",
+          "installedSha256": "902e90105e4b3d976c3c66c0973291ded32a959744952abe610505b7e2243a26"
         }
       }
     }

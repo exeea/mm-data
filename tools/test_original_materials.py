@@ -35,6 +35,10 @@ class OriginalMaterialsTest(unittest.TestCase):
         maps.add(export.BAKED / 'terrain/ice/ice-sheet_floes.png')
         maps.update((export.BAKED / 'vegetation/impostors').glob('*_crown.png'))
         self.assertEqual(set(export.BAKED.rglob('*.png')), maps)
+        # The game reads 8 bits per channel, and install_original.py installs them.
+        for path in maps:
+            with path.open('rb') as image:
+                self.assertLessEqual(image.read(25)[24], 8, path)
 
     def test_originals(self):
         manifest = json.loads((export.ROOT / 'originals.json').read_bytes())
@@ -67,9 +71,15 @@ class OriginalMaterialsTest(unittest.TestCase):
                     source = provider['files'][name]
                     self.assertIn(provider['provider'], ('ambientCG', 'Poly Haven'))
                     self.assertTrue((source.get('download') or provider['download']).startswith('https://'))
-                    shipped.add(export.BAKED / f'{key}_{role}.png')
-                    image = path.parents[1] / 'sources' / name if role in repaired else export.BAKED / f'{key}_{role}.png'
-                    self.assertEqual(hashlib.sha256(image.read_bytes()).hexdigest(), source['sha256'], str(image))
+                    # A map may be another material's identical file: the .tres names the one this role reads.
+                    own = export.BAKED / f'{key}_{role}.png'
+                    installed = own if own in references else next(
+                        (file for file in references if file.stem.endswith(f'_{role}')), own)
+                    shipped.add(installed)
+                    image, digest = installed, source.get('installedSha256', source['sha256'])
+                    if role in repaired:
+                        image, digest = path.parents[1] / 'sources' / name, source['sha256']
+                    self.assertEqual(hashlib.sha256(image.read_bytes()).hexdigest(), digest, str(image))
                     supplied.add(image)
                 self.assertLessEqual(repaired, record['maps'].keys())
                 self.assertEqual(inputs, supplied)
