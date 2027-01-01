@@ -199,6 +199,10 @@ def variants(plants):
 
 
 DRY, PALMS = variants(DRY), variants(PALMS)
+# A simple stump leaves the far levels' triangles to the fronds. The middle ones need their arch to keep the clump's
+# top full.
+PALMS['foliage-jungle'].update(kept_crown={0: dict(segments=5), 1: dict(segments=3, rings=1, sides=4, collar=False),
+                                           2: dict(rings=1, sides=3)})
 # The sword fern's photograph is a yellower green than the other ferns'.
 PALMS['foliage-jungle-3'].update(cutout='fern-tall', leaves=(.66, .88, .68), mid_spread=1.7, far_spread=2.2)
 # The wide clump's low fronds keep their arch at the far level: a straight card would lie on the ground.

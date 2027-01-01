@@ -803,13 +803,13 @@
       },
       {
         "node": "foliage-jungle-lod1",
-        "triangles": 160,
-        "vertices": 172
+        "triangles": 150,
+        "vertices": 202
       },
       {
         "node": "foliage-jungle-lod2",
         "triangles": 56,
-        "vertices": 95
+        "vertices": 108
       },
       {
         "node": "foliage-jungle-lod3",
