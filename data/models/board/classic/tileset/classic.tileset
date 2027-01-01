@@ -19,7 +19,7 @@
 # (TilesetScenery, BoardArtwork), in the 2D tilesets' format: base/super/ortho <level> "<terrains>" "<theme>"
 # "<image;image...>". Image names are relative to data/models/board/classic. A name without an extension is the
 # key of art the 3D board never draws as an image: buildings/... (a structure's model), scenery/... and decal/...
-# (the layout or decal the legacy conversion turns a token into), quay/... (the fitted quay wall stands for it),
+# (the layout or decal the legacy conversion turns a token into),
 # route (a road: the 3D road system draws it), bridge (both graphics draw the 3D bridge), design (a container
 # yard: its design draws it), water (the water animation draws it, tinted or toned; frozen, its still first
 # frame under the ice), space (transparent: the sky shows through) and magma (its animated surface covers it).
@@ -779,15 +779,6 @@ super * "rapids:*" "" "water"
 
 super * "ice:1" "" "terrain/ground/ice.png"
 super * "ice:*" "" "terrain/ground/ice.png"
-
-super * "fluff:100:01" "" "quay/quay_fluff01"
-super * "fluff:100:02" "" "quay/quay_fluff02"
-super * "fluff:100:03" "" "quay/quay_fluff03"
-super * "fluff:100:04" "" "quay/quay_fluff04"
-super * "fluff:100:05" "" "quay/quay_fluff05"
-super * "fluff:100:06" "" "quay/quay_fluff06"
-super * "fluff:100:07" "" "quay/quay_fluff07"
-super * "fluff:100:08" "" "quay/quay_fluff08"
 
 # Buildings use their gameplay weight/class kit; no per-roof or per-connection artwork is needed.
 # These legacy art tokens identify buildings, not additional scenery.

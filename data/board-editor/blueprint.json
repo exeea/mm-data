@@ -2404,104 +2404,28 @@
       "section": "ground-water/gameplay"
     },
     {
-      "id": "ground/quay-1",
-      "label": "Legacy quay 1",
-      "owner": "ground",
-      "selectors": "fluff:100:1",
-      "thumbnail": "images/hexes/Structured_Pavement/Fluff/quay_fluff01.png",
-      "section": "industry/seaport",
-      "family": "Legacy quay art"
-    },
-    {
-      "id": "ground/quay-2",
-      "label": "Legacy quay 2",
-      "owner": "ground",
-      "selectors": "fluff:100:2",
-      "thumbnail": "images/hexes/Structured_Pavement/Fluff/quay_fluff02.png",
-      "section": "industry/seaport",
-      "family": "Legacy quay art"
-    },
-    {
-      "id": "ground/quay-3",
-      "label": "Legacy quay 3",
-      "owner": "ground",
-      "selectors": "fluff:100:3",
-      "thumbnail": "images/hexes/Structured_Pavement/Fluff/quay_fluff03.png",
-      "section": "industry/seaport",
-      "family": "Legacy quay art"
-    },
-    {
-      "id": "ground/quay-4",
-      "label": "Legacy quay 4",
-      "owner": "ground",
-      "selectors": "fluff:100:4",
-      "thumbnail": "images/hexes/Structured_Pavement/Fluff/quay_fluff04.png",
-      "section": "industry/seaport",
-      "family": "Legacy quay art"
-    },
-    {
-      "id": "ground/quay-5",
-      "label": "Legacy quay 5",
-      "owner": "ground",
-      "selectors": "fluff:100:5",
-      "thumbnail": "images/hexes/Structured_Pavement/Fluff/quay_fluff05.png",
-      "section": "industry/seaport",
-      "family": "Legacy quay art"
-    },
-    {
-      "id": "ground/quay-6",
-      "label": "Legacy quay 6",
-      "owner": "ground",
-      "selectors": "fluff:100:6",
-      "thumbnail": "images/hexes/Structured_Pavement/Fluff/quay_fluff06.png",
-      "section": "industry/seaport",
-      "family": "Legacy quay art"
-    },
-    {
-      "id": "ground/quay-7",
-      "label": "Legacy quay 7",
-      "owner": "ground",
-      "selectors": "fluff:100:7",
-      "thumbnail": "images/hexes/Structured_Pavement/Fluff/quay_fluff07.png",
-      "section": "industry/seaport",
-      "family": "Legacy quay art"
-    },
-    {
-      "id": "ground/quay-8",
-      "label": "Legacy quay 8",
-      "owner": "ground",
-      "selectors": "fluff:100:8",
-      "thumbnail": "images/hexes/Structured_Pavement/Fluff/quay_fluff08.png",
-      "section": "industry/seaport",
-      "family": "Legacy quay art"
-    },
-    {
       "id": "fuel-tank/light",
       "label": "Light tank",
       "owner": "fuelTank",
-      "asset": "buildings/fuel_tanks/fuel_tank_light",
-      "thumbnail": "images/hexes/saxarba/fuel_tanks/fuel_tank_light_00.png"
+      "asset": "buildings/fuel_tanks/fuel_tank_light"
     },
     {
       "id": "fuel-tank/medium",
       "label": "Medium tank",
       "owner": "fuelTank",
-      "asset": "buildings/fuel_tanks/fuel_tank_medium",
-      "thumbnail": "images/hexes/saxarba/fuel_tanks/fuel_tank_medium_00.png"
+      "asset": "buildings/fuel_tanks/fuel_tank_medium"
     },
     {
       "id": "fuel-tank/heavy",
       "label": "Heavy tank",
       "owner": "fuelTank",
-      "asset": "buildings/fuel_tanks/fuel_tank_heavy",
-      "thumbnail": "images/hexes/saxarba/fuel_tanks/fuel_tank_heavy_00.png"
+      "asset": "buildings/fuel_tanks/fuel_tank_heavy"
     },
     {
       "id": "fuel-tank/hard",
       "label": "Hardened tank",
       "owner": "fuelTank",
-      "asset": "buildings/fuel_tanks/fuel_tank_hard",
-      "thumbnail": "images/hexes/saxarba/fuel_tanks/fuel_tank_hard_00.png"
+      "asset": "buildings/fuel_tanks/fuel_tank_hard"
     },
     {
       "id": "road/material/asphalt",
@@ -3786,7 +3710,6 @@
       "id": "scenery/parks/formal-garden-hex",
       "label": "Hexagonal formal garden",
       "kind": "prop",
-      "thumbnail": "images/hexes/saxarba/SMV_Fluff/FluffSystem-07-Garden-03-Landscape-1-01.png",
       "section": "parks/parks",
       "family": "Formal garden"
     },
@@ -3794,7 +3717,6 @@
       "id": "scenery/parks/formal-garden-round",
       "label": "Round formal garden",
       "kind": "prop",
-      "thumbnail": "images/hexes/saxarba/SMV_Fluff/FluffSystem-07-Garden-03-Landscape-1-02.png",
       "section": "parks/parks",
       "family": "Formal garden"
     },
@@ -3802,7 +3724,6 @@
       "id": "scenery/parks/formal-garden-star",
       "label": "Star formal garden",
       "kind": "prop",
-      "thumbnail": "images/hexes/saxarba/SMV_Fluff/FluffSystem-07-Garden-03-Landscape-1-04.png",
       "section": "parks/parks",
       "family": "Formal garden"
     },
@@ -3907,7 +3828,6 @@
       "id": "scenery/military/orbital-gun",
       "label": "Orbital gun",
       "kind": "prop",
-      "thumbnail": "images/hexes/UlyssesSprites/orbitalguns/OrbitalGunE.png",
       "section": "industry/military"
     },
     {

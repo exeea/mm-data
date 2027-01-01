@@ -1,7 +1,6 @@
 # 3D board assets
 
-This directory is the libGDX board's independent art source. Runtime never reads
-terrain or water from the 2D board's images directory. The Java build stages this
+This directory is the 3D board's art source. The Java build stages this
 directory with the game's data. Blender is an authoring dependency only.
 
 ## Model ids
@@ -358,8 +357,7 @@ ROAD_FLUFF, WATER_FLUFF, BLDG_FLUFF), so a `.board2` holds none. A token becomes
 decal id of `decals/decals.json`: runway, landing pads, letters, rails), a hex design that draws exactly
 its art (the blueprint variant whose `selectors` equal the token: `ground/blend/*` transitions at strength
 exits/6, `road/rounded`, `road/horizontal`, `woods/orchard`, `rough/obstacles`, `rough/felled-trees`),
-or nothing (the transparent wildcard `classic/tileset/blank.png`, old building artwork, quay art the fitted quay
-wall replaces). Buildings select current modular kits from their gameplay class and weight. Elevator plates and the cleared-rubble gravel stay rows of their rule terrain (below).
+or nothing (the transparent wildcard `classic/tileset/blank.png`, old building artwork and quay walls). Buildings select current modular kits from their gameplay class and weight. Elevator plates and the cleared-rubble gravel stay rows of their rule terrain (below).
 
 `scenery/layouts.json` and the meshes and decals it names are edited directly. The heli pads
 (`fluff/heli1`-`3`) decode to their landing lights (`roofs/landing-light`, rows only) and the pad decal.
@@ -382,7 +380,7 @@ mipmaps do not darken edges. The groups:
 |---|---|---|
 | `emblems/` | `red-cross`, `capellan-confederation`, `draconis-combine`, `federated-suns`, `free-worlds-league`, `lyran-commonwealth`, `terran-hegemony`, `magistracy-of-canopus`, `outworlds-alliance`, `rim-worlds-republic`, `taurian-concordat`, `star-league`, `comstar` | the seven pieces of the Saxarba 7-hex set stitched at their hex offsets: 144 x 144 px, 1 image px per model px, identical to the unused `-Medium` images |
 | `car-park/` | `straight-4`, `-8`, `-12`; `parallel-3`, `-6`; `diagonal-3`, `-6`, `-9` | white bay lines, 6.4 image px per model px, on the decal's `fill` (the road's asphalt); full-size car bays |
-| `damage/` | `rubble-light-path`, `cleared-rubble-gravel` | copies of `images/hexes/saxarba/rubble_light_path.png` and `cleared_rubble_gravel.png` (84 x 72) |
+| `damage/` | `rubble-light-path`, `cleared-rubble-gravel` | the Saxarba tileset's `rubble_light_path` and `cleared_rubble_gravel` (84 x 72) |
 | `runway/` | `centreline` (6 x 64), `threshold` (64 x 28), `number-36`, `-06`, `-12`, `-18`, `-24`, `-30`, each also with `l`, `c`, `r` (56 x 72) | redrawn from the legacy runway geometry at 8 image px per model px; designations in Noto Sans Regular (`data/fonts`, OFL); white paint at 95 % |
 | `landing-pads/` | `vtol-`, `medic-`, `aero-`, `aero-lit-` each `concrete` and `asphalt` (72 x 72); `dropship-`, `dropship-ring-` each `concrete` and `asphalt` (144 x 144); `heli-pad` (60 x 60) | one-hex pads cut 1:1 from the -01 sprites; DropShip pads stitched from their 7 pieces as the emblems; the heli pad redrawn flat |
 | `lettering/` | `letter-a` ... `letter-z`, `digit-0` ... `digit-9` (40 x 40) | the upright black sprite's shape, 4x bicubic, blurred and re-sharpened, white: the object's paint colour (`size` entry `"colour": "#ffffff"`) multiplies it |
@@ -390,9 +388,7 @@ mipmaps do not darken edges. The groups:
 | `geysers/` | `magma`, `magma-b`, `water`, `water-b` (512 x 512) | each geyser look's photographic study at 8 image px per model px, centred on the model's origin: opaque under the model, fading out 3-9 px beyond it; rows of the geyser's rule terrain (the hex's look), not palette decals |
 | `rail/` | `level-crossing` (16 x 27) | retained for standalone authored artwork; native crossings use the continuous road and embedded rails |
 
-The 2D tileset's ground-symbol pieces stay for the 2D board, which draws a
-converted board's kept tokens; the conversion matches the Classic tileset's
-`decal/` keys; the palette uses the decals here.
+The conversion matches the Classic tileset's `decal/` keys; the palette uses the decals here.
 
 `decals/decals.json`:
 
@@ -428,9 +424,8 @@ converted board's kept tokens; the conversion matches the Classic tileset's
   the car mesh at scale 1 (4.8 x 9.2 px). All authored car placements use this
   native scale, including the suburb and maglev compositions; suburb2's closely
   parked trio is spaced farther apart to clear the larger bodies.
-- `legacy`: old decal ids, which are also the legacy tileset images
-  (`decal/` + the 2D tileset image path without extension, the Classic tileset's
-  key for the token; `.board2` files saved
+- `legacy`: old decal ids, the Classic tileset's keys for the old art tokens
+  (`decal/` + the former 2D tileset's image path without extension; `.board2` files saved
   before this change use them). `scale` (default 1) and `rotation` (default 0,
   CCW degrees) are the new decal's transform at the old object's position.
   `"set": true` marks a piece of a ground symbol's 7-hex set: import places ONE
@@ -593,9 +588,8 @@ no rock or scatter geometry is generated in-game.
 
 ## Contents and editing
 
-- `classic/`: the Classic graphics' art and its tileset, used whatever the player's 2D
-  tileset (edit it without affecting 2D). `tileset/classic.tileset` holds the rules in
-  one file (the 2D tilesets' format, read in order); the art lies by kind in
+- `classic/`: the Classic graphics' art and its tileset. `tileset/classic.tileset` holds the rules in
+  one file, read in order; the art lies by kind in
   `terrain/` (ground, themes, water and liquid animations, pavement, transitions),
   `vegetation/`, `effects/` (fire, smoke, limbs) and `scenery/` (terrain-owned sprites
   at their layout keys), with the wildcards' transparent `tileset/blank.png`. Each
@@ -607,7 +601,7 @@ no rock or scatter geometry is generated in-game.
   heights (`ease`); an empty table leaves the formula alone. Marks, cracks and grass
   tufts can take their own recipe, and fungus ground keeps its own level-0 art.
   Entries for art the 3D board never draws name a key
-  instead of an image (`buildings/`, `scenery/`, `decal/`, `quay/`, and `route` for
+  instead of an image (`buildings/`, `scenery/`, `decal/`, and `route` for
   roads, `bridge` for bridges, `design` for container yards, `water` for water and
   rapids, which show the water animation (tinted or toned; frozen, its still first
   frame under Enhanced's ice), `space` for transparent space and `magma` for molten

@@ -1,5 +1,5 @@
-# Fixture: hexes that select every entry and image of the Legacy 2D board's Saxarba tileset
-# (data/images/hexes), for checking that the 3D board draws each in Classic and Enhanced without a warning.
+# Fixture: hexes that select every entry and image of the former 2D board's Saxarba tileset,
+# for checking that the 3D board draws each in Classic and Enhanced without a warning.
 size 100 101
 hex 0101 0 "rough:1;fluff:2" ""
 hex 0201 0 "rough:1;fluff:2" ""
